@@ -277,6 +277,120 @@
       ],
       "measured": "2026-11-28 with blind rewordings: 73.6/83.2/88.1/91.0/92.6 (probe 12, pool 200) vs 70.8/80.9/86.4/89.1/91.0 at probe 5, pool 60; 48 misses never pooled either way; latency not measured (GPU shared)",
       "_doc": "unified_all with routing probe 5 -> 12 and the candidate pool 60 -> 200: separates a routing/pool miss from a ranking miss"
+    },
+    "std_ca_laws": {
+      "bundle": "work/std/bundles/ca_laws",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "ca_laws"
+      },
+      "domains": "domains.std.json",
+      "queries": "queries_ca_laws.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
+    "std_us_cfr": {
+      "bundle": "work/std/bundles/us_cfr",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "us_cfr"
+      },
+      "domains": "domains.std.json",
+      "queries": "queries_us_cfr.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "algorithms": "algorithms.no_prior.json"
+    },
+    "std_jp_egov": {
+      "bundle": "work/std/bundles/jp_egov",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "jp_egov"
+      },
+      "domains": "domains.std.json",
+      "queries": "queries_jp_egov.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "algorithms": "algorithms.no_prior.json"
+    },
+    "std_de_gii": {
+      "bundle": "work/std/bundles/de_gii",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "de_gii"
+      },
+      "domains": "domains.std.json",
+      "queries": "queries_de_gii.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "algorithms": "algorithms.no_prior.json"
+    },
+    "std_all": {
+      "bundle": "work/std/bundles/ca_laws",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std"
+      },
+      "domains": "domains.std.json",
+      "algorithms": "algorithms.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "sets": [
+        {
+          "corpus": "std_ca_laws"
+        },
+        {
+          "corpus": "std_us_cfr"
+        },
+        {
+          "corpus": "std_jp_egov"
+        },
+        {
+          "corpus": "std_de_gii"
+        }
+      ],
+      "measured": "2026-11-29 @5/@10/@15/@20/@25 over 485: plain 74.2/84.9/87.4/88.9/92.2 (MRR 0.599); with blind rewordings (EVAL_REWRITES=rewrites/unified_all_blind_hyde.json) 79.6/88.5/90.5/91.8/93.6 (MRR 0.663); right domain 474/482, off-topic refused 39/59; latency not measured (GPU shared with an embed run)",
+      "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database std beside eu_lex, which has no question set yet."
     }
   }
 }

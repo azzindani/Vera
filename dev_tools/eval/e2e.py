@@ -360,8 +360,9 @@ def main():
     if named[0]:
         print(f"  exact_ref n={named[0]}   article at rank 1 {100 * named[1] / named[0]:.1f}%   "
               f"named regulation at rank 1 {100 * named[2] / named[0]:.1f}%")
-    clean = [c for c in per_case if not c["near_duplicates"]]
-    if len(clean) < len(per_case):
+    answerable = [c for c in per_case if "hit5" in c]   # out-of-domain cases carry no label
+    clean = [c for c in answerable if not c["near_duplicates"]]
+    if len(clean) < len(answerable):
         print(f"  without near-duplicate labels: n={len(clean)}  Recall@5 "
               f"{100 * sum(c['hit5'] for c in clean) / max(len(clean), 1):.1f}%")
     print("  by type (Recall@5): " + " · ".join(
