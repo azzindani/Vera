@@ -30,6 +30,12 @@
       "schema": "eu_lex",
       "vocab": "/bundles/std/bundles/eu_lex/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json"
+    },
+    {
+      "name": "us_fr",
+      "schema": "us_fr",
+      "vocab": "/bundles/std/bundles/us_fr/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json"
     }
   ]
 }
