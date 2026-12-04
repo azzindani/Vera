@@ -36,6 +36,12 @@
       "schema": "us_fr",
       "vocab": "/bundles/std/bundles/us_fr/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json"
+    },
+    {
+      "name": "id_reg_markdown",
+      "schema": "id_reg_markdown",
+      "vocab": "/bundles/std/bundles/id_reg_markdown/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json"
     }
   ]
 }
