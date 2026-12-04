@@ -42,6 +42,12 @@
       "schema": "id_reg_markdown",
       "vocab": "/bundles/std/bundles/id_reg_markdown/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json"
+    },
+    {
+      "name": "fr_legi",
+      "schema": "fr_legi",
+      "vocab": "/bundles/std/bundles/fr_legi/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json"
     }
   ]
 }
