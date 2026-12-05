@@ -384,6 +384,45 @@ Federal Register rule document prints the CFR text it amends, so its nearest chu
 as near as the CFR's own; the question set labels the CFR section only. France stays the
 weakest at @5. The US FR set is not yet in `std_all`. No blind run yet on `std`.
 
+### 4c. One query, several domains · built 2026-12-05, ✗ measured yet
+
+Until 2026-12-05 a query was answered by ONE domain: every domain's gate was asked
+(`domains::gates`) and only the winner searched. A comparison across jurisdictions
+("data protection in Japan and Germany") reached one of them, and a question two corpora
+hold was lost whenever the other one won narrowly: US CFR's 21 misses in §4b.
+
+`domains::select` now picks the domains one query is searched in, best first, at most
+`DOMAINS_PER_QUERY` (default 1, the engine as before):
+
+1. the winner, as before; nothing more unless it serves (a refused query stays refused);
+2. the domains the query **names**: each domain lists its jurisdiction's names in
+   `DOMAINS_FILE` (`"jurisdiction": ["Japan", "Japanese", "日本"]`), a Latin name as a whole
+   word, any other script as a substring. A named domain is searched even where its own
+   gate would refuse: Japan's floor (0.60) was calibrated on Japanese questions, and an
+   English question about Japanese law can lie below it;
+3. the domains that serve and whose nearest chunk is within `DOMAIN_MARGIN` of the
+   winner's. 1 takes every domain that serves: the **blind** search, the whole corpus
+   behind one question.
+
+Each is a full search of its own corpus. `DOMAIN_MERGE` makes one reply of them
+(`domains::merge`), every result tagged with its `domain`:
+
+- `dense`: one list of `top_k`. Fused and factor scores are ranks inside one corpus and do
+  not compare across corpora; the dense cosine does (one declared space). So each
+  domain's own order is kept, and the next result is taken from the domain whose next
+  result is nearest the query.
+- `grouped`: each domain's list whole, winner first: a comparison reads every country.
+
+**Cost, on 2 vCPU / 4 GB.** The engine's per-request memory stays flat: every arm still
+returns `(id, score)` under a `LIMIT`, now once per domain (principle 4). Latency is about
+the number of domains times one search; `DOMAIN_CONCURRENCY` (default 1) searches that
+many at once, trading connections for time. The gate already asks every domain per query
+(13 in `std`); past a few dozen that wants the two-level routing of §2.
+
+✗ Measured yet: the blind search over all 13 domains against routing (§4b), and the
+margin on US CFR. Cross-language questions (an English question on a Japanese corpus) rest
+on the dense arm alone, since the lexical arms do not cross languages.
+
 ## 5. Order of work
 
 | step | needs | proves |

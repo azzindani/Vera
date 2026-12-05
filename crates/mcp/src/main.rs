@@ -213,6 +213,13 @@ struct Settings {
     /// `DOMAIN_SELECT_LEXICAL`: with several domains, the lexical evidence below which a
     /// domain answers only if no other serves (`domains::gates`).
     domain_select_lexical: f32,
+    /// `DOMAINS_PER_QUERY`, `DOMAIN_MARGIN`: how many domains one query searches
+    /// (`domains::select`). 1 is the winner alone, the engine before multi-domain search.
+    selection: domains::Selection,
+    /// `DOMAIN_MERGE`: `dense` (one list) or `grouped` (each domain's list whole).
+    domain_merge: domains::Merge,
+    /// `DOMAIN_CONCURRENCY`: how many of a query's domains are searched at once.
+    domain_concurrency: usize,
     statement_timeout: u64,
     pipeline: Config,
 }
@@ -244,6 +251,27 @@ impl Settings {
             read_chunk_chars: parsed("READ_CHUNK_CHARS", "positive integer", 4000usize)?,
             max_provenance_ids: parsed("MAX_PROVENANCE_IDS", "positive integer", 50usize)?,
             domain_select_lexical: parsed("DOMAIN_SELECT_LEXICAL", "number", 0.2f32)?,
+            // ! 1 by default: one query, one domain, as every number before 2026-12-05 was
+            // measured. More is a deployment's choice, and each domain is a full search.
+            selection: domains::Selection {
+                max: parsed("DOMAINS_PER_QUERY", "positive integer", 1usize)?,
+                margin: parsed("DOMAIN_MARGIN", "number", 0.0f32)?,
+            },
+            domain_merge: {
+                // An empty value is unset, as for every other knob (`parsed`).
+                let raw = std::env::var("DOMAIN_MERGE")
+                    .ok()
+                    .filter(|v| !v.trim().is_empty())
+                    .unwrap_or_else(|| "dense".to_owned());
+                domains::Merge::parse(raw.trim()).ok_or(ConfigError::Invalid {
+                    key: "DOMAIN_MERGE",
+                    value: raw.clone(),
+                    kind: "`dense` or `grouped`",
+                })?
+            },
+            // ! 1 by default: a query's domains one after another, so one request holds at
+            // most one search's worth of connections and CPU (2 vCPU, `CLAUDE.md` §5.7).
+            domain_concurrency: parsed("DOMAIN_CONCURRENCY", "positive integer", 1usize)?,
             // ! The third concurrency bound. The semaphore caps what runs and
             // QUEUE_WAIT_MS caps what waits; without this nothing caps how LONG
             // a request runs, and a slow query holds its permit for its whole
@@ -353,6 +381,32 @@ impl Settings {
     /// ! `MAX_CONCURRENCY=0` builds a semaphore that admits nobody: the server
     /// starts, reports healthy, and refuses every request. A parser cannot
     /// catch that; only a range check can.
+    /// The multi-domain knobs (`DOMAINS_PER_QUERY`, `DOMAIN_MARGIN`, `DOMAIN_CONCURRENCY`).
+    fn validate_domains(&self) -> Result<(), ConfigError> {
+        if self.selection.max == 0 {
+            return Err(ConfigError::Invalid {
+                key: "DOMAINS_PER_QUERY",
+                value: "0".into(),
+                kind: "positive integer: a query searches at least the domain that answers it",
+            });
+        }
+        if !(0.0..=1.0).contains(&self.selection.margin) {
+            return Err(ConfigError::Invalid {
+                key: "DOMAIN_MARGIN",
+                value: self.selection.margin.to_string(),
+                kind: "cosine from 0 to 1",
+            });
+        }
+        if self.domain_concurrency == 0 {
+            return Err(ConfigError::Invalid {
+                key: "DOMAIN_CONCURRENCY",
+                value: "0".into(),
+                kind: "positive integer",
+            });
+        }
+        Ok(())
+    }
+
     fn validate(&self) -> Result<(), ConfigError> {
         let positive = [
             ("MAX_CONCURRENCY", self.max_concurrency),
@@ -424,6 +478,7 @@ impl Settings {
         }
         // ! A share of the query: above 1 no domain could hold a question, and every
         // selection would fall back to similarity alone without saying so.
+        self.validate_domains()?;
         if !(0.0..=1.0).contains(&self.domain_select_lexical) {
             return Err(ConfigError::Invalid {
                 key: "DOMAIN_SELECT_LEXICAL",
@@ -504,6 +559,9 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         read_chunk_chars: s.read_chunk_chars,
         max_provenance_ids: s.max_provenance_ids,
         domain_select_lexical: s.domain_select_lexical,
+        selection: s.selection,
+        domain_merge: s.domain_merge,
+        domain_concurrency: s.domain_concurrency,
     };
 
     match s.transport {
@@ -558,6 +616,7 @@ async fn open_domains(
             vocab: s.bm25_vocab.clone(),
             algorithms: None,
             dsn_env: "DATABASE_URL".to_owned(),
+            jurisdiction: Vec::new(),
         }],
         Some(path) => {
             let body = std::fs::read_to_string(path)
@@ -660,7 +719,12 @@ async fn open_domain(
     } else {
         entry.name.clone()
     };
-    Ok(domains::Domain { name, pipe })
+    let names = entry
+        .jurisdiction
+        .iter()
+        .map(|n| n.trim().to_lowercase())
+        .collect();
+    Ok(domains::Domain { name, pipe, names })
 }
 async fn serve_stdio(server: &Server) -> Result<(), Box<dyn std::error::Error>> {
     let mut lines = BufReader::new(tokio::io::stdin()).lines();
@@ -715,6 +779,12 @@ pub(crate) struct Limits {
     pub(crate) max_provenance_ids: usize,
     /// `DOMAIN_SELECT_LEXICAL` (`domains::gates`).
     pub(crate) domain_select_lexical: f32,
+    /// `DOMAINS_PER_QUERY`, `DOMAIN_MARGIN` (`domains::select`).
+    pub(crate) selection: domains::Selection,
+    /// `DOMAIN_MERGE` (`domains::merge`).
+    pub(crate) domain_merge: domains::Merge,
+    /// `DOMAIN_CONCURRENCY` (`search_many`).
+    pub(crate) domain_concurrency: usize,
 }
 
 impl Server {
@@ -803,7 +873,16 @@ async fn dispatch(
                 return search_knowledge(&domains[0].pipe, &args).await;
             };
             let verdicts = domains::gates(domains, q, limits.domain_select_lexical).await;
-            let mut out = search_knowledge(&verdicts[0].domain.pipe, &args).await;
+            let chosen = domains::select(&verdicts, q, limits.selection);
+            let mut out = if let [only] = chosen.as_slice() {
+                search_knowledge(&only.domain.pipe, &args).await
+            } else {
+                let pipes = chosen
+                    .iter()
+                    .map(|v| (v.domain.name.clone(), v.domain.pipe.clone()))
+                    .collect();
+                search_many(pipes, &args, limits).await
+            };
             note(&mut out, &verdicts);
             out
         }
@@ -1037,6 +1116,92 @@ fn parse_rewordings(args: &Value) -> Result<Vec<String>, &'static str> {
     }
 }
 
+/// One query searched in several domains, merged (`domains::merge`, `SCALING.md` §4c).
+///
+/// ! At most `DOMAIN_CONCURRENCY` at once: each is a full search with its own connections,
+/// and the request already holds one concurrency permit for all of them. The winner's
+/// failure fails the request; another domain's failure is reported and left out.
+async fn search_many(pipes: Vec<(String, Arc<Pipeline>)>, args: &Value, limits: Limits) -> Value {
+    let (q, rewordings, opts) = match search_args(args) {
+        Ok(parts) => parts,
+        Err(e) => return e,
+    };
+    let permits = Arc::new(Semaphore::new(limits.domain_concurrency));
+    let mut tasks = tokio::task::JoinSet::new();
+    for (i, (name, pipe)) in pipes.into_iter().enumerate() {
+        let (permits, q, rewordings, opts) =
+            (permits.clone(), q.clone(), rewordings.clone(), opts.clone());
+        tasks.spawn(async move {
+            let _permit = permits.acquire_owned().await;
+            (i, name, pipe.search_reworded(&q, &rewordings, &opts).await)
+        });
+    }
+    let mut done = Vec::new();
+    while let Some(joined) = tasks.join_next().await {
+        if let Ok(x) = joined {
+            done.push(x);
+        }
+    }
+    done.sort_by_key(|(i, _, _)| *i);
+    let mut replies = Vec::new();
+    let mut failed = Vec::new();
+    for (i, name, result) in done {
+        match result {
+            Ok(r) => replies.push((name, r)),
+            Err(e) if i == 0 => {
+                return tools::error(
+                    "search_knowledge",
+                    &e.to_string(),
+                    "check the embedding service and database are reachable",
+                );
+            }
+            Err(e) => failed.push(format!("{name} failed: {e}")),
+        }
+    }
+    if replies.is_empty() {
+        return tools::error("search_knowledge", "no domain answered", "retry the query");
+    }
+    let mut merged = domains::merge(replies, limits.domain_merge);
+    merged.progress.extend(failed);
+    serde_json::to_value(merged).map_or_else(
+        |e| tools::error("search_knowledge", &e.to_string(), "retry the query"),
+        tools::sized,
+    )
+}
+
+/// `query`, `rewordings` and the options of one `search_knowledge` call, or its error reply.
+fn search_args(args: &Value) -> Result<(String, Vec<String>, contract::SearchOptions), Value> {
+    let Some(q) = args.get("query").and_then(Value::as_str) else {
+        return Err(tools::error(
+            "search_knowledge",
+            "missing `query`",
+            "pass {\"query\": \"...\"} · this tool takes a query and nothing else",
+        ));
+    };
+    if q.trim().is_empty() {
+        return Err(tools::error(
+            "search_knowledge",
+            "empty `query`",
+            "describe what you are looking for, or name a regulation",
+        ));
+    }
+    let opts = parse_options(args).map_err(|e| {
+        tools::error(
+            "search_knowledge",
+            &format!("invalid options · {e}"),
+            "see the inputSchema · every option is optional and narrows the server's own limit",
+        )
+    })?;
+    let rewordings = parse_rewordings(args).map_err(|e| {
+        tools::error(
+            "search_knowledge",
+            &format!("invalid rewordings · {e}"),
+            "pass {\"rewordings\": [\"...\", \"...\"]} · other wordings of the same question",
+        )
+    })?;
+    Ok((q.to_owned(), rewordings, opts))
+}
+
 async fn search_knowledge(pipe: &Pipeline, args: &Value) -> Value {
     let Some(q) = args.get("query").and_then(Value::as_str) else {
         return tools::error(
@@ -1241,6 +1406,12 @@ mod tests {
             read_chunk_chars: 4000,
             max_provenance_ids: 50,
             domain_select_lexical: 0.2,
+            selection: domains::Selection {
+                max: 1,
+                margin: 0.0,
+            },
+            domain_merge: domains::Merge::Dense,
+            domain_concurrency: 1,
             statement_timeout: 15_000,
             pipeline: Config::default(),
         }

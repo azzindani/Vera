@@ -1,83 +1,172 @@
 {
-  "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database `std`, one schema each, served beside `unified` by a second engine. Same shape as domains.unified.json; vocabularies are each bundle's own, mounted read-only at /bundles from Ravel's work/.",
+  "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database `std`, one schema each, served beside `unified` by a second engine. Same shape as domains.unified.json; vocabularies are each bundle's own, mounted read-only at /bundles from Ravel's work/. `jurisdiction`: the names a query gives each domain's country; a query naming one searches it too when DOMAINS_PER_QUERY > 1 (SCALING.md §4c).",
   "domains": [
     {
       "name": "ca_laws",
       "schema": "ca_laws",
       "vocab": "/bundles/std/bundles/ca_laws/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Canada",
+        "Canadian"
+      ]
     },
     {
       "name": "us_cfr",
       "schema": "us_cfr",
       "vocab": "/bundles/std/bundles/us_cfr/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "United States",
+        "U.S.",
+        "USA",
+        "American",
+        "Code of Federal Regulations",
+        "CFR"
+      ]
     },
     {
       "name": "jp_egov",
       "schema": "jp_egov",
       "vocab": "/bundles/std/bundles/jp_egov/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Japan",
+        "Japanese",
+        "日本"
+      ]
     },
     {
       "name": "de_gii",
       "schema": "de_gii",
       "vocab": "/bundles/std/bundles/de_gii/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Germany",
+        "German",
+        "Deutschland",
+        "deutsch",
+        "deutsche",
+        "deutschen",
+        "deutsches"
+      ]
     },
     {
       "name": "eu_lex",
       "schema": "eu_lex",
       "vocab": "/bundles/std/bundles/eu_lex/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "European Union",
+        "EU",
+        "European"
+      ]
     },
     {
       "name": "us_fr",
       "schema": "us_fr",
       "vocab": "/bundles/std/bundles/us_fr/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "United States",
+        "U.S.",
+        "USA",
+        "American",
+        "Federal Register"
+      ]
     },
     {
       "name": "id_reg_markdown",
       "schema": "id_reg_markdown",
       "vocab": "/bundles/std/bundles/id_reg_markdown/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Indonesia",
+        "Indonesian",
+        "Republik Indonesia"
+      ]
     },
     {
       "name": "fr_legi",
       "schema": "fr_legi",
       "vocab": "/bundles/std/bundles/fr_legi/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "France",
+        "French",
+        "français",
+        "française",
+        "francais",
+        "francaise"
+      ]
     },
     {
       "name": "es_boe",
       "schema": "es_boe",
       "vocab": "/bundles/std/bundles/es_boe/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Spain",
+        "Spanish",
+        "España",
+        "español",
+        "española",
+        "espana",
+        "espanol"
+      ]
     },
     {
       "name": "no_lovdata",
       "schema": "no_lovdata",
       "vocab": "/bundles/std/bundles/no_lovdata/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Norway",
+        "Norwegian",
+        "Norge",
+        "norsk",
+        "norske"
+      ]
     },
     {
       "name": "uk_legislation",
       "schema": "uk_legislation",
       "vocab": "/bundles/std/bundles/uk_legislation/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "United Kingdom",
+        "UK",
+        "U.K.",
+        "Britain",
+        "British",
+        "England",
+        "Scotland",
+        "Wales"
+      ]
     },
     {
       "name": "tw_law",
       "schema": "tw_law",
       "vocab": "/bundles/std/bundles/tw_law/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Taiwan",
+        "Taiwanese",
+        "台灣",
+        "臺灣",
+        "中華民國"
+      ]
     },
     {
       "name": "hk_elegislation",
       "schema": "hk_elegislation",
       "vocab": "/bundles/std/bundles/hk_elegislation/corpus.bm25.json",
-      "algorithms": "/cfg/algorithms.no_prior.json"
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Hong Kong",
+        "HKSAR",
+        "香港"
+      ]
     }
   ]
 }

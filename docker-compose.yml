@@ -222,6 +222,11 @@ services:
       # serves the one database DATABASE_URL names, as always.
       DOMAINS_FILE: ${DOMAINS_FILE:-}
       DOMAIN_SELECT_LEXICAL: ${DOMAIN_SELECT_LEXICAL:-}
+      # Multi-domain search (docs/operations/SCALING.md §4c). Unset: one domain per query.
+      DOMAINS_PER_QUERY: ${DOMAINS_PER_QUERY:-}
+      DOMAIN_MARGIN: ${DOMAIN_MARGIN:-}
+      DOMAIN_MERGE: ${DOMAIN_MERGE:-}
+      DOMAIN_CONCURRENCY: ${DOMAIN_CONCURRENCY:-}
     volumes:
       # ! Sparse vectors are indexed by vocabulary POSITION. Serving a corpus
       # against another run's vocabulary compares unrelated dimensions and

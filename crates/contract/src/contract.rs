@@ -115,6 +115,13 @@ pub struct SearchResult {
     /// that revoked it when both are present.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<Currency>,
+    /// The domain this result was searched in · `docs/operations/SCALING.md` §4c.
+    ///
+    /// ! Present only when one query searched several domains. A comparison across
+    /// jurisdictions is read by grouping on it, and an id alone does not say which
+    /// country's law a passage is.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub domain: Option<String>,
 }
 
 /// A hit from the global exact-identifier path that bypasses routing.
@@ -308,6 +315,7 @@ mod tests {
             },
             expanded_from: None,
             currency: None,
+            domain: None,
         }
     }
 

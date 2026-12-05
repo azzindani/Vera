@@ -9,10 +9,11 @@
 //! ! The agent still never names a domain (`CLAUDE.md` §7.13). Each domain's own gate
 //! judges the query, and the best domain that would serve it answers ([`gates`]).
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, VecDeque};
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use contract::{SearchResponse, SearchResult, SummaryPayload};
 use serde::Deserialize;
 
 use crate::pipeline::Pipeline;
@@ -37,6 +38,11 @@ pub(crate) struct Entry {
     /// The environment variable holding the connection string.
     #[serde(default = "default_dsn_env")]
     pub(crate) dsn_env: String,
+    /// The names a query gives this corpus's jurisdiction: `Japan`, `日本`, `Japanese`.
+    /// A query naming one is searched here too, beside the domain that answers it
+    /// (`select`), up to `DOMAINS_PER_QUERY`. Absent: never named.
+    #[serde(default)]
+    pub(crate) jurisdiction: Vec<String>,
 }
 
 fn default_dsn_env() -> String {
@@ -77,6 +83,91 @@ pub(crate) fn parse(body: &str) -> Result<Vec<Entry>, String> {
 pub(crate) struct Domain {
     pub(crate) name: String,
     pub(crate) pipe: Arc<Pipeline>,
+    /// Its jurisdiction's names, lowercased (`Entry::jurisdiction`).
+    pub(crate) names: Vec<String>,
+}
+
+/// How many domains one query searches, and which (`DOMAINS_PER_QUERY`, `DOMAIN_MARGIN`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct Selection {
+    /// At most this many domains. 1 is the engine before multi-domain search: the winner.
+    pub(crate) max: usize,
+    /// A domain that serves the query and whose nearest chunk is within this cosine of the
+    /// winner's is searched too. 0 searches only ties; 1 every domain that serves.
+    pub(crate) margin: f32,
+}
+
+/// Whether `query` names this jurisdiction. A Latin name is a whole word (`Japan` ✗ in
+/// `Japanese`, which is its own name); any other script, a substring (`日本`).
+pub(crate) fn names(query_lower: &str, name: &str) -> bool {
+    if name.is_empty() {
+        return false;
+    }
+    if !name.is_ascii() {
+        return query_lower.contains(name);
+    }
+    let word = |c: char| c.is_alphanumeric();
+    query_lower.match_indices(name).any(|(at, _)| {
+        let before = query_lower[..at].chars().next_back();
+        let after = query_lower[at + name.len()..].chars().next();
+        !before.is_some_and(word) && !after.is_some_and(word)
+    })
+}
+
+/// The domains one query is searched in, best first: the winner, then the domains the query
+/// names, then those whose nearest chunk is within `margin` of the winner's, at most `max`.
+///
+/// ! Only when the winner serves. A query no domain serves is refused as before, by the
+/// winner's own gate: naming a country does not make an off-topic question a legal one.
+/// ! A named domain is searched even if its own gate would refuse: an English question
+/// about Japanese law can lie below Japan's floor (0.60, measured on Japanese questions)
+/// and still be the question the caller asked. A gate that FAILED is never searched.
+/// ! Ties go to the order `gates` ranked them in, so the selection is deterministic.
+pub(crate) fn select<'a, 'v>(
+    verdicts: &'v [Verdict<'a>],
+    query: &str,
+    sel: Selection,
+) -> Vec<&'v Verdict<'a>> {
+    let lower = query.to_lowercase();
+    let seen: Vec<Seen> = verdicts
+        .iter()
+        .map(|v| Seen {
+            serves: v.serves,
+            failed: v.failed,
+            nearest_chunk: v.nearest_chunk,
+            named: v.domain.names.iter().any(|n| names(&lower, n)),
+        })
+        .collect();
+    pick(&seen, sel).into_iter().map(|i| &verdicts[i]).collect()
+}
+
+/// What selection reads of one domain's verdict.
+#[derive(Debug, Clone, Copy)]
+struct Seen {
+    serves: bool,
+    failed: bool,
+    nearest_chunk: f32,
+    named: bool,
+}
+
+/// `select` over verdicts as `gates` ranked them: the indices searched, in order.
+fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
+    let Some(first) = seen.first() else {
+        return Vec::new();
+    };
+    let mut out = vec![0];
+    if !first.serves || sel.max <= 1 {
+        return out;
+    }
+    let near = |v: &Seen| v.serves && v.nearest_chunk >= first.nearest_chunk - sel.margin;
+    let named: Vec<usize> = (1..seen.len())
+        .filter(|&i| !seen[i].failed && seen[i].named)
+        .collect();
+    let close: Vec<usize> = (1..seen.len())
+        .filter(|&i| !seen[i].failed && !seen[i].named && near(&seen[i]))
+        .collect();
+    out.extend(named.into_iter().chain(close).take(sel.max - 1));
+    out
 }
 
 /// One domain's gate on one query.
@@ -189,6 +280,117 @@ pub(crate) fn describe(verdicts: &[Verdict<'_>]) -> String {
     format!("domains \u{b7} {}", parts.join(" \u{b7} "))
 }
 
+/// How several domains' results become one reply (`DOMAIN_MERGE`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Merge {
+    /// One list of `top_k`: each domain's own order kept, the next result taken from the
+    /// domain whose next result lies nearest the query by dense cosine, the one score every
+    /// domain measures in the same space (one declared vector space, `CLAUDE.md` §5.2).
+    Dense,
+    /// Each domain's list whole, one after another, winner first: a comparison across
+    /// jurisdictions reads every country's answer, ✗ only the nearest country's.
+    Grouped,
+}
+
+impl Merge {
+    pub(crate) fn parse(s: &str) -> Option<Self> {
+        match s {
+            "dense" => Some(Self::Dense),
+            "grouped" => Some(Self::Grouped),
+            _ => None,
+        }
+    }
+
+    fn name(self) -> &'static str {
+        match self {
+            Self::Dense => "dense",
+            Self::Grouped => "grouped",
+        }
+    }
+}
+
+/// Several domains' replies to one query as one reply, the first domain's (the winner's)
+/// fields kept. Every result is tagged with its domain.
+///
+/// ! Fused and factor scores are ranks within one corpus and do not compare across
+/// corpora; only the dense cosine does. So `Dense` never reorders a domain's own list, it
+/// only decides which domain's next result comes next.
+pub(crate) fn merge(replies: Vec<(String, SearchResponse)>, how: Merge) -> SearchResponse {
+    let mut replies = replies.into_iter();
+    let Some((first_name, mut out)) = replies.next() else {
+        return SearchResponse::no_matching_domain("", Vec::new());
+    };
+    let top_k = out.applied.as_ref().map_or(out.results.len(), |a| a.top_k);
+    let mut exact = std::mem::take(&mut out.exact_matches);
+    let mut also: Vec<String> = Vec::new();
+    let mut lists: Vec<(String, Vec<SearchResult>)> =
+        vec![(first_name, std::mem::take(&mut out.results))];
+    for (name, reply) in replies {
+        also.push(format!("{name} {}", reply.results.len()));
+        out.clusters_probed += reply.clusters_probed;
+        out.truncated |= reply.truncated;
+        for e in reply.exact_matches {
+            if !exact.iter().any(|x| x.id == e.id) {
+                exact.push(e);
+            }
+        }
+        lists.push((name, reply.results));
+    }
+    for (name, list) in &mut lists {
+        for r in list.iter_mut() {
+            r.domain = Some(name.clone());
+        }
+    }
+    let n_domains = lists.len();
+    let mut seen = BTreeSet::new();
+    let mut results: Vec<SearchResult> = Vec::new();
+    match how {
+        Merge::Grouped => {
+            for (_, list) in lists {
+                results.extend(list.into_iter().filter(|r| seen.insert(r.id.clone())));
+            }
+        }
+        Merge::Dense => {
+            let mut heads: Vec<VecDeque<SearchResult>> =
+                lists.into_iter().map(|(_, l)| l.into()).collect();
+            while results.len() < top_k {
+                // The domain whose next result is nearest; the earlier domain on a tie.
+                let mut best: Option<(usize, f32)> = None;
+                for (i, h) in heads.iter().enumerate() {
+                    if let Some(r) = h.front() {
+                        if best.is_none_or(|(_, d)| r.scores.dense > d) {
+                            best = Some((i, r.scores.dense));
+                        }
+                    }
+                }
+                let Some((i, _)) = best else { break };
+                if let Some(r) = heads[i].pop_front() {
+                    if seen.insert(r.id.clone()) {
+                        results.push(r);
+                    }
+                }
+            }
+        }
+    }
+    out.citation_block = contract::citation_block(&results);
+    out.summary_payload = SummaryPayload {
+        snippets: results.iter().map(|r| r.snippet.clone()).collect(),
+        sources: out.citation_block.iter().map(|c| c.text.clone()).collect(),
+        coverage: format!("{} results from {n_domains} domains", results.len()),
+    };
+    out.exact_matches = exact;
+    out.progress.insert(
+        0,
+        format!(
+            "searched {n_domains} domains, merged {} \u{b7} also {}",
+            how.name(),
+            also.join(", ")
+        ),
+    );
+    out.results = results;
+    out
+}
+
 /// The algorithms every domain offers, merged by name: what `tools/list` advertises.
 ///
 /// ! The first domain's definition of a name wins, and the domain a search lands in
@@ -222,6 +424,145 @@ mod tests {
         assert_eq!(order((true, true, 0.707), (true, true, 0.669)), Less);
         // A domain that would refuse never outranks one that serves.
         assert_eq!(order((false, true, 0.9), (true, false, 0.5)), Greater);
+    }
+
+    fn seen(serves: bool, nearest_chunk: f32, named: bool) -> Seen {
+        Seen {
+            serves,
+            failed: false,
+            nearest_chunk,
+            named,
+        }
+    }
+
+    #[test]
+    fn one_domain_per_query_is_the_winner_alone() {
+        let v = [seen(true, 0.70, false), seen(true, 0.70, true)];
+        assert_eq!(
+            pick(
+                &v,
+                Selection {
+                    max: 1,
+                    margin: 1.0
+                }
+            ),
+            vec![0]
+        );
+    }
+
+    #[test]
+    fn named_jurisdictions_come_first_then_the_near_ones_up_to_the_cap() {
+        // Japan wins; the query names Germany, which its gate refuses (an English question
+        // below the floor), and France and Spain lie near.
+        let v = [
+            seen(true, 0.70, false),
+            seen(true, 0.69, false),
+            seen(false, 0.50, true),
+            seen(true, 0.60, false),
+        ];
+        let sel = Selection {
+            max: 3,
+            margin: 0.02,
+        };
+        assert_eq!(pick(&v, sel), vec![0, 2, 1]);
+        // A margin of 1 takes every domain that serves; a refusing one only when named.
+        assert_eq!(
+            pick(
+                &v,
+                Selection {
+                    max: 9,
+                    margin: 1.0
+                }
+            ),
+            vec![0, 2, 1, 3]
+        );
+    }
+
+    #[test]
+    fn a_refused_query_searches_nothing_more_and_a_failed_gate_never() {
+        let refused = [seen(false, 0.40, false), seen(false, 0.39, true)];
+        assert_eq!(
+            pick(
+                &refused,
+                Selection {
+                    max: 5,
+                    margin: 1.0
+                }
+            ),
+            vec![0]
+        );
+        let mut failed = seen(true, 0.69, true);
+        failed.failed = true;
+        let v = [seen(true, 0.70, false), failed];
+        assert_eq!(
+            pick(
+                &v,
+                Selection {
+                    max: 5,
+                    margin: 1.0
+                }
+            ),
+            vec![0]
+        );
+    }
+
+    #[test]
+    fn a_latin_name_is_a_word_and_any_other_a_substring() {
+        assert!(names("data protection in japan and germany", "japan"));
+        assert!(!names("japanese data protection", "japan"));
+        assert!(names("japanese data protection", "japanese"));
+        assert!(names("個人情報保護法 日本", "日本"));
+        assert!(!names("anything", ""));
+    }
+
+    fn reply(ids: &[(&str, f32)]) -> SearchResponse {
+        let mut r = SearchResponse::no_matching_domain("q", Vec::new());
+        r.results = ids
+            .iter()
+            .map(|(id, dense)| SearchResult {
+                id: (*id).to_owned(),
+                snippet: String::new(),
+                score: 0.0,
+                scores: contract::ComponentScores {
+                    dense: *dense,
+                    bm25: 0.0,
+                },
+                source: contract::Source {
+                    title: (*id).to_owned(),
+                    url: None,
+                    locator: contract::Locator {
+                        page: None,
+                        section: None,
+                    },
+                },
+                expanded_from: None,
+                currency: None,
+                domain: None,
+            })
+            .collect();
+        r
+    }
+
+    #[test]
+    fn dense_merge_keeps_each_domains_order_and_takes_the_nearest_next() {
+        // Japan's own order puts j2 (0.60) before j3 (0.65): the merge never reorders it.
+        let jp = reply(&[("j1", 0.70), ("j2", 0.60), ("j3", 0.65)]);
+        let de = reply(&[("d1", 0.68), ("d2", 0.62)]);
+        let out = merge(vec![("jp".into(), jp), ("de".into(), de)], Merge::Dense);
+        // `top_k` is the winner's: 3 here (no `applied`, so its own list's length).
+        let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
+        assert_eq!(ids, ["j1", "d1", "d2"]);
+        assert_eq!(out.results[1].domain.as_deref(), Some("de"));
+        assert_eq!(out.citation_block.len(), 3);
+    }
+
+    #[test]
+    fn grouped_merge_keeps_every_domains_list_whole() {
+        let jp = reply(&[("j1", 0.70), ("j2", 0.60)]);
+        let de = reply(&[("d1", 0.99), ("j1", 0.98)]);
+        let out = merge(vec![("jp".into(), jp), ("de".into(), de)], Merge::Grouped);
+        let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
+        assert_eq!(ids, ["j1", "j2", "d1"], "winner first; an id seen once");
     }
 
     #[test]

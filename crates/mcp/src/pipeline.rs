@@ -2256,6 +2256,8 @@ impl Pipeline {
                             revoked_by: x.revoked_by.iter().map(|d| d.title.clone()).collect(),
                             amended_by: x.amended_by.iter().map(|d| d.title.clone()).collect(),
                         }),
+                    // Set by the multi-domain merge (`domains::merge`), ✗ here.
+                    domain: None,
                 }
             })
             .collect()
@@ -2696,6 +2698,7 @@ mod tests {
             },
             expanded_from: None,
             currency: None,
+            domain: None,
         };
         // `b` is second in both lists and first nowhere; agreement puts it first.
         let original = vec![r("a", "from the original"), r("b", "b"), r("c", "c")];
