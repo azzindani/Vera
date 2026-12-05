@@ -384,7 +384,7 @@ Federal Register rule document prints the CFR text it amends, so its nearest chu
 as near as the CFR's own; the question set labels the CFR section only. France stays the
 weakest at @5. The US FR set is not yet in `std_all`. No blind run yet on `std`.
 
-### 4c. One query, several domains · built 2026-12-05, ✗ measured yet
+### 4c. One query, several domains · built and measured 2026-12-05
 
 Until 2026-12-05 a query was answered by ONE domain: every domain's gate was asked
 (`domains::gates`) and only the winner searched. A comparison across jurisdictions
@@ -419,9 +419,45 @@ the number of domains times one search; `DOMAIN_CONCURRENCY` (default 1) searche
 many at once, trading connections for time. The gate already asks every domain per query
 (13 in `std`); past a few dozen that wants the two-level routing of §2.
 
-✗ Measured yet: the blind search over all 13 domains against routing (§4b), and the
-margin on US CFR. Cross-language questions (an English question on a Japanese corpus) rest
-on the dense arm alone, since the lexical arms do not cross languages.
+**Measured 2026-12-05: the blind search, all 13 domains behind every question** (5,127,705
+chunks), against the routed engine of §4b, same 1,288 questions and calibrated gates:
+
+```
+python -X utf8 dev_tools/eval/eval_corpus.py std_all --label blind13 \
+  --set DOMAINS_PER_QUERY=13 --set DOMAIN_MARGIN=1 --set DOMAIN_MERGE=dense --set DOMAIN_CONCURRENCY=4
+```
+
+| set | n | @5 | @10 | @15 | @20 | @25 | routed @25 | lost | gained |
+|---|---|---|---|---|---|---|---|---|---|
+| id_reg_markdown | 468 | 64.7 | 70.5 | 74.4 | 75.9 | 76.5 | 88.5 | 56 | 0 |
+| ca_laws | 114 | 72.8 | 78.9 | 83.3 | 86.8 | 87.7 | 88.6 | 6 | 5 |
+| us_cfr | 115 | 72.2 | 80.0 | 83.5 | 84.3 | 87.0 | 79.1 | 6 | 15 |
+| jp_egov | 135 | 65.9 | 79.3 | 83.0 | 85.2 | 85.2 | 90.4 | 7 | 0 |
+| de_gii | 121 | 77.7 | 86.0 | 87.6 | 90.1 | 90.9 | 94.2 | 6 | 2 |
+| fr_legi | 125 | 53.6 | 61.6 | 63.2 | 64.8 | 64.8 | 72.0 | 10 | 1 |
+| no_lovdata | 123 | 73.2 | 87.8 | 91.1 | 91.1 | 91.9 | 95.1 | 4 | 0 |
+| es_boe | 87 | 58.6 | 74.7 | 81.6 | 81.6 | 81.6 | 86.2 | 6 | 2 |
+| **ALL** | 1288 | **66.8** | **75.5** | **79.1** | **80.7** | **81.4** | **87.3** | 101 | 25 |
+
+Routed ALL is 68.9 / 78.3 / 81.7 / 83.2 / 87.3: **the blind search costs 5.9 points at
+@25** and 2.1 at @5. Off-topic refused is unchanged, 74/156 (the winner's gate still
+decides). Per question (`.test/eval/std_all_blind13.*.cases.json` against
+`std_all_calibrated.*`): 101 hits lost, 25 gained. 62 of the lost sat at routed rank
+11–25 and 84 of the 101 left the returned list entirely: the answer was found by its own
+domain and **displaced by other domains' chunks** in the dense merge, ✗ missed by the
+search. Indonesia takes 56 of the 101: its questions are short Indonesian queries whose
+dense cosine is beaten by near chunks of other corpora. US CFR gains 15, the questions US
+FR answers (§4b), and is the one set the blind search improves (+7.9).
+
+! The image predates 190df9e, so a named domain whose gate refused returned nothing here;
+with `DOMAIN_MARGIN=1` every serving domain is searched anyway, so the effect is limited to
+domains the gate refused. The run took 95 min wall clock (1,444 questions, engine concurrency
+6); per-query latency is ✗ measured by the harness.
+
+So the degradation of one 5.1M search against routing is the merge, not the search: a
+better cross-domain order (a calibrated per-domain cosine offset, or `grouped` for
+comparisons) is the lever. Cross-language questions (an English question on a Japanese
+corpus) rest on the dense arm alone, since the lexical arms do not cross languages.
 
 ## 5. Order of work
 
