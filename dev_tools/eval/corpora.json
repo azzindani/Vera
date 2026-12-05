@@ -419,6 +419,26 @@
         "CLUSTERS_PROBED": "12"
       }
     },
+    "std_es_boe": {
+      "bundle": "work/std/bundles/es_boe",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "es_boe"
+      },
+      "domains": "domains.std.json",
+      "queries": "queries_es_boe.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
     "std_all": {
       "bundle": "work/std/bundles/ca_laws",
       "db": {
@@ -458,6 +478,9 @@
         },
         {
           "corpus": "std_no_lovdata"
+        },
+        {
+          "corpus": "std_es_boe"
         }
       ],
       "measured": "2026-11-29, four sets (ca, us_cfr, jp, de), 485: plain 74.2/84.9/87.4/88.9/92.2 (MRR 0.599); blind 79.6/88.5/90.5/91.8/93.6 (MRR 0.663); right domain 474/482, off-topic refused 39/59. Six sets from 2026-12-05 (Indonesia fresh, France added): see SCALING.md §4b",
