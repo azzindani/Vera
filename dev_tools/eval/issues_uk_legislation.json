@@ -1,0 +1,1392 @@
+{
+ "_README": "Issue questions on uk_legislation (dev_tools/eval/draft/issues.py): a problem in a person's words, labelled with the provisions a court applied to it. Every labelled provision counts toward coverage; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "uki001",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How do I complain that my trade union broke its own rules, and who decides the complaint?",
+   "source": "Certification Officer Complain about a trade union or employers’ association, or apply to the Certification Officer for a declaration (2024-02-28)",
+   "answer_identifiers": [
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 108A",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 24",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 71",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 30",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 45B"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/complain-to-the-certification-officer-about-a-trade-union-or-an-employers-association (https://www.gov.uk/guidance/complain-to-the-certification-officer-about-a-trade-union-or-an-employers-association); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki002",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "I'm a company director at risk of harm — can I stop my home address appearing on the public companies register?",
+   "source": "Companies House Apply to protect your details on the Companies House register (2026-08-11)",
+   "answer_identifiers": [
+    "Companies Act 2006 s. 243",
+    "Companies Act 2006 s. 790ZF",
+    "Companies Act 2006 s. 1088",
+    "Companies Act 2006 s. 1112"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/applying-to-protect-your-personal-information-on-the-companies-house-register (https://www.gov.uk/guidance/applying-to-protect-your-personal-information-on-the-companies-house-register); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki003",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How do I register a new right of common over land, or change an existing one?",
+   "source": "Department for Environment, Food & Rural Affairs Commons registration authorities: process new event applications (2015-11-18)",
+   "answer_identifiers": [
+    "Commons Act 2006 s. 6",
+    "Commons Act 2006 s. 7",
+    "Commons Act 2006 s. 8",
+    "Commons Act 2006 s. 9",
+    "Commons Act 2006 s. 10",
+    "Commons Act 2006 s. 11",
+    "Commons Act 2006 s. 12",
+    "Commons Act 2006 s. 13",
+    "Commons Act 2006 s. 14"
+   ],
+   "label_provisions": 9,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/commons-registration-authorities-process-new-event-applications (https://www.gov.uk/guidance/commons-registration-authorities-process-new-event-applications); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki004",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What is the new minimum age for buying cigarettes, and what happens to a shop that sells to someone underage?",
+   "source": "Department of Health and Social Care Selling tobacco, herbal smoking products and cigarette papers (2026-08-11)",
+   "answer_identifiers": [
+    "Tobacco and Vapes Act 2026 s. 1",
+    "Sentencing Act 2020 s. 122",
+    "Criminal Procedure (Scotland) Act 1995 s. 225",
+    "Tobacco and Vapes Act 2026 s. 5",
+    "Tobacco and Vapes Act 2026 s. 6",
+    "Tobacco and Vapes Act 2026 s. 2",
+    "Tobacco and Vapes Act 2026 s. 15",
+    "Tobacco and Vapes Act 2026 s. 7"
+   ],
+   "label_provisions": 8,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers (https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki005",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What restrictions apply to activities near a drinking water borehole to stop groundwater pollution?",
+   "source": "Environment Agency Groundwater source protection zones (SPZs) (2024-08-01)",
+   "answer_identifiers": [
+    "Water Resources Act 1991 s. 24",
+    "Water Resources Act 1991 s. 27"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/groundwater-source-protection-zones-spzs (https://www.gov.uk/guidance/groundwater-source-protection-zones-spzs); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki006",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can a government department refuse to release old files because they would harm international relations or someone's safety?",
+   "source": "Foreign & Commonwealth Office The FCDO file release process (2017-01-25)",
+   "answer_identifiers": [
+    "Freedom of Information Act 2000 s. 27",
+    "Freedom of Information Act 2000 s. 38",
+    "Freedom of Information Act 2000 s. 40"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/the-fco-file-release-process (https://www.gov.uk/guidance/the-fco-file-release-process); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki007",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How can a lobbying firm appeal a fine for failing to register as a consultant lobbyist?",
+   "source": "HM Courts & Tribunals Service Appeal against a civil penalty notice issued by the Registrar of Consultant Lobbyists (2025-07-31)",
+   "answer_identifiers": [
+    "Transparency of Lobbying, Non-Party Campaigning and Trade Union Administration Act 2014 s. 11",
+    "Transparency of Lobbying, Non-Party Campaigning and Trade Union Administration Act 2014 s. 17"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/appeal-against-a-civil-penalty-notice-issued-by-the-registrar-of-consultant-lobbyists (https://www.gov.uk/guidance/appeal-against-a-civil-penalty-notice-issued-by-the-registrar-of-consultant-lobbyists); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki008",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Who is allowed to measure the tonnage of a British ship for registration?",
+   "source": "Maritime and Coastguard Agency Tonnage measurement of UK ships: Authorised organisations (2025-08-06)",
+   "answer_identifiers": [
+    "Merchant Shipping Act 1995 s. 10",
+    "Merchant Shipping Act 1995 s. 11",
+    "Merchant Shipping Act 1995 s. 19"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/tonnage-measurement-of-uk-ships-authorised-organisations (https://www.gov.uk/guidance/tonnage-measurement-of-uk-ships-authorised-organisations); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki009",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How should flood risk be taken into account when deciding whether a new development gets planning permission?",
+   "source": "Ministry of Housing, Communities and Local Government Flood risk and coastal change (2025-09-17)",
+   "answer_identifiers": [
+    "Planning and Compulsory Purchase Act 2004 s. 19",
+    "Water Industry Act 1991 s. 104",
+    "Flood and Water Management Act 2010 s. 19",
+    "Land Drainage Act 1991 s. 72"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/flood-risk-and-coastal-change (https://www.gov.uk/guidance/flood-risk-and-coastal-change); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki010",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can public health officials object to a pub or shop getting a licence to sell alcohol?",
+   "source": "Public Health England Alcohol licensing: a guide for public health teams (2020-02-06)",
+   "answer_identifiers": [
+    "Licensing Act 2003 s. 5",
+    "Licensing Act 2003 s. 5A"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/alcohol-licensing-a-guide-for-public-health-teams (https://www.gov.uk/guidance/alcohol-licensing-a-guide-for-public-health-teams); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki011",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How can a charity that is closing or merging transfer all its money and property to another charity?",
+   "source": "The Charity Commission How to transfer charity assets to another charity (2024-03-07)",
+   "answer_identifiers": [
+    "Companies Act 2006 s. 252",
+    "Charities Act 2011 s. 105",
+    "Charities Act 2011 s. 201"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/how-to-transfer-charity-assets-to-another-charity (https://www.gov.uk/guidance/how-to-transfer-charity-assets-to-another-charity); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki012",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "As a director, can I be made personally liable if my company keeps trading while it is insolvent?",
+   "source": "The Insolvency Service Director information hub: Director duties upon insolvency (2023-10-05)",
+   "answer_identifiers": [
+    "Insolvency Act 1986 s. 214",
+    "Insolvency Act 1986 s. 213",
+    "Insolvency Act 1986 s. 212"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/director-information-hub-director-duties-upon-insolvency (https://www.gov.uk/guidance/director-information-hub-director-duties-upon-insolvency); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki013",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Do I need a licence to run a bus or coach company, and what can get it taken away?",
+   "source": "Traffic Commissioners for Great Britain Public service vehicle operator licensing guide (2025-10-02)",
+   "answer_identifiers": [
+    "Transport Act 1985 s. 22",
+    "Road Traffic Offenders Act 1988 s. 91"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/public-service-vehicle-operator-licensing-guide (https://www.gov.uk/guidance/public-service-vehicle-operator-licensing-guide); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki014",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Who has to consent before a child is vaccinated at school?",
+   "source": "UK Health Security Agency Seeking consent for immunisations in schools (2025-03-05)",
+   "answer_identifiers": [
+    "Health and Social Care Act 2012 s. 11",
+    "National Health Service Act 2006 s. 2A"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/seeking-consent-for-immunisations-in-schools (https://www.gov.uk/guidance/seeking-consent-for-immunisations-in-schools); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki015",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How can two trade unions merge, and does the membership have to vote on it?",
+   "source": "Certification Officer Mergers between trade unions and between employers’ associations (2026-08-25)",
+   "answer_identifiers": [
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 100A",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 100D",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 100C",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 100E"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/mergers-between-trade-unions-and-between-employers-associations (https://www.gov.uk/guidance/mergers-between-trade-unions-and-between-employers-associations); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki016",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Are seafarers working on ships entitled to the national minimum wage?",
+   "source": "Department for Business, Innovation, Science and Trade Minimum wage: seafarers and other people working at sea (2026-04-07)",
+   "answer_identifiers": [
+    "National Minimum Wage Act 1998 s. 54",
+    "National Minimum Wage Act 1998 s. 1",
+    "National Minimum Wage Act 1998 s. 40",
+    "National Minimum Wage Act 1998 s. 34"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/minimum-wage-seafarers-and-other-people-working-at-sea (https://www.gov.uk/guidance/minimum-wage-seafarers-and-other-people-working-at-sea); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki017",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What consent do I need to build a power station or run power lines across land?",
+   "source": "Department for Energy Security and Net Zero Consents and planning applications for national energy infrastructure projects (2021-12-17)",
+   "answer_identifiers": [
+    "Electricity Act 1989 s. 37",
+    "Electricity Act 1989 s. 36"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/consents-and-planning-applications-for-national-energy-infrastructure-projects (https://www.gov.uk/guidance/consents-and-planning-applications-for-national-energy-infrastructure-projects); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki018",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can I apply to correct the commons register for something that happened years ago?",
+   "source": "Department for Environment, Food & Rural Affairs Commons registers: apply to record historic events (2014-12-12)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 229",
+    "Commons Act 2006 s. 9"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/commons-registers-apply-to-record-historic-events (https://www.gov.uk/guidance/commons-registers-apply-to-record-historic-events); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki019",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Is it still legal to sell cigarettes or vapes from a vending machine?",
+   "source": "Department of Health and Social Care Tobacco and vaping product vending machine ban (2026-08-11)",
+   "answer_identifiers": [
+    "Tobacco and Vapes Act 2026 s. 3",
+    "Tobacco and Vapes Act 2026 s. 12",
+    "Sentencing Act 2020 s. 122",
+    "Criminal Procedure (Scotland) Act 1995 s. 225"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/tobacco-and-vaping-product-vending-machine-ban (https://www.gov.uk/guidance/tobacco-and-vaping-product-vending-machine-ban); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki020",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "As a tenant, how can I challenge a rent increase and ask a tribunal to set a fair market rent?",
+   "source": "HM Courts & Tribunals Service Apply for an open market rent determination (2026-08-10)",
+   "answer_identifiers": [
+    "Housing Act 1988 s. 13",
+    "Housing Act 1996 s. 100"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/apply-for-an-open-market-rent-determination (https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki021",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Do betting shops and bingo halls charge VAT on stakes and machine games?",
+   "source": "HM Revenue & Customs Betting, gaming and lotteries (VAT Notice 701/29) (2017-03-31)",
+   "answer_identifiers": [
+    "Gambling Act 2005 s. 273",
+    "Gambling Act 2005 s. 283"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/how-vat-applies-to-betting-gaming-and-lotteries-notice-70129 (https://www.gov.uk/guidance/how-vat-applies-to-betting-gaming-and-lotteries-notice-70129); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki022",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Is it an offence to damage seagrass beds when anchoring or fishing?",
+   "source": "Marine Management Organisation Seagrass protection and recovery (2026-09-25)",
+   "answer_identifiers": [
+    "Marine and Coastal Access Act 2009 s. 140",
+    "Wildlife and Countryside Act 1981 s. 13"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/seagrass-protection-and-recovery (https://www.gov.uk/guidance/seagrass-protection-and-recovery); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki023",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What compensation does a business get when its premises are compulsorily purchased?",
+   "source": "Ministry of Housing, Communities and Local Government Compulsory purchase and compensation: guide 2 - compensation to business owners and occupiers (2026-12-02)",
+   "answer_identifiers": [
+    "Land Compensation Act 1973 s. 33A",
+    "Land Compensation Act 1973 s. 33C"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/compulsory-purchase-and-compensation-guide-2-compensation-to-business-owners-and-occupiers (https://www.gov.uk/guidance/compulsory-purchase-and-compensation-guide-2-compensation-to-business-owners-and-occupiers); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki024",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can a school separate pupils by sex without breaking discrimination law?",
+   "source": "Ofsted Protected characteristics and separation by sex on school inspections (2025-11-05)",
+   "answer_identifiers": [
+    "Equality Act 2010 s. 85",
+    "Equality Act 2010 s. 158",
+    "Equality Act 2010 s. 13",
+    "Equality Act 2010 s. 89",
+    "Equality Act 2010 s. 195"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/protected-characteristics-and-separation-by-sex-on-school-inspections (https://www.gov.uk/guidance/protected-characteristics-and-separation-by-sex-on-school-inspections); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki025",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How do I appeal if the council refuses my planning application?",
+   "source": "Planning Inspectorate Planning appeals: procedural guide - for appeals relating to applications dated on or after 1 April 2026 (2026-11-24)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 78",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 20",
+    "Planning and Compulsory Purchase Act 2004 s. 56",
+    "Town and Country Planning Act 1990 s. 73",
+    "Town and Country Planning Act 1990 s. 73A"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/planning-appeals-procedural-guide-for-appeals-relating-to-applications-dated-on-or-after-1-april-2026 (https://www.gov.uk/guidance/planning-appeals-procedural-guide-for-appeals-relating-to-applications-dated-on-or-after-1-april-2026); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki026",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What are the rules for a charity spending or borrowing from its permanent endowment?",
+   "source": "The Charity Commission Permanent endowment: rules for charities (2024-03-07)",
+   "answer_identifiers": [
+    "Charities Act 2011 s. 353",
+    "Charities Act 2011 s. 284",
+    "Charities Act 2011 s. 60",
+    "Charities Act 2011 s. 284B",
+    "Charities Act 2011 s. 284C"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/permanent-endowment-rules-for-charities (https://www.gov.uk/guidance/permanent-endowment-rules-for-charities); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki027",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Do I need an operator's licence to run lorries for my business?",
+   "source": "Traffic Commissioners for Great Britain Goods vehicle operator licensing guide (2025-10-02)",
+   "answer_identifiers": [
+    "Road Traffic Act 1988 s. 196",
+    "Road Traffic Act 1988 s. 89",
+    "Vehicle Excise and Registration Act 1994 s. 62",
+    "Hydrocarbon Oil Duties Act 1979 s. 13",
+    "Road Traffic Act 1988 s. 53",
+    "Environmental Protection Act 1990 s. 33"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/goods-vehicle-operator-licensing-guide (https://www.gov.uk/guidance/goods-vehicle-operator-licensing-guide); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki028",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How can a trade union set up a political fund, and do members have to agree?",
+   "source": "Certification Officer Establish a political fund (2026-04-22)",
+   "answer_identifiers": [
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 72",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 84",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 84A",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 94",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 92"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/establish-a-political-fund (https://www.gov.uk/guidance/establish-a-political-fund); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki029",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What consent is needed to build new overhead electricity lines, and can land be acquired for them?",
+   "source": "Department for Energy Security and Net Zero Overhead lines: applying for consent (2022-10-19)",
+   "answer_identifiers": [
+    "Acquisition of Land Act 1981 s. 16",
+    "Acquisition of Land Act 1981 s. 31",
+    "Electricity Act 1989 s. 37"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/overhead-lines-applying-for-consent (https://www.gov.uk/guidance/overhead-lines-applying-for-consent); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki030",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What must councils do about fly-tipping and what fines can they issue?",
+   "source": "Department for Environment, Food & Rural Affairs Fly-tipping: council responsibilities (2024-03-28)",
+   "answer_identifiers": [
+    "Environmental Protection Act 1990 s. 71",
+    "Environmental Protection Act 1990 s. 59"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/fly-tipping-council-responsibilities (https://www.gov.uk/guidance/fly-tipping-council-responsibilities); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki031",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can I be given an on-the-spot fine for selling vapes or tobacco illegally?",
+   "source": "Department of Health and Social Care Tobacco, vaping and nicotine products: fixed penalty notices (2026-08-11)",
+   "answer_identifiers": [
+    "Tobacco and Vapes Act 2026 s. 37",
+    "Tobacco and Vapes Act 2026 s. 40",
+    "Children and Families Act 2014 s. 91"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/tobacco-vaping-and-nicotine-products-fixed-penalty-notices (https://www.gov.uk/guidance/tobacco-vaping-and-nicotine-products-fixed-penalty-notices); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki032",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How do I appeal against an improvement notice from food safety officers?",
+   "source": "HM Courts & Tribunals Service Appeal a food labelling decision, improvement notice or UK geographical indication scheme decision (2025-07-31)",
+   "answer_identifiers": [
+    "Food Safety Act 1990 s. 37",
+    "Food Safety Act 1990 s. 39"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/appeal-against-a-food-labelling-decision-or-improvement-notice (https://www.gov.uk/guidance/appeal-against-a-food-labelling-decision-or-improvement-notice); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki033",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Do I need permission to cut down or prune a tree that has a preservation order or stands in a conservation area?",
+   "source": "Ministry of Housing, Communities and Local Government Tree Preservation Orders and trees in conservation areas (2014-03-06)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 198",
+    "Town and Country Planning Act 1990 s. 197",
+    "Town and Country Planning Act 1990 s. 200",
+    "Town and Country Planning Act 1990 s. 214B",
+    "Town and Country Planning Act 1990 s. 325A",
+    "Town and Country Planning Act 1990 s. 293",
+    "Town and Country Planning Act 1990 s. 329",
+    "Town and Country Planning Act 1990 s. 284",
+    "Town and Country Planning Act 1990 s. 288",
+    "Town and Country Planning Act 1990 s. 327A",
+    "Town and Country Planning Act 1990 s. 206",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 72",
+    "Forestry Act 1967 s. 11",
+    "Forestry Act 1979 s. 1",
+    "Town and Country Planning Act 1990 s. 211",
+    "Town and Country Planning Act 1990 s. 213",
+    "Town and Country Planning Act 1990 s. 207",
+    "Town and Country Planning Act 1990 s. 208",
+    "Town and Country Planning Act 1990 s. 214",
+    "Town and Country Planning Act 1990 s. 210",
+    "Town and Country Planning Act 1990 s. 202C",
+    "Localism Act 2011 s. 126",
+    "Magistrates’ Courts Act 1980 s. 44",
+    "Town and Country Planning Act 1990 s. 331",
+    "Town and Country Planning Act 1990 s. 214D",
+    "Police and Criminal Evidence Act 1984 s. 66",
+    "Town and Country Planning Act 1990 s. 214A",
+    "Town and Country Planning Act 1990 s. 171E",
+    "Town and Country Planning Act 1990 s. 209",
+    "Town and Country Planning Act 1990 s. 289"
+   ],
+   "label_provisions": 30,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/tree-preservation-orders-and-trees-in-conservation-areas (https://www.gov.uk/guidance/tree-preservation-orders-and-trees-in-conservation-areas); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki034",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What happens when the government takes a planning application out of the council's hands and decides it itself?",
+   "source": "Planning Inspectorate Called-in planning applications (2026-11-24)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 106",
+    "Town and Country Planning Act 1990 s. 106A",
+    "Town and Country Planning Act 1990 s. 106B",
+    "Town and Country Planning Act 1990 s. 77",
+    "Town and Country Planning Act 1990 s. 288",
+    "Planning and Compensation Act 1991 s. 12",
+    "Planning and Compulsory Purchase Act 2004 s. 56"
+   ],
+   "label_provisions": 7,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/called-in-planning-applications (https://www.gov.uk/guidance/called-in-planning-applications); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki035",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can the regulator apply to wind up an insolvent housing association or company?",
+   "source": "Regulator of Social Housing Guidance Note 19: Insolvency and Moratorium Powers (2024-02-29)",
+   "answer_identifiers": [
+    "Insolvency Act 1986 s. 124",
+    "Greater London Authority Act 1999 s. 333ZG",
+    "Insolvency Act 1986 s. 124A"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/guidance-note-19-insolvency-and-moratorium-powers (https://www.gov.uk/guidance/guidance-note-19-insolvency-and-moratorium-powers); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki036",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "When must charity trustees report a serious incident like fraud or abuse to the regulator?",
+   "source": "The Charity Commission How to report a serious incident in your charity (2026-01-16)",
+   "answer_identifiers": [
+    "Charities Act 2011 s. 169",
+    "Charities Act 2011 s. 60"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/how-to-report-a-serious-incident-in-your-charity (https://www.gov.uk/guidance/how-to-report-a-serious-incident-in-your-charity); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki037",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What information does a state school have to publish on its website?",
+   "source": "Department for Education What maintained schools must or should publish online (2024-10-24)",
+   "answer_identifiers": [
+    "Education and Inspections Act 2006 s. 89",
+    "Education Act 1997 s. 42B",
+    "Education Act 1996 s. 449",
+    "Education Act 2002 s. 29",
+    "Equality Act 2010 s. 149",
+    "Children and Families Act 2014 s. 69"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/what-maintained-schools-must-publish-online (https://www.gov.uk/guidance/what-maintained-schools-must-publish-online); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki038",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can I sell an antique ivory item, and how do I get an exemption certificate?",
+   "source": "Department for Environment, Food & Rural Affairs Ivory: apply for an exemption certificate to deal in pre-1918 outstandingly high artistic, cultural or historical value items (2025-05-15)",
+   "answer_identifiers": [
+    "Ivory Act 2018 s. 3",
+    "Ivory Act 2018 s. 5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/ivory-apply-for-an-exemption-certificate-to-deal-in-pre-1918-outstandingly-high-artistic-cultural-or-historical-value-items (https://www.gov.uk/guidance/ivory-apply-for-an-exemption-certificate-to-deal-in-pre-1918-outstandingly-high-artistic-cultural-or-historical-value-items); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki039",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What are the new rules on the minimum age for buying vapes and nicotine pouches?",
+   "source": "Department of Health and Social Care Selling vaping and nicotine products (2026-08-11)",
+   "answer_identifiers": [
+    "Tobacco and Vapes Act 2026 s. 10",
+    "Sentencing Act 2020 s. 122",
+    "Criminal Procedure (Scotland) Act 1995 s. 225",
+    "Tobacco and Vapes Act 2026 s. 11",
+    "Tobacco and Vapes Act 2026 s. 15"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/selling-vaping-and-nicotine-products (https://www.gov.uk/guidance/selling-vaping-and-nicotine-products); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki040",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How do I appeal against a decision of the Information Commissioner about my information request?",
+   "source": "HM Courts & Tribunals Service Information rights and data protection: appeal against the Information Commissioner (2025-07-31)",
+   "answer_identifiers": [
+    "Freedom of Information Act 2000 s. 57",
+    "Data Protection Act 2018 s. 166"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/information-rights-appeal-against-the-commissioners-decision (https://www.gov.uk/guidance/information-rights-appeal-against-the-commissioners-decision); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki041",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What duties do schools and inspectors have to avoid discrimination and harassment of pupils?",
+   "source": "Ofsted Equality duties on education inspection (2025-11-05)",
+   "answer_identifiers": [
+    "Equality Act 2010 s. 13",
+    "Equality Act 2010 s. 19",
+    "Equality Act 2010 s. 26",
+    "Equality Act 2010 s. 27",
+    "Equality Act 2010 s. 20",
+    "Equality Act 2010 s. 149"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/equality-duties-on-education-inspection (https://www.gov.uk/guidance/equality-duties-on-education-inspection); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki042",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What do academies and colleges have to publish online about their policies and accessibility?",
+   "source": "Department for Education What academies and further education colleges must or should publish online (2024-10-24)",
+   "answer_identifiers": [
+    "Education Act 1997 s. 42B",
+    "Education Act 1996 s. 449",
+    "Equality Act 2010 s. 149",
+    "Children and Families Act 2014 s. 69"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/what-academies-free-schools-and-colleges-should-publish-online (https://www.gov.uk/guidance/what-academies-free-schools-and-colleges-should-publish-online); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki043",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Do I need a licence from the council to keep a monkey as a pet?",
+   "source": "Department for Environment, Food & Rural Affairs Licensing process for keeping primates (2026-05-22)",
+   "answer_identifiers": [
+    "Animal Welfare Act 2006 s. 9",
+    "Animal Welfare Act 2006 s. 42",
+    "Animal Welfare Act 2006 s. 34",
+    "Animal Welfare Act 2006 s. 23",
+    "Animal Welfare Act 2006 s. 26"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/licensing-process-for-keeping-primates (https://www.gov.uk/guidance/licensing-process-for-keeping-primates); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki044",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "When can a business reclaim VAT it paid, and what records does it need to keep?",
+   "source": "HM Revenue & Customs VAT guide (VAT Notice 700) (2026-11-25)",
+   "answer_identifiers": [
+    "Value Added Tax Act 1994 s. 47",
+    "Customs and Excise Management Act 1979 s. 152",
+    "Value Added Tax Act 1994 s. 33"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/vat-guide-notice-700 (https://www.gov.uk/guidance/vat-guide-notice-700); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki045",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Who has to pay bingo duty and how is it charged?",
+   "source": "HM Revenue & Customs Bingo Duty (Excise Notice 457) (2026-04-01)",
+   "answer_identifiers": [
+    "Gambling Act 2005 s. 238",
+    "Finance Act 1994 s. 9"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/bingo-duty-excise-notice-457 (https://www.gov.uk/guidance/bingo-duty-excise-notice-457); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki046",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can I make small changes to a project after planning permission has been granted without a new application?",
+   "source": "Ministry of Housing, Communities and Local Government Flexible options for planning permissions (2023-07-26)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 70",
+    "Town and Country Planning Act 1990 s. 96A",
+    "Planning and Compulsory Purchase Act 2004 s. 38",
+    "Town and Country Planning Act 1990 s. 78",
+    "Town and Country Planning Act 1990 s. 73"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/flexible-options-for-planning-permissions (https://www.gov.uk/guidance/flexible-options-for-planning-permissions); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki047",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What conditions can the council attach to a planning permission, and how are they discharged?",
+   "source": "Ministry of Housing, Communities and Local Government Use of planning conditions (2019-07-23)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 70",
+    "Town and Country Planning Act 1990 s. 77",
+    "Town and Country Planning Act 1990 s. 106",
+    "Town and Country Planning Act 1990 s. 79",
+    "Town and Country Planning Act 1990 s. 72",
+    "Town and Country Planning Act 1990 s. 91",
+    "Town and Country Planning Act 1990 s. 92",
+    "Town and Country Planning Act 1990 s. 73",
+    "Town and Country Planning Act 1990 s. 73A"
+   ],
+   "label_provisions": 9,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/use-of-planning-conditions (https://www.gov.uk/guidance/use-of-planning-conditions); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki048",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can non-domiciled residents separate mixed overseas funds to bring money into the UK tax-efficiently?",
+   "source": "HM Revenue & Customs Cleansing mixed funds (2018-03-09)",
+   "answer_identifiers": [
+    "Income Tax Act 2007 s. 809B",
+    "Income Tax Act 2007 s. 809D",
+    "Income Tax Act 2007 s. 809E"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/cleansing-mixed-funds (https://www.gov.uk/guidance/cleansing-mixed-funds); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki049",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Which investments can be held in an Innovative Finance ISA?",
+   "source": "HM Revenue & Customs Innovative finance ISA investments for ISA managers (2026-04-06)",
+   "answer_identifiers": [
+    "Income Tax Act 2007 s. 170",
+    "Income Tax Act 2007 s. 853"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/innovative-finance-isa-investments-for-isa-managers (https://www.gov.uk/guidance/innovative-finance-isa-investments-for-isa-managers); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki050",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What steps must a landlord follow to evict a tenant from a privately rented home?",
+   "source": "Ministry of Housing, Communities and Local Government Repossessing your privately rented property after 1 May 2026 (2026-07-13)",
+   "answer_identifiers": [
+    "Housing Act 1988 s. 21",
+    "Housing Act 1988 s. 8"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/repossessing-your-privately-rented-property-after-1-may-2026 (https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki051",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How can a local community draw up its own neighbourhood plan, and what force does it have?",
+   "source": "Ministry of Housing, Communities and Local Government Neighbourhood planning (2020-09-25)",
+   "answer_identifiers": [
+    "Planning and Compulsory Purchase Act 2004 s. 38",
+    "Local Government Act 1972 s. 102",
+    "Local Government and Housing Act 1989 s. 13",
+    "Neighbourhood Planning Act 2017 s. 5",
+    "Housing and Planning Act 2016 s. 141",
+    "Town and Country Planning Act 1990 s. 70",
+    "Town and Country Planning Act 1990 s. 61K",
+    "Planning and Compulsory Purchase Act 2004 s. 38A",
+    "Town and Country Planning Act 1990 s. 61H"
+   ],
+   "label_provisions": 9,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/neighbourhood-planning--2 (https://www.gov.uk/guidance/neighbourhood-planning--2); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki052",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can pubs and live music venues get a discount on their business rates?",
+   "source": "Ministry of Housing, Communities and Local Government Business rates: Pubs and live music venues relief - local authority guidance (2026-02-18)",
+   "answer_identifiers": [
+    "Local Government Finance Act 1988 s. 47",
+    "Local Government Act 2003 s. 31",
+    "Licensing Act 2003 s. 182"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/business-rates-pubs-and-live-music-venues-relief-local-authority-guidance (https://www.gov.uk/guidance/business-rates-pubs-and-live-music-venues-relief-local-authority-guidance); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki053",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Does the council have to keep a register of people who want to build their own home?",
+   "source": "Ministry of Housing, Communities and Local Government Self-build and custom housebuilding (2021-02-08)",
+   "answer_identifiers": [
+    "Self-build and Custom Housebuilding Act 2015 s. 1",
+    "Self-build and Custom Housebuilding Act 2015 s. 2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/self-build-and-custom-housebuilding (https://www.gov.uk/guidance/self-build-and-custom-housebuilding); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki054",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How do I appeal to the minister about whether my building counts as a higher-risk building?",
+   "source": "Ministry of Housing, Communities and Local Government Scope determination appeal: appeal to the Secretary of State under Section 101A of the Building Act 1984 (2025-05-28)",
+   "answer_identifiers": [
+    "Building Act 1984 s. 101A",
+    "Building Act 1984 s. 120D",
+    "Building Safety Act 2022 s. 65"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/scope-determination-appeal-appeal-to-the-secretary-of-state-under-section-101a-of-the-building-act-1984 (https://www.gov.uk/guidance/scope-determination-appeal-appeal-to-the-secretary-of-state-under-section-101a-of-the-building-act-1984); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki055",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Does a large tech company owe the UK's tax on digital platform revenues, and when must it sign up?",
+   "source": "HM Revenue & Customs Register for Digital Services Tax and change your details (2020-04-20)",
+   "answer_identifiers": [
+    "Finance Act 2020 s. 54",
+    "Finance Act 2020 s. 55"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/register-for-digital-services-tax-and-change-your-details (https://www.gov.uk/guidance/register-for-digital-services-tax-and-change-your-details); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki056",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What is permission in principle for building on a site, and how is it granted?",
+   "source": "Ministry of Housing, Communities and Local Government Permission in principle (2019-03-15)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 97",
+    "Town and Country Planning Act 1990 s. 77",
+    "Town and Country Planning Act 1990 s. 61W"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/permission-in-principle (https://www.gov.uk/guidance/permission-in-principle); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki057",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Which goods, such as knives or weapons, are restricted when I carry them in my baggage into the UK?",
+   "source": "HM Revenue & Customs Restricted and controlled goods for merchandise in baggage (2023-12-01)",
+   "answer_identifiers": [
+    "Policing and Crime Act 2009 s. 101",
+    "Criminal Justice Act 1988 s. 141",
+    "Violent Crime Reduction Act 2006 s. 38"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/restricted-goods-merchandise-in-baggage (https://www.gov.uk/guidance/restricted-goods-merchandise-in-baggage); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki058",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What compensation does a farmer get when agricultural land is compulsorily purchased?",
+   "source": "Ministry of Housing, Communities and Local Government Compulsory purchase and compensation: guide 3 - compensation to agricultural owners and occupiers (2026-12-02)",
+   "answer_identifiers": [
+    "Land Compensation Act 1973 s. 33A",
+    "Compulsory Purchase Act 1965 s. 20",
+    "Agricultural Tenancies Act 1995 s. 7"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/compulsory-purchase-and-compensation-guide-3-compensation-to-agricultural-owners-and-occupiers (https://www.gov.uk/guidance/compulsory-purchase-and-compensation-guide-3-compensation-to-agricultural-owners-and-occupiers); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki059",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can I use red diesel in my private boat, and how is duty charged on it?",
+   "source": "HM Revenue & Customs Fuel used in private pleasure craft and for private pleasure flying (Excise Notice 554) (2026-09-18)",
+   "answer_identifiers": [
+    "Finance Act 1994 s. 9",
+    "Hydrocarbon Oil Duties Act 1979 s. 14E",
+    "Hydrocarbon Oil Duties Act 1979 s. 13AC"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/fuel-used-in-private-pleasure-craft-and-for-private-pleasure-flying-excise-notice-554 (https://www.gov.uk/guidance/fuel-used-in-private-pleasure-craft-and-for-private-pleasure-flying-excise-notice-554); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki060",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "When is an existing block of flats treated as high-risk under the new building safety regime?",
+   "source": "Ministry of Housing, Communities and Local Government Criteria for determining whether a building is a higher-risk building during the occupation phase of the new higher-risk regime (2025-05-28)",
+   "answer_identifiers": [
+    "Building Act 1984 s. 120D",
+    "Building Safety Act 2022 s. 65"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/criteria-for-being-a-higher-risk-building-during-the-occupation-phase-of-the-new-higher-risk-regime (https://www.gov.uk/guidance/criteria-for-being-a-higher-risk-building-during-the-occupation-phase-of-the-new-higher-risk-regime); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki061",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How can I ask customs to stop counterfeit goods infringing my trade mark at the border?",
+   "source": "HM Revenue & Customs Apply to protect your intellectual property rights (2025-07-22)",
+   "answer_identifiers": [
+    "Trade Marks Act 1994 s. 89",
+    "Copyright, Designs and Patents Act 1988 s. 111"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/apply-for-action-to-protect-your-intellectual-property-rights (https://www.gov.uk/guidance/apply-for-action-to-protect-your-intellectual-property-rights); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki062",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How do I appeal a planning decision or an enforcement notice, and can I claim costs?",
+   "source": "Ministry of Housing, Communities and Local Government Appeals (2026-04-02)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 288",
+    "Town and Country Planning Act 1990 s. 78",
+    "Town and Country Planning Act 1990 s. 174",
+    "Town and Country Planning Act 1990 s. 195",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 20",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 39",
+    "Town and Country Planning Act 1990 s. 208",
+    "Local Government Act 1972 s. 250",
+    "Growth and Infrastructure Act 2013 s. 3",
+    "Local Government Act 1972 s. 125",
+    "Housing and Planning Act 1986 s. 43"
+   ],
+   "label_provisions": 11,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/appeals (https://www.gov.uk/guidance/appeals); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki063",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Who has to pay gaming duty on casino profits, and how is it calculated?",
+   "source": "HM Revenue & Customs Gaming Duty (Excise Notice 453) (2026-11-16)",
+   "answer_identifiers": [
+    "Customs and Excise Management Act 1979 s. 116",
+    "Customs and Excise Management Act 1979 s. 118C",
+    "Finance Act 1994 s. 9"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/gaming-duty-excise-notice-453 (https://www.gov.uk/guidance/gaming-duty-excise-notice-453); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki064",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What can I do if Border Force or customs seize my goods?",
+   "source": "HM Revenue & Customs What you can do if things are seized by HMRC or Border Force (2026-01-30)",
+   "answer_identifiers": [
+    "Customs and Excise Management Act 1979 s. 139",
+    "Police and Criminal Evidence Act 1984 s. 19"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/what-you-can-do-if-things-are-seized-by-hmrc-or-border-force (https://www.gov.uk/guidance/what-you-can-do-if-things-are-seized-by-hmrc-or-border-force); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki065",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What compensation do I get if my home is compulsorily purchased?",
+   "source": "Ministry of Housing, Communities and Local Government Compulsory purchase and compensation: guide 4 - compensation to residential owners and occupiers (2026-12-02)",
+   "answer_identifiers": [
+    "Compulsory Purchase Act 1965 s. 20",
+    "Land Compensation Act 1973 s. 37"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/compulsory-purchase-and-compensation-guide-4-compensation-to-residential-owners-and-occupiers (https://www.gov.uk/guidance/compulsory-purchase-and-compensation-guide-4-compensation-to-residential-owners-and-occupiers); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki066",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What happens to building control oversight of my project if the approved inspector cancels or stops working on it?",
+   "source": "Ministry of Housing, Communities and Local Government Building control practice guidance: Cancellation notices, transfers and reversions (2024-08-22)",
+   "answer_identifiers": [
+    "Building Act 1984 s. 52",
+    "Building Act 1984 s. 52A",
+    "Building Act 1984 s. 53D",
+    "Building Act 1984 s. 53",
+    "Building Act 1984 s. 53B",
+    "Building Act 1984 s. 53C",
+    "Building Act 1984 s. 51",
+    "Local Government Act 1972 s. 113",
+    "Local Government Act 2000 s. 9EA",
+    "Local Government Act 2000 s. 9EB",
+    "Building Act 1984 s. 36"
+   ],
+   "label_provisions": 11,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/building-control-practice-guidance-cancellation-notices-transfers-and-reversions (https://www.gov.uk/guidance/building-control-practice-guidance-cancellation-notices-transfers-and-reversions); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki067",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "When do I need planning permission, and what kinds of work count as development?",
+   "source": "Ministry of Housing, Communities and Local Government When is permission required? (2026-12-02)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 55",
+    "Town and Country Planning Act 1990 s. 57",
+    "Deregulation Act 2015 s. 44",
+    "Town and Country Planning Act 1990 s. 78",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 75",
+    "Town and Country Planning Act 1990 s. 196D",
+    "School Standards and Framework Act 1998 s. 142"
+   ],
+   "label_provisions": 7,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/when-is-permission-required (https://www.gov.uk/guidance/when-is-permission-required); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki068",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What planning rules apply to quarrying and mineral extraction?",
+   "source": "Ministry of Housing, Communities and Local Government Minerals (2014-10-17)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 97",
+    "Town and Country Planning Act 1990 s. 72",
+    "Coal Industry Act 1994 s. 53",
+    "Town and Country Planning Act 1990 s. 100",
+    "Town and Country Planning Act 1990 s. 99",
+    "Town and Country Planning Act 1990 s. 98",
+    "Planning and Compensation Act 1991 s. 22",
+    "Growth and Infrastructure Act 2013 s. 10"
+   ],
+   "label_provisions": 8,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/minerals (https://www.gov.uk/guidance/minerals); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki069",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Do I need consent to store hazardous substances on my site?",
+   "source": "Ministry of Housing, Communities and Local Government Hazardous substances (2019-11-01)",
+   "answer_identifiers": [
+    "Natural Environment and Rural Communities Act 2006 s. 41",
+    "Planning (Hazardous Substances) Act 1990 s. 10",
+    "Planning (Hazardous Substances) Act 1990 s. 14",
+    "Planning (Hazardous Substances) Act 1990 s. 17",
+    "Planning (Hazardous Substances) Act 1990 s. 18"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/hazardous-substances (https://www.gov.uk/guidance/hazardous-substances); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki070",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Do landlords now have to register themselves and their rental properties on a national register?",
+   "source": "Ministry of Housing, Communities and Local Government Register your rental property service: guidance for landlords (2026-10-29)",
+   "answer_identifiers": [
+    "Supported Housing (Regulatory Oversight) Act 2023 s. 12",
+    "Renters’ Rights Act 2025 s. 98"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/register-your-rental-property-service-guidance-for-landlords (https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki071",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can a council sell off council housing land, and does it need the minister's consent?",
+   "source": "Ministry of Housing, Communities and Local Government Housing Revenue Account (2026-01-28)",
+   "answer_identifiers": [
+    "Local Government Act 1972 s. 122",
+    "Housing Act 1985 s. 19",
+    "Housing Act 1985 s. 43",
+    "Local Government Act 1988 s. 24",
+    "Local Government Act 1988 s. 25",
+    "Local Government Act 1988 s. 26",
+    "Housing Act 1988 s. 133",
+    "Local Government Act 2003 s. 11",
+    "Housing Act 1985 s. 32"
+   ],
+   "label_provisions": 9,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/housing-revenue-account (https://www.gov.uk/guidance/housing-revenue-account); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki072",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How does the Community Infrastructure Levy on new development work, and who pays it?",
+   "source": "Ministry of Housing, Communities and Local Government Community Infrastructure Levy (2026-06-17)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 56",
+    "Town and Country Planning Act 1990 s. 73",
+    "Planning Act 2008 s. 211",
+    "Localism Act 2011 s. 114",
+    "Planning Act 2008 s. 212",
+    "Building Act 1984 s. 51",
+    "Planning Act 2008 s. 216",
+    "Local Government Act 1972 s. 151",
+    "Town and Country Planning Act 1990 s. 73A",
+    "Charities Act 2011 s. 2",
+    "Town and Country Planning Act 1990 s. 61E",
+    "Planning and Compulsory Purchase Act 2004 s. 38C",
+    "Highways Act 1980 s. 278",
+    "Subsidy Control Act 2022 s. 1"
+   ],
+   "label_provisions": 14,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/community-infrastructure-levy (https://www.gov.uk/guidance/community-infrastructure-levy); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki073",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How do I get a certificate confirming that the existing use of my property is lawful?",
+   "source": "Ministry of Housing, Communities and Local Government Lawful development certificates (2014-03-06)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 191",
+    "Town and Country Planning Act 1990 s. 192"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/lawful-development-certificates (https://www.gov.uk/guidance/lawful-development-certificates); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki074",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What duty do councils have to consider crime and disorder, and can they force owners to tidy up untidy land?",
+   "source": "Ministry of Housing, Communities and Local Government Healthy and safe communities (2022-08-07)",
+   "answer_identifiers": [
+    "Crime and Disorder Act 1998 s. 17",
+    "Town and Country Planning Act 1990 s. 215"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/health-and-wellbeing (https://www.gov.uk/guidance/health-and-wellbeing); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki075",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can I claim against a developer for defects that make my new flat unfit to live in?",
+   "source": "Ministry of Housing, Communities and Local Government Redress measures: information sheet (2022-10-18)",
+   "answer_identifiers": [
+    "Defective Premises Act 1972 s. 1",
+    "Building Act 1984 s. 38"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/redress-measures-information-sheet (https://www.gov.uk/guidance/redress-measures-information-sheet); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki076",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How can a developer's section agreement with the council be changed or discharged?",
+   "source": "Ministry of Housing, Communities and Local Government Planning obligations (2019-09-01)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 106",
+    "Highways Act 1980 s. 278",
+    "Town and Country Planning Act 1990 s. 106A",
+    "Town and Country Planning Act 1990 s. 106B",
+    "Housing Act 1985 s. 157"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/planning-obligations (https://www.gov.uk/guidance/planning-obligations); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki077",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can planning enforcement be used against developers who don't fix building safety defects?",
+   "source": "Ministry of Housing, Communities and Local Government Building Safety: Planning enforcement and the Responsible Actors Scheme (the ‘RAS Enforcement PPG’) (2026-08-10)",
+   "answer_identifiers": [
+    "Building Safety Act 2022 s. 128",
+    "Town and Country Planning Act 1990 s. 171B",
+    "Town and Country Planning Act 1990 s. 171BA",
+    "Town and Country Planning Act 1990 s. 188",
+    "Town and Country Planning Act 1990 s. 171C",
+    "Town and Country Planning Act 1990 s. 172",
+    "Town and Country Planning Act 1990 s. 173",
+    "Town and Country Planning Act 1990 s. 180",
+    "Town and Country Planning Act 1990 s. 174",
+    "Town and Country Planning Act 1990 s. 176",
+    "Town and Country Planning Act 1990 s. 175",
+    "Town and Country Planning Act 1990 s. 183",
+    "Town and Country Planning Act 1990 s. 171F",
+    "Town and Country Planning Act 1990 s. 171H"
+   ],
+   "label_provisions": 14,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/building-safety-planning-enforcement-and-the-responsible-actors-scheme-the-ras-enforcement-ppg (https://www.gov.uk/guidance/building-safety-planning-enforcement-and-the-responsible-actors-scheme-the-ras-enforcement-ppg); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki078",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Do I need consent to put up an advertising sign on my building?",
+   "source": "Ministry of Housing, Communities and Local Government Advertisements (2019-07-22)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 222",
+    "Town and Country Planning Act 1990 s. 224",
+    "Town and Country Planning Act 1990 s. 225",
+    "Localism Act 2011 s. 127",
+    "Anti-social Behaviour, Crime and Policing Act 2014 s. 43",
+    "Highways Act 1980 s. 132",
+    "Road Traffic Regulation Act 1984 s. 64",
+    "Road Traffic Regulation Act 1984 s. 69",
+    "Highways Act 1980 s. 329",
+    "Highways Act 1980 s. 115E"
+   ],
+   "label_provisions": 10,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/advertisements (https://www.gov.uk/guidance/advertisements); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "uki079",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What can the council do if someone builds without planning permission, and is there a time limit?",
+   "source": "Ministry of Housing, Communities and Local Government Enforcement and post-permission matters (2026-05-06)",
+   "answer_identifiers": [
+    "Town and Country Planning Act 1990 s. 171A",
+    "Town and Country Planning Act 1990 s. 171B",
+    "Town and Country Planning Act 1990 s. 330",
+    "Town and Country Planning Act 1990 s. 188",
+    "Town and Country Planning Act 1990 s. 73A",
+    "Localism Act 2011 s. 123",
+    "Town and Country Planning Act 1990 s. 174",
+    "Town and Country Planning Act 1990 s. 171C",
+    "Town and Country Planning Act 1990 s. 171D",
+    "Town and Country Planning Act 1990 s. 172",
+    "Town and Country Planning Act 1990 s. 179",
+    "Town and Country Planning Act 1990 s. 173",
+    "Town and Country Planning Act 1990 s. 178",
+    "Localism Act 2011 s. 124",
+    "Town and Country Planning Act 1990 s. 183",
+    "Town and Country Planning Act 1990 s. 184",
+    "Town and Country Planning Act 1990 s. 186",
+    "Town and Country Planning Act 1990 s. 187",
+    "Town and Country Planning Act 1990 s. 171E",
+    "Town and Country Planning Act 1990 s. 171F",
+    "Town and Country Planning Act 1990 s. 171G",
+    "Town and Country Planning Act 1990 s. 171H",
+    "Town and Country Planning Act 1990 s. 187A",
+    "Town and Country Planning Act 1990 s. 187B",
+    "Town and Country Planning Act 1990 s. 196A",
+    "Town and Country Planning Act 1990 s. 196C",
+    "Town and Country Planning Act 1990 s. 196B",
+    "Town and Country Planning Act 1990 s. 293",
+    "Levelling-up and Regeneration Act 2023 s. 103",
+    "Town and Country Planning Act 1990 s. 215",
+    "Town and Country Planning Act 1990 s. 94",
+    "Town and Country Planning Act 1990 s. 226",
+    "Town and Country Planning Act 1990 s. 95",
+    "Town and Country Planning Act 1990 s. 97",
+    "Town and Country Planning Act 1990 s. 102",
+    "Town and Country Planning Act 1990 s. 115",
+    "Town and Country Planning Act 1990 s. 107",
+    "Town and Country Planning Act 1990 s. 70C",
+    "Town and Country Planning Act 1990 s. 172ZA",
+    "Town and Country Planning Act 1990 s. 171BA",
+    "Town and Country Planning Act 1990 s. 196D"
+   ],
+   "label_provisions": 41,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/enforcement-and-post-permission-matters (https://www.gov.uk/guidance/enforcement-and-post-permission-matters); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki080",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "What happens if building control work on my project goes back to the local authority?",
+   "source": "Ministry of Housing, Communities and Local Government Building control practice guidance: Reversion FAQs (2024-10-18)",
+   "answer_identifiers": [
+    "Building Act 1984 s. 53B",
+    "Building Act 1984 s. 53"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/building-control-practice-guidance-reversion-faqs (https://www.gov.uk/guidance/building-control-practice-guidance-reversion-faqs); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki081",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Can I get my rent back if my landlord illegally evicts or harasses me?",
+   "source": "Ministry of Housing, Communities and Local Government Rent Repayment Orders offences: guidance for tenants (2026-04-07)",
+   "answer_identifiers": [
+    "Criminal Law Act 1977 s. 6",
+    "Housing and Planning Act 2016 s. 21"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/rent-repayment-orders-offences-guidance-for-tenants (https://www.gov.uk/guidance/rent-repayment-orders-offences-guidance-for-tenants); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "uki082",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "How can a council make or change local byelaws?",
+   "source": "Ministry of Housing, Communities and Local Government Local government legislation: byelaws (2016-10-23)",
+   "answer_identifiers": [
+    "Local Government Act 1972 s. 235",
+    "Food Act 1984 s. 60",
+    "Local Government Act 1972 s. 236B",
+    "Local Government Act 1972 s. 238"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-06 from the court's summary of /guidance/local-government-legislation-byelaws (https://www.gov.uk/guidance/local-government-legislation-byelaws); labels are the provisions it applied, mapped to uk_legislation identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  }
+ ]
+}

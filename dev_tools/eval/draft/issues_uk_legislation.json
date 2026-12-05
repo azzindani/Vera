@@ -1,0 +1,3082 @@
+{
+ "_README": "Issue candidates for uk_legislation, from GOV.UK detailed guides and the sections of Acts they cite (dev_tools/eval/draft/issues.py). A guide is the government's own account of what applies; NOT reviewed by a domain expert.",
+ "seed": 20261205,
+ "tally": {
+  "guides": 10540,
+  "fewer than 2 uk_legislation sections": 10373,
+  "kept": 167
+ },
+ "areas": 29,
+ "candidates": [
+  {
+   "source": "/guidance/building-digital-uk-environmental-resource-guide-august-2023",
+   "court": "Building Digital UK",
+   "case": "Building Digital UK - environmental resource guide August 2023",
+   "date": "2025-06-19",
+   "issue": "Building Digital UK - environmental resource guide August 2023. This guide includes a selection of environmental and climate considerations to support the rollout of digital infrastructure. It is based on England jurisdiction, but has direct relevance across devolved administrations too.",
+   "keywords": "Building Digital UK",
+   "labels": [
+    "Levelling-up and Regeneration Act 2023 s. 245",
+    "Environment Act 1995 s. 62",
+    "Environment Act 2021 s. 45",
+    "Environment Act 2021 s. 44"
+   ],
+   "url": "https://www.gov.uk/guidance/building-digital-uk-environmental-resource-guide-august-2023",
+   "area": "Building Digital UK",
+   "key": "issue:0"
+  },
+  {
+   "source": "/guidance/national-recovery-guidance-infrastructure-issues",
+   "court": "Cabinet Office",
+   "case": "National Recovery Guidance: infrastructure issues",
+   "date": "2013-02-20",
+   "issue": "National Recovery Guidance: infrastructure issues. Guidance primarily for local responders covering some infrastructure issues that may arise during the Recovery Phase of a UK emergency.",
+   "keywords": "Cabinet Office",
+   "labels": [
+    "Local Government Act 1972 s. 138",
+    "Merchant Shipping Act 1995 s. 255"
+   ],
+   "url": "https://www.gov.uk/guidance/national-recovery-guidance-infrastructure-issues",
+   "area": "Cabinet Office",
+   "key": "issue:1"
+  },
+  {
+   "source": "/guidance/complain-to-the-certification-officer-about-a-trade-union-or-an-employers-association",
+   "court": "Certification Officer",
+   "case": "Complain about a trade union or employers’ association, or apply to the Certification Officer for a declaration",
+   "date": "2024-02-28",
+   "issue": "Complain about a trade union or employers’ association, or apply to the Certification Officer for a declaration. Complaint form and guidance on who can complain to the Certification Officer, what you can complain about and how to complain.",
+   "keywords": "Certification Officer",
+   "labels": [
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 108A",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 24",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 71",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 30",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 45B"
+   ],
+   "url": "https://www.gov.uk/guidance/complain-to-the-certification-officer-about-a-trade-union-or-an-employers-association",
+   "area": "Certification Officer",
+   "key": "issue:2"
+  },
+  {
+   "source": "/guidance/applying-to-protect-your-personal-information-on-the-companies-house-register",
+   "court": "Companies House",
+   "case": "Apply to protect your details on the Companies House register",
+   "date": "2026-08-11",
+   "issue": "Apply to protect your details on the Companies House register. For company directors, LLP members or people with significant control (PSCs) who are at serious risk and want to protect their personal information from the public.",
+   "keywords": "Companies House",
+   "labels": [
+    "Companies Act 2006 s. 243",
+    "Companies Act 2006 s. 790ZF",
+    "Companies Act 2006 s. 1088",
+    "Companies Act 2006 s. 1112"
+   ],
+   "url": "https://www.gov.uk/guidance/applying-to-protect-your-personal-information-on-the-companies-house-register",
+   "area": "Companies House",
+   "key": "issue:3"
+  },
+  {
+   "source": "/guidance/trade-union-law-transition-to-employment-rights-act-2025",
+   "court": "Department for Business, Innovation, Science and Trade",
+   "case": "Trade union law: transition to Employment Rights Act 2025",
+   "date": "2026-01-08",
+   "issue": "Trade union law: transition to Employment Rights Act 2025. Transitional and saving arrangements for the trade union measures of the Employment Rights Act 2025 that came into force on 18 February 2026: for employers, unions and workers.",
+   "keywords": "Department for Business, Innovation, Science and Trade",
+   "labels": [
+    "Employment Rights Act 2025 s. 62",
+    "Employment Rights Act 2025 s. 61",
+    "Employment Rights Act 2025 s. 63",
+    "Employment Rights Act 2025 s. 70",
+    "Employment Rights Act 2025 s. 82"
+   ],
+   "url": "https://www.gov.uk/guidance/trade-union-law-transition-to-employment-rights-act-2025",
+   "area": "Department for Business, Innovation, Science and Trade",
+   "key": "issue:4"
+  },
+  {
+   "source": "/guidance/16-to-19-education-market-entry",
+   "court": "Department for Education",
+   "case": "16 to 19 education (non-apprenticeship): market entry",
+   "date": "2026-06-16",
+   "issue": "16 to 19 education (non-apprenticeship): market entry. Information for providers and local authorities about funding for post-16 education and training.",
+   "keywords": "Department for Education",
+   "labels": [
+    "Further and Higher Education Act 1992 s. 33C",
+    "Education and Skills Act 2008 s. 96"
+   ],
+   "url": "https://www.gov.uk/guidance/16-to-19-education-market-entry",
+   "area": "Department for Education",
+   "key": "issue:5"
+  },
+  {
+   "source": "/guidance/oil-and-gas-offshore-environmental-legislation",
+   "court": "Department for Energy Security and Net Zero",
+   "case": "Oil and gas: offshore environmental legislation",
+   "date": "2026-12-02",
+   "issue": "Oil and gas: offshore environmental legislation. Environmental regulations and guidance on offshore oil and gas exploration and production offshore gas unloading and storage and offshore carbon dioxide storage activities",
+   "keywords": "Department for Energy Security and Net Zero",
+   "labels": [
+    "Marine and Coastal Access Act 2009 s. 77",
+    "Petroleum Act 1998 s. 3"
+   ],
+   "url": "https://www.gov.uk/guidance/oil-and-gas-offshore-environmental-legislation",
+   "area": "Department for Energy Security and Net Zero",
+   "key": "issue:6"
+  },
+  {
+   "source": "/guidance/commons-registration-authorities-process-new-event-applications",
+   "court": "Department for Environment, Food & Rural Affairs",
+   "case": "Commons registration authorities: process new event applications",
+   "date": "2015-11-18",
+   "issue": "Commons registration authorities: process new event applications. How to register new rights and make changes to existing rights of common.",
+   "keywords": "Department for Environment, Food & Rural Affairs",
+   "labels": [
+    "Commons Act 2006 s. 6",
+    "Commons Act 2006 s. 7",
+    "Commons Act 2006 s. 8",
+    "Commons Act 2006 s. 9",
+    "Commons Act 2006 s. 10",
+    "Commons Act 2006 s. 11",
+    "Commons Act 2006 s. 12",
+    "Commons Act 2006 s. 13",
+    "Commons Act 2006 s. 14"
+   ],
+   "url": "https://www.gov.uk/guidance/commons-registration-authorities-process-new-event-applications",
+   "area": "Department for Environment, Food & Rural Affairs",
+   "key": "issue:7"
+  },
+  {
+   "source": "/guidance/local-authority-transport-how-to-prepare-data-before-sharing-it",
+   "court": "Department for Transport",
+   "case": "Local authority transport: how to prepare data before sharing it",
+   "date": "2023-03-28",
+   "issue": "Local authority transport: how to prepare data before sharing it. Explains what local authorities should do before publishing their data.",
+   "keywords": "Department for Transport",
+   "labels": [
+    "Data Protection Act 2018 s. 57",
+    "Data Protection Act 2018 s. 64",
+    "Data Protection Act 2018 s. 60",
+    "Data Protection Act 2018 s. 90"
+   ],
+   "url": "https://www.gov.uk/guidance/local-authority-transport-how-to-prepare-data-before-sharing-it",
+   "area": "Department for Transport",
+   "key": "issue:8"
+  },
+  {
+   "source": "/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers",
+   "court": "Department of Health and Social Care",
+   "case": "Selling tobacco, herbal smoking products and cigarette papers",
+   "date": "2026-08-11",
+   "issue": "Selling tobacco, herbal smoking products and cigarette papers. Changes to age of sale rules and related regulations for tobacco and herbal smoking products and cigarette papers from 29 October 2026 and 1 January 2027.",
+   "keywords": "Department of Health and Social Care",
+   "labels": [
+    "Tobacco and Vapes Act 2026 s. 1",
+    "Sentencing Act 2020 s. 122",
+    "Criminal Procedure (Scotland) Act 1995 s. 225",
+    "Tobacco and Vapes Act 2026 s. 5",
+    "Tobacco and Vapes Act 2026 s. 6",
+    "Tobacco and Vapes Act 2026 s. 2",
+    "Tobacco and Vapes Act 2026 s. 15",
+    "Tobacco and Vapes Act 2026 s. 7"
+   ],
+   "url": "https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers",
+   "area": "Department of Health and Social Care",
+   "key": "issue:9"
+  },
+  {
+   "source": "/guidance/groundwater-source-protection-zones-spzs",
+   "court": "Environment Agency",
+   "case": "Groundwater source protection zones (SPZs)",
+   "date": "2024-08-01",
+   "issue": "Groundwater source protection zones (SPZs). Find out where SPZs are, what defines the different zones and why the Environment Agency must protect groundwater from pollution.",
+   "keywords": "Environment Agency",
+   "labels": [
+    "Water Resources Act 1991 s. 24",
+    "Water Resources Act 1991 s. 27"
+   ],
+   "url": "https://www.gov.uk/guidance/groundwater-source-protection-zones-spzs",
+   "area": "Environment Agency",
+   "key": "issue:10"
+  },
+  {
+   "source": "/guidance/the-fco-file-release-process",
+   "court": "Foreign & Commonwealth Office",
+   "case": "The FCDO file release process",
+   "date": "2017-01-25",
+   "issue": "The FCDO file release process. The Foreign and Commonwealth Development Office's file review and release process.",
+   "keywords": "Foreign & Commonwealth Office",
+   "labels": [
+    "Freedom of Information Act 2000 s. 27",
+    "Freedom of Information Act 2000 s. 38",
+    "Freedom of Information Act 2000 s. 40"
+   ],
+   "url": "https://www.gov.uk/guidance/the-fco-file-release-process",
+   "area": "Foreign & Commonwealth Office",
+   "key": "issue:11"
+  },
+  {
+   "source": "/guidance/appeal-against-a-civil-penalty-notice-issued-by-the-registrar-of-consultant-lobbyists",
+   "court": "HM Courts & Tribunals Service",
+   "case": "Appeal against a civil penalty notice issued by the Registrar of Consultant Lobbyists",
+   "date": "2025-07-31",
+   "issue": "Appeal against a civil penalty notice issued by the Registrar of Consultant Lobbyists. How to appeal against a penalty imposed for an offence under section 12 of the Transparency of Lobbying, Non-Party Campaigning and Trade Union Administration Act 2014 by the Office of the Registrar of Consultant Lobbyists.",
+   "keywords": "HM Courts & Tribunals Service",
+   "labels": [
+    "Transparency of Lobbying, Non-Party Campaigning and Trade Union Administration Act 2014 s. 11",
+    "Transparency of Lobbying, Non-Party Campaigning and Trade Union Administration Act 2014 s. 17"
+   ],
+   "url": "https://www.gov.uk/guidance/appeal-against-a-civil-penalty-notice-issued-by-the-registrar-of-consultant-lobbyists",
+   "area": "HM Courts & Tribunals Service",
+   "key": "issue:12"
+  },
+  {
+   "source": "/guidance/supplementary-pages-ct600e-charities-and-community-amateur-sports-clubs",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600E page for charities and community amateur sports clubs",
+   "date": "2026-04-06",
+   "issue": "Completing the CT600E page for charities and community amateur sports clubs. How to complete supplementary pages CT600E and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Income Tax Act 2007 s. 525",
+    "Income Tax Act 2007 s. 526",
+    "Income Tax Act 2007 s. 529",
+    "Income Tax Act 2007 s. 431"
+   ],
+   "url": "https://www.gov.uk/guidance/supplementary-pages-ct600e-charities-and-community-amateur-sports-clubs",
+   "area": "HM Revenue & Customs",
+   "key": "issue:13"
+  },
+  {
+   "source": "/guidance/oisc-privacy-notice",
+   "court": "Immigration Advice Authority",
+   "case": "Privacy notice for applicants, advisers and complainants",
+   "date": "2025-09-15",
+   "issue": "Privacy notice for applicants, advisers and complainants. This is an explanation of how we process personal data.",
+   "keywords": "Immigration Advice Authority",
+   "labels": [
+    "Immigration and Asylum Act 1999 s. 93",
+    "Immigration and Asylum Act 1999 s. 85"
+   ],
+   "url": "https://www.gov.uk/guidance/oisc-privacy-notice",
+   "area": "Immigration Advice Authority",
+   "key": "issue:14"
+  },
+  {
+   "source": "/guidance/marine-planning-glossary",
+   "court": "Marine Management Organisation",
+   "case": "Marine Planning Glossary",
+   "date": "2026-08-10",
+   "issue": "Marine Planning Glossary. A detailed glossary covering the terminology found within the marine plans.",
+   "keywords": "Marine Management Organisation",
+   "labels": [
+    "Marine and Coastal Access Act 2009 s. 66",
+    "Energy Act 2004 s. 84"
+   ],
+   "url": "https://www.gov.uk/guidance/marine-planning-glossary",
+   "area": "Marine Management Organisation",
+   "key": "issue:15"
+  },
+  {
+   "source": "/guidance/tonnage-measurement-of-uk-ships-authorised-organisations",
+   "court": "Maritime and Coastguard Agency",
+   "case": "Tonnage measurement of UK ships: Authorised organisations",
+   "date": "2025-08-06",
+   "issue": "Tonnage measurement of UK ships: Authorised organisations. This webpage provides a list of organisations authorised under UK legislation to conduct tonnage measurement and issue certification on UK registered vessels.",
+   "keywords": "Maritime and Coastguard Agency",
+   "labels": [
+    "Merchant Shipping Act 1995 s. 10",
+    "Merchant Shipping Act 1995 s. 11",
+    "Merchant Shipping Act 1995 s. 19"
+   ],
+   "url": "https://www.gov.uk/guidance/tonnage-measurement-of-uk-ships-authorised-organisations",
+   "area": "Maritime and Coastguard Agency",
+   "key": "issue:16"
+  },
+  {
+   "source": "/guidance/clinical-trials-for-medicines-collection-verification-and-reporting-of-safety-events",
+   "court": "Medicines and Healthcare products Regulatory Agency",
+   "case": "Clinical trials for medicines: collection, verification and reporting of safety events",
+   "date": "2026-07-15",
+   "issue": "Clinical trials for medicines: collection, verification and reporting of safety events. Guidance on the collection, verification, and reporting of safety events in clinical trials of an investigational medicinal product.",
+   "keywords": "Medicines and Healthcare products Regulatory Agency",
+   "labels": [
+    "Opticians Act 1989 s. 7",
+    "Osteopaths Act 1993 s. 41",
+    "Chiropractors Act 1994 s. 43"
+   ],
+   "url": "https://www.gov.uk/guidance/clinical-trials-for-medicines-collection-verification-and-reporting-of-safety-events",
+   "area": "Medicines and Healthcare products Regulatory Agency",
+   "key": "issue:17"
+  },
+  {
+   "source": "/guidance/the-military-court-service",
+   "court": "Ministry of Defence",
+   "case": "The Military Court Service",
+   "date": "2026-09-29",
+   "issue": "The Military Court Service. The Military Court Service provides a criminal court for the Royal Navy, Army and Royal Air Force in the Court Martial, Summary Appeal and Service Civilian Court.",
+   "keywords": "Ministry of Defence",
+   "labels": [
+    "Armed Forces Act 2006 s. 155",
+    "Courts Act 2003 s. 85A",
+    "Police, Crime, Sentencing and Courts Act 2022 s. 198"
+   ],
+   "url": "https://www.gov.uk/guidance/the-military-court-service",
+   "area": "Ministry of Defence",
+   "key": "issue:18"
+  },
+  {
+   "source": "/guidance/flood-risk-and-coastal-change",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Flood risk and coastal change",
+   "date": "2025-09-17",
+   "issue": "Flood risk and coastal change. Advises how to take account of and address the risks associated with flooding and coastal change in the planning process.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning and Compulsory Purchase Act 2004 s. 19",
+    "Water Industry Act 1991 s. 104",
+    "Flood and Water Management Act 2010 s. 19",
+    "Land Drainage Act 1991 s. 72"
+   ],
+   "url": "https://www.gov.uk/guidance/flood-risk-and-coastal-change",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:19"
+  },
+  {
+   "source": "/guidance/other-procedure-rules-for-magistrates-courts-and-the-crown-court-with-statutory-instruments",
+   "court": "Ministry of Justice",
+   "case": "Procedure rules and forms for civil proceedings in magistrates’ courts and the Crown Court",
+   "date": "2026-11-25",
+   "issue": "Procedure rules and forms for civil proceedings in magistrates’ courts and the Crown Court. Procedures rules and forms not replaced by the Criminal Procedure Rules or the Family Procedure Rules and statutory instruments.",
+   "keywords": "Ministry of Justice",
+   "labels": [
+    "Magistrates’ Courts Act 1980 s. 144",
+    "Senior Courts Act 1981 s. 84"
+   ],
+   "url": "https://www.gov.uk/guidance/other-procedure-rules-for-magistrates-courts-and-the-crown-court-with-statutory-instruments",
+   "area": "Ministry of Justice",
+   "key": "issue:20"
+  },
+  {
+   "source": "/guidance/deferring-ofsted-inspections",
+   "court": "Ofsted",
+   "case": "Ofsted inspections and visits: deferring, pausing and gathering additional evidence",
+   "date": "2026-09-01",
+   "issue": "Ofsted inspections and visits: deferring, pausing and gathering additional evidence. Ofsted's policy for considering whether to defer or pause an inspection or visit, or whether additional evidence needs to be gathered.",
+   "keywords": "Ofsted",
+   "labels": [
+    "Education and Skills Act 2008 s. 109",
+    "Education Act 2002 s. 162",
+    "Education and Skills Act 2008 s. 99",
+    "Education Act 1994 s. 18",
+    "Education and Inspections Act 2006 s. 123",
+    "Children Act 2004 s. 20",
+    "Education Act 2005 s. 48",
+    "Education Act 1994 s. 18B",
+    "Children Act 1989 s. 87"
+   ],
+   "url": "https://www.gov.uk/guidance/deferring-ofsted-inspections",
+   "area": "Ofsted",
+   "key": "issue:21"
+  },
+  {
+   "source": "/guidance/nationally-significant-infrastructure-projects-pre-application-advice-on-environmental-impact-assessment",
+   "court": "Planning Inspectorate",
+   "case": "Nationally Significant Infrastructure Projects: Pre-Application Advice on Environmental Impact Assessment",
+   "date": "2026-09-28",
+   "issue": "Nationally Significant Infrastructure Projects: Pre-Application Advice on Environmental Impact Assessment. This advice page is to provide advice on elements of the Environmental Impact Assessment (EIA) process set out in The Infrastructure Planning (EIA) Regulations 2017 during the pre-application stage of a Nationally Significant Infrastructure Project (NSIP). It also addresses the use of the Rochdale Envelope applicable to the EIA process.",
+   "keywords": "Planning Inspectorate",
+   "labels": [
+    "Planning Act 2008 s. 48",
+    "Planning Act 2008 s. 115"
+   ],
+   "url": "https://www.gov.uk/guidance/nationally-significant-infrastructure-projects-pre-application-advice-on-environmental-impact-assessment",
+   "area": "Planning Inspectorate",
+   "key": "issue:22"
+  },
+  {
+   "source": "/guidance/alcohol-licensing-a-guide-for-public-health-teams",
+   "court": "Public Health England",
+   "case": "Alcohol licensing: a guide for public health teams",
+   "date": "2020-02-06",
+   "issue": "Alcohol licensing: a guide for public health teams. Public health teams make sure that licensing policy and applications consider the health and wellbeing of local communities.",
+   "keywords": "Public Health England",
+   "labels": [
+    "Licensing Act 2003 s. 5",
+    "Licensing Act 2003 s. 5A"
+   ],
+   "url": "https://www.gov.uk/guidance/alcohol-licensing-a-guide-for-public-health-teams",
+   "area": "Public Health England",
+   "key": "issue:23"
+  },
+  {
+   "source": "/guidance/investigating-and-taking-action-on-serious-failures-in-landlords",
+   "court": "Regulator of Social Housing",
+   "case": "Investigating suspected serious failings and our approach to taking action",
+   "date": "2026-10-08",
+   "issue": "Investigating suspected serious failings and our approach to taking action. How we investigate suspected serious failings and how we approach taking action",
+   "keywords": "Regulator of Social Housing",
+   "labels": [
+    "Housing and Regeneration Act 2008 s. 118",
+    "Housing and Regeneration Act 2008 s. 194A"
+   ],
+   "url": "https://www.gov.uk/guidance/investigating-and-taking-action-on-serious-failures-in-landlords",
+   "area": "Regulator of Social Housing",
+   "key": "issue:24"
+  },
+  {
+   "source": "/guidance/how-to-transfer-charity-assets-to-another-charity",
+   "court": "The Charity Commission",
+   "case": "How to transfer charity assets to another charity",
+   "date": "2024-03-07",
+   "issue": "How to transfer charity assets to another charity. How to transfer all your charity’s assets to another charity if it merges, changes structure or closes.",
+   "keywords": "The Charity Commission",
+   "labels": [
+    "Companies Act 2006 s. 252",
+    "Charities Act 2011 s. 105",
+    "Charities Act 2011 s. 201"
+   ],
+   "url": "https://www.gov.uk/guidance/how-to-transfer-charity-assets-to-another-charity",
+   "area": "The Charity Commission",
+   "key": "issue:25"
+  },
+  {
+   "source": "/guidance/director-information-hub-director-duties-upon-insolvency",
+   "court": "The Insolvency Service",
+   "case": "Director information hub: Director duties upon insolvency",
+   "date": "2023-10-05",
+   "issue": "Director information hub: Director duties upon insolvency. Directors have specific duties if their company becomes insolvent. These still apply if it is trading or if trading has stopped.",
+   "keywords": "The Insolvency Service",
+   "labels": [
+    "Insolvency Act 1986 s. 214",
+    "Insolvency Act 1986 s. 213",
+    "Insolvency Act 1986 s. 212"
+   ],
+   "url": "https://www.gov.uk/guidance/director-information-hub-director-duties-upon-insolvency",
+   "area": "The Insolvency Service",
+   "key": "issue:26"
+  },
+  {
+   "source": "/guidance/public-service-vehicle-operator-licensing-guide",
+   "court": "Traffic Commissioners for Great Britain",
+   "case": "Public service vehicle operator licensing guide",
+   "date": "2025-10-02",
+   "issue": "Public service vehicle operator licensing guide. Overview of the public service vehicle operator licensing system.",
+   "keywords": "Traffic Commissioners for Great Britain",
+   "labels": [
+    "Transport Act 1985 s. 22",
+    "Road Traffic Offenders Act 1988 s. 91"
+   ],
+   "url": "https://www.gov.uk/guidance/public-service-vehicle-operator-licensing-guide",
+   "area": "Traffic Commissioners for Great Britain",
+   "key": "issue:27"
+  },
+  {
+   "source": "/guidance/seeking-consent-for-immunisations-in-schools",
+   "court": "UK Health Security Agency",
+   "case": "Seeking consent for immunisations in schools",
+   "date": "2025-03-05",
+   "issue": "Seeking consent for immunisations in schools. Guidance on the statutory requirements to consent for immunisations in schools.",
+   "keywords": "UK Health Security Agency",
+   "labels": [
+    "Health and Social Care Act 2012 s. 11",
+    "National Health Service Act 2006 s. 2A"
+   ],
+   "url": "https://www.gov.uk/guidance/seeking-consent-for-immunisations-in-schools",
+   "area": "UK Health Security Agency",
+   "key": "issue:28"
+  },
+  {
+   "source": "/guidance/mergers-between-trade-unions-and-between-employers-associations",
+   "court": "Certification Officer",
+   "case": "Mergers between trade unions and between employers’ associations",
+   "date": "2026-08-25",
+   "issue": "Mergers between trade unions and between employers’ associations. Transfer of engagements and amalgamations: guidance from the Certification Officer (CO).",
+   "keywords": "Certification Officer",
+   "labels": [
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 100A",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 100D",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 100C",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 100E"
+   ],
+   "url": "https://www.gov.uk/guidance/mergers-between-trade-unions-and-between-employers-associations",
+   "area": "Certification Officer",
+   "key": "issue:29"
+  },
+  {
+   "source": "/guidance/minimum-wage-seafarers-and-other-people-working-at-sea",
+   "court": "Department for Business, Innovation, Science and Trade",
+   "case": "Minimum wage: seafarers and other people working at sea",
+   "date": "2026-04-07",
+   "issue": "Minimum wage: seafarers and other people working at sea. Guidance on when seafarers and other persons who work at sea are entitled to the minimum wage.",
+   "keywords": "Department for Business, Innovation, Science and Trade",
+   "labels": [
+    "National Minimum Wage Act 1998 s. 54",
+    "National Minimum Wage Act 1998 s. 1",
+    "National Minimum Wage Act 1998 s. 40",
+    "National Minimum Wage Act 1998 s. 34"
+   ],
+   "url": "https://www.gov.uk/guidance/minimum-wage-seafarers-and-other-people-working-at-sea",
+   "area": "Department for Business, Innovation, Science and Trade",
+   "key": "issue:30"
+  },
+  {
+   "source": "/guidance/data-protection-how-we-collect-and-share-research-data",
+   "court": "Department for Education",
+   "case": "How DfE shares personal data",
+   "date": "2025-09-11",
+   "issue": "How DfE shares personal data. Information on how the Department for Education (DfE) and its executive agencies share personal data.",
+   "keywords": "Department for Education",
+   "labels": [
+    "Higher Education and Research Act 2017 s. 79",
+    "Education Act 2005 s. 114"
+   ],
+   "url": "https://www.gov.uk/guidance/data-protection-how-we-collect-and-share-research-data",
+   "area": "Department for Education",
+   "key": "issue:31"
+  },
+  {
+   "source": "/guidance/consents-and-planning-applications-for-national-energy-infrastructure-projects",
+   "court": "Department for Energy Security and Net Zero",
+   "case": "Consents and planning applications for national energy infrastructure projects",
+   "date": "2021-12-17",
+   "issue": "Consents and planning applications for national energy infrastructure projects. Guidance on regulations covering new power generating plants and wayleaves.",
+   "keywords": "Department for Energy Security and Net Zero",
+   "labels": [
+    "Electricity Act 1989 s. 37",
+    "Electricity Act 1989 s. 36"
+   ],
+   "url": "https://www.gov.uk/guidance/consents-and-planning-applications-for-national-energy-infrastructure-projects",
+   "area": "Department for Energy Security and Net Zero",
+   "key": "issue:32"
+  },
+  {
+   "source": "/guidance/commons-registers-apply-to-record-historic-events",
+   "court": "Department for Environment, Food & Rural Affairs",
+   "case": "Commons registers: apply to record historic events",
+   "date": "2014-12-12",
+   "issue": "Commons registers: apply to record historic events. Find out how you can apply to change the commons registers to record a historic event.",
+   "keywords": "Department for Environment, Food & Rural Affairs",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 229",
+    "Commons Act 2006 s. 9"
+   ],
+   "url": "https://www.gov.uk/guidance/commons-registers-apply-to-record-historic-events",
+   "area": "Department for Environment, Food & Rural Affairs",
+   "key": "issue:33"
+  },
+  {
+   "source": "/guidance/tobacco-and-vaping-product-vending-machine-ban",
+   "court": "Department of Health and Social Care",
+   "case": "Tobacco and vaping product vending machine ban",
+   "date": "2026-08-11",
+   "issue": "Tobacco and vaping product vending machine ban. New restrictions on vending machines selling tobacco, herbal smoking products and cigarette papers, and vaping and nicotine products from 29 October 2026.",
+   "keywords": "Department of Health and Social Care",
+   "labels": [
+    "Tobacco and Vapes Act 2026 s. 3",
+    "Tobacco and Vapes Act 2026 s. 12",
+    "Sentencing Act 2020 s. 122",
+    "Criminal Procedure (Scotland) Act 1995 s. 225"
+   ],
+   "url": "https://www.gov.uk/guidance/tobacco-and-vaping-product-vending-machine-ban",
+   "area": "Department of Health and Social Care",
+   "key": "issue:34"
+  },
+  {
+   "source": "/guidance/apply-for-an-open-market-rent-determination",
+   "court": "HM Courts & Tribunals Service",
+   "case": "Apply for an open market rent determination",
+   "date": "2026-08-10",
+   "issue": "Apply for an open market rent determination. Guidance for tenants who want to challenge their rent and ask the tribunal to determine the open market rent or licence fee of their property. Includes the application form (MR1).",
+   "keywords": "HM Courts & Tribunals Service",
+   "labels": [
+    "Housing Act 1988 s. 13",
+    "Housing Act 1996 s. 100"
+   ],
+   "url": "https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination",
+   "area": "HM Courts & Tribunals Service",
+   "key": "issue:35"
+  },
+  {
+   "source": "/guidance/how-vat-applies-to-betting-gaming-and-lotteries-notice-70129",
+   "court": "HM Revenue & Customs",
+   "case": "Betting, gaming and lotteries (VAT Notice 701/29)",
+   "date": "2017-03-31",
+   "issue": "Betting, gaming and lotteries (VAT Notice 701/29). Find out how to apply VAT to betting, gaming, bingo, lotteries and machine games.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Gambling Act 2005 s. 273",
+    "Gambling Act 2005 s. 283"
+   ],
+   "url": "https://www.gov.uk/guidance/how-vat-applies-to-betting-gaming-and-lotteries-notice-70129",
+   "area": "HM Revenue & Customs",
+   "key": "issue:36"
+  },
+  {
+   "source": "/guidance/court-appearances-fraud-and-providing-unlawful-immigration-advice",
+   "court": "Immigration Advice Authority",
+   "case": "Court appearances",
+   "date": "2025-07-31",
+   "issue": "Court appearances. This table outlines charges against individuals for providing unlawful immigration advice, committing fraud, and arrest warrants for failing to appear in court.",
+   "keywords": "Immigration Advice Authority",
+   "labels": [
+    "Fraud Act 2006 s. 1",
+    "Immigration and Asylum Act 1999 s. 84",
+    "Immigration and Asylum Act 1999 s. 91"
+   ],
+   "url": "https://www.gov.uk/guidance/court-appearances-fraud-and-providing-unlawful-immigration-advice",
+   "area": "Immigration Advice Authority",
+   "key": "issue:37"
+  },
+  {
+   "source": "/guidance/seagrass-protection-and-recovery",
+   "court": "Marine Management Organisation",
+   "case": "Seagrass protection and recovery",
+   "date": "2026-09-25",
+   "issue": "Seagrass protection and recovery. Find out why seagrass is important, how to avoid damaging seagrass beds and how the Marine Management Organisation (MMO) supports seagrass protection and recovery in England.",
+   "keywords": "Marine Management Organisation",
+   "labels": [
+    "Marine and Coastal Access Act 2009 s. 140",
+    "Wildlife and Countryside Act 1981 s. 13"
+   ],
+   "url": "https://www.gov.uk/guidance/seagrass-protection-and-recovery",
+   "area": "Marine Management Organisation",
+   "key": "issue:38"
+  },
+  {
+   "source": "/guidance/compulsory-purchase-and-compensation-guide-2-compensation-to-business-owners-and-occupiers",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Compulsory purchase and compensation: guide 2 - compensation to business owners and occupiers",
+   "date": "2026-12-02",
+   "issue": "Compulsory purchase and compensation: guide 2 - compensation to business owners and occupiers. Guidance about compensation to owners and occupiers of business premises once a compulsory purchase order comes into force.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Land Compensation Act 1973 s. 33A",
+    "Land Compensation Act 1973 s. 33C"
+   ],
+   "url": "https://www.gov.uk/guidance/compulsory-purchase-and-compensation-guide-2-compensation-to-business-owners-and-occupiers",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:39"
+  },
+  {
+   "source": "/guidance/updates-on-other-procedure-rules-for-magistrates-courts-and-the-crown-court",
+   "court": "Ministry of Justice",
+   "case": "Updates on procedure rules and forms for civil proceedings in magistrates’ courts and the Crown Court",
+   "date": "2024-12-02",
+   "issue": "Updates on procedure rules and forms for civil proceedings in magistrates’ courts and the Crown Court. Latest information about procedures rules for magistrates' courts and the Crown Court not replaced by the Criminal or  Family Procedure Rules.",
+   "keywords": "Ministry of Justice",
+   "labels": [
+    "Senior Courts Act 1981 s. 84",
+    "Domestic Abuse Act 2021 s. 64"
+   ],
+   "url": "https://www.gov.uk/guidance/updates-on-other-procedure-rules-for-magistrates-courts-and-the-crown-court",
+   "area": "Ministry of Justice",
+   "key": "issue:40"
+  },
+  {
+   "source": "/guidance/protected-characteristics-and-separation-by-sex-on-school-inspections",
+   "court": "Ofsted",
+   "case": "Protected characteristics and separation by sex on school inspections",
+   "date": "2025-11-05",
+   "issue": "Protected characteristics and separation by sex on school inspections. Guidance for inspectors on inspecting separation by sex in schools and the teaching of protected characteristics and relationships and sex education (RSE).",
+   "keywords": "Ofsted",
+   "labels": [
+    "Equality Act 2010 s. 85",
+    "Equality Act 2010 s. 158",
+    "Equality Act 2010 s. 13",
+    "Equality Act 2010 s. 89",
+    "Equality Act 2010 s. 195"
+   ],
+   "url": "https://www.gov.uk/guidance/protected-characteristics-and-separation-by-sex-on-school-inspections",
+   "area": "Ofsted",
+   "key": "issue:41"
+  },
+  {
+   "source": "/guidance/planning-appeals-procedural-guide-for-appeals-relating-to-applications-dated-on-or-after-1-april-2026",
+   "court": "Planning Inspectorate",
+   "case": "Planning appeals: procedural guide - for appeals relating to applications dated on or after 1 April 2026",
+   "date": "2026-11-24",
+   "issue": "Planning appeals: procedural guide - for appeals relating to applications dated on or after 1 April 2026. This guide outlines the new process for making an appeal to the Planning Inspectorate as a result of The Town and Country Planning (Appeals) (Written Representations Procedure) (England) (Amendment) Regulations 2026",
+   "keywords": "Planning Inspectorate",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 78",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 20",
+    "Planning and Compulsory Purchase Act 2004 s. 56",
+    "Town and Country Planning Act 1990 s. 73",
+    "Town and Country Planning Act 1990 s. 73A"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-appeals-procedural-guide-for-appeals-relating-to-applications-dated-on-or-after-1-april-2026",
+   "area": "Planning Inspectorate",
+   "key": "issue:42"
+  },
+  {
+   "source": "/guidance/inspection-plan",
+   "court": "Regulator of Social Housing",
+   "case": "Inspection plan ",
+   "date": "2024-02-29",
+   "issue": "Inspection plan . Our plan for undertaking landlord inspections.",
+   "keywords": "Regulator of Social Housing",
+   "labels": [
+    "Housing and Regeneration Act 2008 s. 68",
+    "Housing and Regeneration Act 2008 s. 201A"
+   ],
+   "url": "https://www.gov.uk/guidance/inspection-plan",
+   "area": "Regulator of Social Housing",
+   "key": "issue:43"
+  },
+  {
+   "source": "/guidance/permanent-endowment-rules-for-charities",
+   "court": "The Charity Commission",
+   "case": "Permanent endowment: rules for charities",
+   "date": "2024-03-07",
+   "issue": "Permanent endowment: rules for charities. Find out about the rules you must follow for spending, borrowing from, or transferring your charity’s permanent endowment.",
+   "keywords": "The Charity Commission",
+   "labels": [
+    "Charities Act 2011 s. 353",
+    "Charities Act 2011 s. 284",
+    "Charities Act 2011 s. 60",
+    "Charities Act 2011 s. 284B",
+    "Charities Act 2011 s. 284C"
+   ],
+   "url": "https://www.gov.uk/guidance/permanent-endowment-rules-for-charities",
+   "area": "The Charity Commission",
+   "key": "issue:44"
+  },
+  {
+   "source": "/guidance/goods-vehicle-operator-licensing-guide",
+   "court": "Traffic Commissioners for Great Britain",
+   "case": "Goods vehicle operator licensing guide",
+   "date": "2025-10-02",
+   "issue": "Goods vehicle operator licensing guide. Overview of the vehicle operator licensing system.",
+   "keywords": "Traffic Commissioners for Great Britain",
+   "labels": [
+    "Road Traffic Act 1988 s. 196",
+    "Road Traffic Act 1988 s. 89",
+    "Vehicle Excise and Registration Act 1994 s. 62",
+    "Hydrocarbon Oil Duties Act 1979 s. 13",
+    "Road Traffic Act 1988 s. 53",
+    "Environmental Protection Act 1990 s. 33"
+   ],
+   "url": "https://www.gov.uk/guidance/goods-vehicle-operator-licensing-guide",
+   "area": "Traffic Commissioners for Great Britain",
+   "key": "issue:45"
+  },
+  {
+   "source": "/guidance/establish-a-political-fund",
+   "court": "Certification Officer",
+   "case": "Establish a political fund",
+   "date": "2026-04-22",
+   "issue": "Establish a political fund. A guide for trade unions and employers’ associations seeking to establish a political fund",
+   "keywords": "Certification Officer",
+   "labels": [
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 72",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 84",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 84A",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 94",
+    "Trade Union and Labour Relations (Consolidation) Act 1992 s. 92"
+   ],
+   "url": "https://www.gov.uk/guidance/establish-a-political-fund",
+   "area": "Certification Officer",
+   "key": "issue:46"
+  },
+  {
+   "source": "/guidance/apply-to-access-the-longitudinal-education-outcomes-leo-dataset",
+   "court": "Department for Education",
+   "case": "Apply to access the Longitudinal Education Outcomes (LEO) dataset",
+   "date": "2026-05-14",
+   "issue": "Apply to access the Longitudinal Education Outcomes (LEO) dataset. Guidance on how to apply to access the LEO standard extract through the Office for National Statistics secure research service.",
+   "keywords": "Department for Education",
+   "labels": [
+    "Digital Economy Act 2017 s. 64",
+    "Higher Education and Research Act 2017 s. 79"
+   ],
+   "url": "https://www.gov.uk/guidance/apply-to-access-the-longitudinal-education-outcomes-leo-dataset",
+   "area": "Department for Education",
+   "key": "issue:47"
+  },
+  {
+   "source": "/guidance/overhead-lines-applying-for-consent",
+   "court": "Department for Energy Security and Net Zero",
+   "case": "Overhead lines: applying for consent",
+   "date": "2022-10-19",
+   "issue": "Overhead lines: applying for consent. Guidance on obtaining consent for development of energy infrastructure: overhead lines.",
+   "keywords": "Department for Energy Security and Net Zero",
+   "labels": [
+    "Acquisition of Land Act 1981 s. 16",
+    "Acquisition of Land Act 1981 s. 31",
+    "Electricity Act 1989 s. 37"
+   ],
+   "url": "https://www.gov.uk/guidance/overhead-lines-applying-for-consent",
+   "area": "Department for Energy Security and Net Zero",
+   "key": "issue:48"
+  },
+  {
+   "source": "/guidance/fly-tipping-council-responsibilities",
+   "court": "Department for Environment, Food & Rural Affairs",
+   "case": "Fly-tipping: council responsibilities",
+   "date": "2024-03-28",
+   "issue": "Fly-tipping: council responsibilities. How local authorities must deal with fly-tipping and the penalties they can charge.",
+   "keywords": "Department for Environment, Food & Rural Affairs",
+   "labels": [
+    "Environmental Protection Act 1990 s. 71",
+    "Environmental Protection Act 1990 s. 59"
+   ],
+   "url": "https://www.gov.uk/guidance/fly-tipping-council-responsibilities",
+   "area": "Department for Environment, Food & Rural Affairs",
+   "key": "issue:49"
+  },
+  {
+   "source": "/guidance/tobacco-vaping-and-nicotine-products-fixed-penalty-notices",
+   "court": "Department of Health and Social Care",
+   "case": "Tobacco, vaping and nicotine products: fixed penalty notices",
+   "date": "2026-08-11",
+   "issue": "Tobacco, vaping and nicotine products: fixed penalty notices. Information about changes to fixed penalty notices for offences related to tobacco, vaping and nicotine products from 29 October 2026 and 1 January 2027.",
+   "keywords": "Department of Health and Social Care",
+   "labels": [
+    "Tobacco and Vapes Act 2026 s. 37",
+    "Tobacco and Vapes Act 2026 s. 40",
+    "Children and Families Act 2014 s. 91"
+   ],
+   "url": "https://www.gov.uk/guidance/tobacco-vaping-and-nicotine-products-fixed-penalty-notices",
+   "area": "Department of Health and Social Care",
+   "key": "issue:50"
+  },
+  {
+   "source": "/guidance/appeal-against-a-food-labelling-decision-or-improvement-notice",
+   "court": "HM Courts & Tribunals Service",
+   "case": "Appeal a food labelling decision, improvement notice or UK geographical indication scheme decision",
+   "date": "2025-07-31",
+   "issue": "Appeal a food labelling decision, improvement notice or UK geographical indication scheme decision. How to appeal a notice given for misleading your customers by a food regulator, inspector or trading standards officer, or a decision under the UK geographical indication schemes.",
+   "keywords": "HM Courts & Tribunals Service",
+   "labels": [
+    "Food Safety Act 1990 s. 37",
+    "Food Safety Act 1990 s. 39"
+   ],
+   "url": "https://www.gov.uk/guidance/appeal-against-a-food-labelling-decision-or-improvement-notice",
+   "area": "HM Courts & Tribunals Service",
+   "key": "issue:51"
+  },
+  {
+   "source": "/guidance/money-laundering-supervision-for-art-market-participants",
+   "court": "HM Revenue & Customs",
+   "case": "Money laundering supervision for art market participants",
+   "date": "2024-08-06",
+   "issue": "Money laundering supervision for art market participants. Find out if you’re an art market participant and need to register with HMRC under the money laundering regulations.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Customs and Excise Management Act 1979 s. 100A",
+    "Value Added Tax Act 1994 s. 21"
+   ],
+   "url": "https://www.gov.uk/guidance/money-laundering-supervision-for-art-market-participants",
+   "area": "HM Revenue & Customs",
+   "key": "issue:52"
+  },
+  {
+   "source": "/guidance/tree-preservation-orders-and-trees-in-conservation-areas",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Tree Preservation Orders and trees in conservation areas",
+   "date": "2014-03-06",
+   "issue": "Tree Preservation Orders and trees in conservation areas. Explains the legislation governing Tree Preservation Orders and tree protection in conservation areas.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 198",
+    "Town and Country Planning Act 1990 s. 197",
+    "Town and Country Planning Act 1990 s. 200",
+    "Town and Country Planning Act 1990 s. 214B",
+    "Town and Country Planning Act 1990 s. 325A",
+    "Town and Country Planning Act 1990 s. 293",
+    "Town and Country Planning Act 1990 s. 329",
+    "Town and Country Planning Act 1990 s. 284",
+    "Town and Country Planning Act 1990 s. 288",
+    "Town and Country Planning Act 1990 s. 327A",
+    "Town and Country Planning Act 1990 s. 206",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 72",
+    "Forestry Act 1967 s. 11",
+    "Forestry Act 1979 s. 1",
+    "Town and Country Planning Act 1990 s. 211",
+    "Town and Country Planning Act 1990 s. 213",
+    "Town and Country Planning Act 1990 s. 207",
+    "Town and Country Planning Act 1990 s. 208",
+    "Town and Country Planning Act 1990 s. 214",
+    "Town and Country Planning Act 1990 s. 210",
+    "Town and Country Planning Act 1990 s. 202C",
+    "Localism Act 2011 s. 126",
+    "Magistrates’ Courts Act 1980 s. 44",
+    "Town and Country Planning Act 1990 s. 331",
+    "Town and Country Planning Act 1990 s. 214D",
+    "Police and Criminal Evidence Act 1984 s. 66",
+    "Town and Country Planning Act 1990 s. 214A",
+    "Town and Country Planning Act 1990 s. 171E",
+    "Town and Country Planning Act 1990 s. 209",
+    "Town and Country Planning Act 1990 s. 289"
+   ],
+   "url": "https://www.gov.uk/guidance/tree-preservation-orders-and-trees-in-conservation-areas",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:53"
+  },
+  {
+   "source": "/guidance/glossary-of-terms-ofsted-statistics",
+   "court": "Ofsted",
+   "case": "Glossary of terms: Ofsted statistics",
+   "date": "2026-07-09",
+   "issue": "Glossary of terms: Ofsted statistics. Explanation of terms used in Ofsted's official and national statistical releases.",
+   "keywords": "Ofsted",
+   "labels": [
+    "Children Act 1989 s. 17",
+    "Children Act 1989 s. 20",
+    "Children Act 1989 s. 47",
+    "Children Act 1989 s. 22",
+    "Adoption and Children Act 2002 s. 8",
+    "Care Standards Act 2000 s. 1",
+    "Care Standards Act 2000 s. 4",
+    "Children Act 1989 s. 87",
+    "Children Act 1989 s. 25",
+    "Education and Inspections Act 2006 s. 146",
+    "Education Act 1996 s. 463",
+    "Education and Skills Act 2008 s. 103",
+    "Education and Skills Act 2008 s. 99"
+   ],
+   "url": "https://www.gov.uk/guidance/glossary-of-terms-ofsted-statistics",
+   "area": "Ofsted",
+   "key": "issue:54"
+  },
+  {
+   "source": "/guidance/called-in-planning-applications",
+   "court": "Planning Inspectorate",
+   "case": "Called-in planning applications",
+   "date": "2026-11-24",
+   "issue": "Called-in planning applications. Guide to called-in planning applications",
+   "keywords": "Planning Inspectorate",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 106",
+    "Town and Country Planning Act 1990 s. 106A",
+    "Town and Country Planning Act 1990 s. 106B",
+    "Town and Country Planning Act 1990 s. 77",
+    "Town and Country Planning Act 1990 s. 288",
+    "Planning and Compensation Act 1991 s. 12",
+    "Planning and Compulsory Purchase Act 2004 s. 56"
+   ],
+   "url": "https://www.gov.uk/guidance/called-in-planning-applications",
+   "area": "Planning Inspectorate",
+   "key": "issue:55"
+  },
+  {
+   "source": "/guidance/guidance-note-19-insolvency-and-moratorium-powers",
+   "court": "Regulator of Social Housing",
+   "case": "Guidance Note 19: Insolvency and Moratorium Powers",
+   "date": "2024-02-29",
+   "issue": "Guidance Note 19: Insolvency and Moratorium Powers. This note applies from 1 April 2024",
+   "keywords": "Regulator of Social Housing",
+   "labels": [
+    "Insolvency Act 1986 s. 124",
+    "Greater London Authority Act 1999 s. 333ZG",
+    "Insolvency Act 1986 s. 124A"
+   ],
+   "url": "https://www.gov.uk/guidance/guidance-note-19-insolvency-and-moratorium-powers",
+   "area": "Regulator of Social Housing",
+   "key": "issue:56"
+  },
+  {
+   "source": "/guidance/how-to-report-a-serious-incident-in-your-charity",
+   "court": "The Charity Commission",
+   "case": "How to report a serious incident in your charity",
+   "date": "2026-01-16",
+   "issue": "How to report a serious incident in your charity. Guidance for charity trustees about serious incidents: how to spot them and how to report.",
+   "keywords": "The Charity Commission",
+   "labels": [
+    "Charities Act 2011 s. 169",
+    "Charities Act 2011 s. 60"
+   ],
+   "url": "https://www.gov.uk/guidance/how-to-report-a-serious-incident-in-your-charity",
+   "area": "The Charity Commission",
+   "key": "issue:57"
+  },
+  {
+   "source": "/guidance/what-maintained-schools-must-publish-online",
+   "court": "Department for Education",
+   "case": "What maintained schools must or should publish online",
+   "date": "2024-10-24",
+   "issue": "What maintained schools must or should publish online. Information that schools maintained by a local authority must or should publish on their website.",
+   "keywords": "Department for Education",
+   "labels": [
+    "Education and Inspections Act 2006 s. 89",
+    "Education Act 1997 s. 42B",
+    "Education Act 1996 s. 449",
+    "Education Act 2002 s. 29",
+    "Equality Act 2010 s. 149",
+    "Children and Families Act 2014 s. 69"
+   ],
+   "url": "https://www.gov.uk/guidance/what-maintained-schools-must-publish-online",
+   "area": "Department for Education",
+   "key": "issue:58"
+  },
+  {
+   "source": "/guidance/ivory-apply-for-an-exemption-certificate-to-deal-in-pre-1918-outstandingly-high-artistic-cultural-or-historical-value-items",
+   "court": "Department for Environment, Food & Rural Affairs",
+   "case": "Ivory: apply for an exemption certificate to deal in pre-1918 outstandingly high artistic, cultural or historical value items",
+   "date": "2025-05-15",
+   "issue": "Ivory: apply for an exemption certificate to deal in pre-1918 outstandingly high artistic, cultural or historical value items. Find out if your ivory item may qualify for the pre-1918 outstandingly high artistic, cultural or historical value exemption, how to apply and what to do if it is refused or revoked.",
+   "keywords": "Department for Environment, Food & Rural Affairs",
+   "labels": [
+    "Ivory Act 2018 s. 3",
+    "Ivory Act 2018 s. 5"
+   ],
+   "url": "https://www.gov.uk/guidance/ivory-apply-for-an-exemption-certificate-to-deal-in-pre-1918-outstandingly-high-artistic-cultural-or-historical-value-items",
+   "area": "Department for Environment, Food & Rural Affairs",
+   "key": "issue:59"
+  },
+  {
+   "source": "/guidance/selling-vaping-and-nicotine-products",
+   "court": "Department of Health and Social Care",
+   "case": "Selling vaping and nicotine products",
+   "date": "2026-08-11",
+   "issue": "Selling vaping and nicotine products. Changes to age of sale rules and related regulations for vaping and nicotine products from 29 October 2026.",
+   "keywords": "Department of Health and Social Care",
+   "labels": [
+    "Tobacco and Vapes Act 2026 s. 10",
+    "Sentencing Act 2020 s. 122",
+    "Criminal Procedure (Scotland) Act 1995 s. 225",
+    "Tobacco and Vapes Act 2026 s. 11",
+    "Tobacco and Vapes Act 2026 s. 15"
+   ],
+   "url": "https://www.gov.uk/guidance/selling-vaping-and-nicotine-products",
+   "area": "Department of Health and Social Care",
+   "key": "issue:60"
+  },
+  {
+   "source": "/guidance/information-rights-appeal-against-the-commissioners-decision",
+   "court": "HM Courts & Tribunals Service",
+   "case": "Information rights and data protection: appeal against the Information Commissioner",
+   "date": "2025-07-31",
+   "issue": "Information rights and data protection: appeal against the Information Commissioner. How to appeal to a tribunal against the Information Commissioner's Office (ICO) or ask the tribunal to direct a response if you have not heard from the ICO.",
+   "keywords": "HM Courts & Tribunals Service",
+   "labels": [
+    "Freedom of Information Act 2000 s. 57",
+    "Data Protection Act 2018 s. 166"
+   ],
+   "url": "https://www.gov.uk/guidance/information-rights-appeal-against-the-commissioners-decision",
+   "area": "HM Courts & Tribunals Service",
+   "key": "issue:61"
+  },
+  {
+   "source": "/guidance/insurance-notice-70136",
+   "court": "HM Revenue & Customs",
+   "case": "Insurance (VAT Notice 701/36)",
+   "date": "2026-03-25",
+   "issue": "Insurance (VAT Notice 701/36). Find out about the VAT liability of insurance transactions and insurance related services.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Income Tax Act 2007 s. 993",
+    "Corporation Tax Act 2010 s. 1122"
+   ],
+   "url": "https://www.gov.uk/guidance/insurance-notice-70136",
+   "area": "HM Revenue & Customs",
+   "key": "issue:62"
+  },
+  {
+   "source": "/guidance/purchase-notices",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Purchase notices",
+   "date": "2024-10-03",
+   "issue": "Purchase notices. Guidance on the purchase notice process.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 137",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 32",
+    "Town and Country Planning Act 1990 s. 336",
+    "Town and Country Planning Act 1990 s. 102",
+    "Town and Country Planning Act 1990 s. 143",
+    "Town and Country Planning Act 1990 s. 137A",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 32A",
+    "Town and Country Planning Act 1990 s. 141",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 35",
+    "Town and Country Planning Act 1990 s. 139",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 33",
+    "Town and Country Planning Act 1990 s. 305",
+    "Town and Country Planning Act 1990 s. 142",
+    "Town and Country Planning Act 1990 s. 97",
+    "Town and Country Planning Act 1990 s. 100",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 23",
+    "Town and Country Planning Act 1990 s. 140",
+    "Town and Country Planning Act 1990 s. 288"
+   ],
+   "url": "https://www.gov.uk/guidance/purchase-notices",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:63"
+  },
+  {
+   "source": "/guidance/equality-duties-on-education-inspection",
+   "court": "Ofsted",
+   "case": "Equality duties on education inspection",
+   "date": "2025-11-05",
+   "issue": "Equality duties on education inspection. Guidance on the education inspection approach to providers’ and inspectors’ duties under the Equality Act 2010.",
+   "keywords": "Ofsted",
+   "labels": [
+    "Equality Act 2010 s. 13",
+    "Equality Act 2010 s. 19",
+    "Equality Act 2010 s. 26",
+    "Equality Act 2010 s. 27",
+    "Equality Act 2010 s. 20",
+    "Equality Act 2010 s. 149"
+   ],
+   "url": "https://www.gov.uk/guidance/equality-duties-on-education-inspection",
+   "area": "Ofsted",
+   "key": "issue:64"
+  },
+  {
+   "source": "/guidance/nationally-significant-infrastructure-projects-2024-pre-application-prospectus",
+   "court": "Planning Inspectorate",
+   "case": "Nationally Significant Infrastructure Projects: 2024 Pre-application Prospectus",
+   "date": "2026-07-27",
+   "issue": "Nationally Significant Infrastructure Projects: 2024 Pre-application Prospectus. Introducing the new pre-application service for Nationally Significant Infrastructure Projects.",
+   "keywords": "Planning Inspectorate",
+   "labels": [
+    "Planning Act 2008 s. 51",
+    "Planning Act 2008 s. 55",
+    "Planning Act 2008 s. 52"
+   ],
+   "url": "https://www.gov.uk/guidance/nationally-significant-infrastructure-projects-2024-pre-application-prospectus",
+   "area": "Planning Inspectorate",
+   "key": "issue:65"
+  },
+  {
+   "source": "/guidance/what-academies-free-schools-and-colleges-should-publish-online",
+   "court": "Department for Education",
+   "case": "What academies and further education colleges must or should publish online",
+   "date": "2024-10-24",
+   "issue": "What academies and further education colleges must or should publish online. Information that academies – including any educational setting with academy arrangements – and further education (FE) colleges must or should publish on their website.",
+   "keywords": "Department for Education",
+   "labels": [
+    "Education Act 1997 s. 42B",
+    "Education Act 1996 s. 449",
+    "Equality Act 2010 s. 149",
+    "Children and Families Act 2014 s. 69"
+   ],
+   "url": "https://www.gov.uk/guidance/what-academies-free-schools-and-colleges-should-publish-online",
+   "area": "Department for Education",
+   "key": "issue:66"
+  },
+  {
+   "source": "/guidance/licensing-process-for-keeping-primates",
+   "court": "Department for Environment, Food & Rural Affairs",
+   "case": "Licensing process for keeping primates",
+   "date": "2026-05-22",
+   "issue": "Licensing process for keeping primates. Guidance for local authorities on licensing and enforcement responsibilities for privately kept primates.",
+   "keywords": "Department for Environment, Food & Rural Affairs",
+   "labels": [
+    "Animal Welfare Act 2006 s. 9",
+    "Animal Welfare Act 2006 s. 42",
+    "Animal Welfare Act 2006 s. 34",
+    "Animal Welfare Act 2006 s. 23",
+    "Animal Welfare Act 2006 s. 26"
+   ],
+   "url": "https://www.gov.uk/guidance/licensing-process-for-keeping-primates",
+   "area": "Department for Environment, Food & Rural Affairs",
+   "key": "issue:67"
+  },
+  {
+   "source": "/guidance/managing-your-temporary-storage-facility",
+   "court": "HM Revenue & Customs",
+   "case": "Managing your temporary storage facility",
+   "date": "2020-12-31",
+   "issue": "Managing your temporary storage facility. How to manage a temporary storage facility, how to handle goods, what records to keep, how to increase the size of, or move goods between facilities.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Firearms Act 1968 s. 5",
+    "Firearms Act 1968 s. 9"
+   ],
+   "url": "https://www.gov.uk/guidance/managing-your-temporary-storage-facility",
+   "area": "HM Revenue & Customs",
+   "key": "issue:68"
+  },
+  {
+   "source": "/guidance/planning-act-2008-guidance-on-preparing-an-application-part-2-application-contents",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Guidance on preparing an application: Part 2 - Application contents",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Guidance on preparing an application: Part 2 - Application contents. Provides guidance on the pre-application stage for DCO applications.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 37",
+    "Planning Act 2008 s. 48",
+    "Planning Act 2008 s. 57",
+    "Planning Act 2008 s. 122",
+    "Planning Act 2008 s. 123",
+    "Planning Act 2008 s. 46",
+    "Levelling-up and Regeneration Act 2023 s. 84",
+    "Levelling-up and Regeneration Act 2023 s. 85"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-guidance-on-preparing-an-application-part-2-application-contents",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:69"
+  },
+  {
+   "source": "/guidance/glossary-education-inspection-terminology",
+   "court": "Ofsted",
+   "case": "Glossary: education inspection terminology",
+   "date": "2026-07-01",
+   "issue": "Glossary: education inspection terminology. A glossary of terms used across Ofsted’s education inspection information and guidance.",
+   "keywords": "Ofsted",
+   "labels": [
+    "Equality Act 2010 s. 4",
+    "Education Act 2005 s. 11A",
+    "Children Act 1989 s. 17",
+    "Education Act 2005 s. 6"
+   ],
+   "url": "https://www.gov.uk/guidance/glossary-education-inspection-terminology",
+   "area": "Ofsted",
+   "key": "issue:70"
+  },
+  {
+   "source": "/guidance/vat-guide-notice-700",
+   "court": "HM Revenue & Customs",
+   "case": "VAT guide (VAT Notice 700)",
+   "date": "2026-11-25",
+   "issue": "VAT guide (VAT Notice 700). The guide to VAT rules and procedures.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Value Added Tax Act 1994 s. 47",
+    "Customs and Excise Management Act 1979 s. 152",
+    "Value Added Tax Act 1994 s. 33"
+   ],
+   "url": "https://www.gov.uk/guidance/vat-guide-notice-700",
+   "area": "HM Revenue & Customs",
+   "key": "issue:71"
+  },
+  {
+   "source": "/guidance/planning-act-2008-guidance-on-the-pre-examination-stage-of-an-application",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Guidance on the pre-examination stage of an application",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Guidance on the pre-examination stage of an application. Guidance on the pre-examination stage for Nationally Significant Infrastructure Projects.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 56",
+    "Planning Act 2008 s. 58",
+    "Planning Act 2008 s. 102",
+    "Planning Act 2008 s. 90",
+    "Planning Act 2008 s. 56A",
+    "Planning Act 2008 s. 102A",
+    "Planning Act 2008 s. 89",
+    "Planning Act 2008 s. 102B",
+    "Planning Act 2008 s. 88",
+    "Planning Act 2008 s. 59",
+    "Planning Act 2008 s. 60",
+    "Planning Act 2008 s. 104",
+    "Planning Act 2008 s. 105",
+    "Planning Act 2008 s. 61",
+    "Planning Act 2008 s. 62",
+    "Planning Act 2008 s. 51",
+    "Planning and Infrastructure Act 2025 s. 9"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-guidance-on-the-pre-examination-stage-of-an-application",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:72"
+  },
+  {
+   "source": "/guidance/bingo-duty-excise-notice-457",
+   "court": "HM Revenue & Customs",
+   "case": "Bingo Duty (Excise Notice 457)",
+   "date": "2026-04-01",
+   "issue": "Bingo Duty (Excise Notice 457). Find out about Bingo Duty, how the duty is charged and who has to pay.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Gambling Act 2005 s. 238",
+    "Finance Act 1994 s. 9"
+   ],
+   "url": "https://www.gov.uk/guidance/bingo-duty-excise-notice-457",
+   "area": "HM Revenue & Customs",
+   "key": "issue:73"
+  },
+  {
+   "source": "/guidance/flexible-options-for-planning-permissions",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Flexible options for planning permissions",
+   "date": "2023-07-26",
+   "issue": "Flexible options for planning permissions. Options for amending proposals that have planning permission.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 70",
+    "Town and Country Planning Act 1990 s. 96A",
+    "Planning and Compulsory Purchase Act 2004 s. 38",
+    "Town and Country Planning Act 1990 s. 78",
+    "Town and Country Planning Act 1990 s. 73"
+   ],
+   "url": "https://www.gov.uk/guidance/flexible-options-for-planning-permissions",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:74"
+  },
+  {
+   "source": "/guidance/nhs-bodies-partial-exemption-framework",
+   "court": "HM Revenue & Customs",
+   "case": "NHS bodies partial exemption framework",
+   "date": "2022-07-19",
+   "issue": "NHS bodies partial exemption framework. Find out about partial exemption special methods and how to calculate VAT recovery methods if you're a NHS body.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Value Added Tax Act 1994 s. 41",
+    "Value Added Tax Act 1994 s. 26",
+    "Value Added Tax Act 1994 s. 24"
+   ],
+   "url": "https://www.gov.uk/guidance/nhs-bodies-partial-exemption-framework",
+   "area": "HM Revenue & Customs",
+   "key": "issue:75"
+  },
+  {
+   "source": "/guidance/use-of-planning-conditions",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Use of planning conditions",
+   "date": "2019-07-23",
+   "issue": "Use of planning conditions. Explains how conditions attached to a planning permission should be used and discharged effectively",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 70",
+    "Town and Country Planning Act 1990 s. 77",
+    "Town and Country Planning Act 1990 s. 106",
+    "Town and Country Planning Act 1990 s. 79",
+    "Town and Country Planning Act 1990 s. 72",
+    "Town and Country Planning Act 1990 s. 91",
+    "Town and Country Planning Act 1990 s. 92",
+    "Town and Country Planning Act 1990 s. 73",
+    "Town and Country Planning Act 1990 s. 73A"
+   ],
+   "url": "https://www.gov.uk/guidance/use-of-planning-conditions",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:76"
+  },
+  {
+   "source": "/guidance/completing-the-ct600p-page-for-creative-industries-reliefs",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600P page for creative industries reliefs",
+   "date": "2026-07-01",
+   "issue": "Completing the CT600P page for creative industries reliefs. How to complete CT600P supplementary page for creative industries reliefs and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Corporation Tax Act 2009 s. 1179CA",
+    "Corporation Tax Act 2009 s. 1179AB",
+    "Corporation Tax Act 2009 s. 1179EC",
+    "Corporation Tax Act 2009 s. 1179DR",
+    "Corporation Tax Act 2009 s. 1179CD",
+    "Corporation Tax Act 2009 s. 1179CE",
+    "Corporation Tax Act 2009 s. 1179CG",
+    "Corporation Tax Act 2009 s. 1217CF",
+    "Corporation Tax Act 2009 s. 1185",
+    "Corporation Tax Act 2009 s. 1216AH",
+    "Corporation Tax Act 2009 s. 1217AE",
+    "Corporation Tax Act 2009 s. 1200",
+    "Corporation Tax Act 2009 s. 1216CG",
+    "Corporation Tax Act 2009 s. 1217CG",
+    "Corporation Tax Act 2009 s. 1201",
+    "Corporation Tax Act 2009 s. 1216CH",
+    "Corporation Tax Act 2009 s. 1217CH",
+    "Corporation Tax Act 2009 s. 1202",
+    "Corporation Tax Act 2009 s. 1216CI",
+    "Corporation Tax Act 2009 s. 1217CI",
+    "Corporation Tax Act 2009 s. 1217GC",
+    "Corporation Tax Act 2009 s. 1217RC",
+    "Corporation Tax Act 2009 s. 1218ZCD",
+    "Corporation Tax Act 2009 s. 1217GB",
+    "Corporation Tax Act 2009 s. 1217RB",
+    "Corporation Tax Act 2009 s. 1218ZCC",
+    "Corporation Tax Act 2009 s. 1217J",
+    "Corporation Tax Act 2009 s. 1217RE",
+    "Corporation Tax Act 2009 s. 1218ZCF",
+    "Corporation Tax Act 2009 s. 1217KA",
+    "Corporation Tax Act 2009 s. 1217RH",
+    "Corporation Tax Act 2009 s. 1218ZCI",
+    "Corporation Tax Act 2009 s. 1217K",
+    "Corporation Tax Act 2009 s. 1217RG",
+    "Corporation Tax Act 2009 s. 1218ZCH"
+   ],
+   "url": "https://www.gov.uk/guidance/completing-the-ct600p-page-for-creative-industries-reliefs",
+   "area": "HM Revenue & Customs",
+   "key": "issue:77"
+  },
+  {
+   "source": "/guidance/fees-you-can-charge-as-part-of-a-tenancy",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Fees you can charge as part of a tenancy",
+   "date": "2026-11-12",
+   "issue": "Fees you can charge as part of a tenancy. This guide explains what fees landlords can ask for when renting out a property.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Electricity Act 1989 s. 44",
+    "Gas Act 1986 s. 37"
+   ],
+   "url": "https://www.gov.uk/guidance/fees-you-can-charge-as-part-of-a-tenancy",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:78"
+  },
+  {
+   "source": "/guidance/seeking-clearance-or-approval-for-a-transaction",
+   "court": "HM Revenue & Customs",
+   "case": "How to apply for clearance or approval of a transaction from HMRC",
+   "date": "2024-11-13",
+   "issue": "How to apply for clearance or approval of a transaction from HMRC. How to apply to HMRC for statutory and non-statutory clearances or approvals for transactions, and where to send applications.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Finance Act 2012 s. 132",
+    "Income Tax Act 2007 s. 809VC"
+   ],
+   "url": "https://www.gov.uk/guidance/seeking-clearance-or-approval-for-a-transaction",
+   "area": "HM Revenue & Customs",
+   "key": "issue:79"
+  },
+  {
+   "source": "/guidance/renewable-and-low-carbon-energy",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Renewable and low carbon energy",
+   "date": "2023-08-14",
+   "issue": "Renewable and low carbon energy. Guidance to help local councils in developing policies for renewable and low carbon energy and identifies the planning considerations.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Growth and Infrastructure Act 2013 s. 1",
+    "Town and Country Planning Act 1990 s. 61W"
+   ],
+   "url": "https://www.gov.uk/guidance/renewable-and-low-carbon-energy",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:80"
+  },
+  {
+   "source": "/guidance/cleansing-mixed-funds",
+   "court": "HM Revenue & Customs",
+   "case": "Cleansing mixed funds",
+   "date": "2018-03-09",
+   "issue": "Cleansing mixed funds. Find out about changes to the cleansing mixed funds rules from 6 April 2017.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Income Tax Act 2007 s. 809B",
+    "Income Tax Act 2007 s. 809D",
+    "Income Tax Act 2007 s. 809E"
+   ],
+   "url": "https://www.gov.uk/guidance/cleansing-mixed-funds",
+   "area": "HM Revenue & Customs",
+   "key": "issue:81"
+  },
+  {
+   "source": "/guidance/fees-for-planning-applications",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Fees for planning applications",
+   "date": "2025-04-16",
+   "issue": "Fees for planning applications. Fees guidance: explains planning related fees and the method of calculating them.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 73",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 19",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 6",
+    "Town and Country Planning Act 1990 s. 191",
+    "Town and Country Planning Act 1990 s. 192",
+    "Town and Country Planning Act 1990 s. 73A",
+    "Town and Country Planning Act 1990 s. 174",
+    "Town and Country Planning Act 1990 s. 293A",
+    "Town and Country Planning Act 1990 s. 176"
+   ],
+   "url": "https://www.gov.uk/guidance/fees-for-planning-applications",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:82"
+  },
+  {
+   "source": "/guidance/innovative-finance-isa-investments-for-isa-managers",
+   "court": "HM Revenue & Customs",
+   "case": "Innovative finance ISA investments for ISA managers",
+   "date": "2026-04-06",
+   "issue": "Innovative finance ISA investments for ISA managers. Find out which investments qualify for Innovative Finance Individuals Savings Accounts (ISAs).",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Income Tax Act 2007 s. 170",
+    "Income Tax Act 2007 s. 853"
+   ],
+   "url": "https://www.gov.uk/guidance/innovative-finance-isa-investments-for-isa-managers",
+   "area": "HM Revenue & Customs",
+   "key": "issue:83"
+  },
+  {
+   "source": "/guidance/repossessing-your-privately-rented-property-after-1-may-2026",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Repossessing your privately rented property after 1 May 2026",
+   "date": "2026-07-13",
+   "issue": "Repossessing your privately rented property after 1 May 2026. This guide explains the process a landlord must take when they serve an eviction notice after 1 May 2026.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Housing Act 1988 s. 21",
+    "Housing Act 1988 s. 8"
+   ],
+   "url": "https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:84"
+  },
+  {
+   "source": "/guidance/changes-and-issues-affecting-the-corporation-tax-online-service",
+   "court": "HM Revenue & Customs",
+   "case": "Changes and issues affecting the Corporation Tax online service",
+   "date": "2026-11-25",
+   "issue": "Changes and issues affecting the Corporation Tax online service. Check changes and issues that may affect how you file your Company Tax Return.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Corporation Tax Act 2009 s. 1112E",
+    "Corporation Tax Act 2010 s. 455",
+    "Corporation Tax Act 2010 s. 464"
+   ],
+   "url": "https://www.gov.uk/guidance/changes-and-issues-affecting-the-corporation-tax-online-service",
+   "area": "HM Revenue & Customs",
+   "key": "issue:85"
+  },
+  {
+   "source": "/guidance/neighbourhood-planning--2",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Neighbourhood planning",
+   "date": "2020-09-25",
+   "issue": "Neighbourhood planning. The guidance explains the neighbourhood planning system introduced by the Localism Act, including key stages and considerations required.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning and Compulsory Purchase Act 2004 s. 38",
+    "Local Government Act 1972 s. 102",
+    "Local Government and Housing Act 1989 s. 13",
+    "Neighbourhood Planning Act 2017 s. 5",
+    "Housing and Planning Act 2016 s. 141",
+    "Town and Country Planning Act 1990 s. 70",
+    "Town and Country Planning Act 1990 s. 61K",
+    "Planning and Compulsory Purchase Act 2004 s. 38A",
+    "Town and Country Planning Act 1990 s. 61H"
+   ],
+   "url": "https://www.gov.uk/guidance/neighbourhood-planning--2",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:86"
+  },
+  {
+   "source": "/guidance/vat-reverse-charge-technical-guide",
+   "court": "HM Revenue & Customs",
+   "case": "VAT domestic reverse charge technical guide",
+   "date": "2024-09-18",
+   "issue": "VAT domestic reverse charge technical guide. Find technical information about the VAT reverse charge if you buy or sell building and construction services.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Companies Act 2006 s. 1161",
+    "Town and Country Planning Act 1990 s. 106"
+   ],
+   "url": "https://www.gov.uk/guidance/vat-reverse-charge-technical-guide",
+   "area": "HM Revenue & Customs",
+   "key": "issue:87"
+  },
+  {
+   "source": "/guidance/natural-environment",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Natural environment",
+   "date": "2025-06-09",
+   "issue": "Natural environment. Explains key issues in implementing policy to protect and enhance the natural environment, including local requirements.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Natural Environment and Rural Communities Act 2006 s. 40",
+    "Norfolk and Suffolk Broads Act 1988 s. 17A",
+    "Countryside and Rights of Way Act 2000 s. 85"
+   ],
+   "url": "https://www.gov.uk/guidance/natural-environment",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:88"
+  },
+  {
+   "source": "/guidance/the-company-tax-return-guide",
+   "court": "HM Revenue & Customs",
+   "case": "Completing your Company Tax Return",
+   "date": "2026-06-02",
+   "issue": "Completing your Company Tax Return. How to complete your CT600 Company Tax Return form for Corporation Tax and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Corporation Tax Act 2010 s. 269ZZ",
+    "Corporation Tax Act 2010 s. 357A",
+    "Corporation Tax Act 2010 s. 269ZB",
+    "Corporation Tax Act 2009 s. 459",
+    "Corporation Tax Act 2010 s. 548",
+    "Corporation Tax Act 2010 s. 1173",
+    "Corporation Tax Act 2010 s. 46",
+    "Corporation Tax Act 2010 s. 269ZC",
+    "Corporation Tax Act 2010 s. 68",
+    "Finance Act 2012 s. 76",
+    "Corporation Tax Act 2010 s. 62",
+    "Capital Allowances Act 2001 s. 253",
+    "Corporation Tax Act 2009 s. 753",
+    "Corporation Tax Act 2010 s. 37",
+    "Capital Allowances Act 2001 s. 260",
+    "Corporation Tax Act 2010 s. 4",
+    "Finance Act 2019 s. 33",
+    "Corporation Tax Act 2010 s. 963",
+    "Corporation Tax Act 2010 s. 1001",
+    "Corporation Tax Act 2010 s. 18L",
+    "Corporation Tax Act 2010 s. 356NA",
+    "Corporation Tax Act 2010 s. 100",
+    "Corporation Tax Act 2009 s. 301",
+    "Corporation Tax Act 2010 s. 91",
+    "Taxation of Chargeable Gains Act 1992 s. 16",
+    "Corporation Tax Act 2010 s. 101",
+    "Corporation Tax Act 2010 s. 105",
+    "Corporation Tax Act 2010 s. 103"
+   ],
+   "url": "https://www.gov.uk/guidance/the-company-tax-return-guide",
+   "area": "HM Revenue & Customs",
+   "key": "issue:89"
+  },
+  {
+   "source": "/guidance/neighbourhood-planning-financial-support-for-local-planning-authorities-in-202526",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "​​Neighbourhood Planning: Financial support for Local Planning Authorities in 2025/26​",
+   "date": "2025-12-10",
+   "issue": "​​Neighbourhood Planning: Financial support for Local Planning Authorities in 2025/26​. ​​The 2025/26 window for Local Planning Authorities to claim grants for carrying out their neighbourhood planning duties is open.​",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Local Government Act 1972 s. 151",
+    "Local Government Act 2003 s. 31",
+    "Environment Act 1995 s. 72",
+    "Norfolk and Suffolk Broads Act 1988 s. 15"
+   ],
+   "url": "https://www.gov.uk/guidance/neighbourhood-planning-financial-support-for-local-planning-authorities-in-202526",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:90"
+  },
+  {
+   "source": "/guidance/supplementary-pages-ct600h-cross-border-royalties",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600H page for cross-border royalties",
+   "date": "2024-01-02",
+   "issue": "Completing the CT600H page for cross-border royalties. How to complete supplementary pages CT600H and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Taxes Management Act 1970 s. 98",
+    "Finance Act 2004 s. 96"
+   ],
+   "url": "https://www.gov.uk/guidance/supplementary-pages-ct600h-cross-border-royalties",
+   "area": "HM Revenue & Customs",
+   "key": "issue:91"
+  },
+  {
+   "source": "/guidance/business-rates-pubs-and-live-music-venues-relief-local-authority-guidance",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Business rates: Pubs and live music venues relief - local authority guidance",
+   "date": "2026-02-18",
+   "issue": "Business rates: Pubs and live music venues relief - local authority guidance. This guidance is to support local authorities in administering the pubs and live music venues business rates relief.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Local Government Finance Act 1988 s. 47",
+    "Local Government Act 2003 s. 31",
+    "Licensing Act 2003 s. 182"
+   ],
+   "url": "https://www.gov.uk/guidance/business-rates-pubs-and-live-music-venues-relief-local-authority-guidance",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:92"
+  },
+  {
+   "source": "/guidance/supplementary-pages-ct600l-research-and-development",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600L page for research and development",
+   "date": "2026-04-06",
+   "issue": "Completing the CT600L page for research and development. How to complete supplementary pages CT600L and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Corporation Tax Act 2009 s. 1112E",
+    "Corporation Tax Act 2009 s. 1112F",
+    "Corporation Tax Act 2009 s. 1039"
+   ],
+   "url": "https://www.gov.uk/guidance/supplementary-pages-ct600l-research-and-development",
+   "area": "HM Revenue & Customs",
+   "key": "issue:93"
+  },
+  {
+   "source": "/guidance/self-build-and-custom-housebuilding",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Self-build and custom housebuilding",
+   "date": "2021-02-08",
+   "issue": "Self-build and custom housebuilding. Self-build and custom housebuilding registers.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Self-build and Custom Housebuilding Act 2015 s. 1",
+    "Self-build and Custom Housebuilding Act 2015 s. 2"
+   ],
+   "url": "https://www.gov.uk/guidance/self-build-and-custom-housebuilding",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:94"
+  },
+  {
+   "source": "/guidance/supplementary-pages-ct600j-disclosure-of-tax-avoidance-schemes",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600J page for disclosure of tax avoidance schemes",
+   "date": "2024-01-02",
+   "issue": "Completing the CT600J page for disclosure of tax avoidance schemes. How to complete supplementary pages CT600J and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Finance Act 2004 s. 306",
+    "Finance Act 2004 s. 318",
+    "Finance Act 2004 s. 313ZC",
+    "Finance Act 2004 s. 308",
+    "Finance Act 2004 s. 309",
+    "Finance Act 2004 s. 310",
+    "Finance Act 2014 s. 253",
+    "Finance Act 2004 s. 313",
+    "Finance Act 2014 s. 252"
+   ],
+   "url": "https://www.gov.uk/guidance/supplementary-pages-ct600j-disclosure-of-tax-avoidance-schemes",
+   "area": "HM Revenue & Customs",
+   "key": "issue:95"
+  },
+  {
+   "source": "/guidance/conserving-and-enhancing-the-historic-environment",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Historic environment",
+   "date": "2019-07-23",
+   "issue": "Historic environment. Advises on enhancing and conserving the historic environment.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 69",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 9",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 26D",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 26H",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 14",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 13",
+    "Town and Country Planning Act 1990 s. 196D"
+   ],
+   "url": "https://www.gov.uk/guidance/conserving-and-enhancing-the-historic-environment",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:96"
+  },
+  {
+   "source": "/guidance/vat-on-land-and-property-notice-742",
+   "court": "HM Revenue & Customs",
+   "case": "Land and property (VAT Notice 742)",
+   "date": "2020-12-31",
+   "issue": "Land and property (VAT Notice 742). Find out when transactions involving land and buildings are exempt from VAT.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 106",
+    "Highways Act 1980 s. 278"
+   ],
+   "url": "https://www.gov.uk/guidance/vat-on-land-and-property-notice-742",
+   "area": "HM Revenue & Customs",
+   "key": "issue:97"
+  },
+  {
+   "source": "/guidance/scope-determination-appeal-appeal-to-the-secretary-of-state-under-section-101a-of-the-building-act-1984",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Scope determination appeal: appeal to the Secretary of State under Section 101A of the Building Act 1984",
+   "date": "2025-05-28",
+   "issue": "Scope determination appeal: appeal to the Secretary of State under Section 101A of the Building Act 1984. This guidance outlines the procedures for submitting a scope determination appeal to the Secretary of State for the Ministry of Housing, Communities and Local Government.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Building Act 1984 s. 101A",
+    "Building Act 1984 s. 120D",
+    "Building Safety Act 2022 s. 65"
+   ],
+   "url": "https://www.gov.uk/guidance/scope-determination-appeal-appeal-to-the-secretary-of-state-under-section-101a-of-the-building-act-1984",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:98"
+  },
+  {
+   "source": "/guidance/register-for-digital-services-tax-and-change-your-details",
+   "court": "HM Revenue & Customs",
+   "case": "Register for Digital Services Tax and change your details",
+   "date": "2020-04-20",
+   "issue": "Register for Digital Services Tax and change your details. Find out when and how you need to register for Digital Services Tax.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Finance Act 2020 s. 54",
+    "Finance Act 2020 s. 55"
+   ],
+   "url": "https://www.gov.uk/guidance/register-for-digital-services-tax-and-change-your-details",
+   "area": "HM Revenue & Customs",
+   "key": "issue:99"
+  },
+  {
+   "source": "/guidance/permission-in-principle",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Permission in principle",
+   "date": "2019-03-15",
+   "issue": "Permission in principle. This guidance provides information about permission in principle - a new planning consent route.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 97",
+    "Town and Country Planning Act 1990 s. 77",
+    "Town and Country Planning Act 1990 s. 61W"
+   ],
+   "url": "https://www.gov.uk/guidance/permission-in-principle",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:100"
+  },
+  {
+   "source": "/guidance/restricted-goods-merchandise-in-baggage",
+   "court": "HM Revenue & Customs",
+   "case": "Restricted and controlled goods for merchandise in baggage",
+   "date": "2023-12-01",
+   "issue": "Restricted and controlled goods for merchandise in baggage. Find out about the goods that are restricted and controlled when importing or exporting merchandise in your baggage.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Policing and Crime Act 2009 s. 101",
+    "Criminal Justice Act 1988 s. 141",
+    "Violent Crime Reduction Act 2006 s. 38"
+   ],
+   "url": "https://www.gov.uk/guidance/restricted-goods-merchandise-in-baggage",
+   "area": "HM Revenue & Customs",
+   "key": "issue:101"
+  },
+  {
+   "source": "/guidance/compulsory-purchase-and-compensation-guide-3-compensation-to-agricultural-owners-and-occupiers",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Compulsory purchase and compensation: guide 3 - compensation to agricultural owners and occupiers",
+   "date": "2026-12-02",
+   "issue": "Compulsory purchase and compensation: guide 3 - compensation to agricultural owners and occupiers. Guidance about compensation to owners and occupiers of agricultural premises once a compulsory purchase order comes into force.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Land Compensation Act 1973 s. 33A",
+    "Compulsory Purchase Act 1965 s. 20",
+    "Agricultural Tenancies Act 1995 s. 7"
+   ],
+   "url": "https://www.gov.uk/guidance/compulsory-purchase-and-compensation-guide-3-compensation-to-agricultural-owners-and-occupiers",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:102"
+  },
+  {
+   "source": "/guidance/government-departments-partial-exemption-framework",
+   "court": "HM Revenue & Customs",
+   "case": "Government departments partial exemption framework",
+   "date": "2023-03-29",
+   "issue": "Government departments partial exemption framework. Find out about partial exemption special methods for government departments.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Value Added Tax Act 1994 s. 41",
+    "Value Added Tax Act 1994 s. 33E",
+    "Value Added Tax Act 1994 s. 99",
+    "Value Added Tax Act 1994 s. 41A",
+    "Value Added Tax Act 1994 s. 26",
+    "Value Added Tax Act 1994 s. 24",
+    "Value Added Tax Act 1994 s. 8",
+    "Corporation Tax Act 2010 s. 1122"
+   ],
+   "url": "https://www.gov.uk/guidance/government-departments-partial-exemption-framework",
+   "area": "HM Revenue & Customs",
+   "key": "issue:103"
+  },
+  {
+   "source": "/guidance/making-an-application",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Making an application",
+   "date": "2025-05-12",
+   "issue": "Making an application. Supports effective delivery of planning application process.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 92",
+    "Town and Country Planning Act 1990 s. 336",
+    "Growth and Infrastructure Act 2013 s. 6",
+    "Town and Country Planning Act 1990 s. 70A",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 81A",
+    "Town and Country Planning Act 1990 s. 62",
+    "Electricity Act 1989 s. 37"
+   ],
+   "url": "https://www.gov.uk/guidance/making-an-application",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:104"
+  },
+  {
+   "source": "/guidance/fuel-used-in-private-pleasure-craft-and-for-private-pleasure-flying-excise-notice-554",
+   "court": "HM Revenue & Customs",
+   "case": "Fuel used in private pleasure craft and for private pleasure flying (Excise Notice 554)",
+   "date": "2026-09-18",
+   "issue": "Fuel used in private pleasure craft and for private pleasure flying (Excise Notice 554). Find out how to charge and collect excise duty on fuel used in private pleasure craft and fuel used for private pleasure flying.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Finance Act 1994 s. 9",
+    "Hydrocarbon Oil Duties Act 1979 s. 14E",
+    "Hydrocarbon Oil Duties Act 1979 s. 13AC"
+   ],
+   "url": "https://www.gov.uk/guidance/fuel-used-in-private-pleasure-craft-and-for-private-pleasure-flying-excise-notice-554",
+   "area": "HM Revenue & Customs",
+   "key": "issue:105"
+  },
+  {
+   "source": "/guidance/freeport-seed-capital-eligibility-criteria",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Freeport seed capital eligibility criteria",
+   "date": "2024-04-26",
+   "issue": "Freeport seed capital eligibility criteria. This page explains the eligibility criteria for public authorities who want to award a seed capital subsidy under the English Freeports Subsidy Scheme.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Subsidy Control Act 2022 s. 7",
+    "Subsidy Control Act 2022 s. 6"
+   ],
+   "url": "https://www.gov.uk/guidance/freeport-seed-capital-eligibility-criteria",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:106"
+  },
+  {
+   "source": "/guidance/supplementary-pages-ct600a-2015-version-3-close-company-loans-and-arrangements-to-confer-benefits-on-participators",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600A page for close company loans and arrangements to confer benefits on participators",
+   "date": "2026-04-08",
+   "issue": "Completing the CT600A page for close company loans and arrangements to confer benefits on participators. How to complete supplementary pages CT600A and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Corporation Tax Act 2010 s. 455",
+    "Corporation Tax Act 2010 s. 464A",
+    "Income Tax Act 2007 s. 8",
+    "Corporation Tax Act 2010 s. 458",
+    "Corporation Tax Act 2010 s. 448",
+    "Corporation Tax Act 2010 s. 439",
+    "Corporation Tax Act 2010 s. 456",
+    "Corporation Tax Act 2010 s. 454"
+   ],
+   "url": "https://www.gov.uk/guidance/supplementary-pages-ct600a-2015-version-3-close-company-loans-and-arrangements-to-confer-benefits-on-participators",
+   "area": "HM Revenue & Customs",
+   "key": "issue:107"
+  },
+  {
+   "source": "/guidance/criteria-for-being-a-higher-risk-building-during-the-occupation-phase-of-the-new-higher-risk-regime",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Criteria for determining whether a building is a higher-risk building during the occupation phase of the new higher-risk regime",
+   "date": "2025-05-28",
+   "issue": "Criteria for determining whether a building is a higher-risk building during the occupation phase of the new higher-risk regime. This guidance relates to the legal criteria for determining whether a building is considered a higher-risk building under the Building Safety Act 2022 and the Higher-Risk Buildings (Descriptions and Supplementary Provisions) Regulations 2023. It relates to the definition of higher-risk building during the occupation phase of the higher-risk regime only.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Building Act 1984 s. 120D",
+    "Building Safety Act 2022 s. 65"
+   ],
+   "url": "https://www.gov.uk/guidance/criteria-for-being-a-higher-risk-building-during-the-occupation-phase-of-the-new-higher-risk-regime",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:108"
+  },
+  {
+   "source": "/guidance/apply-for-action-to-protect-your-intellectual-property-rights",
+   "court": "HM Revenue & Customs",
+   "case": "Apply to protect your intellectual property rights",
+   "date": "2025-07-22",
+   "issue": "Apply to protect your intellectual property rights. Apply for protection against infringements of intellectual property rights on UK imports and exports.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Trade Marks Act 1994 s. 89",
+    "Copyright, Designs and Patents Act 1988 s. 111"
+   ],
+   "url": "https://www.gov.uk/guidance/apply-for-action-to-protect-your-intellectual-property-rights",
+   "area": "HM Revenue & Customs",
+   "key": "issue:109"
+  },
+  {
+   "source": "/guidance/consultation-and-pre-decision-matters",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Consultation and pre-decision matters",
+   "date": "2022-04-01",
+   "issue": "Consultation and pre-decision matters. Sets out the process for efficient and inclusive consultation of planning applications",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning and Compulsory Purchase Act 2004 s. 18",
+    "Growth and Infrastructure Act 2013 s. 1",
+    "Housing and Planning Act 2016 s. 142"
+   ],
+   "url": "https://www.gov.uk/guidance/consultation-and-pre-decision-matters",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:110"
+  },
+  {
+   "source": "/guidance/supplementary-pages-ct600i-supplementary-charge-in-respect-of-ring-fence-trades",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600I page for supplementary charge in respect of ring fence trades",
+   "date": "2024-01-02",
+   "issue": "Completing the CT600I page for supplementary charge in respect of ring fence trades. How to complete supplementary pages CT600I and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Corporation Tax Act 2010 s. 277",
+    "Corporation Tax Act 2010 s. 274",
+    "Corporation Tax Act 2010 s. 330A",
+    "Corporation Tax Act 2010 s. 330",
+    "Corporation Tax Act 2010 s. 37",
+    "Corporation Tax Act 2010 s. 330B"
+   ],
+   "url": "https://www.gov.uk/guidance/supplementary-pages-ct600i-supplementary-charge-in-respect-of-ring-fence-trades",
+   "area": "HM Revenue & Customs",
+   "key": "issue:111"
+  },
+  {
+   "source": "/guidance/crown-development",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Crown Development and Urgent Crown Development",
+   "date": "2025-05-12",
+   "issue": "Crown Development and Urgent Crown Development. Sets out special provisions for Crown Development and Urgent Crown Development for dealing with security-sensitive information in planning applications.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 293",
+    "Town and Country Planning Act 1990 s. 336",
+    "Levelling-up and Regeneration Act 2023 s. 109",
+    "Town and Country Planning Act 1990 s. 293D",
+    "Town and Country Planning Act 1990 s. 293H",
+    "Town and Country Planning Act 1990 s. 321",
+    "Town and Country Planning Act 1990 s. 293B",
+    "Town and Country Planning Act 1990 s. 77",
+    "Planning and Compulsory Purchase Act 2004 s. 80"
+   ],
+   "url": "https://www.gov.uk/guidance/crown-development",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:112"
+  },
+  {
+   "source": "/guidance/supplementary-pages-ct600k-restitution-tax",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600K page for Restitution Tax",
+   "date": "2024-01-02",
+   "issue": "Completing the CT600K page for Restitution Tax. How to complete supplementary pages CT600K and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Corporation Tax Act 2010 s. 357YC",
+    "Corporation Tax Act 2010 s. 357YL",
+    "Corporation Tax Act 2010 s. 357YP",
+    "Corporation Tax Act 2010 s. 357YO"
+   ],
+   "url": "https://www.gov.uk/guidance/supplementary-pages-ct600k-restitution-tax",
+   "area": "HM Revenue & Customs",
+   "key": "issue:113"
+  },
+  {
+   "source": "/guidance/appeals",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Appeals",
+   "date": "2026-04-02",
+   "issue": "Appeals. Advice on planning appeals and the award costs.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 288",
+    "Town and Country Planning Act 1990 s. 78",
+    "Town and Country Planning Act 1990 s. 174",
+    "Town and Country Planning Act 1990 s. 195",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 20",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 39",
+    "Town and Country Planning Act 1990 s. 208",
+    "Local Government Act 1972 s. 250",
+    "Growth and Infrastructure Act 2013 s. 3",
+    "Local Government Act 1972 s. 125",
+    "Housing and Planning Act 1986 s. 43"
+   ],
+   "url": "https://www.gov.uk/guidance/appeals",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:114"
+  },
+  {
+   "source": "/guidance/supplementary-pages-ct600b-controlled-foreign-companies-and-foreign-permanent-establishment-exemptions-hybrid-and-other-mismatches",
+   "court": "HM Revenue & Customs",
+   "case": "Completing the CT600B page for controlled foreign companies and foreign permanent establishment exemptions, hybrid and other mismatches",
+   "date": "2024-01-02",
+   "issue": "Completing the CT600B page for controlled foreign companies and foreign permanent establishment exemptions, hybrid and other mismatches. How to complete supplementary pages CT600B and what information you need to include.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Taxation (International and Other Provisions) Act 2010 s. 259LA",
+    "Taxation (International and Other Provisions) Act 2010 s. 259ZMB",
+    "Taxation (International and Other Provisions) Act 2010 s. 371BD",
+    "Taxation (International and Other Provisions) Act 2010 s. 371BC",
+    "Taxation (International and Other Provisions) Act 2010 s. 371BA",
+    "Finance Act 1998 s. 32",
+    "Taxation (International and Other Provisions) Act 2010 s. 259BE",
+    "Taxation (International and Other Provisions) Act 2010 s. 259CA",
+    "Taxation (International and Other Provisions) Act 2010 s. 259CB",
+    "Taxation (International and Other Provisions) Act 2010 s. 259FA",
+    "Taxation (International and Other Provisions) Act 2010 s. 259HA",
+    "Taxation (International and Other Provisions) Act 2010 s. 259HB"
+   ],
+   "url": "https://www.gov.uk/guidance/supplementary-pages-ct600b-controlled-foreign-companies-and-foreign-permanent-establishment-exemptions-hybrid-and-other-mismatches",
+   "area": "HM Revenue & Customs",
+   "key": "issue:115"
+  },
+  {
+   "source": "/guidance/planning-act-2008-guidance-on-the-decision-making-stage-of-an-application",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Guidance on the decision-making stage of an application",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Guidance on the decision-making stage of an application. Guidance setting out the process, statutory requirements and non-statutory expectations during the decision-making stage for Nationally Significant Infrastructure Projects (NSIP).",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 107",
+    "Planning Act 2008 s. 104",
+    "Marine and Coastal Access Act 2009 s. 59",
+    "Planning Act 2008 s. 105",
+    "Planning Act 2008 s. 114",
+    "Planning Act 2008 s. 116",
+    "Planning Act 2008 s. 98",
+    "Planning Act 2008 s. 74",
+    "Planning Act 2008 s. 83",
+    "Planning Act 2008 s. 117",
+    "Planning Act 2008 s. 53",
+    "Planning Act 2008 s. 118"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-guidance-on-the-decision-making-stage-of-an-application",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:116"
+  },
+  {
+   "source": "/guidance/gaming-duty-excise-notice-453",
+   "court": "HM Revenue & Customs",
+   "case": "Gaming Duty (Excise Notice 453)",
+   "date": "2026-11-16",
+   "issue": "Gaming Duty (Excise Notice 453). How Gaming Duty is charged, and who has to pay.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Customs and Excise Management Act 1979 s. 116",
+    "Customs and Excise Management Act 1979 s. 118C",
+    "Finance Act 1994 s. 9"
+   ],
+   "url": "https://www.gov.uk/guidance/gaming-duty-excise-notice-453",
+   "area": "HM Revenue & Customs",
+   "key": "issue:117"
+  },
+  {
+   "source": "/guidance/planning-act-2008-guidance-on-preparing-an-application-part-3-contents-of-a-draft-development-consent-order",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Guidance on preparing an application: Part 3 - Contents of a draft Development Consent Order",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Guidance on preparing an application: Part 3 - Contents of a draft Development Consent Order. Provides guidance on the pre-application stage for DCO applications.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 117",
+    "Planning Act 2008 s. 235",
+    "Planning Act 2008 s. 155",
+    "Planning Act 2008 s. 115",
+    "Planning Act 2008 s. 14",
+    "Planning Act 2008 s. 35",
+    "Planning Act 2008 s. 154",
+    "Planning Act 2008 s. 55",
+    "Planning Act 2008 s. 127",
+    "Planning Act 2008 s. 150",
+    "Planning Act 2008 s. 149A",
+    "Planning Act 2008 s. 120",
+    "Town and Country Planning Act 1990 s. 78",
+    "Town and Country Planning Act 1990 s. 79",
+    "Planning Act 2008 s. 153"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-guidance-on-preparing-an-application-part-3-contents-of-a-draft-development-consent-order",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:118"
+  },
+  {
+   "source": "/guidance/what-you-can-do-if-things-are-seized-by-hmrc-or-border-force",
+   "court": "HM Revenue & Customs",
+   "case": "What you can do if things are seized by HMRC or Border Force",
+   "date": "2026-01-30",
+   "issue": "What you can do if things are seized by HMRC or Border Force. Find out what to do if you have something seized (Notice 12A).",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Customs and Excise Management Act 1979 s. 139",
+    "Police and Criminal Evidence Act 1984 s. 19"
+   ],
+   "url": "https://www.gov.uk/guidance/what-you-can-do-if-things-are-seized-by-hmrc-or-border-force",
+   "area": "HM Revenue & Customs",
+   "key": "issue:119"
+  },
+  {
+   "source": "/guidance/compulsory-purchase-and-compensation-guide-4-compensation-to-residential-owners-and-occupiers",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Compulsory purchase and compensation: guide 4 - compensation to residential owners and occupiers",
+   "date": "2026-12-02",
+   "issue": "Compulsory purchase and compensation: guide 4 - compensation to residential owners and occupiers. Guidance about compensation to owners and occupiers of residential properties once a compulsory purchase order comes into force.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Compulsory Purchase Act 1965 s. 20",
+    "Land Compensation Act 1973 s. 37"
+   ],
+   "url": "https://www.gov.uk/guidance/compulsory-purchase-and-compensation-guide-4-compensation-to-residential-owners-and-occupiers",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:120"
+  },
+  {
+   "source": "/guidance/using-rebated-fuels-in-vehicles-and-machines-excise-notice-75",
+   "court": "HM Revenue & Customs",
+   "case": "Using rebated fuels in vehicles and machines (Excise Notice 75)",
+   "date": "2026-09-18",
+   "issue": "Using rebated fuels in vehicles and machines (Excise Notice 75). Find out when you can use rebated diesel, biodiesel or kerosene in vehicles and other machinery.",
+   "keywords": "HM Revenue & Customs",
+   "labels": [
+    "Corporation Tax Act 2010 s. 658",
+    "Flood and Water Management Act 2010 s. 6"
+   ],
+   "url": "https://www.gov.uk/guidance/using-rebated-fuels-in-vehicles-and-machines-excise-notice-75",
+   "area": "HM Revenue & Customs",
+   "key": "issue:121"
+  },
+  {
+   "source": "/guidance/building-control-practice-guidance-cancellation-notices-transfers-and-reversions",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Building control practice guidance: Cancellation notices, transfers and reversions",
+   "date": "2024-08-22",
+   "issue": "Building control practice guidance: Cancellation notices, transfers and reversions. Guidance for local authorities, registered building control approvers, and persons carrying out building work.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Building Act 1984 s. 52",
+    "Building Act 1984 s. 52A",
+    "Building Act 1984 s. 53D",
+    "Building Act 1984 s. 53",
+    "Building Act 1984 s. 53B",
+    "Building Act 1984 s. 53C",
+    "Building Act 1984 s. 51",
+    "Local Government Act 1972 s. 113",
+    "Local Government Act 2000 s. 9EA",
+    "Local Government Act 2000 s. 9EB",
+    "Building Act 1984 s. 36"
+   ],
+   "url": "https://www.gov.uk/guidance/building-control-practice-guidance-cancellation-notices-transfers-and-reversions",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:122"
+  },
+  {
+   "source": "/guidance/planning-act-2008-guidance-on-preparing-an-application-part-1-pre-application-steps",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Guidance on preparing an application: Part 1 - Pre-application steps",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Guidance on preparing an application: Part 1 - Pre-application steps. Provides guidance on the pre-application stage for DCO applications.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 50",
+    "Planning Act 2008 s. 48",
+    "Planning Act 2008 s. 14",
+    "Planning Act 2008 s. 35",
+    "Planning Act 2008 s. 46",
+    "Marine and Coastal Access Act 2009 s. 126",
+    "Planning Act 2008 s. 52",
+    "Planning Act 2008 s. 53",
+    "Housing and Planning Act 2016 s. 172",
+    "Planning Act 2008 s. 150",
+    "Planning Act 2008 s. 149A",
+    "Planning Act 2008 s. 56",
+    "Planning Act 2008 s. 54A",
+    "Planning Act 2008 s. 60",
+    "Planning Act 2008 s. 57",
+    "Planning Act 2008 s. 51"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-guidance-on-preparing-an-application-part-1-pre-application-steps",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:123"
+  },
+  {
+   "source": "/guidance/plan-making",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Plan-making",
+   "date": "2026-10-30",
+   "issue": "Plan-making. Guidance on plan-making.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Neighbourhood Planning Act 2017 s. 8",
+    "Planning and Compulsory Purchase Act 2004 s. 19",
+    "Localism Act 2011 s. 111",
+    "Planning and Compulsory Purchase Act 2004 s. 28",
+    "Planning and Compulsory Purchase Act 2004 s. 29",
+    "Planning and Compulsory Purchase Act 2004 s. 33A",
+    "Planning and Compulsory Purchase Act 2004 s. 13",
+    "Neighbourhood Planning Act 2017 s. 13",
+    "Localism Act 2011 s. 110",
+    "Planning and Compulsory Purchase Act 2004 s. 15",
+    "Planning and Compulsory Purchase Act 2004 s. 20",
+    "Planning and Compulsory Purchase Act 2004 s. 21"
+   ],
+   "url": "https://www.gov.uk/guidance/plan-making",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:124"
+  },
+  {
+   "source": "/guidance/when-is-permission-required",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "When is permission required?",
+   "date": "2026-12-02",
+   "issue": "When is permission required?. Sets out when planning permission is required and different types of planning permission which may be granted.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 55",
+    "Town and Country Planning Act 1990 s. 57",
+    "Deregulation Act 2015 s. 44",
+    "Town and Country Planning Act 1990 s. 78",
+    "Planning (Listed Buildings and Conservation Areas) Act 1990 s. 75",
+    "Town and Country Planning Act 1990 s. 196D",
+    "School Standards and Framework Act 1998 s. 142"
+   ],
+   "url": "https://www.gov.uk/guidance/when-is-permission-required",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:125"
+  },
+  {
+   "source": "/guidance/business-rates-relief-202526-retail-hospitality-and-leisure-scheme",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Business Rates Relief: 2025/26 Retail, Hospitality and Leisure Scheme",
+   "date": "2025-01-16",
+   "issue": "Business Rates Relief: 2025/26 Retail, Hospitality and Leisure Scheme. This guidance is intended to support billing authorities in administering the 2025/26 Retail, Hospitality and Leisure Business Rates Relief Scheme.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Local Government Finance Act 1988 s. 47",
+    "Local Government Act 2003 s. 31",
+    "Companies Act 2006 s. 1159",
+    "Licensing Act 2003 s. 182"
+   ],
+   "url": "https://www.gov.uk/guidance/business-rates-relief-202526-retail-hospitality-and-leisure-scheme",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:126"
+  },
+  {
+   "source": "/guidance/planning-act-2008-infrastructure-planning-fees-regulations-2010-cost-recovery-by-the-planning-inspectorate-and-public-authorities-july-2026",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Infrastructure Planning (Fees) Regulations 2010 - cost recovery by the Planning Inspectorate and public authorities (July 2026)",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Infrastructure Planning (Fees) Regulations 2010 - cost recovery by the Planning Inspectorate and public authorities (July 2026). Provides guidance on cost recovery by the Planning Inspectorate and public authorities enabled by Regulation 2A and Regulation 12A of the Infrastructure Planning (Fees) Regulations 2010.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 4",
+    "Planning Act 2008 s. 54A",
+    "Levelling-up and Regeneration Act 2023 s. 126",
+    "Natural Environment and Rural Communities Act 2006 s. 1",
+    "Marine and Coastal Access Act 2009 s. 1",
+    "Planning Act 2008 s. 37",
+    "Environment Act 1995 s. 43",
+    "Marine and Coastal Access Act 2009 s. 27",
+    "National Heritage Act 1983 s. 33",
+    "Planning Act 2008 s. 51",
+    "Planning Act 2008 s. 104",
+    "Planning Act 2008 s. 105"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-infrastructure-planning-fees-regulations-2010-cost-recovery-by-the-planning-inspectorate-and-public-authorities-july-2026",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:127"
+  },
+  {
+   "source": "/guidance/minerals",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Minerals",
+   "date": "2014-10-17",
+   "issue": "Minerals. Guidance on the planning for mineral extraction in plan making and the application process.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 97",
+    "Town and Country Planning Act 1990 s. 72",
+    "Coal Industry Act 1994 s. 53",
+    "Town and Country Planning Act 1990 s. 100",
+    "Town and Country Planning Act 1990 s. 99",
+    "Town and Country Planning Act 1990 s. 98",
+    "Planning and Compensation Act 1991 s. 22",
+    "Growth and Infrastructure Act 2013 s. 10"
+   ],
+   "url": "https://www.gov.uk/guidance/minerals",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:128"
+  },
+  {
+   "source": "/guidance/hazardous-substances",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Hazardous substances",
+   "date": "2019-11-01",
+   "issue": "Hazardous substances. Explains planning controls relating to the storage of hazardous substances in England and how to handle development proposals around hazardous establishments.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Natural Environment and Rural Communities Act 2006 s. 41",
+    "Planning (Hazardous Substances) Act 1990 s. 10",
+    "Planning (Hazardous Substances) Act 1990 s. 14",
+    "Planning (Hazardous Substances) Act 1990 s. 17",
+    "Planning (Hazardous Substances) Act 1990 s. 18"
+   ],
+   "url": "https://www.gov.uk/guidance/hazardous-substances",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:129"
+  },
+  {
+   "source": "/guidance/register-your-rental-property-service-guidance-for-landlords",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Register your rental property service: guidance for landlords",
+   "date": "2026-10-29",
+   "issue": "Register your rental property service: guidance for landlords. How you can use the Register your rental property service to register yourself and your properties, as required by the Renters’ Rights Act.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Supported Housing (Regulatory Oversight) Act 2023 s. 12",
+    "Renters’ Rights Act 2025 s. 98"
+   ],
+   "url": "https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:130"
+  },
+  {
+   "source": "/guidance/planning-act-2008-introduction-to-national-infrastructure-planning-guidance-july-2026",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Introduction to National Infrastructure Planning Guidance (July 2026)",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Introduction to National Infrastructure Planning Guidance (July 2026). Provides an introduction to National Infrastructure Planning Guidance.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 35",
+    "Planning Act 2008 s. 50",
+    "Planning Act 2008 s. 48",
+    "Planning Act 2008 s. 37",
+    "Planning Act 2008 s. 60",
+    "Planning Act 2008 s. 54A",
+    "Planning Act 2008 s. 115"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-introduction-to-national-infrastructure-planning-guidance-july-2026",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:131"
+  },
+  {
+   "source": "/guidance/housing-revenue-account",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Housing Revenue Account",
+   "date": "2026-01-28",
+   "issue": "Housing Revenue Account. Information and advice on the Housing Revenue Account (HRA) and consents for disposal of land from the Housing Revenue Account.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Local Government Act 1972 s. 122",
+    "Housing Act 1985 s. 19",
+    "Housing Act 1985 s. 43",
+    "Local Government Act 1988 s. 24",
+    "Local Government Act 1988 s. 25",
+    "Local Government Act 1988 s. 26",
+    "Housing Act 1988 s. 133",
+    "Local Government Act 2003 s. 11",
+    "Housing Act 1985 s. 32"
+   ],
+   "url": "https://www.gov.uk/guidance/housing-revenue-account",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:132"
+  },
+  {
+   "source": "/guidance/planning-act-2008-guidance-on-powers-to-direct-a-project-into-or-out-of-the-nsip-regime",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Guidance on powers to direct a project into or out of the NSIP regime",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Guidance on powers to direct a project into or out of the NSIP regime. Guidance on powers to direct a project into or out of the Nationally Significant Infrastructure Projects (NSIP) regime",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 33",
+    "Town and Country Planning Act 1990 s. 61A",
+    "Town and Country Planning Act 1990 s. 61DA",
+    "Town and Country Planning Act 1990 s. 82",
+    "Town and Country Planning Act 1990 s. 59",
+    "Town and Country Planning Act 1990 s. 90",
+    "Electricity Act 1989 s. 36",
+    "Planning and Infrastructure Act 2025 s. 4"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-guidance-on-powers-to-direct-a-project-into-or-out-of-the-nsip-regime",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:133"
+  },
+  {
+   "source": "/guidance/criteria-for-determining-whether-a-new-building-that-is-being-designed-and-constructed-is-a-higher-risk-building",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Criteria for determining whether a new building that is being designed and constructed is a \"higher-risk building\"",
+   "date": "2025-05-28",
+   "issue": "Criteria for determining whether a new building that is being designed and constructed is a \"higher-risk building\". This guidance relates to the legal criteria for determining whether a proposed new building is considered a higher-risk building under the Building Act 1984 (as amended by the Building Safety Act 2022) and the Higher-Risk Buildings (Descriptions and Supplementary Provisions) Regulations 2023.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Building Act 1984 s. 120D",
+    "Building Safety Act 2022 s. 65"
+   ],
+   "url": "https://www.gov.uk/guidance/criteria-for-determining-whether-a-new-building-that-is-being-designed-and-constructed-is-a-higher-risk-building",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:134"
+  },
+  {
+   "source": "/guidance/before-submitting-an-application",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Before submitting an application",
+   "date": "2019-03-15",
+   "issue": "Before submitting an application. Sets out process and expectations on pre-application discussions.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Local Government Act 2003 s. 93",
+    "Localism Act 2011 s. 25"
+   ],
+   "url": "https://www.gov.uk/guidance/before-submitting-an-application",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:135"
+  },
+  {
+   "source": "/guidance/community-infrastructure-levy",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Community Infrastructure Levy",
+   "date": "2026-06-17",
+   "issue": "Community Infrastructure Levy. This guidance explains what the Community Infrastructure Levy is and how it operates.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 56",
+    "Town and Country Planning Act 1990 s. 73",
+    "Planning Act 2008 s. 211",
+    "Localism Act 2011 s. 114",
+    "Planning Act 2008 s. 212",
+    "Building Act 1984 s. 51",
+    "Planning Act 2008 s. 216",
+    "Local Government Act 1972 s. 151",
+    "Town and Country Planning Act 1990 s. 73A",
+    "Charities Act 2011 s. 2",
+    "Town and Country Planning Act 1990 s. 61E",
+    "Planning and Compulsory Purchase Act 2004 s. 38C",
+    "Highways Act 1980 s. 278",
+    "Subsidy Control Act 2022 s. 1"
+   ],
+   "url": "https://www.gov.uk/guidance/community-infrastructure-levy",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:136"
+  },
+  {
+   "source": "/guidance/planning-act-2008-fast-track-process-for-nationally-significant-infrastructure-projects",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Fast-track process for Nationally Significant Infrastructure Projects",
+   "date": "2024-04-30",
+   "issue": "Planning Act 2008: Fast-track process for Nationally Significant Infrastructure Projects. Guidance on the fast-track process for Nationally Significant Infrastructure Projects.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 98",
+    "Planning Act 2008 s. 51",
+    "Planning Act 2008 s. 55",
+    "Planning Act 2008 s. 56",
+    "Planning Act 2008 s. 107"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-fast-track-process-for-nationally-significant-infrastructure-projects",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:137"
+  },
+  {
+   "source": "/guidance/guidance-on-procedural-requirements-for-major-infrastructure-projects",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Guidance on procedural requirements for major infrastructure projects",
+   "date": "2020-12-31",
+   "issue": "Guidance on procedural requirements for major infrastructure projects. Guidance on certain consultation and publicity requirements of the Nationally Significant Infrastructure Project regime.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 50",
+    "Planning Act 2008 s. 134"
+   ],
+   "url": "https://www.gov.uk/guidance/guidance-on-procedural-requirements-for-major-infrastructure-projects",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:138"
+  },
+  {
+   "source": "/guidance/lawful-development-certificates",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Lawful development certificates",
+   "date": "2014-03-06",
+   "issue": "Lawful development certificates. Explains the process for obtaining a lawful development certificate for existing or proposed use.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 191",
+    "Town and Country Planning Act 1990 s. 192"
+   ],
+   "url": "https://www.gov.uk/guidance/lawful-development-certificates",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:139"
+  },
+  {
+   "source": "/guidance/national-planning-policy-framework-annex-b-glossary",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "National Planning Policy Framework, Annex B: Glossary",
+   "date": "2026-09-29",
+   "issue": "National Planning Policy Framework, Annex B: Glossary. This is Annex B of the National Planning Policy Framework.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning and Compulsory Purchase Act 2004 s. 38",
+    "Town and Country Planning Act 1990 s. 106",
+    "Natural Environment and Rural Communities Act 2006 s. 41"
+   ],
+   "url": "https://www.gov.uk/guidance/national-planning-policy-framework-annex-b-glossary",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:140"
+  },
+  {
+   "source": "/guidance/business-rates-film-studio-relief-local-authority-guidance",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Business rates: Film studio relief - local authority guidance",
+   "date": "2025-02-17",
+   "issue": "Business rates: Film studio relief - local authority guidance. This guidance is to support local authorities in administering the film studios business rates relief.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Local Government Finance Act 1988 s. 47",
+    "Local Government Act 2003 s. 31"
+   ],
+   "url": "https://www.gov.uk/guidance/business-rates-film-studio-relief-local-authority-guidance",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:141"
+  },
+  {
+   "source": "/guidance/first-homes",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "First Homes",
+   "date": "2021-12-23",
+   "issue": "First Homes. Provides further detail on First Homes and their implementation.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 106",
+    "Town and Country Planning Act 1990 s. 73"
+   ],
+   "url": "https://www.gov.uk/guidance/first-homes",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:142"
+  },
+  {
+   "source": "/guidance/health-and-wellbeing",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Healthy and safe communities",
+   "date": "2022-08-07",
+   "issue": "Healthy and safe communities. Guidance on promoting healthy and safe communities.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Crime and Disorder Act 1998 s. 17",
+    "Town and Country Planning Act 1990 s. 215"
+   ],
+   "url": "https://www.gov.uk/guidance/health-and-wellbeing",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:143"
+  },
+  {
+   "source": "/guidance/biodiversity-net-gain",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Biodiversity net gain",
+   "date": "2026-07-31",
+   "issue": "Biodiversity net gain. Planning practice guidance on biodiversity net gain. Biodiversity net gain is a way of creating and improving biodiversity by requiring development to have a positive impact (‘net gain’) on biodiversity.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Environment Act 2021 s. 100",
+    "High Speed Rail (Preparation) Act 2013 s. 1",
+    "Self-build and Custom Housebuilding Act 2015 s. 1",
+    "Natural Environment and Rural Communities Act 2006 s. 41",
+    "Town and Country Planning Act 1990 s. 72",
+    "Town and Country Planning Act 1990 s. 73",
+    "Town and Country Planning Act 1990 s. 70",
+    "Town and Country Planning Act 1990 s. 78",
+    "Town and Country Planning Act 1990 s. 288",
+    "Town and Country Planning Act 1990 s. 321",
+    "Town and Country Planning Act 1990 s. 293A",
+    "Town and Country Planning Act 1990 s. 2A"
+   ],
+   "url": "https://www.gov.uk/guidance/biodiversity-net-gain",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:144"
+  },
+  {
+   "source": "/guidance/redress-measures-information-sheet",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Redress measures: information sheet",
+   "date": "2022-10-18",
+   "issue": "Redress measures: information sheet. This guidance provides an overview of redress measures which ensure that those responsible for contributing to the building safety crisis meet the cost of rectifying their mistakes.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Defective Premises Act 1972 s. 1",
+    "Building Act 1984 s. 38"
+   ],
+   "url": "https://www.gov.uk/guidance/redress-measures-information-sheet",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:145"
+  },
+  {
+   "source": "/guidance/planning-obligations",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning obligations",
+   "date": "2019-09-01",
+   "issue": "Planning obligations. Use of planning obligations and process for changing obligations.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 106",
+    "Highways Act 1980 s. 278",
+    "Town and Country Planning Act 1990 s. 106A",
+    "Town and Country Planning Act 1990 s. 106B",
+    "Housing Act 1985 s. 157"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-obligations",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:146"
+  },
+  {
+   "source": "/guidance/compulsory-purchase-and-compensation-guide-5-compensation-and-the-removal-of-hope-value-by-direction",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Compulsory purchase and compensation: guide 5 - compensation and the removal of hope value by direction",
+   "date": "2026-12-02",
+   "issue": "Compulsory purchase and compensation: guide 5 - compensation and the removal of hope value by direction. Guidance about the power to remove hope value from compensation by direction once a compulsory purchase order comes into force.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Levelling-up and Regeneration Act 2023 s. 190",
+    "Planning and Infrastructure Act 2025 s. 113",
+    "Greater London Authority Act 1999 s. 333ZA",
+    "Housing and Regeneration Act 2008 s. 9",
+    "Town and Country Planning Act 1990 s. 226",
+    "Housing Act 1985 s. 17",
+    "Localism Act 2011 s. 207",
+    "New Towns Act 1981 s. 10",
+    "Local Government Act 1972 s. 125",
+    "Local Government, Planning and Land Act 1980 s. 142",
+    "Education Act 1996 s. 530"
+   ],
+   "url": "https://www.gov.uk/guidance/compulsory-purchase-and-compensation-guide-5-compensation-and-the-removal-of-hope-value-by-direction",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:147"
+  },
+  {
+   "source": "/guidance/planning-act-2008-guidance-on-the-acceptance-stage-of-an-application",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Guidance on the acceptance stage of an application",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Guidance on the acceptance stage of an application. Provides guidance on the acceptance stage for Nationally Significant Infrastructure Projects (NSIPs).",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 37",
+    "Planning Act 2008 s. 55",
+    "Planning Act 2008 s. 46",
+    "Planning Act 2008 s. 50",
+    "Planning Act 2008 s. 48",
+    "Planning Act 2008 s. 51",
+    "Planning Act 2008 s. 56",
+    "Planning Act 2008 s. 58",
+    "Planning Act 2008 s. 102"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-guidance-on-the-acceptance-stage-of-an-application",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:148"
+  },
+  {
+   "source": "/guidance/criteria-for-determining-whether-an-existing-building-is-a-higher-risk-building-during-building-work",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Criteria for determining whether an existing building is a higher-risk building during building work",
+   "date": "2025-05-28",
+   "issue": "Criteria for determining whether an existing building is a higher-risk building during building work. This guidance relates to the legal criteria for determining whether a building is considered a higher-risk building under the Building Safety Act 2022 and the Higher-Risk Buildings (Descriptions and Supplementary Provisions) Regulations 2023. It relates to the definition of higher-risk building during building work in an existing building only.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Building Act 1984 s. 120D",
+    "Building Safety Act 2022 s. 65"
+   ],
+   "url": "https://www.gov.uk/guidance/criteria-for-determining-whether-an-existing-building-is-a-higher-risk-building-during-building-work",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:149"
+  },
+  {
+   "source": "/guidance/building-safety-planning-enforcement-and-the-responsible-actors-scheme-the-ras-enforcement-ppg",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Building Safety: Planning enforcement and the Responsible Actors Scheme (the ‘RAS Enforcement PPG’)",
+   "date": "2026-08-10",
+   "issue": "Building Safety: Planning enforcement and the Responsible Actors Scheme (the ‘RAS Enforcement PPG’). Responding to breaches of planning control under the Building Safety (Responsible Actors Scheme and Prohibitions) Regulations 2023.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Building Safety Act 2022 s. 128",
+    "Town and Country Planning Act 1990 s. 171B",
+    "Town and Country Planning Act 1990 s. 171BA",
+    "Town and Country Planning Act 1990 s. 188",
+    "Town and Country Planning Act 1990 s. 171C",
+    "Town and Country Planning Act 1990 s. 172",
+    "Town and Country Planning Act 1990 s. 173",
+    "Town and Country Planning Act 1990 s. 180",
+    "Town and Country Planning Act 1990 s. 174",
+    "Town and Country Planning Act 1990 s. 176",
+    "Town and Country Planning Act 1990 s. 175",
+    "Town and Country Planning Act 1990 s. 183",
+    "Town and Country Planning Act 1990 s. 171F",
+    "Town and Country Planning Act 1990 s. 171H"
+   ],
+   "url": "https://www.gov.uk/guidance/building-safety-planning-enforcement-and-the-responsible-actors-scheme-the-ras-enforcement-ppg",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:150"
+  },
+  {
+   "source": "/guidance/national-planning-policy-framework-chapter-1-introduction",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "National Planning Policy Framework, Chapter 1: Introduction",
+   "date": "2026-09-29",
+   "issue": "National Planning Policy Framework, Chapter 1: Introduction. This is the introduction to the National Planning Policy Framework.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning and Compulsory Purchase Act 2004 s. 38",
+    "Town and Country Planning Act 1990 s. 70"
+   ],
+   "url": "https://www.gov.uk/guidance/national-planning-policy-framework-chapter-1-introduction",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:151"
+  },
+  {
+   "source": "/guidance/business-rates-relief-202425-retail-hospitality-and-leisure-scheme",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Business Rates Relief: 2024/25 Retail, Hospitality and Leisure Scheme",
+   "date": "2023-12-15",
+   "issue": "Business Rates Relief: 2024/25 Retail, Hospitality and Leisure Scheme. This guidance is intended to support billing authorities in administering the 2024/25 Retail, Hospitality and Leisure Business Rates Relief Scheme.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Companies Act 2006 s. 1159",
+    "Licensing Act 2003 s. 182"
+   ],
+   "url": "https://www.gov.uk/guidance/business-rates-relief-202425-retail-hospitality-and-leisure-scheme",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:152"
+  },
+  {
+   "source": "/guidance/investment-zones-in-scotland-technical-document",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Investment Zones in Scotland: Technical document",
+   "date": "2023-12-08",
+   "issue": "Investment Zones in Scotland: Technical document. Sets out how we will jointly develop and deliver proposals, including the co-development process and overall delivery governance.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Finance Act 2021 s. 113",
+    "Finance Act 2003 s. 61A"
+   ],
+   "url": "https://www.gov.uk/guidance/investment-zones-in-scotland-technical-document",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:153"
+  },
+  {
+   "source": "/guidance/amendments-to-the-building-safety-act-introduced-through-the-leasehold-freehold-reform-act-2024",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Amendments to the Building Safety Act introduced through the Leasehold and Freehold Reform Act 2024",
+   "date": "2024-11-01",
+   "issue": "Amendments to the Building Safety Act introduced through the Leasehold and Freehold Reform Act 2024. Amendments to the Building Safety Act 2022 were enacted through the Leasehold and Freehold Reform Act 2024.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Leasehold and Freehold Reform Act 2024 s. 118",
+    "Leasehold and Freehold Reform Act 2024 s. 119"
+   ],
+   "url": "https://www.gov.uk/guidance/amendments-to-the-building-safety-act-introduced-through-the-leasehold-freehold-reform-act-2024",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:154"
+  },
+  {
+   "source": "/guidance/advertisements",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Advertisements",
+   "date": "2019-07-22",
+   "issue": "Advertisements. Explains control of advertisement regime.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 222",
+    "Town and Country Planning Act 1990 s. 224",
+    "Town and Country Planning Act 1990 s. 225",
+    "Localism Act 2011 s. 127",
+    "Anti-social Behaviour, Crime and Policing Act 2014 s. 43",
+    "Highways Act 1980 s. 132",
+    "Road Traffic Regulation Act 1984 s. 64",
+    "Road Traffic Regulation Act 1984 s. 69",
+    "Highways Act 1980 s. 329",
+    "Highways Act 1980 s. 115E"
+   ],
+   "url": "https://www.gov.uk/guidance/advertisements",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:155"
+  },
+  {
+   "source": "/guidance/brownfield-land-registers",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Brownfield land registers",
+   "date": "2017-07-28",
+   "issue": "Brownfield land registers. Guidance to support local planning authorities in preparing and publishing brownfield land registers.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning and Compulsory Purchase Act 2004 s. 37",
+    "Planning and Compulsory Purchase Act 2004 s. 14A",
+    "Town and Country Planning Act 1990 s. 97"
+   ],
+   "url": "https://www.gov.uk/guidance/brownfield-land-registers",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:156"
+  },
+  {
+   "source": "/guidance/determining-a-planning-application",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Determining a planning application",
+   "date": "2026-04-08",
+   "issue": "Determining a planning application. Sets out process and expectations on planning performance and decision making.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Growth and Infrastructure Act 2013 s. 1",
+    "Town and Country Planning Act 1990 s. 70",
+    "Planning and Compulsory Purchase Act 2004 s. 38",
+    "Localism Act 2011 s. 143",
+    "Local Government Act 1972 s. 101",
+    "Localism Act 2011 s. 25",
+    "Town and Country Planning Act 1990 s. 77",
+    "Town and Country Planning Act 1990 s. 62A"
+   ],
+   "url": "https://www.gov.uk/guidance/determining-a-planning-application",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:157"
+  },
+  {
+   "source": "/guidance/climate-change",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Climate change",
+   "date": "2019-03-15",
+   "issue": "Climate change. Advises how to identify suitable mitigation and adaptation measures in the planning process to address the impacts of climate change.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 182",
+    "Deregulation Act 2015 s. 43"
+   ],
+   "url": "https://www.gov.uk/guidance/climate-change",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:158"
+  },
+  {
+   "source": "/guidance/enforcement-and-post-permission-matters",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Enforcement and post-permission matters",
+   "date": "2026-05-06",
+   "issue": "Enforcement and post-permission matters. Responding to suspected breaches of planning control.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 171A",
+    "Town and Country Planning Act 1990 s. 171B",
+    "Town and Country Planning Act 1990 s. 330",
+    "Town and Country Planning Act 1990 s. 188",
+    "Town and Country Planning Act 1990 s. 73A",
+    "Localism Act 2011 s. 123",
+    "Town and Country Planning Act 1990 s. 174",
+    "Town and Country Planning Act 1990 s. 171C",
+    "Town and Country Planning Act 1990 s. 171D",
+    "Town and Country Planning Act 1990 s. 172",
+    "Town and Country Planning Act 1990 s. 179",
+    "Town and Country Planning Act 1990 s. 173",
+    "Town and Country Planning Act 1990 s. 178",
+    "Localism Act 2011 s. 124",
+    "Town and Country Planning Act 1990 s. 183",
+    "Town and Country Planning Act 1990 s. 184",
+    "Town and Country Planning Act 1990 s. 186",
+    "Town and Country Planning Act 1990 s. 187",
+    "Town and Country Planning Act 1990 s. 171E",
+    "Town and Country Planning Act 1990 s. 171F",
+    "Town and Country Planning Act 1990 s. 171G",
+    "Town and Country Planning Act 1990 s. 171H",
+    "Town and Country Planning Act 1990 s. 187A",
+    "Town and Country Planning Act 1990 s. 187B",
+    "Town and Country Planning Act 1990 s. 196A",
+    "Town and Country Planning Act 1990 s. 196C",
+    "Town and Country Planning Act 1990 s. 196B",
+    "Town and Country Planning Act 1990 s. 293",
+    "Levelling-up and Regeneration Act 2023 s. 103",
+    "Town and Country Planning Act 1990 s. 215",
+    "Town and Country Planning Act 1990 s. 94",
+    "Town and Country Planning Act 1990 s. 226",
+    "Town and Country Planning Act 1990 s. 95",
+    "Town and Country Planning Act 1990 s. 97",
+    "Town and Country Planning Act 1990 s. 102",
+    "Town and Country Planning Act 1990 s. 115",
+    "Town and Country Planning Act 1990 s. 107",
+    "Town and Country Planning Act 1990 s. 70C",
+    "Town and Country Planning Act 1990 s. 172ZA",
+    "Town and Country Planning Act 1990 s. 171BA",
+    "Town and Country Planning Act 1990 s. 196D"
+   ],
+   "url": "https://www.gov.uk/guidance/enforcement-and-post-permission-matters",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:159"
+  },
+  {
+   "source": "/guidance/planning-act-2008-guidance-on-the-examination-stage-of-an-application",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Planning Act 2008: Guidance on the examination stage of an application",
+   "date": "2026-07-03",
+   "issue": "Planning Act 2008: Guidance on the examination stage of an application. This guidance covers the examination stage for a Development Consent Order (DCO) application.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning Act 2008 s. 87",
+    "Planning Act 2008 s. 88",
+    "Planning Act 2008 s. 98",
+    "Planning Act 2008 s. 102",
+    "Planning Act 2008 s. 90",
+    "Planning Act 2008 s. 100",
+    "Planning Act 2008 s. 101",
+    "Planning Act 2008 s. 91",
+    "Planning Act 2008 s. 92",
+    "Planning Act 2008 s. 93",
+    "Planning Act 2008 s. 59",
+    "Planning Act 2008 s. 76",
+    "Planning Act 2008 s. 77",
+    "Planning Act 2008 s. 95A",
+    "Planning Act 2008 s. 94",
+    "Planning Act 2008 s. 55",
+    "Planning Act 2008 s. 53",
+    "Planning Act 2008 s. 114",
+    "Planning Act 2008 s. 74",
+    "Planning Act 2008 s. 83",
+    "Planning Act 2008 s. 107"
+   ],
+   "url": "https://www.gov.uk/guidance/planning-act-2008-guidance-on-the-examination-stage-of-an-application",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:160"
+  },
+  {
+   "source": "/guidance/neighbourhood-planning-financial-support-for-local-planning-authorities-in-2024-25",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Neighbourhood planning: Financial support for local planning authorities in 2024-25",
+   "date": "2024-10-31",
+   "issue": "Neighbourhood planning: Financial support for local planning authorities in 2024-25. Local planning authorities can now claim for the costs they incur in meeting their neighbourhood planning duties in 2024-25.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Local Government Act 1972 s. 151",
+    "Local Government Act 2003 s. 31",
+    "Environment Act 1995 s. 72",
+    "Norfolk and Suffolk Broads Act 1988 s. 15"
+   ],
+   "url": "https://www.gov.uk/guidance/neighbourhood-planning-financial-support-for-local-planning-authorities-in-2024-25",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:161"
+  },
+  {
+   "source": "/guidance/environmental-impact-assessment",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Environmental Impact Assessment",
+   "date": "2020-05-13",
+   "issue": "Environmental Impact Assessment. Explains requirements of the Town and Country Planning (Environmental Impact Assessment) Regulations 2017.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Town and Country Planning Act 1990 s. 73",
+    "Town and Country Planning Act 1990 s. 97",
+    "Town and Country Planning Act 1990 s. 102",
+    "Town and Country Planning Act 1990 s. 77",
+    "Town and Country Planning Act 1990 s. 78"
+   ],
+   "url": "https://www.gov.uk/guidance/environmental-impact-assessment",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:162"
+  },
+  {
+   "source": "/guidance/building-control-practice-guidance-reversion-faqs",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Building control practice guidance: Reversion FAQs",
+   "date": "2024-10-18",
+   "issue": "Building control practice guidance: Reversion FAQs. Information on reversions for members of the public.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Building Act 1984 s. 53B",
+    "Building Act 1984 s. 53"
+   ],
+   "url": "https://www.gov.uk/guidance/building-control-practice-guidance-reversion-faqs",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:163"
+  },
+  {
+   "source": "/guidance/strategic-environmental-assessment-and-sustainability-appraisal",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Strategic environmental assessment and sustainability appraisal",
+   "date": "2020-12-31",
+   "issue": "Strategic environmental assessment and sustainability appraisal. Provides clarity on the need for sustainability appraisal and strategic environmental assessment in relation to plan development.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Planning and Compulsory Purchase Act 2004 s. 19",
+    "Planning and Compulsory Purchase Act 2004 s. 39"
+   ],
+   "url": "https://www.gov.uk/guidance/strategic-environmental-assessment-and-sustainability-appraisal",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:164"
+  },
+  {
+   "source": "/guidance/rent-repayment-orders-offences-guidance-for-tenants",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Rent Repayment Orders offences: guidance for tenants",
+   "date": "2026-04-07",
+   "issue": "Rent Repayment Orders offences: guidance for tenants. This guidance for tenants lists the offences a landlord can commit and how you can prove the offence was committed when applying for a Rent Repayment Order.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Criminal Law Act 1977 s. 6",
+    "Housing and Planning Act 2016 s. 21"
+   ],
+   "url": "https://www.gov.uk/guidance/rent-repayment-orders-offences-guidance-for-tenants",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:165"
+  },
+  {
+   "source": "/guidance/local-government-legislation-byelaws",
+   "court": "Ministry of Housing, Communities and Local Government",
+   "case": "Local government legislation: byelaws",
+   "date": "2016-10-23",
+   "issue": "Local government legislation: byelaws. Guidance for councils on making, amending and revoking byelaws.",
+   "keywords": "Ministry of Housing, Communities and Local Government",
+   "labels": [
+    "Local Government Act 1972 s. 235",
+    "Food Act 1984 s. 60",
+    "Local Government Act 1972 s. 236B",
+    "Local Government Act 1972 s. 238"
+   ],
+   "url": "https://www.gov.uk/guidance/local-government-legislation-byelaws",
+   "area": "Ministry of Housing, Communities and Local Government",
+   "key": "issue:166"
+  }
+ ]
+}

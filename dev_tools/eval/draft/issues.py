@@ -580,9 +580,12 @@ def held_out(qid: str, per_100: int) -> bool:
 
 
 def _label_title(label: str) -> str:
-    """The law a label names: 'Code civil, art. 1240' -> 'Code civil'; '§ 4 InsO' -> 'InsO'."""
+    """The law a label names: 'Code civil, art. 1240' -> 'Code civil'; '§ 4 InsO' -> 'InsO';
+    'Housing Act 1988 s. 21' -> 'Housing Act 1988'."""
     if ", art. " in label:
         return label.split(", art. ")[0]
+    if " s. " in label:
+        return label.split(" s. ")[0]
     return label.split(" ", 2)[-1]
 
 
