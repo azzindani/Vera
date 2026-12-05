@@ -243,6 +243,10 @@ def main():
     split = os.environ.get("EVAL_SPLIT", "all")
     by_type: dict[str, list[int]] = {}
     per_case = []
+    # ! Coverage, for a question several provisions answer (`issue`, `draft/issues.py`):
+    # the share of its labelled provisions with a chunk in the top k. Recall counts a
+    # case found when ANY of them is; a person with an issue needs all of them.
+    cover: dict[int, list[float]] = {k: [] for k in (5, 10, 15, 20, 25)}
 
     for q in spec["queries"]:
         held = bool(q.get("holdout"))
@@ -312,6 +316,18 @@ def main():
             named[0] += 1
             named[1] += 1 if ids and ids[0] in targets else 0
             named[2] += 1 if regs and regs[0] else 0
+        idents = q.get("answer_identifiers", [])
+        covered = None
+        if len(idents) >= 2:
+            sets = []
+            for ident in idents:
+                cur.execute("SELECT id FROM chunks WHERE identifier = %s", (ident,))
+                sets.append({r[0] for r in cur.fetchall()})
+            sets = [x for x in sets if x]
+            if len(sets) >= 2:
+                covered = {k: sum(1 for x in sets if x & set(ids[:k])) / len(sets) for k in cover}
+                for k, v in covered.items():
+                    cover[k].append(v)
         t = by_type.setdefault(q["type"], [0, 0])
         t[0] += 1 if h5 else 0
         t[1] += 1
@@ -319,6 +335,7 @@ def main():
                          "rr": rr[-1], "pool": hall, "holdout": held,
                          "rank": next((i + 1 for i, x in enumerate(ids) if x in targets), None),
                          "near_duplicates": q.get("near_duplicates", 0),
+                         "coverage": covered,
                          "domain": answered_by, "own": own})
 
     srv.close()
@@ -355,6 +372,10 @@ def main():
         if cuts:
             print("  " + "   ".join(f"Recall@{k} {100 * deep[k] / n:.1f}%" for k in cuts))
     print(f"  ±{196 * (0.24 / n) ** 0.5:.1f} points (95%, binomial) on Recall@5")
+    if cover[5]:
+        cuts = [k for k in cover if k <= max(depth, 5)]
+        print(f"  coverage of labelled provisions, n={len(cover[5])} multi-provision cases: "
+              + "   ".join(f"@{k} {100 * sum(cover[k]) / len(cover[k]):.1f}%" for k in cuts))
     print(f"  right regulation in top 5 {100 * reg5 / n:.1f}%   "
           f"(right law, wrong article {100 * (reg5 - hit5) / n:.1f}%)")
     if named[0]:

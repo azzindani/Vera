@@ -80,6 +80,23 @@ distance < 0.03); `underspecified` cases score a twin as a hit.
 scored on `queries_fresh.json`. A lever tuned against the fresh set makes it a second
 training set.
 
+**Issue sets** (`draft/issues.py`, in progress). The sets above have one right provision
+per question; a person brings an issue that several provisions answer, across several laws,
+and usually knows none of their numbers. Nobody here can say which provisions answer an
+issue, so the labels come from where the answer is already stated: a court decision names
+the provisions it applied. The question is drafted from the court's own statement of the
+issue, rewritten as a person would ask it, never naming a labelled law. Built so far:
+
+| corpus | from | candidates | drafted | labels |
+|---|---|---|---|---|
+| `at_ris` | VfGH headnotes (`Leitsatz`) and norms (`Normen`) in RIS's Judikatur listing | 2,764 decisions with 2+ substantive provisions in force | 138 | checked when `at_ris` is in `std` |
+
+Next: German federal decisions (`<norm>` in each `rii-dok` XML, labels in `de_gii`), French
+Cour de cassation decisions (the articles their `Vu` names, in `fr_legi`), CJEU judgments
+(the acts the Cellar records each one interprets, in `eu_lex`). A court applies what its
+case needed, ✗ everything relevant to the issue: these labels are a floor, and coverage
+against them is never completeness.
+
 ! **No set has been reviewed by a domain expert.** The checks catch a label that does not
 resolve and a question that leaks; they cannot catch a clause that only seems to answer.
 `draft/review.py export` writes a review sheet (`review/review-001.csv`, 120 cases, 0
@@ -111,6 +128,7 @@ FR's gate, and the blind search's 5.9-point loss is the cross-domain merge, ✗ 
 | metric | why |
 |---|---|
 | **Recall@5 / @10 / @15 / @20 / @25** | is the right article in the top k? All five are reported, every run |
+| **coverage @5 … @25** | for a question several provisions answer (`issue`): the share of them with a chunk in the top k |
 | MRR | ranking among what was retrieved |
 | right domain | did the gate pick the corpus the question is about? |
 | off-topic refused | the gate refuses what no corpus holds, without refusing real questions |
