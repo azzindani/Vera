@@ -78,6 +78,30 @@ fn required(key: &'static str) -> Result<String, ConfigError> {
         .ok_or(ConfigError::Missing(key))
 }
 
+/// `DOMAINS_PER_QUERY`, `DOMAIN_MARGIN` (`domains::select`).
+///
+/// ! 1 by default: one query, one domain, as every number before 2026-12-05 was measured.
+/// More is a deployment's choice, and each domain is a full search.
+fn domain_selection() -> Result<domains::Selection, ConfigError> {
+    Ok(domains::Selection {
+        max: parsed("DOMAINS_PER_QUERY", "positive integer", 1usize)?,
+        margin: parsed("DOMAIN_MARGIN", "number", 0.0f32)?,
+    })
+}
+
+/// `DOMAIN_MERGE`: `dense` or `grouped`; empty is unset, as for every other knob (`parsed`).
+fn domain_merge() -> Result<domains::Merge, ConfigError> {
+    let raw = std::env::var("DOMAIN_MERGE")
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| "dense".to_owned());
+    domains::Merge::parse(raw.trim()).ok_or(ConfigError::Invalid {
+        key: "DOMAIN_MERGE",
+        value: raw.clone(),
+        kind: "`dense` or `grouped`",
+    })
+}
+
 /// A variable with a defensible default, parsed strictly.
 fn parsed<T: std::str::FromStr>(
     key: &'static str,
@@ -251,26 +275,8 @@ impl Settings {
             read_chunk_chars: parsed("READ_CHUNK_CHARS", "positive integer", 4000usize)?,
             max_provenance_ids: parsed("MAX_PROVENANCE_IDS", "positive integer", 50usize)?,
             domain_select_lexical: parsed("DOMAIN_SELECT_LEXICAL", "number", 0.2f32)?,
-            // ! 1 by default: one query, one domain, as every number before 2026-12-05 was
-            // measured. More is a deployment's choice, and each domain is a full search.
-            selection: domains::Selection {
-                max: parsed("DOMAINS_PER_QUERY", "positive integer", 1usize)?,
-                margin: parsed("DOMAIN_MARGIN", "number", 0.0f32)?,
-            },
-            domain_merge: {
-                // An empty value is unset, as for every other knob (`parsed`).
-                let raw = std::env::var("DOMAIN_MERGE")
-                    .ok()
-                    .filter(|v| !v.trim().is_empty())
-                    .unwrap_or_else(|| "dense".to_owned());
-                domains::Merge::parse(raw.trim()).ok_or(ConfigError::Invalid {
-                    key: "DOMAIN_MERGE",
-                    value: raw.clone(),
-                    kind: "`dense` or `grouped`",
-                })?
-            },
-            // ! 1 by default: a query's domains one after another, so one request holds at
-            // most one search's worth of connections and CPU (2 vCPU, `CLAUDE.md` §5.7).
+            selection: domain_selection()?,
+            domain_merge: domain_merge()?,
             domain_concurrency: parsed("DOMAIN_CONCURRENCY", "positive integer", 1usize)?,
             // ! The third concurrency bound. The semaphore caps what runs and
             // QUEUE_WAIT_MS caps what waits; without this nothing caps how LONG
@@ -877,9 +883,11 @@ async fn dispatch(
             let mut out = if let [only] = chosen.as_slice() {
                 search_knowledge(&only.domain.pipe, &args).await
             } else {
+                // ! A domain chosen though its gate refuses was named by the query
+                // (`domains::select`): searched without asking that gate again.
                 let pipes = chosen
                     .iter()
-                    .map(|v| (v.domain.name.clone(), v.domain.pipe.clone()))
+                    .map(|v| (v.domain.name.clone(), v.domain.pipe.clone(), v.serves))
                     .collect();
                 search_many(pipes, &args, limits).await
             };
@@ -1121,19 +1129,26 @@ fn parse_rewordings(args: &Value) -> Result<Vec<String>, &'static str> {
 /// ! At most `DOMAIN_CONCURRENCY` at once: each is a full search with its own connections,
 /// and the request already holds one concurrency permit for all of them. The winner's
 /// failure fails the request; another domain's failure is reported and left out.
-async fn search_many(pipes: Vec<(String, Arc<Pipeline>)>, args: &Value, limits: Limits) -> Value {
+async fn search_many(
+    pipes: Vec<(String, Arc<Pipeline>, bool)>,
+    args: &Value,
+    limits: Limits,
+) -> Value {
     let (q, rewordings, opts) = match search_args(args) {
         Ok(parts) => parts,
         Err(e) => return e,
     };
     let permits = Arc::new(Semaphore::new(limits.domain_concurrency));
     let mut tasks = tokio::task::JoinSet::new();
-    for (i, (name, pipe)) in pipes.into_iter().enumerate() {
+    for (i, (name, pipe, gated)) in pipes.into_iter().enumerate() {
         let (permits, q, rewordings, opts) =
             (permits.clone(), q.clone(), rewordings.clone(), opts.clone());
         tasks.spawn(async move {
             let _permit = permits.acquire_owned().await;
-            (i, name, pipe.search_reworded(&q, &rewordings, &opts).await)
+            let reply = pipe
+                .search_reworded_gated(&q, &rewordings, &opts, gated)
+                .await;
+            (i, name, reply)
         });
     }
     let mut done = Vec::new();

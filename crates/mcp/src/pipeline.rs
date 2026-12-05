@@ -977,16 +977,20 @@ impl Pipeline {
         query: &str,
         opts: &contract::SearchOptions,
     ) -> Result<SearchResponse, PipelineError> {
-        self.search_to(query, opts, None).await
+        self.search_to(query, opts, None, true).await
     }
 
     /// [`Self::search_with`], cut at `depth` instead of `top_k` when given: the
     /// whole scored pool, for fusing several wordings of one question.
+    ///
+    /// `gated: false` skips the domain gate: the query named this corpus's jurisdiction
+    /// and the engine searches it beside the domain that answers (`domains::select`).
     async fn search_to(
         &self,
         query: &str,
         opts: &contract::SearchOptions,
         depth: Option<usize>,
+        gated: bool,
     ) -> Result<SearchResponse, PipelineError> {
         let applied = opts.resolve(self.ceilings(), &self.cfg.algorithms)?;
         let mut progress = Vec::new();
@@ -1011,10 +1015,8 @@ impl Pipeline {
         let exact_matches = self.exact_arm(query, &qvec, &mut progress).await?;
 
         let top_cluster = probed.first().map_or(0.0, |(_, s)| *s);
-        if let Some(refused) = self
-            .domain_gate(query, &sparse, &exact_matches, top_cluster, &mut progress)
-            .await?
-        {
+        let gate = (query, &sparse[..], &exact_matches[..], top_cluster);
+        if let Some(refused) = self.gate_unless_named(gated, gate, &mut progress).await? {
             return Ok(refused);
         }
 
@@ -1152,13 +1154,32 @@ impl Pipeline {
         rewordings: &[String],
         opts: &contract::SearchOptions,
     ) -> Result<SearchResponse, PipelineError> {
+        self.search_reworded_gated(query, rewordings, opts, true)
+            .await
+    }
+
+    /// [`Self::search_reworded`], with the domain gate asked or not (`search_to`).
+    ///
+    /// # Errors
+    /// Embedding or database failure.
+    pub async fn search_reworded_gated(
+        &self,
+        query: &str,
+        rewordings: &[String],
+        opts: &contract::SearchOptions,
+        gated: bool,
+    ) -> Result<SearchResponse, PipelineError> {
         let used: Vec<&String> = rewordings
             .iter()
             .filter(|w| !w.trim().is_empty() && w.as_str() != query)
             .take(self.cfg.max_rewordings)
             .collect();
         if used.is_empty() {
-            let mut r = self.search_with(query, opts).await?;
+            let mut r = if gated {
+                self.search_with(query, opts).await?
+            } else {
+                self.search_to(query, opts, None, false).await?
+            };
             if !rewordings.is_empty() {
                 r.progress.push(format!(
                     "rewordings: {} given, none used (MAX_REWORDINGS {})",
@@ -1170,14 +1191,14 @@ impl Pipeline {
         }
         let applied = opts.resolve(self.ceilings(), &self.cfg.algorithms)?;
         let depth = Some(applied.candidate_pool);
-        let base = self.search_to(query, opts, depth).await?;
+        let base = self.search_to(query, opts, depth, gated).await?;
         if base.results.is_empty() {
             return Ok(base);
         }
         let mut lists: Vec<Vec<SearchResult>> = vec![base.results.clone()];
         let mut progress = base.progress.clone();
         for (n, w) in used.iter().enumerate() {
-            match self.search_to(w, opts, depth).await {
+            match self.search_to(w, opts, depth, gated).await {
                 Ok(r) => {
                     progress.push(format!("rewording {}: {} results", n + 1, r.results.len()));
                     lists.push(r.results);
@@ -1991,6 +2012,23 @@ impl Pipeline {
             numbers: &[],
             strings: &[],
         }
+    }
+
+    /// [`Self::domain_gate`], or not asked when the query named this corpus
+    /// (`gated: false`, `domains::select`).
+    async fn gate_unless_named(
+        &self,
+        gated: bool,
+        (query, sparse, exact_matches, top_cluster): (&str, &[store::Scored], &[ExactMatch], f32),
+        progress: &mut Vec<String>,
+    ) -> Result<Option<SearchResponse>, PipelineError> {
+        if gated {
+            return self
+                .domain_gate(query, sparse, exact_matches, top_cluster, progress)
+                .await;
+        }
+        progress.push("domain gate: not asked, the query names this corpus".to_owned());
+        Ok(None)
     }
 
     /// The domain gate · does this corpus hold anything that accounts for the
