@@ -358,6 +358,47 @@
       },
       "algorithms": "algorithms.no_prior.json"
     },
+    "std_id_reg_markdown": {
+      "bundle": "work/std/bundles/id_reg_markdown",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "id_reg_markdown"
+      },
+      "domains": "domains.std.json",
+      "queries": "queries.json",
+      "fresh_queries": "queries_fresh.json",
+      "algorithms": "algorithms.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
+    "std_fr_legi": {
+      "bundle": "work/std/bundles/fr_legi",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "fr_legi"
+      },
+      "domains": "domains.std.json",
+      "queries": "queries_fr_legi.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
     "std_all": {
       "bundle": "work/std/bundles/ca_laws",
       "db": {
@@ -377,6 +418,10 @@
       },
       "sets": [
         {
+          "corpus": "std_id_reg_markdown",
+          "split": "fresh"
+        },
+        {
           "corpus": "std_ca_laws"
         },
         {
@@ -387,10 +432,13 @@
         },
         {
           "corpus": "std_de_gii"
+        },
+        {
+          "corpus": "std_fr_legi"
         }
       ],
-      "measured": "2026-11-29 @5/@10/@15/@20/@25 over 485: plain 74.2/84.9/87.4/88.9/92.2 (MRR 0.599); with blind rewordings (EVAL_REWRITES=rewrites/unified_all_blind_hyde.json) 79.6/88.5/90.5/91.8/93.6 (MRR 0.663); right domain 474/482, off-topic refused 39/59; latency not measured (GPU shared with an embed run)",
-      "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database std beside eu_lex, which has no question set yet."
+      "measured": "2026-11-29, four sets (ca, us_cfr, jp, de), 485: plain 74.2/84.9/87.4/88.9/92.2 (MRR 0.599); blind 79.6/88.5/90.5/91.8/93.6 (MRR 0.663); right domain 474/482, off-topic refused 39/59. Six sets from 2026-12-05 (Indonesia fresh, France added): see SCALING.md §4b",
+      "_doc": "The corpora rebuilt to the Ravel 1.0 standard (work/std), in database std. Every domain served competes for each question (config/domains.std.json); six have question sets."
     }
   }
 }
