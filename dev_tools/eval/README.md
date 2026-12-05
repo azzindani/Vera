@@ -29,8 +29,9 @@ that is not listed.
 | `queries_de_gii.json` | Germany (gesetze-im-internet), citation-labelled; 121 + 16, gate calibrated on its training split (floor 0.45) |
 | `queries_jp_egov.json` | Japan (e-Gov), citation-labelled, drafted in Japanese; 135 + 16, gate calibrated on its training split (floor 0.60). The leakage check reads Japanese since 2026-11-28 (a CJK character counts as half a word): it found 21 drafts copying their clause, reworded under the same ids |
 | `queries_fr_legi.json` | France (Légifrance LEGI), citation-labelled, drafted in French; 125 + 16, gate calibrated on its training split (floor 0.54) |
-| `queries_no_lovdata.json` | Norway (Lovdata), citation-labelled, drafted in Norwegian; 123 + 16, of which 9 hard negatives and 6 underspecified. Gate not calibrated on it |
-| `queries_es_boe.json` | Spain (BOE consolidated law), citation-labelled, drafted in Spanish; 87 + 16. A citation names no region (`Ley 7/2002, Artículo 12`), so regional laws sharing a number share a label (6-18 chunks). Gate not calibrated on it |
+| `queries_no_lovdata.json` | Norway (Lovdata), citation-labelled, drafted in Norwegian; 123 + 16, of which 9 hard negatives and 6 underspecified. Gate calibrated in `std` (floor 0.48, `calibration/`) |
+| `queries_es_boe.json` | Spain (BOE consolidated law), citation-labelled, drafted in Spanish; 87 + 16. A citation names no region (`Ley 7/2002, Artículo 12`), so regional laws sharing a number share a label (6-18 chunks). Gate calibrated in `std` (floor 0.51) |
+| `calibration/` | each set's training split (`holdout: false`), as `ravel db calibrate <corpus> --queries calibration/<corpus>.train.json` read it for database `std` on 2026-12-05 (`SCALING.md` §4b). Norway's holds 9 off-topic questions and the calibration needs 10: 6 general off-topic training questions of the Canadian, German and Spanish sets are added to it, off-topic for every domain |
 | `review/` | the legal reviewers' sheets and their instructions (`review/README.md`) |
 | `draft/` | drafting a set: `sample.py` / `sample_corpus.py` (+ `corpus_*.json`, one per corpus) sample clauses, `check.py` / `check_citation.py` label and merge, `review.py` and `alternatives.py` export and import domain review |
 

@@ -328,6 +328,60 @@ to compare against yet.
 per-request cost stays flat (principle 4); its fixed cost is the sum of each domain's
 centroids.
 
+### 4b. Database `std`: twelve corpora rebuilt to the standard · measured 2026-12-05
+
+Twelve corpora, each rebuilt by Ravel to its 1.0 standard (`work/std`), are served from
+database `std`, one schema each (`config/domains.std.json`): 4.86M chunks before Taiwan and
+Hong Kong. The first plain run over the question sets read **45.6 / 52.0 / 54.0 / 55.2 /
+58.6** (@5/@10/@15/@20/@25 over 1201), Norway 0 and Indonesia 42.7 at @25. ! Not
+retrieval: no domain had a calibrated gate in `std` (`corpus_meta.gate` was NULL in all
+twelve), so every one used the default floor 0.52, and Indonesia's refused 259 of its 468
+questions.
+
+Calibrated on each set's training split (`dev_tools/eval/calibration/`, `holdout: false`):
+
+```
+ravel db calibrate <corpus> --queries dev_tools/eval/calibration/<corpus>.train.json     --dsn "host=127.0.0.1 port=25432 dbname=std user=vera options=-csearch_path=<corpus>,public"
+```
+
+| domain | floor | real refused | off-topic refused | AUC |
+|---|---|---|---|---|
+| id_reg_markdown | 0.48 | 0/393 | 47/86 | 0.975 |
+| ca_laws | 0.48 | 0/56 | 12/12 | 1.000 |
+| us_cfr | 0.48 | 0/63 | 8/11 | 0.968 |
+| jp_egov | 0.60 | 0/84 | 10/12 | 0.994 |
+| de_gii | 0.46 | 0/70 | 6/11 | 0.909 |
+| fr_legi | 0.52 | 0/76 | 8/15 | 0.957 |
+| es_boe | 0.51 | 0/42 | 7/12 | 0.974 |
+| us_fr | 0.47 | 0/61 | 9/11 | 1.000 |
+| no_lovdata | 0.48 | 0/67 | 11/15 | 0.901 |
+
+eu_lex, uk_legislation and tw_law have no question set yet and keep the default floor.
+Then, with twelve domains loaded:
+
+```
+EVAL_DB_PASSWORD=… python -X utf8 dev_tools/eval/eval_corpus.py std_all --label calibrated
+```
+
+| set | n | @5 | @10 | @15 | @20 | @25 | MRR | right domain |
+|---|---|---|---|---|---|---|---|---|
+| Indonesia | 468 | 69.4 | 77.1 | 82.1 | 84.2 | 88.5 | 0.569 | 468/468 |
+| Canada | 114 | 73.7 | 83.3 | 86.0 | 86.8 | 88.6 | 0.578 | 104/114 |
+| US CFR | 115 | 66.1 | 73.9 | 74.8 | 75.7 | 79.1 | 0.562 | 94/115 |
+| Japan | 135 | 65.9 | 79.3 | 83.0 | 85.2 | 90.4 | 0.540 | 135/135 |
+| Germany | 121 | 81.0 | 90.1 | 91.7 | 93.4 | 94.2 | 0.646 | 118/121 |
+| France | 125 | 53.6 | 61.6 | 62.4 | 64.0 | 72.0 | 0.427 | 123/125 |
+| Norway | 123 | 78.9 | 90.2 | 91.9 | 91.9 | 95.1 | 0.567 | 122/123 |
+| Spain | 87 | 59.8 | 73.6 | 80.5 | 80.5 | 86.2 | 0.418 | 85/87 |
+| **all** | **1288** | **68.9** | **78.3** | **81.7** | **83.2** | **87.3** | 0.549 | 1249/1288 |
+
+Off-topic refused 74/156. The gate moved all eight sets from 58.6 to 87.3 at @25, and the
+six sets unified also holds read as they did there (unified plain, §4a: 87.7 over 1078). !
+Open: US CFR is 79.1 against 93.9 in `unified`, and 21 of its 115 questions select another
+domain, so the loss is at least in part selection. Which domain takes them is ✗ measured
+here; US FR, served beside it in `std` and not in `unified`, is the first to check. France
+stays the weakest at @5. The US FR set is not yet in `std_all`. No blind run yet on `std`.
+
 ## 5. Order of work
 
 | step | needs | proves |
