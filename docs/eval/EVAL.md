@@ -90,12 +90,28 @@ issue, rewritten as a person would ask it, never naming a labelled law. Built so
 | corpus | from | candidates | drafted | labels |
 |---|---|---|---|---|
 | `at_ris` | VfGH headnotes (`Leitsatz`) and norms (`Normen`) in RIS's Judikatur listing | 2,764 decisions with 2+ substantive provisions in force | 138 | checked when `at_ris` is in `std` |
+| `fr_legi` | Cour de cassation / Conseil d'État abstracts (`ANA`) since 2017 and the articles their `LIENS` name, procedure codes dropped (`sample-fr`) | 899 of 400,000 decisions scanned; 300 sampled over 187 areas | 265 | 265 kept, every label resolves (`issues_fr_legi.json`) |
 
-Next: German federal decisions (`<norm>` in each `rii-dok` XML, labels in `de_gii`), French
-Cour de cassation decisions (the articles their `Vu` names, in `fr_legi`), CJEU judgments
-(the acts the Cellar records each one interprets, in `eu_lex`). A court applies what its
-case needed, ✗ everything relevant to the issue: these labels are a floor, and coverage
-against them is never completeness.
+`fr_legi`, 265 questions, one engine over the 13 domains of `std`
+(`eval_corpus.py std_fr_legi_issues --label issues1`, 2026-12-05):
+
+| | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|
+| Recall (any labelled provision) | 30.6 | 38.5 | 41.1 | 43.4 | 48.3 |
+| coverage (share of labelled provisions) | 15.6 | 20.6 | 23.1 | 25.2 | 27.8 |
+
+MRR 0.208, ±5.9 points on Recall@5. The single-provision French set is 53.6 / 72.0 @5 / @25
+in the same engine (`std_all --label calibrated`): a question in a person's words, with no
+article number and no law named, loses another 24 points @25, and the engine finds under a
+third of what the court applied. The gate refused none of the 265.
+
+In progress: German federal decisions (`sample-de`: `titelzeile`/headnote + `<norm>`, the
+same "§ 4 InsO" form `de_gii` uses; 85,294 decisions on rechtsprechung-im-internet.de),
+GOV.UK detailed guides (`sample-uk`: the sections of Acts a guide links or names, in
+`uk_legislation`), CJEU judgments (the articles the Cellar records each one interprets,
+`cdm:case-law_interpretes_resource_legal` with its location, in `eu_lex`). A court applies
+what its case needed, ✗ everything relevant to the issue: these labels are a floor, and
+coverage against them is never completeness.
 
 ! **No set has been reviewed by a domain expert.** The checks catch a label that does not
 resolve and a question that leaks; they cannot catch a clause that only seems to answer.

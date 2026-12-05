@@ -1,0 +1,3839 @@
+{
+ "_README": "Issue questions on fr_legi (dev_tools/eval/draft/issues.py): a problem in a person's words, labelled with the provisions a court applied to it. Every labelled provision counts toward coverage; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "fri001",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si une personne déclarée absente est ensuite reconnue décédée, les biens acquis entre-temps par d'autres sont-ils remis en cause ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 17 mai 2017, 16-18.425, Publié au bulletin (2017-05-17)",
+   "answer_identifiers": [
+    "Code civil, art. 119",
+    "Code civil, art. 126",
+    "Code civil, art. 1376"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034780955 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034780955); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri002",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Que se passe-t-il si l'assureur ne me fait pas d'offre d'indemnisation dans les délais après un accident de la route ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 20 mai 2020, 19-13.309, Publié au bulletin (2020-05-20)",
+   "answer_identifiers": [
+    "Code des assurances, art. L211-9",
+    "Code des assurances, art. L211-13"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000041974955 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000041974955); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri003",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un syndicat peut-il se constituer partie civile dans une affaire pénale qui touche les intérêts de la profession ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 21 janvier 2026, 25-80.082, Publié au bulletin (2026-01-21)",
+   "answer_identifiers": [
+    "Code du travail, art. L2132-3",
+    "Code du travail, art. L2133-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053402966 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053402966); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri004",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un agent commercial qui met fin lui-même au contrat peut-il quand même obtenir une indemnité de fin de contrat ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 16 novembre 2022, 21-10.126, Publié au bulletin (2022-11-16)",
+   "answer_identifiers": [
+    "Code de commerce, art. L134-13",
+    "Code de commerce, art. L134-12"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046583056 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046583056); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri005",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'agent immobilier engage-t-il sa responsabilité s'il a mal conseillé l'acheteur en rédigeant la promesse de vente ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 29 mars 2017, 15-50.102, Publié au bulletin (2017-03-29)",
+   "answer_identifiers": [
+    "Code civil, art. 1147",
+    "Code civil, art. 1382"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034338936 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034338936); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri006",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai la mutualité sociale agricole peut-elle me réclamer des cotisations impayées ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 18 février 2021, 19-14.475, Publié au bulletin (2021-02-18)",
+   "answer_identifiers": [
+    "Code civil, art. 2224",
+    "Code rural et de la pêche maritime, art. L725-7"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043200269 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043200269); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri007",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dois-je payer les obsèques de mon père si j'ai renoncé à sa succession ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 31 mars 2021, 20-14.107, Publié au bulletin (2021-03-31)",
+   "answer_identifiers": [
+    "Code civil, art. 205",
+    "Code civil, art. 207",
+    "Code civil, art. 371",
+    "Code civil, art. 806"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043351754 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043351754); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri008",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "En Alsace-Moselle, le locataire est-il responsable si le logement loué est détruit par un incendie ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 26 janvier 2022, 20-17.715, Publié au bulletin (2022-01-26)",
+   "answer_identifiers": [
+    "Code civil, art. 1732",
+    "Code civil, art. 1733",
+    "Code civil, art. 1734"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045097524 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045097524); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri009",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un policier peut-il porter, en dehors de son service, une arme personnelle autre que son arme de dotation ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 15 juin 2022, 21-85.892, Publié au bulletin (2022-06-15)",
+   "answer_identifiers": [
+    "Code de la sécurité intérieure, art. L315-1",
+    "Code de la sécurité intérieure, art. R411-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045940163 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045940163); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri010",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une association syndicale libre irrégulièrement constituée peut-elle interrompre la prescription en agissant en justice ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 15 avril 2021, 19-18.093 19-18.619, Publié au bulletin (2021-04-15)",
+   "answer_identifiers": [
+    "Code civil, art. 2241",
+    "Code civil, art. 2243"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043489867 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043489867); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri011",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans une coassurance, l'assureur principal peut-il agir au nom des autres assureurs ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 8 juin 2017, 16-19.973, Publié au bulletin (2017-06-08)",
+   "answer_identifiers": [
+    "Code civil, art. 1134",
+    "Code civil, art. 1984"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034903414 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034903414); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri012",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Puis-je renoncer à mon assurance vie des années après l'avoir souscrite si l'assureur ne m'a pas bien informé ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 13 juin 2019, 18-17.907, Publié au bulletin (2019-06-13)",
+   "answer_identifiers": [
+    "Code des assurances, art. L132-5-1",
+    "Code des assurances, art. L132-5-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038674663 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038674663); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri013",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'assureur dommages-ouvrage qui ne peut plus se retourner contre le constructeur peut-il refuser de m'indemniser ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 25 mai 2023, 22-13.410, Publié au bulletin (2023-05-25)",
+   "answer_identifiers": [
+    "Code des assurances, art. L121-12",
+    "Code civil, art. 1792"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047635850 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047635850); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri014",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "En assurance de bateaux fluviaux, quelles fausses déclarations de l'assuré permettent à l'assureur d'annuler le contrat ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 30 janvier 2019, 17-19.420, Publié au bulletin (2019-01-30)",
+   "answer_identifiers": [
+    "Code des assurances, art. L172-2",
+    "Code des assurances, art. L172-19"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038112096 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038112096); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri015",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une clause d'assurance qui exige de déclarer chaque chantier pour être couvert est-elle valable ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 1 octobre 2020, 19-18.165, Publié au bulletin (2020-10-01)",
+   "answer_identifiers": [
+    "Code des assurances, art. L113-9",
+    "Code civil, art. 1134"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042619130 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042619130); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri016",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une astreinte peut-elle encore être liquidée si l'obligation a finalement été exécutée par quelqu'un d'autre ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 10 décembre 2020, 19-16.312, Publié au bulletin (2020-12-10)",
+   "answer_identifiers": [
+    "Code des procédures civiles d'exécution, art. L131-1",
+    "Code des procédures civiles d'exécution, art. L131-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042708709 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042708709); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri017",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un élu qui participe à une délibération où il a un intérêt personnel commet-il une prise illégale d'intérêts depuis la réforme de 2021 ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 5 avril 2023, 21-87.217, Publié au bulletin (2023-04-05)",
+   "answer_identifiers": [
+    "Code pénal, art. 112-1",
+    "Code pénal, art. 432-12"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047454455 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047454455); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri018",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on déclarer un enfant délaissé par un seul de ses parents alors que l'autre exerce encore l'autorité parentale ?",
+   "source": "CASS Cour de cassation, Cour de cassation saisie pour avis, 19 juin 2019, 19-70.007, Publié au bulletin (2019-06-19)",
+   "answer_identifiers": [
+    "Code civil, art. 381-1",
+    "Code civil, art. 381-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038708717 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038708717); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri019",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand une déclaration de ma part peut-elle être retenue contre moi comme un aveu ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 8 décembre 2022, 21-17.446, Publié au bulletin (2022-12-08)",
+   "answer_identifiers": [
+    "Code civil, art. 1383",
+    "Code civil, art. 1383-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046727366 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046727366); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri020",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai l'avocat doit-il agir pour faire exécuter ce que le bâtonnier a fixé comme honoraires ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 19 décembre 2024, 23-11.754, Publié au bulletin (2024-12-19)",
+   "answer_identifiers": [
+    "Code civil, art. 2219",
+    "Code civil, art. 2224",
+    "Code de la consommation, art. L218-1",
+    "Code de la consommation, art. L218-2"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050868576 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050868576); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri021",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un locataire commercial doit-il payer son loyer pendant la fermeture imposée par le confinement de 2020 ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 30 juin 2022, 21-20.190, Publié au bulletin (2022-06-30)",
+   "answer_identifiers": [
+    "Code civil, art. 1218",
+    "Code civil, art. 1722"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046013764 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046013764); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri022",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le mémoire envoyé par le bailleur commercial avant de saisir le juge interrompt-il la prescription de l'action en révision du loyer ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 25 janvier 2023, 21-20.009, Publié au bulletin (2023-01-25)",
+   "answer_identifiers": [
+    "Code civil, art. 2240",
+    "Code civil, art. 2241",
+    "Code civil, art. 2244",
+    "Code de commerce, art. R145-23"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047073948 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047073948); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri023",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un locataire en situation de handicap est-il protégé contre le congé donné par son bailleur ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 12 décembre 2019, 18-13.476, Publié au bulletin (2019-12-12)",
+   "answer_identifiers": [
+    "Code du travail, art. L5213-1",
+    "Code de l'action sociale et des familles, art. L114"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039660206 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039660206); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri024",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai peut-on réclamer les intérêts sur un pas-de-porte versé illégalement lors de la reprise d'un bail rural ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 24 mai 2017, 15-27.302 16-13.650, Publié au bulletin (2017-05-24)",
+   "answer_identifiers": [
+    "Code rural et de la pêche maritime, art. L411-74",
+    "Code civil, art. 2224",
+    "Code civil, art. 2277"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034815467 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034815467); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri025",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "À partir de quand court le délai pour agir contre la banque qui ne m'a pas averti qu'un crédit était trop lourd pour moi ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 25 janvier 2023, 20-12.811, Publié au bulletin (2023-01-25)",
+   "answer_identifiers": [
+    "Code civil, art. 2224",
+    "Code de commerce, art. L110-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047074027 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047074027); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri026",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on demander un nouveau bornage si les bornes posées autrefois ont disparu ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 28 mars 2024, 22-16.473, Publié au bulletin (2024-03-28)",
+   "answer_identifiers": [
+    "Code civil, art. 646",
+    "Code civil, art. 647"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049385199 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049385199); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri027",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand une sanction de l'AMF est annulée, la procédure de sanction peut-elle être reprise ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 24 octobre 2018, 16-15.008, Publié au bulletin (2018-10-24)",
+   "answer_identifiers": [
+    "Code monétaire et financier, art. L621-30",
+    "Code monétaire et financier, art. R621-46"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037556169 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037556169); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri028",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une action en justice interrompt-elle la prescription d'un recours entre caution et sous-cautions ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 9 octobre 2024, 22-18.093, Publié au bulletin (2024-10-09)",
+   "answer_identifiers": [
+    "Code civil, art. 2241",
+    "Code civil, art. 2246"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050384304 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050384304); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri029",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La chasse dans un enclos est-elle permise en dehors des périodes d'ouverture ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 17 décembre 2019, 18-86.358, Publié au bulletin (2019-12-17)",
+   "answer_identifiers": [
+    "Code de l'environnement, art. L424-2",
+    "Code de l'environnement, art. L424-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039692061 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039692061); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri030",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si ma demande contre une société civile a été rejetée, puis-je poursuivre ensuite ses associés pour la même dette ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 18 janvier 2024, 22-19.472, Publié au bulletin (2024-01-18)",
+   "answer_identifiers": [
+    "Code civil, art. 1355",
+    "Code civil, art. 1858"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048990964 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048990964); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri031",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Lors d'un contrôle d'alcoolémie, la police doit-elle d'abord examiner mon comportement ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 20 mars 2018, 17-81.238, Publié au bulletin (2018-03-20)",
+   "answer_identifiers": [
+    "Code de la santé publique, art. R3354-3",
+    "Code de la santé publique, art. R3354-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036779479 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036779479); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri032",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un contrat signé au nom d'une commune par une personne qui n'en avait pas le pouvoir est-il nul ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 6 mars 2019, 16-25.117, Publié au bulletin (2019-03-06)",
+   "answer_identifiers": [
+    "Code civil, art. 1108",
+    "Code général des collectivités territoriales, art. L2122-22"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038238579 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038238579); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri033",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment sont désignés les élus au CSE central d'une entreprise à plusieurs établissements ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 6 décembre 2023, 22-21.239, Publié au bulletin (2023-12-06)",
+   "answer_identifiers": [
+    "Code du travail, art. L2316-1",
+    "Code du travail, art. L2316-2",
+    "Code du travail, art. L2316-3",
+    "Code du travail, art. L2314-37"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048550566 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048550566); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri034",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on condamner pour complicité celui qui a fourni des produits interdits à des éleveurs ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 8 avril 2026, 25-80.668, Publié au bulletin (2026-04-08)",
+   "answer_identifiers": [
+    "Code pénal, art. 121-6",
+    "Code pénal, art. 121-7"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053859725 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053859725); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri035",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quelle sanction l'Autorité de la concurrence peut-elle infliger à une entreprise qui ne respecte pas ses engagements ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 26 septembre 2018, 16-25.403, Publié au bulletin (2018-09-26)",
+   "answer_identifiers": [
+    "Code de commerce, art. L464-2",
+    "Code de commerce, art. L464-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037473952 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037473952); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri036",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment faire reconnaître en France une adoption prononcée à l'étranger ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 6 novembre 2019, 18-17.111, Publié au bulletin (2019-11-06)",
+   "answer_identifiers": [
+    "Code civil, art. 370-3",
+    "Code civil, art. 370-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039389093 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039389093); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri037",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une loi étrangère qui ne réserve aucune part de la succession aux enfants peut-elle s'appliquer en France ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 27 septembre 2017, 16-17.198, Publié au bulletin (2017-09-27)",
+   "answer_identifiers": [
+    "Code civil, art. 2",
+    "Code civil, art. 3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035681578 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035681578); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri038",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'assureur doit-il informer la victime d'un accident de la route de ses droits avant de conclure une transaction avec elle ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 7 mai 2025, 23-21.455, Publié au bulletin (2025-05-07)",
+   "answer_identifiers": [
+    "Code des assurances, art. L211-10",
+    "Code des assurances, art. A211-11",
+    "Code des assurances, art. R211-39"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051582013 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051582013); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri039",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Qui est responsable si les briques d'une maison vendue sur plan ne correspondent pas à ce que prévoyait la notice ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 18 mai 2017, 16-16.627, Publié au bulletin (2017-05-18)",
+   "answer_identifiers": [
+    "Code civil, art. 1601-1",
+    "Code civil, art. 1603"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034785543 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034785543); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri040",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Qui est considéré comme sous-traitant dans un marché de travaux, et peut-il agir contre le maître de l'ouvrage ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 18 janvier 2024, 22-20.995 22-22.224 22-22.302, Publié au bulletin (2024-01-18)",
+   "answer_identifiers": [
+    "Code civil, art. 1240",
+    "Code civil, art. 1147"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048990966 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048990966); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri041",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Après requalification de mon CDD en CDI, puis-je réclamer un salaire à temps plein ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 2 juin 2021, 19-16.183, Publié au bulletin (2021-06-02)",
+   "answer_identifiers": [
+    "Code du travail, art. L1245-1",
+    "Code du travail, art. L3121-1",
+    "Code du travail, art. L1234-1",
+    "Code du travail, art. L1234-5"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043618142 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043618142); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri042",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Lorsqu'une personne publique reprend l'activité de mon employeur privé, que devient mon contrat de travail ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 12 mars 2025, 22-20.627, Publié au bulletin (2025-03-12)",
+   "answer_identifiers": [
+    "Code du travail, art. L1224-3",
+    "Code civil, art. 1103"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051336100 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051336100); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri043",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les remplaçants des gérants d'une supérette peuvent-ils être considérés comme des salariés ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 10 octobre 2018, 16-26.497, Publié au bulletin (2018-10-10)",
+   "answer_identifiers": [
+    "Code du travail, art. L1221-1",
+    "Code du travail, art. L7322-1",
+    "Code du travail, art. L7322-2"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037495597 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037495597); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri044",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quelle indemnité reçoit un salarié protégé dont l'autorisation de licenciement a été annulée ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 10 novembre 2021, 20-12.604, Publié au bulletin (2021-11-10)",
+   "answer_identifiers": [
+    "Code du travail, art. L2422-4",
+    "Code du travail, art. L2411-1",
+    "Code du travail, art. L2411-22",
+    "Code civil, art. 1184"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000044327041 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000044327041); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri045",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un contrat peut-il prévoir qu'une partie ne pourra jamais contester un mode de preuve ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 6 décembre 2017, 16-19.615, Publié au bulletin (2017-12-06)",
+   "answer_identifiers": [
+    "Code civil, art. 1134",
+    "Code civil, art. 1184"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036177431 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036177431); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri046",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les pièces détachées automobiles peuvent-elles être reproduites librement depuis la loi de 2021 ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 11 juin 2025, 23-83.474, Publié au bulletin (2025-06-11)",
+   "answer_identifiers": [
+    "Code de la propriété intellectuelle, art. L122-5",
+    "Code de la propriété intellectuelle, art. L513-6",
+    "Code pénal, art. 112-1"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051744432 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051744432); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri047",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le juge peut-il ordonner la démolition d'une maison reconstruite en zone inondable ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 16 janvier 2020, 19-13.645, Publié au bulletin (2020-01-16)",
+   "answer_identifiers": [
+    "Code de l'urbanisme, art. L111-3",
+    "Code de l'urbanisme, art. L480-14",
+    "Code de l'urbanisme, art. R111-2"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000041490387 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000041490387); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri048",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le plafonnement des indemnités de licenciement sans cause réelle et sérieuse est-il compatible avec les conventions internationales ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 11 mai 2022, 21-14.490, Publié au bulletin (2022-05-11)",
+   "answer_identifiers": [
+    "Code du travail, art. L1235-3",
+    "Code du travail, art. L1235-3-1",
+    "Code du travail, art. L1235-4"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045802457 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045802457); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri049",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un droit de jouissance sur un autre lot de copropriété peut-il être perpétuel ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 7 juin 2018, 17-17.240, Publié au bulletin (2018-06-07)",
+   "answer_identifiers": [
+    "Code civil, art. 619",
+    "Code civil, art. 625"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037077981 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037077981); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri050",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on retenir la préméditation dans un procès pour meurtre si elle n'était pas visée dans l'accusation ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 29 mars 2017, 16-82.615 16-83.955, Publié au bulletin (2017-03-29)",
+   "answer_identifiers": [
+    "Code pénal, art. 221-1",
+    "Code pénal, art. 221-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034337242 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034337242); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri051",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on être condamné à la fois pour escroquerie et pour faux pour les mêmes faits ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 15 décembre 2021, 21-81.864, Publié au bulletin (2021-12-15)",
+   "answer_identifiers": [
+    "Code pénal, art. 313-1",
+    "Code pénal, art. 441-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000044524939 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000044524939); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri052",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Celui qui garde un cheval en pension doit-il le rendre à la personne inscrite comme propriétaire au fichier des équidés ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 24 mars 2021, 19-20.962, Publié au bulletin (2021-03-24)",
+   "answer_identifiers": [
+    "Code civil, art. 1936",
+    "Code civil, art. 1944",
+    "Code civil, art. 1948"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043351655 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043351655); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri053",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Est-il punissable de détruire un bien d'autrui par un moyen dangereux même sans vouloir blesser quelqu'un ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 28 mars 2017, 17-80.041, Publié au bulletin (2017-03-28)",
+   "answer_identifiers": [
+    "Code pénal, art. 322-6",
+    "Code pénal, art. 322-11-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034395679 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034395679); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri054",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Celui qui détourne un objet saisi chez lui peut-il aussi être poursuivi pour bris de scellés ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 25 juin 2025, 24-82.463, Publié au bulletin (2025-06-25)",
+   "answer_identifiers": [
+    "Code pénal, art. 314-6",
+    "Code pénal, art. 434-22"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051824031 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051824031); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri055",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Après le divorce, la vente d'un bien du couple autorisée par le juge reste-t-elle valable ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 14 janvier 2026, 24-16.630, Publié au bulletin (2026-01-14)",
+   "answer_identifiers": [
+    "Code civil, art. 217",
+    "Code civil, art. 262-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053384236 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053384236); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri056",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une veuve qui cache une donation déguisée de son mari perd-elle ses droits sur ce bien dans la succession ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 1 février 2017, 16-14.323, Publié au bulletin (2017-02-01)",
+   "answer_identifiers": [
+    "Code civil, art. 792",
+    "Code civil, art. 1315"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000033996994 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000033996994); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri057",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La saisie notifiée à un seul des débiteurs solidaires interrompt-elle la prescription à l'égard des autres ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 26 novembre 2025, 24-10.041, Publié au bulletin (2025-11-26)",
+   "answer_identifiers": [
+    "Code civil, art. 2449",
+    "Code civil, art. 2245"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052970343 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052970343); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri058",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on annuler la vente de parts d'un navire conclue pour un prix dérisoire ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 25 octobre 2017, 15-24.219, Publié au bulletin (2017-10-25)",
+   "answer_identifiers": [
+    "Code civil, art. 1591",
+    "Code des transports, art. L5114-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035925373 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035925373); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri059",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un aval donné sur un effet de commerce irrégulier peut-il valoir cautionnement ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 5 avril 2023, 21-19.160, Publié au bulletin (2023-04-05)",
+   "answer_identifiers": [
+    "Code de commerce, art. L511-21",
+    "Code de la consommation, art. L341-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047454384 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047454384); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri060",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment contester l'inscription ou la radiation d'une personne des listes électorales de la commune ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 19 février 2026, 25-60.156, Publié au bulletin (2026-02-19)",
+   "answer_identifiers": [
+    "Code électoral, art. L18",
+    "Code électoral, art. L20",
+    "Code électoral, art. R19-1"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053538640 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053538640); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri061",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Qui peut décider d'un collège électoral unique pour élire les représentants du personnel d'un établissement ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 22 novembre 2017, 16-24.801, Publié au bulletin (2017-11-22)",
+   "answer_identifiers": [
+    "Code du travail, art. L2232-16",
+    "Code du travail, art. L2314-10"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036090012 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036090012); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri062",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un CDD conclu pour une formation est-il valable si le salarié a seulement été formé en interne ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 28 juin 2018, 17-17.842, Publié au bulletin (2018-06-28)",
+   "answer_identifiers": [
+    "Code du travail, art. L1242-3",
+    "Code du travail, art. L1245-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037196458 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037196458); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri063",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un client peut-il souscrire un contrat d'électricité unique auprès de son fournisseur, sans contrat séparé avec le gestionnaire du réseau ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 22 mars 2023, 22-17.596, Publié au bulletin (2023-03-22)",
+   "answer_identifiers": [
+    "Code de l'énergie, art. L111-92",
+    "Code de l'énergie, art. L332-1",
+    "Code de l'énergie, art. L332-3",
+    "Code de l'énergie, art. L322-8"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047350509 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047350509); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri064",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La police peut-elle obtenir les images d'une caméra de surveillance installée par un particulier ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 13 novembre 2024, 24-80.377, Publié au bulletin (2024-11-13)",
+   "answer_identifiers": [
+    "Code de la sécurité intérieure, art. L251-1",
+    "Code de la sécurité intérieure, art. L252-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050510208 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050510208); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri065",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un créancier hypothécaire peut-il se faire attribuer l'immeuble lorsque son débiteur est en redressement judiciaire ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 28 juin 2017, 16-10.591, Publié au bulletin (2017-06-28)",
+   "answer_identifiers": [
+    "Code civil, art. 2458",
+    "Code de commerce, art. L622-21"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035077376 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035077376); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri066",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La déclaration de créance dans la liquidation du débiteur interrompt-elle la prescription contre celui qui a hypothéqué son bien en garantie ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 1 juillet 2020, 18-24.979, Publié au bulletin (2020-07-01)",
+   "answer_identifiers": [
+    "Code civil, art. 2234",
+    "Code civil, art. 2242",
+    "Code de commerce, art. L643-9",
+    "Code de commerce, art. R643-18"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042113136 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042113136); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri067",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment est fixée la rémunération du conciliateur ou du mandataire ad hoc d'une entreprise en difficulté ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 3 octobre 2018, 17-14.522, Publié au bulletin (2018-10-03)",
+   "answer_identifiers": [
+    "Code de commerce, art. L611-14",
+    "Code de commerce, art. R611-47",
+    "Code de commerce, art. R611-48",
+    "Code de commerce, art. R611-49"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037495408 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037495408); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri068",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un État étranger peut-il renoncer à son immunité d'exécution, et à quelles conditions ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 10 janvier 2018, 16-22.494, Publié au bulletin (2018-01-10)",
+   "answer_identifiers": [
+    "Code des procédures civiles d'exécution, art. L111-1-2",
+    "Code des procédures civiles d'exécution, art. L111-1-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036670374 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036670374); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri069",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un acte de naissance établi au consulat sur la base de faux documents fait-il foi en France ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 5 juillet 2017, 16-16.495, Publié au bulletin (2017-07-05)",
+   "answer_identifiers": [
+    "Code civil, art. 47",
+    "Code civil, art. 48"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035146641 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035146641); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri070",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le juge peut-il transférer la propriété d'un terrain exproprié si la déclaration d'utilité publique n'est plus valable ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 9 avril 2026, 24-17.155 24-18.498, Publié au bulletin (2026-04-09)",
+   "answer_identifiers": [
+    "Code de l'expropriation pour cause d'utilité publique, art. L121-4",
+    "Code de l'expropriation pour cause d'utilité publique, art. L121-5",
+    "Code de l'expropriation pour cause d'utilité publique, art. R221-1",
+    "Code de l'expropriation pour cause d'utilité publique, art. R221-5"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053859735 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053859735); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri071",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un ancien propriétaire exproprié peut-il récupérer son terrain s'il n'a pas été utilisé pour le projet ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 1 mars 2023, 22-12.455, Publié au bulletin (2023-03-01)",
+   "answer_identifiers": [
+    "Code de l'expropriation pour cause d'utilité publique, art. L421-1",
+    "Code de l'expropriation pour cause d'utilité publique, art. L424-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047268919 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047268919); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri072",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Reconnaître un enfant en sachant qu'on n'est pas le père biologique est-il un faux ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 27 septembre 2023, 21-83.673, Publié au bulletin (2023-09-27)",
+   "answer_identifiers": [
+    "Code pénal, art. 441-1",
+    "Code pénal, art. 441-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048139683 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048139683); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri073",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La police peut-elle utiliser la lecture automatique des plaques d'immatriculation dans une enquête ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 12 avril 2023, 22-85.944, Publié au bulletin (2023-04-12)",
+   "answer_identifiers": [
+    "Code de la sécurité intérieure, art. L233-1",
+    "Code de la sécurité intérieure, art. L233-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047454812 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047454812); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri074",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un enfant né d'une mère porteuse à l'étranger peut-il avoir une filiation reconnue en France avec la mère d'intention ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 12 septembre 2019, 18-20.472, Publié au bulletin (2019-09-12)",
+   "answer_identifiers": [
+    "Code civil, art. 16-7",
+    "Code civil, art. 16-9"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039122825 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039122825); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri075",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si j'achète un fonds de commerce avec ses marques, le contrat de distribution sélective m'est-il transmis ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 18 février 2026, 23-23.681, Publié au bulletin (2026-02-18)",
+   "answer_identifiers": [
+    "Code civil, art. 1103",
+    "Code civil, art. 1193",
+    "Code civil, art. 1194",
+    "Code civil, art. 1719",
+    "Code civil, art. 1743",
+    "Code de la propriété intellectuelle, art. L714-1"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053538569 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053538569); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri076",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Combien de temps peut durer un stage dans la même entreprise ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 7 janvier 2026, 24-12.244, Publié au bulletin (2026-01-07)",
+   "answer_identifiers": [
+    "Code de l'éducation, art. L124-5",
+    "Code de l'éducation, art. L124-11"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053345483 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053345483); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri077",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le temps de trajet d'un interprète pour se rendre à sa mission compte-t-il comme du temps de travail ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 27 janvier 2026, 25-80.974, Publié au bulletin (2026-01-27)",
+   "answer_identifiers": [
+    "Code du travail, art. L3121-1",
+    "Code du travail, art. L3121-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053430169 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053430169); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri078",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment sont comptés les revenus de mes parts dans une SCI pour calculer mon RSA ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 8 septembre 2020, 19-84.021, Publié au bulletin (2020-09-08)",
+   "answer_identifiers": [
+    "Code de l'action sociale et des familles, art. L132-1",
+    "Code de l'action sociale et des familles, art. R132-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042579650 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042579650); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri079",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un employeur peut-il être poursuivi pour blessures involontaires s'il n'a pas formé un salarié à la sécurité ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 25 avril 2017, 15-85.890, Publié au bulletin (2017-04-25)",
+   "answer_identifiers": [
+    "Code pénal, art. 221-6",
+    "Code pénal, art. 222-20",
+    "Code du travail, art. L4142-2"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034548087 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034548087); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri080",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si on achète un bien à plusieurs, chacun en devient-il propriétaire à proportion de ce qu'il a payé ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 10 janvier 2018, 16-25.190, Publié au bulletin (2018-01-10)",
+   "answer_identifiers": [
+    "Code civil, art. 815",
+    "Code civil, art. 1134"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036635143 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036635143); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri081",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Est-ce un délit de mettre en ligne un outil de discussion utilisé par des pirates informatiques ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 7 novembre 2017, 16-84.918, Publié au bulletin (2017-11-07)",
+   "answer_identifiers": [
+    "Code pénal, art. 323-2",
+    "Code pénal, art. 323-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036002139 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036002139); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri082",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand commence le délai pour contester le taux d'intérêt mal indiqué dans mon offre de prêt ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 5 janvier 2022, 20-16.350, Publié au bulletin (2022-01-05)",
+   "answer_identifiers": [
+    "Code de la consommation, art. L312-33",
+    "Code de commerce, art. L110-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000044900855 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000044900855); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri083",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Puis-je refuser de payer une dette de paris sportifs en ligne ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 2 septembre 2026, 24-21.281, Publié au bulletin (2026-09-02)",
+   "answer_identifiers": [
+    "Code de la sécurité intérieure, art. L320-6",
+    "Code civil, art. 1965",
+    "Code civil, art. 1967",
+    "Code civil, art. 1302-1",
+    "Code civil, art. 1302-3",
+    "Code civil, art. 1352-6",
+    "Code civil, art. 1352-7"
+   ],
+   "label_provisions": 7,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000054838496 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000054838496); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri084",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le juge de la saisie immobilière doit-il vérifier combien le créancier saisissant réclame réellement ?",
+   "source": "CASS Cour de cassation, Cour de cassation saisie pour avis, 12 avril 2018, 18-70.004, Publié au bulletin (2018-04-12)",
+   "answer_identifiers": [
+    "Code des procédures civiles d'exécution, art. R322-15",
+    "Code des procédures civiles d'exécution, art. R322-18"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036829591 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036829591); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri085",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le silence de l'administration sur ma demande de licence de débit de boissons vaut-il acceptation ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 15 novembre 2023, 22-19.952, Publié au bulletin (2023-11-15)",
+   "answer_identifiers": [
+    "Code des relations entre le public et l'administration, art. L231-1",
+    "Code des relations entre le public et l'administration, art. D231-2",
+    "Code de la santé publique, art. L3332-1-1"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048430208 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048430208); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri086",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai peut-on demander la démolition d'une construction contraire aux règles privées d'un lotissement ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 6 avril 2022, 21-13.891, Publié au bulletin (2022-04-06)",
+   "answer_identifiers": [
+    "Code civil, art. 2224",
+    "Code civil, art. 2227"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045545498 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045545498); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri087",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un tuteur peut-il confier la gestion des revenus de la personne protégée à un tiers ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 5 décembre 2025, 25-70.019, Publié au bulletin (2025-12-05)",
+   "answer_identifiers": [
+    "Code civil, art. 427",
+    "Code civil, art. 452"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053028594 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053028594); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri088",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un mandat rédigé en termes généraux permet-il de vendre un bien ou de céder des droits ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 10 juillet 2018, 16-23.694, Publié au bulletin (2018-07-10)",
+   "answer_identifiers": [
+    "Code civil, art. 1987",
+    "Code civil, art. 1988",
+    "Code civil, art. 1989",
+    "Code de la propriété intellectuelle, art. L713-5"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037384061 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037384061); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri089",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Est-ce un délit de ne pas empêcher des violences contre une personne quand on le pouvait ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 23 mai 2018, 17-82.355, Publié au bulletin (2018-05-23)",
+   "answer_identifiers": [
+    "Code pénal, art. 222-17",
+    "Code pénal, art. 223-6",
+    "Code pénal, art. 434-24",
+    "Code pénal, art. 111-4",
+    "Code pénal, art. 434-25"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037098182 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037098182); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri090",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La cour d'appel doit-elle entendre à nouveau un enfant placé avant de statuer sur son placement ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 15 avril 2026, 25-14.116, Publié au bulletin (2026-04-15)",
+   "answer_identifiers": [
+    "Code civil, art. 375",
+    "Code civil, art. 375-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053915799 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053915799); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri091",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un mécanicien aéronautique qui ne respecte pas les procédures de maintenance peut-il être poursuivi pour mise en danger d'autrui ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 8 septembre 2020, 19-82.761, Publié au bulletin (2020-09-08)",
+   "answer_identifiers": [
+    "Code pénal, art. 223-1",
+    "Code pénal, art. 223-18",
+    "Code pénal, art. 223-20"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042348630 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042348630); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri092",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une mutuelle peut-elle modifier seule les garanties d'un contrat individuel ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 9 novembre 2023, 21-25.515, Publié au bulletin (2023-11-09)",
+   "answer_identifiers": [
+    "Code de la mutualité, art. L114-7",
+    "Code de la mutualité, art. L221-4",
+    "Code de la mutualité, art. L221-5"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048389762 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048389762); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri093",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment remplacer un acte d'état civil impossible à obtenir, et cela suffit-il à prouver une filiation ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 12 juin 2018, 17-19.825, Publié au bulletin (2018-06-12)",
+   "answer_identifiers": [
+    "Code civil, art. 71",
+    "Code civil, art. 317"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037098212 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037098212); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri094",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le juge français est-il compétent si l'enfant n'est pas remis à l'autre parent qui vit à l'étranger ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 21 juin 2023, 23-80.031, Publié au bulletin (2023-06-21)",
+   "answer_identifiers": [
+    "Code pénal, art. 121-3",
+    "Code pénal, art. 227-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047738122 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047738122); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri095",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand j'ai plusieurs dettes envers le même créancier, puis-je choisir laquelle je rembourse ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 27 novembre 2019, 18-21.570, Publié au bulletin (2019-11-27)",
+   "answer_identifiers": [
+    "Code civil, art. 1244",
+    "Code civil, art. 1253"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039465702 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039465702); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri096",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si j'achète la part d'un indivisaire, le partage ultérieur peut-il me priver de mes droits ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 3 juillet 2024, 22-13.639 22-15.084, Publié au bulletin (2024-07-03)",
+   "answer_identifiers": [
+    "Code civil, art. 883",
+    "Code civil, art. 840-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049906505 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049906505); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri097",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une condamnation prononcée dans un autre pays de l'Union compte-t-elle pour la confusion des peines en France ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 14 novembre 2024, 23-85.703, Publié au bulletin (2024-11-14)",
+   "answer_identifiers": [
+    "Code pénal, art. 132-4",
+    "Code pénal, art. 132-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050510285 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050510285); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri098",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La pollution de l'air par un navire est-elle une infraction intentionnelle ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 6 décembre 2022, 21-85.948, Publié au bulletin (2022-12-06)",
+   "answer_identifiers": [
+    "Code de l'environnement, art. L218-15",
+    "Code pénal, art. 121-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046727170 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046727170); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri099",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un employeur étranger qui fait travailler des salariés en France sans les déclarer commet-il du travail dissimulé ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 5 novembre 2025, 23-10.637, Publié au bulletin (2025-11-05)",
+   "answer_identifiers": [
+    "Code du travail, art. L8221-5",
+    "Code du travail, art. L8223-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052555622 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052555622); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri100",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand commence la prescription en cas d'abus de faiblesse sur une personne âgée ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 18 septembre 2019, 18-85.038, Publié au bulletin (2019-09-18)",
+   "answer_identifiers": [
+    "Code pénal, art. 223-15-2",
+    "Code pénal, art. 223-15-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039156937 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039156937); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri101",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on devenir propriétaire par une possession de trente ans contre quelqu'un qui a un titre ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 17 décembre 2020, 18-24.434, Publié au bulletin (2020-12-17)",
+   "answer_identifiers": [
+    "Code civil, art. 712",
+    "Code civil, art. 2272"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043005096 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043005096); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri102",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand commence la prescription de l'action contre un débiteur qui a frauduleusement organisé son insolvabilité ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 12 novembre 2020, 19-17.156, Publié au bulletin (2020-11-12)",
+   "answer_identifiers": [
+    "Code civil, art. 1341-2",
+    "Code civil, art. 2224"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042579849 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042579849); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri103",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un salarié qui dénonce publiquement un harcèlement peut-il être poursuivi pour diffamation ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 26 novembre 2019, 19-80.360, Publié au bulletin (2019-11-26)",
+   "answer_identifiers": [
+    "Code du travail, art. L1152-2",
+    "Code du travail, art. L4131-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039465667 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039465667); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri104",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai l'emprunteur peut-il agir contre l'assureur de son prêt immobilier ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 5 janvier 2022, 20-16.031, Publié au bulletin (2022-01-05)",
+   "answer_identifiers": [
+    "Code de commerce, art. L110-4",
+    "Code civil, art. 2224"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000044900845 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000044900845); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri105",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une clause de conciliation préalable empêche-t-elle un office HLM d'émettre directement un titre exécutoire ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 11 mars 2020, 18-26.789, Publié au bulletin (2020-03-11)",
+   "answer_identifiers": [
+    "Code civil, art. 1134",
+    "Code général des collectivités territoriales, art. L1617-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000041784036 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000041784036); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri106",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le gel des avoirs est-il un cas de force majeure qui dispense de payer les intérêts de retard ?",
+   "source": "CASS Cour de cassation, Assemblée plénière, 10 juillet 2020, 18-18.542 18-21.814, Publié au bulletin (2020-07-10)",
+   "answer_identifiers": [
+    "Code civil, art. 1231-6",
+    "Code civil, art. 1218"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042128145 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042128145); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri107",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les règles de déontologie des dentistes s'appliquent-elles au centre de santé qui les emploie ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 26 avril 2017, 16-14.036 16-15.278, Publié au bulletin (2017-04-26)",
+   "answer_identifiers": [
+    "Code civil, art. 1134",
+    "Code civil, art. 1382",
+    "Code de la santé publique, art. L6323-1",
+    "Code de la santé publique, art. R4127-215"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034550135 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034550135); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri108",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Qui devient propriétaire d'un objet fabriqué par un artisan avec la matière fournie par le client ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 16 mars 2022, 20-13.552, Publié au bulletin (2022-03-16)",
+   "answer_identifiers": [
+    "Code civil, art. 546",
+    "Code civil, art. 565",
+    "Code civil, art. 566",
+    "Code civil, art. 1787",
+    "Code des assurances, art. L124-2"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046998426 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046998426); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri109",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Utiliser une marque comme métaphore dans un débat public est-il une contrefaçon ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 1 mars 2017, 15-13.071, Publié au bulletin (2017-03-01)",
+   "answer_identifiers": [
+    "Code civil, art. 1382",
+    "Code de la propriété intellectuelle, art. L714-6"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034142785 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034142785); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri110",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Utiliser des extraits d'une chanson dans un film porte-t-il atteinte aux droits moraux du compositeur ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 28 février 2024, 22-18.120, Publié au bulletin (2024-02-28)",
+   "answer_identifiers": [
+    "Code de la propriété intellectuelle, art. L121-1",
+    "Code de la propriété intellectuelle, art. L212-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049321075 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049321075); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri111",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un moulin avec un droit d'eau ancien a-t-il besoin d'une dérogation pour les espèces protégées ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 19 mai 2026, 25-85.311, Publié au bulletin (2026-05-19)",
+   "answer_identifiers": [
+    "Code de l'environnement, art. L214-3",
+    "Code de l'environnement, art. L214-6",
+    "Code de l'environnement, art. L411-1",
+    "Code de l'environnement, art. L411-2",
+    "Code de l'environnement, art. R181-15"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000054167186 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000054167186); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri112",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les intérêts impayés d'un crédit peuvent-ils produire eux-mêmes des intérêts ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 20 avril 2022, 20-23.617, Publié au bulletin (2022-04-20)",
+   "answer_identifiers": [
+    "Code de la consommation, art. L312-23",
+    "Code civil, art. 1154"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045652898 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045652898); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri113",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un employeur peut-il licencier un salarié en utilisant des messages privés de son téléphone ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 25 septembre 2024, 23-11.860, Publié au bulletin (2024-09-25)",
+   "answer_identifiers": [
+    "Code civil, art. 9",
+    "Code du travail, art. L1121-1",
+    "Code du travail, art. L1234-1",
+    "Code du travail, art. L1234-5",
+    "Code du travail, art. L1234-9"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050290649 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050290649); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri114",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le créancier payé par erreur avant un créancier prioritaire doit-il rembourser ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 24 octobre 2019, 18-22.549, Publié au bulletin (2019-10-24)",
+   "answer_identifiers": [
+    "Code civil, art. 1376",
+    "Code civil, art. 1377"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039307210 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039307210); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri115",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un associé de SARL peut-il exiger de se retirer de la société ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 13 mars 2024, 23-20.199, Publié au bulletin (2024-03-13)",
+   "answer_identifiers": [
+    "Code de commerce, art. L233-14",
+    "Code civil, art. 1843-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049291012 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049291012); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri116",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment s'applique la récidive aux infractions douanières punies de prison ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 10 septembre 2025, 24-82.155, Publié au bulletin (2025-09-10)",
+   "answer_identifiers": [
+    "Code pénal, art. 132-9",
+    "Code pénal, art. 132-10"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052267394 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052267394); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri117",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment le juge contrôle-t-il l'éviction d'une offre au prix anormalement bas dans un marché public ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 14 novembre 2024, 23-17.609, Publié au bulletin (2024-11-14)",
+   "answer_identifiers": [
+    "Code de la commande publique, art. L2152-6",
+    "Code de la commande publique, art. L2152-5",
+    "Code de la commande publique, art. R2152-4",
+    "Code de la commande publique, art. R2152-3"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050510238 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050510238); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri118",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un époux séparé de biens qui a payé plus que sa part des charges du ménage peut-il en demander le remboursement ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 18 novembre 2020, 19-15.353, Publié au bulletin (2020-11-18)",
+   "answer_identifiers": [
+    "Code civil, art. 214",
+    "Code civil, art. 1537"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042579908 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042579908); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri119",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un dirigeant peut-il être personnellement puni pour avoir participé à une entente ou à un abus de position dominante ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 9 septembre 2020, 18-82.746, Publié au bulletin (2020-09-09)",
+   "answer_identifiers": [
+    "Code de commerce, art. L420-1",
+    "Code de commerce, art. L420-2",
+    "Code de commerce, art. L420-4",
+    "Code de commerce, art. L420-6"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042348631 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042348631); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri120",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un suppléant au CSE a-t-il droit à des heures de délégation ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 23 mars 2022, 20-16.333, Publié au bulletin (2022-03-23)",
+   "answer_identifiers": [
+    "Code du travail, art. L2314-7",
+    "Code du travail, art. L2314-37",
+    "Code du travail, art. L2315-2",
+    "Code du travail, art. L2315-9",
+    "Code du travail, art. R2315-6"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045422047 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045422047); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri121",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Celui qui aide bénévolement quelqu'un est-il indemnisé s'il est blessé par un autre bénévole ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 5 mai 2021, 19-20.579, Publié au bulletin (2021-05-05)",
+   "answer_identifiers": [
+    "Code civil, art. 1194",
+    "Code civil, art. 1147"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043489941 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043489941); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri122",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le maître d'ouvrage peut-il être poursuivi pour blessures involontaires sur un chantier mal coordonné ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 12 septembre 2023, 22-86.894, Publié au bulletin (2023-09-12)",
+   "answer_identifiers": [
+    "Code pénal, art. 121-3",
+    "Code pénal, art. 222-19",
+    "Code pénal, art. R625-2",
+    "Code du travail, art. R4532-44"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048085840 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048085840); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri123",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le juge de la saisie immobilière peut-il relever de lui-même que le commandement de payer est périmé ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 21 mars 2019, 17-31.170, Publié au bulletin (2019-03-21)",
+   "answer_identifiers": [
+    "Code des procédures civiles d'exécution, art. R321-20",
+    "Code des procédures civiles d'exécution, art. R321-21"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038322226 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038322226); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri124",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Saisir la commission de conciliation après un accident médical suspend-il le délai pour agir en justice ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 16 mars 2022, 20-15.172 20-19.254, Publié au bulletin (2022-03-16)",
+   "answer_identifiers": [
+    "Code de la santé publique, art. L1142-7",
+    "Code de la santé publique, art. L1142-14",
+    "Code de la santé publique, art. L1142-15",
+    "Code de la santé publique, art. L1142-28"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045388378 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045388378); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri125",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le secret professionnel du vétérinaire s'applique-t-il aux organismes sanitaires qui contrôlent les élevages ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 17 février 2026, 25-84.155, Publié au bulletin (2026-02-17)",
+   "answer_identifiers": [
+    "Code pénal, art. 226-13",
+    "Code rural et de la pêche maritime, art. R242-33"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053641880 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053641880); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri126",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment l'employeur peut-il échapper à la faute inexcusable pour un intérimaire affecté à un poste à risque ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 11 octobre 2018, 17-23.694, Publié au bulletin (2018-10-11)",
+   "answer_identifiers": [
+    "Code du travail, art. L4154-2",
+    "Code du travail, art. L4154-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037495589 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037495589); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri127",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les marins exposés à l'amiante peuvent-ils obtenir réparation de leur préjudice d'anxiété ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 11 septembre 2019, 17-26.879 17-26.880 17-26.881 17-26.882 17-26.883 17-26.885 17-26.886 17-26.887 17-26.888 17-26.889 17-26.890 17-26.891 17-26.892 17-26.893 17-26.894 17-26.895, Publié au bulletin (2019-09-11)",
+   "answer_identifiers": [
+    "Code du travail, art. L4121-1",
+    "Code du travail, art. L4121-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039156926 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039156926); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri128",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai la caisse peut-elle réclamer une pension de retraite versée après le décès du retraité ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 9 janvier 2025, 22-21.043, Publié au bulletin (2025-01-09)",
+   "answer_identifiers": [
+    "Code civil, art. 2224",
+    "Code civil, art. 2232",
+    "Code civil, art. 1302-1"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051012349 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051012349); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri129",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un employeur peut-il réserver une garantie de prévoyance aux salariés adhérents d'un syndicat ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 19 janvier 2022, 19-23.272, Publié au bulletin (2022-01-19)",
+   "answer_identifiers": [
+    "Code du travail, art. L2141-2",
+    "Code civil, art. 1134"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045067724 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045067724); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri130",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment se calcule la pension de réversion du conjoint divorcé d'un marin qui s'était remarié ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 15 juin 2017, 15-27.233, Publié au bulletin (2017-06-15)",
+   "answer_identifiers": [
+    "Code des transports, art. L5552-26",
+    "Code des transports, art. L5552-37"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034959450 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034959450); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri131",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Que se passe-t-il quand la commune a préempté un bien illégalement et que la décision est annulée ?",
+   "source": "CASS Tribunal des conflits, civile, 12 juin 2017, 17-04.085, Publié au bulletin (2017-06-12)",
+   "answer_identifiers": [
+    "Code de l'urbanisme, art. L213-11-1",
+    "Code de l'urbanisme, art. L213-12"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035699263 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035699263); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri132",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Mon voisin peut-il être obligé de retirer une construction qui dépasse au-dessus de mon terrain ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 6 juillet 2017, 15-17.278, Publié au bulletin (2017-07-06)",
+   "answer_identifiers": [
+    "Code civil, art. 656",
+    "Code civil, art. 657",
+    "Code civil, art. 658"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035152855 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035152855); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri133",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quelles sanctions risque une société qui ne déclare pas ses bénéficiaires effectifs ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 18 septembre 2024, 22-20.771, Publié au bulletin (2024-09-18)",
+   "answer_identifiers": [
+    "Code monétaire et financier, art. L561-48",
+    "Code monétaire et financier, art. R561-62",
+    "Code monétaire et financier, art. R561-63"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050290297 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050290297); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri134",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une offre de vente de parts de société exprimée en pourcentage du capital est-elle assez précise pour former la vente ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 17 septembre 2025, 24-10.604, Publié au bulletin (2025-09-17)",
+   "answer_identifiers": [
+    "Code civil, art. 1114",
+    "Code civil, art. 1163",
+    "Code civil, art. 1583"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052267565 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052267565); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri135",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une SARL peut-elle être engagée par quelqu'un qui se présente comme son gérant sans l'être officiellement ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 9 mars 2022, 19-25.704, Publié au bulletin (2022-03-09)",
+   "answer_identifiers": [
+    "Code civil, art. 1984",
+    "Code civil, art. 1998"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045388285 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045388285); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri136",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment un actionnaire peut-il agir en responsabilité contre les administrateurs au nom de la société ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 9 juillet 2025, 24-14.565, Publié au bulletin (2025-07-09)",
+   "answer_identifiers": [
+    "Code de commerce, art. L225-252",
+    "Code de commerce, art. R225-170"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051931585 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051931585); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri137",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les fonctions de celui qui liquide une SCI sont-elles limitées dans le temps, et peut-on le faire remplacer ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 5 décembre 2019, 18-26.102, Publié au bulletin (2019-12-05)",
+   "answer_identifiers": [
+    "Code civil, art. 1844-8",
+    "Code civil, art. 1843-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039621766 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039621766); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri138",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un associé minoritaire qui refuse de prolonger la durée de la société commet-il un abus ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 7 décembre 2023, 22-18.665, Publié au bulletin (2023-12-07)",
+   "answer_identifiers": [
+    "Code civil, art. 1103",
+    "Code civil, art. 1240",
+    "Code civil, art. 1833",
+    "Code civil, art. 1844-7"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048550562 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048550562); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri139",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai peut-on agir contre le liquidateur amiable d'une société qui a mal fait son travail ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 20 février 2019, 16-24.580, Publié au bulletin (2019-02-20)",
+   "answer_identifiers": [
+    "Code de commerce, art. L237-12",
+    "Code de commerce, art. L225-254"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038194474 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038194474); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri140",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Que devient une coopérative agricole ancienne qui ne s'est jamais immatriculée ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 6 janvier 2021, 19-18.948, Publié au bulletin (2021-01-06)",
+   "answer_identifiers": [
+    "Code civil, art. 1844-6",
+    "Code civil, art. 1844-7",
+    "Code civil, art. 1844-8",
+    "Code civil, art. 1871"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043004959 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043004959); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri141",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment un associé peut-il mettre fin à une société créée de fait ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 10 avril 2019, 17-28.834, Publié au bulletin (2019-04-10)",
+   "answer_identifiers": [
+    "Code civil, art. 1872-2",
+    "Code civil, art. 1873"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038427075 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038427075); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri142",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "À partir de quand court le délai pour la SAFER d'exercer sa préemption sur un terrain agricole vendu ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 16 mars 2017, 15-22.397, Publié au bulletin (2017-03-16)",
+   "answer_identifiers": [
+    "Code rural et de la pêche maritime, art. L143-8",
+    "Code rural et de la pêche maritime, art. L412-8"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034214954 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034214954); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri143",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment contester la décision de la SAFER de revendre des terres agricoles à un autre candidat ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 13 mars 2025, 23-20.390, Publié au bulletin (2025-03-13)",
+   "answer_identifiers": [
+    "Code rural et de la pêche maritime, art. L143-14",
+    "Code rural et de la pêche maritime, art. R142-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051336200 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051336200); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri144",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les statuts d'une SAS peuvent-ils prévoir librement qui dirige la société et comment le révoquer ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 12 octobre 2022, 21-15.382, Publié au bulletin (2022-10-12)",
+   "answer_identifiers": [
+    "Code de commerce, art. L227-1",
+    "Code de commerce, art. L227-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046437341 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046437341); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri145",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si j'ai payé toute une dette commune, que puis-je réclamer à mes codébiteurs ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 10 octobre 2019, 18-20.429, Publié au bulletin (2019-10-10)",
+   "answer_identifiers": [
+    "Code civil, art. 1213",
+    "Code civil, art. 1214"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039245406 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039245406); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri146",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'employeur peut-il modifier seul une mutuelle santé mise en place par accord collectif ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 29 mai 2024, 22-23.415, Publié au bulletin (2024-05-29)",
+   "answer_identifiers": [
+    "Code du travail, art. L2261-9",
+    "Code du travail, art. L2262-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049641016 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049641016); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri147",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Qui fixe l'indemnité de licenciement d'un journaliste ayant plus de quinze ans d'ancienneté ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 14 février 2018, 16-25.649, Publié au bulletin (2018-02-14)",
+   "answer_identifiers": [
+    "Code du travail, art. L7112-3",
+    "Code du travail, art. L7112-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036648679 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036648679); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri148",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La caution qui a payé peut-elle se retourner contre les autres garants à la place du créancier ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 13 avril 2023, 22-16.060, Publié au bulletin (2023-04-13)",
+   "answer_identifiers": [
+    "Code civil, art. 1251",
+    "Code civil, art. 2029"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047454829 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047454829); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri149",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le conjoint d'un enfant d'agriculteur qui a travaillé sur l'exploitation familiale peut-il réclamer un salaire différé ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 29 mai 2019, 18-18.376, Publié au bulletin (2019-05-29)",
+   "answer_identifiers": [
+    "Code rural et de la pêche maritime, art. L321-15",
+    "Code rural et de la pêche maritime, art. L321-13"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038797432 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038797432); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri150",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quelle date compte pour le renouvellement d'une hypothèque envoyé par la poste ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 7 mai 2026, 23-24.003, Publié au bulletin (2026-05-07)",
+   "answer_identifiers": [
+    "Code civil, art. 2426",
+    "Code civil, art. 2429",
+    "Code civil, art. 2430",
+    "Code civil, art. 2443",
+    "Code civil, art. 2447",
+    "Code civil, art. 2448"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000054060999 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000054060999); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri151",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un syndicat dont la fédération a signé l'accord préélectoral peut-il présenter ses propres candidats ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 22 mars 2023, 22-13.535, Publié au bulletin (2023-03-22)",
+   "answer_identifiers": [
+    "Code du travail, art. L2133-3",
+    "Code du travail, art. L2314-6"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047350537 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047350537); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri152",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on léguer par testament à un enfant qui n'est pas encore né, ou à une personne interposée ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 14 avril 2021, 19-19.306, Publié au bulletin (2021-04-14)",
+   "answer_identifiers": [
+    "Code civil, art. 906",
+    "Code civil, art. 911"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043473462 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043473462); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri153",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une transaction signée entre les parties empêche-t-elle ensuite d'agir en justice pour un litige voisin ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 11 janvier 2017, 15-20.040, Publié au bulletin (2017-01-11)",
+   "answer_identifiers": [
+    "Code civil, art. 2048",
+    "Code civil, art. 2049"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000033881586 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000033881586); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri154",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le manutentionnaire portuaire peut-il limiter sa responsabilité pour les marchandises perdues ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 24 mai 2023, 21-22.184, Publié au bulletin (2023-05-24)",
+   "answer_identifiers": [
+    "Code des transports, art. L5422-12",
+    "Code des transports, art. L5422-18",
+    "Code des transports, art. L5422-25"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047635695 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047635695); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri155",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une société qui fait travailler des chauffeurs via une plateforme peut-elle être leur véritable employeur ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 3 mars 2026, 25-81.180, Publié au bulletin (2026-03-03)",
+   "answer_identifiers": [
+    "Code du travail, art. L8221-6",
+    "Code du travail, art. L8221-6-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053641884 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053641884); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri156",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment sont calculées et payées les heures supplémentaires dans un régime de réduction du temps de travail sur l'année ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 1 mars 2017, 15-20.052, Publié au bulletin (2017-03-01)",
+   "answer_identifiers": [
+    "Code du travail, art. L3121-10",
+    "Code du travail, art. L3121-22"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034142820 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034142820); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri157",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand un donneur d'ordre est-il responsable du travail dissimulé commis par son sous-traitant ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 16 octobre 2025, 23-14.039, Publié au bulletin (2025-10-16)",
+   "answer_identifiers": [
+    "Code du travail, art. L8221-1",
+    "Code du travail, art. L8221-3",
+    "Code du travail, art. L8221-5",
+    "Code du travail, art. L8271-6-2"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052403890 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052403890); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri158",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un salarié malade pendant ses vacances peut-il récupérer ses jours de congés payés ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 10 septembre 2025, 23-22.732, Publié au bulletin (2025-09-10)",
+   "answer_identifiers": [
+    "Code du travail, art. L3245-1",
+    "Code du travail, art. L3121-28"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052267316 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052267316); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri159",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Mon employeur peut-il intégrer mes congés payés dans mon salaire forfaitaire ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 22 mai 2019, 17-31.517, Publié au bulletin (2019-05-22)",
+   "answer_identifiers": [
+    "Code du travail, art. L3141-22",
+    "Code du travail, art. L3141-26"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038567405 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038567405); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri160",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un salarié peut-il exercer son droit de retrait pendant une épidémie si l'employeur respecte les consignes sanitaires ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 12 juin 2024, 22-24.598, Publié au bulletin (2024-06-12)",
+   "answer_identifiers": [
+    "Code du travail, art. L4131-1",
+    "Code du travail, art. L4131-3",
+    "Code du travail, art. L4132-1"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049733688 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049733688); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri161",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un intérimaire peut-il obtenir un CDI lorsque l'entreprise de travail temporaire enchaîne ses missions ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 7 février 2024, 22-20.258 22-20.321, Publié au bulletin (2024-02-07)",
+   "answer_identifiers": [
+    "Code du travail, art. L1251-5",
+    "Code du travail, art. L1251-6",
+    "Code du travail, art. L1251-40"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049130157 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049130157); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri162",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai puis-je contester auprès de ma banque un virement que je n'ai pas autorisé ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 9 février 2022, 17-19.441, Publié au bulletin (2022-02-09)",
+   "answer_identifiers": [
+    "Code monétaire et financier, art. L133-18",
+    "Code monétaire et financier, art. L133-24"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045167426 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045167426); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri163",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment est fixé le prix d'un appartement préempté par la commune dans une zone d'aménagement différé ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 3 avril 2025, 23-23.206, Publié au bulletin (2025-04-03)",
+   "answer_identifiers": [
+    "Code de l'urbanisme, art. L213-4",
+    "Code de l'expropriation pour cause d'utilité publique, art. L322-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051464858 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051464858); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri164",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Qui a droit au dividende exceptionnel versé après la vente des immeubles d'une SCI : l'usufruitier ou le nu-propriétaire ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 19 septembre 2024, 22-18.687 22-18.733, Publié au bulletin (2024-09-19)",
+   "answer_identifiers": [
+    "Code civil, art. 578",
+    "Code civil, art. 582",
+    "Code civil, art. 1832"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050290558 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050290558); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri165",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le vendeur qui exerce sa faculté de rachat peut-il reprendre la maison avant d'avoir remboursé l'acheteur ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 8 novembre 2018, 14-25.005, Publié au bulletin (2018-11-08)",
+   "answer_identifiers": [
+    "Code civil, art. 1659",
+    "Code civil, art. 1673"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037621907 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037621907); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri166",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand plusieurs assureurs sont impliqués dans un accident, qui supporte les intérêts majorés pour offre tardive ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 6 octobre 2022, 21-16.060, Publié au bulletin (2022-10-06)",
+   "answer_identifiers": [
+    "Code des assurances, art. L211-9",
+    "Code des assurances, art. L211-13"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046389233 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046389233); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri167",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une fédération de chasseurs peut-elle poursuivre quelqu'un qui chasse chez un propriétaire sans son accord ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 5 novembre 2024, 23-84.742, Publié au bulletin (2024-11-05)",
+   "answer_identifiers": [
+    "Code de l'environnement, art. L421-6",
+    "Code de l'environnement, art. R428-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050703865 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050703865); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri168",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un agent commercial qui a commis une faute grave perd-il tout droit à indemnité à la fin du contrat ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 19 octobre 2022, 21-20.681, Publié au bulletin (2022-10-19)",
+   "answer_identifiers": [
+    "Code de commerce, art. L134-13",
+    "Code civil, art. 1231-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046480728 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046480728); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri169",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les tiers peuvent-ils invoquer le dépassement de pouvoir du gérant d'un groupement foncier agricole ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 14 juin 2018, 16-28.672, Publié au bulletin (2018-06-14)",
+   "answer_identifiers": [
+    "Code civil, art. 1849",
+    "Code rural et de la pêche maritime, art. L322-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037098227 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037098227); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri170",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un parent dont l'enfant est gravement malade a-t-il droit à un congé, et l'employeur peut-il le licencier pendant celui-ci ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 4 décembre 2024, 23-11.485, Publié au bulletin (2024-12-04)",
+   "answer_identifiers": [
+    "Code du travail, art. L1225-61",
+    "Code du travail, art. L1226-23"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050762193 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050762193); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri171",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Sans contrat écrit, qui doit prouver ce que comprenait la mission de l'architecte ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 6 septembre 2018, 17-21.329, Publié au bulletin (2018-09-06)",
+   "answer_identifiers": [
+    "Code civil, art. 1315",
+    "Code civil, art. 1134"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037450584 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037450584); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri172",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'assureur peut-il refuser de m'indemniser si j'ai fait une fausse déclaration sur le sinistre ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 12 février 2026, 24-18.594, Publié au bulletin (2026-02-12)",
+   "answer_identifiers": [
+    "Code civil, art. 1103",
+    "Code civil, art. 1104"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053493635 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053493635); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri173",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un contrat d'assurance vie peut-il être exprimé en parts de fonds plutôt qu'en euros ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 16 juillet 2020, 19-16.922, Publié au bulletin (2020-07-16)",
+   "answer_identifiers": [
+    "Code des assurances, art. L131-1",
+    "Code des assurances, art. R131-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042157204 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042157204); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri174",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'assurance dommages-ouvrage couvre-t-elle les désordres d'un équipement installé sur une maison existante ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 11 mai 2022, 21-15.608, Publié au bulletin (2022-05-11)",
+   "answer_identifiers": [
+    "Code civil, art. 1792",
+    "Code des assurances, art. L242-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045802332 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045802332); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri175",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si l'architecte n'a pas déclaré une mission à son assureur, la victime peut-elle quand même être indemnisée ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 1 octobre 2020, 18-20.809, Publié au bulletin (2020-10-01)",
+   "answer_identifiers": [
+    "Code civil, art. 1134",
+    "Code des assurances, art. L112-6",
+    "Code des assurances, art. L124-3"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042579779 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042579779); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri176",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand commence le délai de prescription pour faire liquider une astreinte calculée par jour de retard ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 22 mai 2025, 22-22.416, Publié au bulletin (2025-05-22)",
+   "answer_identifiers": [
+    "Code des procédures civiles d'exécution, art. L121-3",
+    "Code des procédures civiles d'exécution, art. R121-1",
+    "Code des procédures civiles d'exécution, art. R121-4"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051661534 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051661534); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri177",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Qui doit prouver qu'on peut arrêter de payer la pension alimentaire d'un enfant devenu majeur ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 19 novembre 2025, 23-12.415, Publié au bulletin (2025-11-19)",
+   "answer_identifiers": [
+    "Code civil, art. 371-2",
+    "Code civil, art. 1353"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052833467 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052833467); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri178",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai puis-je agir contre mon avocat pour une erreur de conseil ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 25 juin 2025, 24-11.562, Publié au bulletin (2025-06-25)",
+   "answer_identifiers": [
+    "Code civil, art. 2224",
+    "Code civil, art. 2225"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051823912 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051823912); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri179",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le locataire peut-il agir contre le bailleur pour un logement en mauvais état même si le problème dure depuis des années ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 10 juillet 2025, 23-20.491, Publié au bulletin (2025-07-10)",
+   "answer_identifiers": [
+    "Code civil, art. 1709",
+    "Code civil, art. 1719",
+    "Code civil, art. 2224"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051931601 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051931601); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri180",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai le bailleur commercial doit-il réclamer l'indemnité d'occupation quand le locataire renonce au renouvellement ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 16 mars 2023, 21-19.707, Publié au bulletin (2023-03-16)",
+   "answer_identifiers": [
+    "Code de commerce, art. L145-57",
+    "Code de commerce, art. L145-60"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047324621 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047324621); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri181",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Contester le congé du bailleur rural arrête-t-il le délai pour demander l'indemnité pour les améliorations du fermier ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 6 novembre 2025, 24-19.704, Publié au bulletin (2025-11-06)",
+   "answer_identifiers": [
+    "Code rural et de la pêche maritime, art. L411-69",
+    "Code civil, art. 2241"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052555645 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052555645); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri182",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment prouver que j'ai bien déposé des espèces à la banque dans une enveloppe au guichet automatique ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 24 janvier 2018, 16-19.866, Publié au bulletin (2018-01-24)",
+   "answer_identifiers": [
+    "Code civil, art. 1315",
+    "Code civil, art. 1347"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036635315 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036635315); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri183",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les enquêteurs de l'AMF peuvent-ils assister la commission des sanctions sans porter atteinte à l'impartialité ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 20 septembre 2017, 15-29.098 15-29.144, Publié au bulletin (2017-09-20)",
+   "answer_identifiers": [
+    "Code monétaire et financier, art. L621-15",
+    "Code monétaire et financier, art. R621-38",
+    "Code monétaire et financier, art. R621-39"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035612854 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035612854); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri184",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quand un contrat est résolu, faut-il rendre le bien et le prix ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 14 septembre 2023, 22-13.209, Publié au bulletin (2023-09-14)",
+   "answer_identifiers": [
+    "Code civil, art. 1134",
+    "Code civil, art. 1183"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048086022 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048086022); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri185",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La caution peut-elle opposer au créancier la prescription de deux ans qui protège le consommateur emprunteur ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 11 décembre 2019, 18-16.147, Publié au bulletin (2019-12-11)",
+   "answer_identifiers": [
+    "Code civil, art. 2313",
+    "Code de la consommation, art. L218-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039660196 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039660196); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri186",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un fonds commun de titrisation peut-il agir en justice pour recouvrer ses créances ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 13 décembre 2017, 16-19.681 16-24.853, Publié au bulletin (2017-12-13)",
+   "answer_identifiers": [
+    "Code monétaire et financier, art. L214-172",
+    "Code monétaire et financier, art. L214-180"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036214450 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036214450); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri187",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Après une relaxe pour dénonciation calomnieuse, le juge civil peut-il encore retenir une faute ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 24 novembre 2022, 21-17.167, Publié au bulletin (2022-11-24)",
+   "answer_identifiers": [
+    "Code civil, art. 1355",
+    "Code pénal, art. 226-10"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046652033 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046652033); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri188",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les tribunaux français peuvent-ils juger une corruption d'agent public étranger commise en partie à l'étranger ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 14 mars 2018, 16-82.117, Publié au bulletin (2018-03-14)",
+   "answer_identifiers": [
+    "Code pénal, art. 113-2",
+    "Code pénal, art. 435-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036741972 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036741972); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri189",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quel tribunal juge une demande de dommages-intérêts pour pratiques anticoncurrentielles ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 10 juillet 2018, 17-16.365, Publié au bulletin (2018-07-10)",
+   "answer_identifiers": [
+    "Code de commerce, art. L420-7",
+    "Code de commerce, art. R420-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037384062 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037384062); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri190",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quelle loi s'applique pour contester la reconnaissance de paternité d'un enfant de nationalité étrangère ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 15 mai 2019, 18-12.602, Publié au bulletin (2019-05-15)",
+   "answer_identifiers": [
+    "Code civil, art. 3",
+    "Code civil, art. 311-17"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038507976 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038507976); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri191",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si le contrat de réservation d'un logement sur plan est nul, la vente elle-même est-elle annulée ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 21 mars 2019, 18-11.707, Publié au bulletin (2019-03-21)",
+   "answer_identifiers": [
+    "Code civil, art. 1338",
+    "Code civil, art. 1589-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038322240 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038322240); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri192",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le maître d'ouvrage qui a accepté de payer directement le sous-traitant doit-il payer plus que les travaux réalisés ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 27 novembre 2025, 23-21.762, Publié au bulletin (2025-11-27)",
+   "answer_identifiers": [
+    "Code civil, art. 1336",
+    "Code civil, art. 1338"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052970365 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052970365); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri193",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Si mon temps partiel est requalifié en temps plein, mon contrat à durée déterminée devient-il aussi un CDI ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 7 septembre 2017, 16-16.643, Publié au bulletin (2017-09-07)",
+   "answer_identifiers": [
+    "Code du travail, art. L3123-14",
+    "Code du travail, art. L3141-22"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035537080 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035537080); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri194",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un salarié qui change d'employeur par transfert d'entreprise perd-il ses actions gratuites en cours d'acquisition ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 18 juin 2025, 23-19.748 23-19.749 23-19.750 23-19.751 23-19.752 23-19.753, Publié au bulletin (2025-06-18)",
+   "answer_identifiers": [
+    "Code de commerce, art. L225-197-1",
+    "Code du travail, art. L1224-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051823271 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051823271); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri195",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment savoir si un prestataire indépendant est en réalité un salarié ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 27 septembre 2023, 20-22.465, Publié au bulletin (2023-09-27)",
+   "answer_identifiers": [
+    "Code du travail, art. L1221-1",
+    "Code du travail, art. L8221-6"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048139589 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048139589); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri196",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les salariés peuvent-ils obtenir réparation si le plan social ne tient pas compte des moyens du groupe ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 21 septembre 2017, 16-23.223 16-23.233 16-23.235 16-23.236 16-23.238 16-23.243 16-23.244 16-23.245 16-23.246 16-23.247 16-23.255 16-23.263 16-23.266 16-23.273 16-23.274 16-23.275 16-23.277 16-23.278 16-23.280 16- (2017-09-21)",
+   "answer_identifiers": [
+    "Code du travail, art. L1235-10",
+    "Code du travail, art. L2331-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035617545 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035617545); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri197",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une donation faite pour une raison illicite ou immorale est-elle nulle ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 30 novembre 2022, 21-11.507, Publié au bulletin (2022-11-30)",
+   "answer_identifiers": [
+    "Code civil, art. 1131",
+    "Code civil, art. 1133",
+    "Code civil, art. 922"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046683031 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046683031); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri198",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le délai pour agir qui commence à la découverte du dommage est-il compatible avec mon droit à un procès ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 17 septembre 2025, 24-12.392, Publié au bulletin (2025-09-17)",
+   "answer_identifiers": [
+    "Code civil, art. 2224",
+    "Code civil, art. 2232"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052267555 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052267555); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri199",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans une vente internationale de marchandises, quel délai l'acheteur a-t-il pour agir pour défaut de conformité ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 16 janvier 2019, 17-21.477, Publié au bulletin (2019-01-16)",
+   "answer_identifiers": [
+    "Code civil, art. 1648",
+    "Code de commerce, art. L110-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038060632 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038060632); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri200",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le promoteur doit-il livrer les aménagements extérieurs prévus dans la notice d'un logement vendu sur plan ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 9 mai 2019, 18-16.717, Publié au bulletin (2019-05-09)",
+   "answer_identifiers": [
+    "Code civil, art. 1147",
+    "Code civil, art. 1604"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038488594 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038488594); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri201",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on être poursuivi pour violences avec arme après avoir été acquitté de violences mortelles ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 29 novembre 2017, 17-80.224, Publié au bulletin (2017-11-29)",
+   "answer_identifiers": [
+    "Code pénal, art. 222-7",
+    "Code pénal, art. 222-11",
+    "Code pénal, art. 222-12",
+    "Code pénal, art. 222-13"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036135854 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036135854); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri202",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on être condamné à la fois pour trafic de stupéfiants et pour contrebande douanière ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 11 juillet 2017, 16-81.797, Publié au bulletin (2017-07-11)",
+   "answer_identifiers": [
+    "Code pénal, art. 222-37",
+    "Code de la santé publique, art. L5132-7"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035192294 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035192294); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri203",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment le juge calcule-t-il la prestation compensatoire après un divorce ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 13 avril 2022, 20-22.807, Publié au bulletin (2022-04-13)",
+   "answer_identifiers": [
+    "Code civil, art. 270",
+    "Code civil, art. 271"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045652542 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045652542); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri204",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Détenir des produits contrefaits est-il une infraction douanière en même temps qu'une contrefaçon ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 7 mars 2018, 16-24.851, Publié au bulletin (2018-03-07)",
+   "answer_identifiers": [
+    "Code de la propriété intellectuelle, art. L521-14",
+    "Code de la propriété intellectuelle, art. L716-8"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036718272 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036718272); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri205",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une collision entre un navire et un ponton flottant est-elle un abordage ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 14 décembre 2022, 21-16.785, Publié au bulletin (2022-12-14)",
+   "answer_identifiers": [
+    "Code des transports, art. L5131-1",
+    "Code des transports, art. L5131-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046760715 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046760715); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri206",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le gérant qui signe deux fois un billet à ordre de sa société s'engage-t-il personnellement comme garant ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 23 octobre 2024, 22-22.215, Publié au bulletin (2024-10-23)",
+   "answer_identifiers": [
+    "Code de commerce, art. L512-4",
+    "Code de commerce, art. L511-21"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050442876 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050442876); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri207",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quelle procédure suit le tribunal saisi d'une contestation des inscriptions sur les listes de vote communales ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 26 août 2020, 20-60.214, Publié au bulletin (2020-08-26)",
+   "answer_identifiers": [
+    "Code électoral, art. R18",
+    "Code électoral, art. R21"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042438348 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042438348); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri208",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Les règles des élections politiques s'appliquent-elles aux élections professionnelles dans l'entreprise ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 3 mars 2021, 19-22.944, Publié au bulletin (2021-03-03)",
+   "answer_identifiers": [
+    "Code électoral, art. L17",
+    "Code du travail, art. L2314-13"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043253261 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043253261); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri209",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un contrat aidé peut-il être conclu à temps partiel pour un poste correspondant au travail habituel de l'employeur ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 13 mars 2024, 22-20.031, Publié au bulletin (2024-03-13)",
+   "answer_identifiers": [
+    "Code du travail, art. L5134-20",
+    "Code du travail, art. L5134-24",
+    "Code du travail, art. L3123-16"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049291076 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049291076); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri210",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une caution est-elle tenue pendant trente ans quand la dette a été constatée par un jugement ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 3 octobre 2018, 16-26.985, Publié au bulletin (2018-10-03)",
+   "answer_identifiers": [
+    "Code de commerce, art. L110-4",
+    "Code des procédures civiles d'exécution, art. L111-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037495407 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037495407); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri211",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le propriétaire inscrit au registre des aéronefs peut-il revendiquer son avion dans la faillite de l'utilisateur ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 27 mars 2024, 22-14.028, Publié au bulletin (2024-03-27)",
+   "answer_identifiers": [
+    "Code des transports, art. L6121-2",
+    "Code de commerce, art. L624-9"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049385093 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049385093); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri212",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on saisir les comptes bancaires d'une ambassade étrangère en France ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 3 février 2021, 19-10.669, Publié au bulletin (2021-02-03)",
+   "answer_identifiers": [
+    "Code des procédures civiles d'exécution, art. L111-1-2",
+    "Code des procédures civiles d'exécution, art. L111-1-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043133945 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043133945); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri213",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un acte de naissance étranger suffit-il pour obtenir la nationalité française d'un enfant recueilli ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 19 septembre 2019, 18-20.782, Publié au bulletin (2019-09-19)",
+   "answer_identifiers": [
+    "Code civil, art. 21-12",
+    "Code civil, art. 47"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039156977 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039156977); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri214",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment est évalué un terrain partiellement exproprié ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 6 mars 2025, 23-22.427, Publié au bulletin (2025-03-06)",
+   "answer_identifiers": [
+    "Code de l'expropriation pour cause d'utilité publique, art. L321-1",
+    "Code de l'expropriation pour cause d'utilité publique, art. L322-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051335971 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051335971); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri215",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quelle loi s'applique à la filiation d'un enfant dont les parents sont de nationalités différentes ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 23 mars 2022, 21-12.952, Publié au bulletin (2022-03-23)",
+   "answer_identifiers": [
+    "Code civil, art. 311-14",
+    "Code civil, art. 311-15",
+    "Code civil, art. 311-17",
+    "Code civil, art. 333"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045421981 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045421981); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri216",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'employeur est-il pénalement responsable si un salarié est blessé par une installation de travail mal conçue ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 3 février 2026, 23-84.650, Publié au bulletin (2026-02-03)",
+   "answer_identifiers": [
+    "Code pénal, art. 222-20",
+    "Code du travail, art. R4323-9"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053452184 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053452184); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri217",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La vente d'un bien en indivision est-elle bloquée lorsque l'un des indivisaires est en liquidation judiciaire ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 20 septembre 2017, 16-14.295, Publié au bulletin (2017-09-20)",
+   "answer_identifiers": [
+    "Code civil, art. 815-17",
+    "Code civil, art. 822",
+    "Code civil, art. 831-2"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035612996 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035612996); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri218",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment s'appliquent les nouvelles règles pénales pour mineurs à des faits commis avant leur entrée en vigueur ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 24 juin 2026, 25-88.075, Publié au bulletin (2026-06-24)",
+   "answer_identifiers": [
+    "Code pénal, art. 112-1",
+    "Code de la justice pénale des mineurs, art. L11-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000054339893 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000054339893); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri219",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on refuser de démolir une construction non conforme si cela coûte bien plus que ce qu'on y gagne ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 13 juillet 2022, 21-16.407, Publié au bulletin (2022-07-13)",
+   "answer_identifiers": [
+    "Code civil, art. 1143",
+    "Code civil, art. 1147"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046056442 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046056442); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri220",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le juge des tutelles peut-il confier la protection d'un proche à sa famille sans ouvrir une tutelle ou curatelle ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 20 décembre 2017, 16-27.507, Publié au bulletin (2017-12-20)",
+   "answer_identifiers": [
+    "Code civil, art. 425",
+    "Code civil, art. 494-1",
+    "Code civil, art. 494-2",
+    "Code civil, art. 494-6"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036347031 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036347031); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri221",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le médecin qui vaccine doit-il déclarer la vaccination obligatoire, et que risque-t-il s'il ne le fait pas ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 28 octobre 2025, 25-82.617, Publié au bulletin (2025-10-28)",
+   "answer_identifiers": [
+    "Code de la santé publique, art. L3111-2",
+    "Code de la santé publique, art. L3111-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052484788 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052484788); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri222",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La caisse agricole peut-elle récupérer des prestations versées par erreur, et dans quel délai ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 12 novembre 2020, 19-22.649, Publié au bulletin (2020-11-12)",
+   "answer_identifiers": [
+    "Code civil, art. 1302",
+    "Code civil, art. 1302-1",
+    "Code rural et de la pêche maritime, art. L725-3-1"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042551881 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042551881); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri223",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on obtenir un certificat de nationalité française après un jugement disant qu'on est étranger ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 2 septembre 2020, 19-13.483, Publié au bulletin (2020-09-02)",
+   "answer_identifiers": [
+    "Code civil, art. 30",
+    "Code civil, art. 1355"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042314900 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042314900); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri224",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment est réduite une peine lorsque plusieurs condamnations dépassent ensemble le maximum légal ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 11 juillet 2017, 15-81.265, Publié au bulletin (2017-07-11)",
+   "answer_identifiers": [
+    "Code pénal, art. 132-4",
+    "Code pénal, art. 132-5"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035192620 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035192620); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri225",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le juge peut-il considérer la faute d'un salarié en arrêt pour accident du travail plus grave que ne l'a fait l'employeur ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 20 décembre 2017, 16-17.199, Publié au bulletin (2017-12-20)",
+   "answer_identifiers": [
+    "Code du travail, art. L1226-9",
+    "Code du travail, art. L1226-13"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036350938 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036350938); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri226",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le dirigeant qui fait disparaître des biens de sa société en difficulté commet-il une banqueroute ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 25 novembre 2020, 19-85.091, Publié au bulletin (2020-11-25)",
+   "answer_identifiers": [
+    "Code de commerce, art. L654-2",
+    "Code de commerce, art. L654-16"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042619503 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042619503); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri227",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une commune peut-elle devenir propriétaire d'un terrain par une longue possession ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 4 janvier 2023, 21-18.993, Publié au bulletin (2023-01-04)",
+   "answer_identifiers": [
+    "Code civil, art. 712",
+    "Code civil, art. 2258"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046959989 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046959989); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri228",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une demande en référé interrompt-elle la prescription, et que se passe-t-il si elle est rejetée ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 14 novembre 2024, 22-17.438, Publié au bulletin (2024-11-14)",
+   "answer_identifiers": [
+    "Code civil, art. 2241",
+    "Code civil, art. 2243"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000050510269 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000050510269); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri229",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un journal peut-il publier la photo d'une personne impliquée dans un fait d'actualité sans son accord ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 29 mars 2017, 15-28.813, Publié au bulletin (2017-03-29)",
+   "answer_identifiers": [
+    "Code civil, art. 9",
+    "Code civil, art. 16"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034339271 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034339271); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri230",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "À partir de quand court le délai pour reprocher au prêteur de ne pas m'avoir informé des risques du prêt ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 28 juin 2023, 22-13.969, Publié au bulletin (2023-06-28)",
+   "answer_identifiers": [
+    "Code civil, art. 2224",
+    "Code de commerce, art. L110-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047781190 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047781190); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri231",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le mandant doit-il respecter les engagements pris en son nom par son mandataire, et comment le tiers le prouve-t-il ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 29 janvier 2025, 23-19.341, Publié au bulletin (2025-01-29)",
+   "answer_identifiers": [
+    "Code civil, art. 1984",
+    "Code civil, art. 1998"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051399302 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051399302); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri232",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le code de déontologie des dentistes s'applique-t-il à une société d'exercice et à ses associés non dentistes ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 9 juin 2017, 16-17.298, Publié au bulletin (2017-06-09)",
+   "answer_identifiers": [
+    "Code de la santé publique, art. L4112-7",
+    "Code de la santé publique, art. R4127-201"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000034907739 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000034907739); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri233",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une personne qui découvre des archives publiques peut-elle les garder ou doit-elle les rendre à l'État ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 12 juin 2018, 17-19.751, Publié au bulletin (2018-06-12)",
+   "answer_identifiers": [
+    "Code du patrimoine, art. L211-4",
+    "Code du patrimoine, art. R212-7"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037098211 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037098211); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri234",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un artiste-interprète doit-il donner une autorisation séparée pour chaque utilisation de son enregistrement ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 15 mars 2017, 14-29.179 14-29.408 14-29.973 15-10.891 15-17.450, Publié au bulletin (2017-03-15)",
+   "answer_identifiers": [
+    "Code de la propriété intellectuelle, art. L212-3",
+    "Code de la propriété intellectuelle, art. L321-1",
+    "Code du travail, art. L2221-1",
+    "Code du travail, art. L2221-2",
+    "Code de la propriété intellectuelle, art. L213-1",
+    "Code de la propriété intellectuelle, art. L214-1"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035501397 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035501397); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri235",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Qui doit faire enlever des déchets abandonnés : le maire ou le préfet ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 1 avril 2021, 19-23.695, Publié au bulletin (2021-04-01)",
+   "answer_identifiers": [
+    "Code de l'environnement, art. L541-3",
+    "Code de l'environnement, art. R541-12-16"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043352182 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043352182); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri236",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le juge du surendettement peut-il suspendre mon expulsion pour une durée de son choix ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 18 octobre 2018, 17-19.831, Publié au bulletin (2018-10-18)",
+   "answer_identifiers": [
+    "Code de la consommation, art. L722-8",
+    "Code de la consommation, art. L722-9"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037536266 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037536266); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri237",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment se calcule la créance entre époux en participation aux acquêts au moment du divorce ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 13 décembre 2023, 21-25.554, Publié au bulletin (2023-12-13)",
+   "answer_identifiers": [
+    "Code civil, art. 1569",
+    "Code civil, art. 1571",
+    "Code civil, art. 1574"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048581716 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048581716); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri238",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Tous les membres du CSE peuvent-ils accéder aux archives et aux comptes du comité ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 8 juillet 2026, 25-10.126, Publié au bulletin (2026-07-08)",
+   "answer_identifiers": [
+    "Code du travail, art. L2315-64",
+    "Code du travail, art. L2315-68",
+    "Code du travail, art. L2315-69",
+    "Code du travail, art. L2315-71"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000054422737 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000054422737); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri239",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le fabricant d'un médicament est-il responsable si la notice ne met pas en garde contre un effet indésirable ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 16 mars 2022, 20-19.786 20-19.787 20-19.788 20-19.789 20-19.790 20-19.791 20-19.792 20-19.793 20-19.794 20-19.795 20-19.796 20-19.797 20-19.798 20-19.799 20-19.800 20-19.801 20-19.802 20-19.803 20-19.804 20-19.8 (2022-03-16)",
+   "answer_identifiers": [
+    "Code de la santé publique, art. R5121-138",
+    "Code de la santé publique, art. L5121-8",
+    "Code civil, art. 1240"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000045388367 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000045388367); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri240",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment une entreprise peut-elle être pénalement responsable d'un accident causé sans intention ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 31 octobre 2017, 16-83.683, Publié au bulletin (2017-10-31)",
+   "answer_identifiers": [
+    "Code pénal, art. 121-2",
+    "Code pénal, art. 121-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035974616 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035974616); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri241",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'employeur qui ne protège pas la santé de ses salariés commet-il une faute inexcusable ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 29 février 2024, 22-18.868, Publié au bulletin (2024-02-29)",
+   "answer_identifiers": [
+    "Code du travail, art. L4121-1",
+    "Code du travail, art. L4121-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049290757 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049290757); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri242",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "La commune qui aménage un parking sur un terrain privé sans titre doit-elle le restituer ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 18 janvier 2018, 16-21.993, Publié au bulletin (2018-01-18)",
+   "answer_identifiers": [
+    "Code civil, art. 544",
+    "Code civil, art. 545"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000036584570 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000036584570); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri243",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une servitude créée par l'ancien propriétaire unique de deux terrains subsiste-t-elle après leur division ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 18 janvier 2023, 22-10.019, Publié au bulletin (2023-01-18)",
+   "answer_identifiers": [
+    "Code civil, art. 693",
+    "Code civil, art. 694"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000047023455 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000047023455); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri244",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'administrateur d'une société qui contrôle une filiale peut-il voter contre l'intérêt de celle-ci ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 22 mai 2019, 17-13.565, Publié au bulletin (2019-05-22)",
+   "answer_identifiers": [
+    "Code de commerce, art. L227-8",
+    "Code de commerce, art. L225-251"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038567404 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038567404); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri245",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le gérant d'une EURL en formation est-il tenu personnellement des contrats conclus avant l'immatriculation ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 10 février 2021, 19-10.006, Publié au bulletin (2021-02-10)",
+   "answer_identifiers": [
+    "Code de commerce, art. L210-6",
+    "Code civil, art. 1843"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043168238 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043168238); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri246",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quelle majorité faut-il pour transformer une SARL en SAS ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 19 juin 2024, 22-19.624, Publié au bulletin (2024-06-19)",
+   "answer_identifiers": [
+    "Code de commerce, art. L223-43",
+    "Code de commerce, art. L224-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049774931 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049774931); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri247",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un administrateur de société doit-il obligatoirement détenir des actions de celle-ci ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 12 octobre 2022, 19-18.945, Publié au bulletin (2022-10-12)",
+   "answer_identifiers": [
+    "Code de commerce, art. L225-25",
+    "Code monétaire et financier, art. L214-25"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046437343 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046437343); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri248",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un GAEC dont la durée a expiré sans prorogation est-il automatiquement dissous ?",
+   "source": "CASS Cour de cassation, civile, Chambre commerciale, 13 septembre 2017, 16-12.479, Publié au bulletin (2017-09-13)",
+   "answer_identifiers": [
+    "Code civil, art. 1844-6",
+    "Code civil, art. 1844-7"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035572218 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035572218); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri249",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Le coopérateur agricole peut-il continuer à utiliser le matériel de la coopérative quand celle-ci est en redressement judiciaire ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 14 décembre 2023, 22-15.598, Publié au bulletin (2023-12-14)",
+   "answer_identifiers": [
+    "Code de commerce, art. L622-7",
+    "Code rural et de la pêche maritime, art. L521-3"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000048581786 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000048581786); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri250",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Vendre séparément l'usufruit et la nue-propriété d'une terre agricole échappe-t-il à la préemption de la SAFER ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 31 mai 2018, 16-25.829, Publié au bulletin (2018-05-31)",
+   "answer_identifiers": [
+    "Code rural et de la pêche maritime, art. L143-1",
+    "Code rural et de la pêche maritime, art. L412-10",
+    "Code rural et de la pêche maritime, art. R143-8",
+    "Code rural et de la pêche maritime, art. R143-20"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037042973 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037042973); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri251",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on faire annuler une revente de terres par la SAFER au motif qu'elle ne sert pas ses objectifs prioritaires ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 16 avril 2026, 25-12.204, Publié au bulletin (2026-04-16)",
+   "answer_identifiers": [
+    "Code rural et de la pêche maritime, art. L141-1",
+    "Code rural et de la pêche maritime, art. R141-7",
+    "Code rural et de la pêche maritime, art. R141-8"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053915876 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053915876); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri252",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment un salarié prouve-t-il une discrimination au travail ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 9 octobre 2019, 17-16.642, Publié au bulletin (2019-10-09)",
+   "answer_identifiers": [
+    "Code du travail, art. L1132-1",
+    "Code du travail, art. L1134-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000039245511 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000039245511); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri253",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un journaliste d'une agence de presse peut-il saisir la commission arbitrale pour son indemnité de licenciement ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 30 septembre 2020, 19-12.885, Publié au bulletin (2020-09-30)",
+   "answer_identifiers": [
+    "Code du travail, art. L7112-3",
+    "Code du travail, art. L7112-4"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000042438654 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000042438654); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri254",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "L'époux qui a reçu une donation doit-il la rapporter à la succession lorsqu'elle a été faite à la communauté ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 17 avril 2019, 18-16.577, Publié au bulletin (2019-04-17)",
+   "answer_identifiers": [
+    "Code civil, art. 850",
+    "Code civil, art. 1438",
+    "Code civil, art. 1439"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000038440332 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000038440332); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri255",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Celui qui a gagné un procès peut-il inscrire une hypothèque sur les biens du perdant ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 28 septembre 2017, 16-20.437, Publié au bulletin (2017-09-28)",
+   "answer_identifiers": [
+    "Code civil, art. 2394",
+    "Code civil, art. 2412",
+    "Code civil, art. 2426"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035685653 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035685653); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri256",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment un syndicat prouve-t-il sa transparence financière s'il n'a pas publié ses comptes ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 17 octobre 2018, 17-19.732, Publié au bulletin (2018-10-17)",
+   "answer_identifiers": [
+    "Code du travail, art. L2121-1",
+    "Code du travail, art. L2135-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000037536283 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000037536283); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri257",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un légataire doit-il demander la délivrance de son legs avant de pouvoir saisir les biens ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 1, 21 septembre 2022, 19-22.693, Publié au bulletin (2022-09-21)",
+   "answer_identifiers": [
+    "Code civil, art. 1014",
+    "Code des procédures civiles d'exécution, art. L111-2"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000046330381 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000046330381); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri258",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une transaction signée par d'autres peut-elle être invoquée contre moi ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 3, 6 novembre 2025, 24-10.745, Publié au bulletin (2025-11-06)",
+   "answer_identifiers": [
+    "Code civil, art. 1199",
+    "Code civil, art. 1200",
+    "Code civil, art. 1315",
+    "Code civil, art. 2051"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000052555639 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000052555639); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri259",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Un chauffeur de VTC qui prend des clients dans la rue commet-il un exercice illégal de l'activité de taxi ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 28 novembre 2023, 22-80.577, Publié au bulletin (2023-11-28)",
+   "answer_identifiers": [
+    "Code des transports, art. L3121-1",
+    "Code des transports, art. L3121-11",
+    "Code des transports, art. L3122-9"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000049129844 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000049129844); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri260",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une association doit-elle payer le versement transport pour ses salariés ?",
+   "source": "CASS Cour de cassation, civile, Chambre civile 2, 9 septembre 2021, 20-11.056 20-11.057, Publié au bulletin (2021-09-09)",
+   "answer_identifiers": [
+    "Code général des collectivités territoriales, art. L2531-2",
+    "Code général des collectivités territoriales, art. R2531-1"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000044105744 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000044105744); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri261",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Une société étrangère qui exerce en France doit-elle être inscrite au RCS ?",
+   "source": "CASS Cour de cassation, criminelle, Chambre criminelle, 20 juin 2017, 14-85.879, Publié au bulletin (2017-06-20)",
+   "answer_identifiers": [
+    "Code du travail, art. L8221-3",
+    "Code de commerce, art. L123-1",
+    "Code de commerce, art. L123-11",
+    "Code de commerce, art. R123-35",
+    "Code pénal, art. 314-1"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000035002223 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000035002223); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri262",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Quel salaire doit percevoir un salarié prêté à une autre entreprise ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 18 février 2026, 24-14.172, Publié au bulletin (2026-02-18)",
+   "answer_identifiers": [
+    "Code du travail, art. L8241-2",
+    "Code du travail, art. L4121-1",
+    "Code du travail, art. L1251-21"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000053538579 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000053538579); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri263",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Comment sont payées les périodes d'astreinte pendant lesquelles le salarié doit intervenir souvent ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 14 mai 2025, 24-14.319, Publié au bulletin (2025-05-14)",
+   "answer_identifiers": [
+    "Code du travail, art. L3121-1",
+    "Code du travail, art. L3121-9"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051617804 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051617804); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "fri264",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dans quel délai un salarié peut-il agir pour une inégalité de salaire ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 30 juin 2021, 20-12.960 20-12.962, Publié au bulletin (2021-06-30)",
+   "answer_identifiers": [
+    "Code du travail, art. L1132-1",
+    "Code du travail, art. L1134-5",
+    "Code du travail, art. L3245-1"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000043759661 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000043759661); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "fri265",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Peut-on licencier une salariée pendant les semaines qui suivent son congé de maternité ?",
+   "source": "CASS Cour de cassation, civile, Chambre sociale, 12 février 2025, 23-22.310, Publié au bulletin (2025-02-12)",
+   "answer_identifiers": [
+    "Code du travail, art. L1225-4",
+    "Code du travail, art. L1225-71",
+    "Code du travail, art. L1235-3-1"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JURITEXT000051243739 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000051243739); labels are the provisions it applied, mapped to fr_legi identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  }
+ ]
+}

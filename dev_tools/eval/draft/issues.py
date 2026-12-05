@@ -22,6 +22,12 @@ can, and did: a decision states the provisions it applied.
 * **Only decisions with two or more substantive provisions.** The courts' own procedure
   (VfGG, VwGG, VwGVG, and B-VG Art. 129-148, which say what a court may hear) is dropped:
   it is why the court could decide, ✗ what the person asked.
+* **One sampler a source, one form of label.** `sample-at`: VfGH `Leitsatz` + `Normen`
+  (at_ris). `sample-fr`: Cour de cassation / Conseil d'État abstracts (`ANA`) since 2017
+  + the articles their `LIENS` name (fr_legi; older decisions cite pre-2016 numbering).
+  `sample-de`: federal decisions' `titelzeile`/headnote + `<norm>` (de_gii, the same
+  "§ 4 InsO" form). `sample-uk`: GOV.UK detailed guides + the sections of Acts they link
+  or name (uk_legislation): a guide is the government's own account of what applies.
 * **What a label set can and cannot prove.** A court applies what the case needed, ✗
   everything relevant to the issue, and nobody reviewed it as an answer key. So these
   labels give a floor: a provision the court applied is relevant; one it did not apply
@@ -36,6 +42,7 @@ import hashlib
 import json
 import random
 import re
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -220,6 +227,336 @@ def sample_at(args: argparse.Namespace) -> None:
     print(json.dumps({"tally": dict(tally), "areas": len(by_area), "picked": len(picked)}))
 
 
+MONTHS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+          "septembre", "octobre", "novembre", "décembre")
+# One article number as decisions write it: `L. 144-3`, `R351-28`, `1240`, `L59`.
+ART = r"(?:[LRDA]\.?\s?\*?)?\d+(?:-\d+)*(?:\s?(?:bis|ter|quater))?"
+
+
+def _article(raw: str) -> str:
+    return re.sub(r"[\s.*]", "", raw).replace("bis", " bis").replace("ter", " ter")
+
+
+def _act(kind: str, number: str | None, date: str) -> list[str]:
+    """`Loi 65-557 1965-07-10` -> how fr_legi names it: `Loi n° 65-557 du 10 juillet 1965`."""
+    y, m, d = (int(x) for x in date.split("-"))
+    days = ["1er", "1"] if d == 1 else [str(d)]
+    out = []
+    for day in days:
+        when = f"du {day} {MONTHS[m - 1]} {y}"
+        out.append(f"{kind} n° {number} {when}" if number else f"{kind} {when}")
+    return out
+
+
+def french_citations(text: str, codes: dict[str, str]) -> list[str]:
+    """fr_legi identifiers a decision's `<LIEN>` text names; unmatched forms are dropped.
+
+    Three forms, all as DILA writes them: `Code du travail R351-28, L351-1`; `articles
+    L. 144-3 et L. 144-10 du code de commerce`; `Loi 65-557 1965-07-10 art. 6`.
+    """
+    text = " ".join(text.split())
+    found: list[str] = []
+    low = text.lower()
+    # `articles X, Y et Z du code de ...`
+    for m in re.finditer(rf"articles?\s+((?:{ART}(?:\s*,\s*|\s+et\s+)?)+)\s+du\s+(code [^;,.()]+)", text, re.I):
+        code = codes.get(m.group(2).strip().lower())
+        if code:
+            found += [f"{code}, art. {_article(a)}" for a in re.findall(ART, m.group(1))]
+    # `Code du travail R351-28, L351-1`
+    for name, canon in codes.items():
+        if low.startswith(name + " "):
+            rest = text[len(name):]
+            found += [f"{canon}, art. {_article(a)}" for a in re.findall(rf"(?<![\w-])({ART})(?![\w-])", rest)]
+    # `Loi 65-557 1965-07-10 art. 6`, `Décret 72-788 1972-08-28 ART. 23`
+    m = re.match(r"^(Loi|Décret|Ordonnance)\s+(?:(\d+-\d+)\s+)?(\d{4}-\d\d-\d\d)\s+(.*)$", text, re.I)
+    if m:
+        kind = m.group(1).capitalize()
+        for a in re.findall(rf"art\.?\s*({ART})", m.group(4), re.I):
+            found += [f"{act}, art. {_article(a)}" for act in _act(kind, m.group(2), m.group(3))]
+    return found
+
+
+# ! What a decision cites by number is the article as it stood that day. The Code civil's
+# contract law was renumbered in 2016 (art. 1382, tort, is now art. 1240, and 1382 says
+# something else), the Code du travail in 2008: a label taken from an older decision names
+# the wrong provision. Only decisions from `--since` on are read.
+# The courts' own procedure and legal aid: what any decision cites, ✗ the issue.
+FR_PROCEDURAL = re.compile(
+    r"^(Code de justice administrative|Code de procédure civile|Code de procédure pénale"
+    r"|Code de l'organisation judiciaire|Loi n° 91-647 du 10 juillet 1991|Loi du 20 avril 1810)"
+)
+
+
+def sample_fr(args: argparse.Namespace) -> None:
+    """Cassation and Conseil d'État decisions with an abstract and 2+ fr_legi provisions."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    held = set(Path(args.identifiers).read_text("utf-8").splitlines())
+    codes = {i.split(",", 1)[0].lower(): i.split(",", 1)[0] for i in held if i.startswith("Code")}
+    root = Path(args.juri)
+    listed = [x.strip() for x in (root / "current.txt").read_text("utf-8").splitlines()
+              if x.strip() and not x.startswith("#") and x.startswith(("CASS", "JADE"))]
+    rng = random.Random(args.seed)
+    files = rng.sample(listed, min(args.scan, len(listed)))
+
+    def read(rel: str) -> dict | None:
+        t = (root / rel).read_text("utf-8", errors="replace")
+        ana = " ".join(re.findall(r"<ANA[^>]*>(.*?)</ANA>", t, re.S)).strip()
+        date = re.search(r"<DATE_DEC>([^<]*)</DATE_DEC>", t)
+        if not ana:
+            return None
+        if not date or date.group(1) < args.since:
+            return {"old": True}
+        sct = re.search(r"<SCT[^>]*>(.*?)</SCT>", t, re.S)
+        titre = re.search(r"<TITRE>(.*?)</TITRE>", t, re.S)
+        labels: list[str] = []
+        for txt in re.findall(r"<LIEN [^>]*>(.*?)</LIEN>", t, re.S):
+            for ident in french_citations(re.sub(r"<[^>]+>", " ", txt), codes):
+                if ident in held and ident not in labels and not FR_PROCEDURAL.match(ident):
+                    labels.append(ident)
+        return {
+            "source": rel.rsplit("/", 1)[-1].removesuffix(".xml"),
+            "court": rel.split("/", 1)[0],
+            "case": (titre.group(1).strip() if titre else ""),
+            "date": date.group(1),
+            "issue": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", ana)).strip(),
+            "keywords": re.sub(r"\s+", " ", sct.group(1)).strip() if sct else "",
+            "labels": labels,
+            "url": "https://www.legifrance.gouv.fr/juri/id/" + rel.rsplit("/", 1)[-1].removesuffix(".xml"),
+        }
+
+    tally: Counter[str] = Counter()
+    by_area: dict[str, list[dict]] = defaultdict(list)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for row in pool.map(read, files):
+            tally["scanned"] += 1
+            if row is None:
+                tally["no abstract"] += 1
+                continue
+            if row.get("old"):
+                tally[f"decided before {args.since}"] += 1
+                continue
+            if len(row["labels"]) < 2:
+                tally["fewer than 2 fr_legi provisions"] += 1
+                continue
+            tally["kept"] += 1
+            area = (row["keywords"].split(" - ")[0] or "?").strip()[:60]
+            row["area"] = area
+            by_area[area].append(row)
+    picked = _round_robin(by_area, args.n, rng)
+    out = {
+        "_README": "Issue candidates for fr_legi, from Cour de cassation and Conseil d'État "
+        "decisions' abstracts (ANA) and the provisions their LIENS name "
+        "(dev_tools/eval/draft/issues.py). NOT reviewed by a domain expert.",
+        "seed": args.seed,
+        "tally": dict(tally),
+        "areas": len(by_area),
+        "candidates": picked,
+    }
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"tally": dict(tally), "areas": len(by_area), "picked": len(picked)}))
+
+
+# A guide's link to a section of a UK public general Act, and the same citation in words.
+UK_LINK = re.compile(r"legislation\.gov\.uk/(?:id/)?(ukpga/\d{4}/\d+)/section/([0-9]+[A-Z]*)", re.I)
+UK_WORDS = re.compile(r"\bsections? ([0-9]+[A-Z]*) of the ((?:[A-Z][\w'()-]*,? )+?(?:and )?(?:[A-Z][\w'()-]* )*Act \d{4})")
+GOVUK = "https://www.gov.uk"
+
+
+def _govuk_body(item: dict) -> str:
+    """A GOV.UK content item's text: `details.body` and every part's body, as HTML."""
+    details = item.get("details", {})
+    chunks = [details.get("body", "")] + [p.get("body", "") for p in details.get("parts") or []]
+    return " ".join(
+        c if isinstance(c, str) else " ".join(x.get("content", "") for x in c) for c in chunks
+    )
+
+
+def sample_uk(args: argparse.Namespace) -> None:
+    """GOV.UK detailed guides that cite 2+ sections of an Act uk_legislation holds."""
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+
+    def get(url: str) -> dict:
+        req = urllib.request.Request(url, headers={"User-Agent": "vera-eval"})
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 — GOV.UK API
+                    return json.load(r)
+            except Exception:  # noqa: BLE001 — a page that fails is skipped after retries
+                if attempt == 3:
+                    raise
+                time.sleep(2.0 * (attempt + 1))
+        raise AssertionError
+
+    # `identifier|source_url`, as `psql -At` exports uk_legislation's provisions.
+    held: set[str] = set()
+    titles: dict[str, str] = {}
+    for line in Path(args.identifiers).read_text("utf-8").splitlines():
+        ident, _, url = line.partition("|")
+        held.add(ident)
+        m = re.match(r"(.+) s\. \S+$", ident)
+        act = re.search(r"/(ukpga/\d{4}/\d+)/", url)
+        if m and act:
+            titles.setdefault(act.group(1), m.group(1))
+    known = set(titles.values())
+
+    links: list[str] = []
+    start = 0
+    while True:
+        page = get(f"{GOVUK}/api/search.json?filter_content_store_document_type=detailed_guide"
+                   f"&count=1000&start={start}&fields=link")
+        links += [r["link"] for r in page["results"] if r["link"].startswith("/")]
+        start += 1000
+        if start >= page["total"]:
+            break
+
+    def read(link: str) -> dict | None:
+        try:
+            item = get(f"{GOVUK}/api/content{link}")
+        except Exception:  # noqa: BLE001
+            return None
+        body = _govuk_body(item)
+        labels: list[str] = []
+        for act, sec in UK_LINK.findall(body):
+            if act.lower() in titles:
+                labels.append(f"{titles[act.lower()]} s. {sec}")
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+        for sec, title in UK_WORDS.findall(text):
+            if title in known:
+                labels.append(f"{title} s. {sec}")
+        labels = [x for x in dict.fromkeys(labels) if x in held]
+        orgs = item.get("links", {}).get("organisations") or [{}]
+        return {
+            "source": link,
+            "court": orgs[0].get("title", "GOV.UK"),
+            "case": item.get("title", ""),
+            "date": (item.get("public_updated_at") or "")[:10],
+            "issue": f"{item.get('title', '')}. {item.get('description') or ''}".strip(),
+            "keywords": orgs[0].get("title", ""),
+            "labels": labels,
+            "url": GOVUK + link,
+        }
+
+    tally: Counter[str] = Counter()
+    by_area: dict[str, list[dict]] = defaultdict(list)
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for row in pool.map(read, links):
+            tally["guides"] += 1
+            if row is None:
+                tally["unreadable"] += 1
+            elif len(row["labels"]) < 2:
+                tally["fewer than 2 uk_legislation sections"] += 1
+            else:
+                tally["kept"] += 1
+                row["area"] = row["keywords"][:60] or "?"
+                by_area[row["area"]].append(row)
+    picked = _round_robin(by_area, args.n, random.Random(args.seed))
+    out = {
+        "_README": "Issue candidates for uk_legislation, from GOV.UK detailed guides and the "
+        "sections of Acts they cite (dev_tools/eval/draft/issues.py). A guide is the "
+        "government's own account of what applies; NOT reviewed by a domain expert.",
+        "seed": args.seed,
+        "tally": dict(tally),
+        "areas": len(by_area),
+        "candidates": picked,
+    }
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"tally": dict(tally), "areas": len(by_area), "picked": len(picked)}))
+
+
+# The federal courts' own procedure: why a court could decide, ✗ what the person asked.
+DE_PROCEDURAL = {"ZPO", "VwGO", "FGO", "SGG", "ArbGG", "StPO", "GVG", "BVerfGG", "FamFG",
+                 "RVG", "GKG", "FamGKG", "ZVG", "EGGVG", "BRAO", "PatKostG"}
+DE_NORM = re.compile(r"(§§?|Art\.?)\s*([0-9]+[a-z]?)\b[^,;]*?\s([A-Za-zÄÖÜäöüß][\w/-]*)\s*$")
+
+
+def german_norms(norm: str) -> list[str]:
+    """`<norm>` "§ 4 InsO, § 13 Abs 1 ZPO" -> ["§ 4 InsO", "§ 13 ZPO"], de_gii's form."""
+    out: list[str] = []
+    for part in re.split(r"[,;]", norm):
+        m = DE_NORM.search(part.strip())
+        if m:
+            sign = "Art" if m.group(1).startswith("Art") else "§"
+            out.append(f"{sign} {m.group(2)} {m.group(3)}")
+    return out
+
+
+def sample_de(args: argparse.Namespace) -> None:
+    """Federal court decisions (rii-dok) whose `<norm>` names 2+ de_gii provisions."""
+    held = set(Path(args.identifiers).read_text("utf-8").splitlines())
+    root = Path(args.rii)
+    files = sorted(root.rglob("*.xml"))
+    tally: Counter[str] = Counter()
+    by_area: dict[str, list[dict]] = defaultdict(list)
+    for path in files:
+        tally["decisions"] += 1
+        t = path.read_text("utf-8", errors="replace")
+
+        def field(tag: str, text: str = t) -> str:
+            m = re.search(rf"<{tag}>(.*?)</{tag}>", text, re.S)
+            return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1))).strip() if m else ""
+
+        date = field("entsch-datum")
+        if date < args.since.replace("-", ""):
+            tally[f"decided before {args.since}"] += 1
+            continue
+        issue = " ".join(x for x in (field("titelzeile"), field("leitsatz")) if x)
+        if not issue:
+            tally["no headline or headnote"] += 1
+            continue
+        labels = [
+            x for x in dict.fromkeys(german_norms(field("norm")))
+            if x in held and x.rsplit(" ", 1)[-1] not in DE_PROCEDURAL
+        ]
+        if len(labels) < 2:
+            tally["fewer than 2 substantive de_gii provisions"] += 1
+            continue
+        tally["kept"] += 1
+        court = field("gertyp")
+        row = {
+            "source": field("doknr") or path.stem,
+            "court": court,
+            "case": field("aktenzeichen"),
+            "date": f"{date[:4]}-{date[4:6]}-{date[6:]}",
+            "issue": issue,
+            "keywords": field("norm"),
+            "labels": labels,
+            "url": f"https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid={field('doknr') or path.stem}",
+            # ! Area = court + the first substantive law: no court spans every law.
+            "area": f"{court} {labels[0].rsplit(' ', 1)[-1]}",
+        }
+        by_area[row["area"]].append(row)
+    picked = _round_robin(by_area, args.n, random.Random(args.seed))
+    out = {
+        "_README": "Issue candidates for de_gii, from federal court decisions on "
+        "rechtsprechung-im-internet.de: the headline (`titelzeile`) and headnote, labelled "
+        "with the provisions in `<norm>` (dev_tools/eval/draft/issues.py). NOT reviewed by a "
+        "domain expert.",
+        "seed": args.seed,
+        "tally": dict(tally),
+        "areas": len(by_area),
+        "candidates": picked,
+    }
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"tally": dict(tally), "areas": len(by_area), "picked": len(picked)}))
+
+
+def _round_robin(by_area: dict[str, list[dict]], n: int, rng: random.Random) -> list[dict]:
+    """Up to `n` rows, one area at a time, so no single area fills the set; keyed issue:N."""
+    for rows in by_area.values():
+        rng.shuffle(rows)
+    areas = sorted(by_area)
+    picked: list[dict] = []
+    while len(picked) < n and any(by_area[a] for a in areas):
+        for area in areas:
+            if by_area[area] and len(picked) < n:
+                picked.append(by_area[area].pop())
+    for i, row in enumerate(picked):
+        row["key"] = f"issue:{i}"
+    return picked
+
+
 def _words(text: str) -> list[str]:
     return re.findall(r"\w+", text.lower())
 
@@ -242,6 +579,13 @@ def held_out(qid: str, per_100: int) -> bool:
     return int(hashlib.md5(qid.encode()).hexdigest(), 16) % 100 < per_100
 
 
+def _label_title(label: str) -> str:
+    """The law a label names: 'Code civil, art. 1240' -> 'Code civil'; '§ 4 InsO' -> 'InsO'."""
+    if ", art. " in label:
+        return label.split(", art. ")[0]
+    return label.split(" ", 2)[-1]
+
+
 def check_issues(args: argparse.Namespace) -> None:
     """Drafts + candidates -> a labelled set, rejecting leaks and unresolvable labels."""
     import psycopg  # only the check needs the database
@@ -252,47 +596,44 @@ def check_issues(args: argparse.Namespace) -> None:
         drafts |= json.loads(Path(path).read_text("utf-8"))
     rejected: list[tuple[str, str]] = []
     queries: list[dict] = []
+    wanted = sorted({lab for k in drafts if k in cands for lab in cands[k]["labels"]})
     with psycopg.connect(args.dsn) as conn, conn.cursor() as cur:
-        for key, question in drafts.items():
-            cand = cands.get(key)
-            if cand is None:
-                rejected.append((key, "no such candidate"))
-                continue
-            run = longest_shared_run(question, cand["issue"])
-            if run >= 6:
-                rejected.append((key, f"shares {run} words in a row with the Leitsatz"))
-                continue
-            named = [
-                lab for lab in cand["labels"]
-                if lab.split(" ", 2)[-1].lower() in question.lower()
-            ]
-            if named:
-                rejected.append((key, f"names a labelled law: {named[0]}"))
-                continue
-            resolved = []
-            for lab in cand["labels"]:
-                cur.execute("SELECT 1 FROM chunks WHERE identifier = %s LIMIT 1", (lab,))
-                if cur.fetchone():
-                    resolved.append(lab)
-            if len(resolved) < 2:
-                rejected.append((key, f"{len(resolved)} of {len(cand['labels'])} labels resolve"))
-                continue
-            qid = f"{args.prefix}{len(queries) + 1:03d}"
-            queries.append(
-                {
-                    "id": qid,
-                    "type": "issue",
-                    "difficulty": "hard",
-                    "query": question,
-                    "source": f"{cand['court']} {cand['case']} ({cand['date']})",
-                    "answer_identifiers": resolved,
-                    "label_provisions": len(resolved),
-                    "provenance": f"drafted {args.today} from the Leitsatz of {cand['source']} "
-                    f"({cand['url']}); labels are the court's Normen mapped to {args.corpus} "
-                    "identifiers; NOT reviewed by a domain expert",
-                    "holdout": held_out(qid, 36),
-                }
-            )
+        # one pass over the corpus: identifier carries no index of its own
+        cur.execute("SELECT DISTINCT identifier FROM chunks WHERE identifier = ANY(%s)", (wanted,))
+        present = {row[0] for row in cur.fetchall()}
+    for key, question in drafts.items():
+        cand = cands.get(key)
+        if cand is None:
+            rejected.append((key, "no such candidate"))
+            continue
+        run = longest_shared_run(question, cand["issue"])
+        if run >= 6:
+            rejected.append((key, f"shares {run} words in a row with the court's summary"))
+            continue
+        named = [lab for lab in cand["labels"] if _label_title(lab).lower() in question.lower()]
+        if named:
+            rejected.append((key, f"names a labelled law: {named[0]}"))
+            continue
+        resolved = [lab for lab in cand["labels"] if lab in present]
+        if len(resolved) < 2:
+            rejected.append((key, f"{len(resolved)} of {len(cand['labels'])} labels resolve"))
+            continue
+        qid = f"{args.prefix}{len(queries) + 1:03d}"
+        queries.append(
+            {
+                "id": qid,
+                "type": "issue",
+                "difficulty": "hard",
+                "query": question,
+                "source": f"{cand['court']} {cand['case']} ({cand['date']})",
+                "answer_identifiers": resolved,
+                "label_provisions": len(resolved),
+                "provenance": f"drafted {args.today} from the court's summary of {cand['source']} "
+                f"({cand['url']}); labels are the provisions it applied, mapped to {args.corpus} "
+                "identifiers; NOT reviewed by a domain expert",
+                "holdout": held_out(qid, 36),
+            }
+        )
     out = {
         "_README": f"Issue questions on {args.corpus} (dev_tools/eval/draft/issues.py): a "
         "problem in a person's words, labelled with the provisions a court applied to it. "
@@ -315,6 +656,32 @@ def main() -> None:
     s.add_argument("--seed", type=int, default=20261205)
     s.add_argument("--out", required=True)
     s.set_defaults(fn=sample_at)
+    f = sub.add_parser("sample-fr")
+    f.add_argument("--juri", required=True)
+    f.add_argument("--identifiers", required=True, help="fr_legi identifiers, one a line")
+    f.add_argument("--scan", type=int, default=40000)
+    f.add_argument("--since", default="2017-01-01")
+    f.add_argument("--n", type=int, default=300)
+    f.add_argument("--seed", type=int, default=20261205)
+    f.add_argument("--out", required=True)
+    f.set_defaults(fn=sample_fr)
+    u = sub.add_parser("sample-uk")
+    u.add_argument("--identifiers", required=True, help="uk_legislation identifier|source_url")
+    u.add_argument("--workers", type=int, default=4)
+    u.add_argument("--n", type=int, default=300)
+    u.add_argument("--seed", type=int, default=20261205)
+    u.add_argument("--out", required=True)
+    u.set_defaults(fn=sample_uk)
+
+    g = sub.add_parser("sample-de")
+    g.add_argument("--rii", required=True, help="the unpacked rii-dok XML, any depth")
+    g.add_argument("--identifiers", required=True, help="de_gii identifiers, one a line")
+    g.add_argument("--since", default="2010-01-01")
+    g.add_argument("--n", type=int, default=300)
+    g.add_argument("--seed", type=int, default=20261205)
+    g.add_argument("--out", required=True)
+    g.set_defaults(fn=sample_de)
+
     c = sub.add_parser("check-issues")
     c.add_argument("--dsn", required=True)
     c.add_argument("--corpus", required=True)
