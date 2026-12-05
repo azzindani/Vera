@@ -1,0 +1,23 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on no_lovdata (sample_corpus.py). Markers are Norwegian (bokmål, with nynorsk forms where they differ), case-insensitive (Postgres ~*). Strata follow the corpus (chunks, std 2026-12-05): 86,848 forskrift from 5,172 texts, 29,959 lov from 752.",
+  "corpus": "no_lovdata",
+  "seed": 20261205,
+  "min_chars": 200,
+  "strata": [
+    {"types": ["lov"], "share": 0.45},
+    {"types": ["forskrift"], "share": 0.55}
+  ],
+  "types": {
+    "exact_ref":    {"marker": ".", "n": 12},
+    "conceptual":   {"marker": ".", "n": 20},
+    "definitional": {"marker": "\\mmenes med\\M|\\mi denne (lov|forskrift)(a|en)? (menes|forstås)|\\mregnes som\\M|\\mmeiner\\M", "n": 14},
+    "numeric":      {"marker": "\\m[0-9]+ (dager|uker|måneder|år|timer|dagar|vekes)\\M|prosent|[0-9] ?%|\\m[0-9][0-9 .]* kroner\\M", "n": 14},
+    "procedural":   {"marker": "\\msøknad(en)?\\M|\\m(skal sendes|skal meldes|melding)\\M|\\mklage\\M|\\mfrist(en)?\\M", "n": 14},
+    "obligation":   {"marker": "\\m(plikter|har plikt|skal sørge for|pliktar)\\M", "n": 12},
+    "exception":    {"marker": "\\munntak\\M|\\mgjelder ikke\\M|\\mmed mindre\\M|\\mdispensasjon\\M|\\mgjeld ikkje\\M", "n": 12},
+    "sanction":     {"marker": "\\mbøter?\\M|\\mfengsel\\M|\\mstraffes\\M|\\mtvangsmulkt\\M|\\movertredelsesgebyr\\M", "n": 12},
+    "authority":    {"marker": "\\mKongen kan\\M|\\mdepartementet kan\\M|\\mgi forskrift(er)?\\M|\\mved forskrift\\M", "n": 10},
+    "multi_tier":   {"marker": "\\mlov [0-9]+\\.? [a-zæøå]+ [0-9]{4} nr\\. ?[0-9]+|\\mforskrift [0-9]+\\.? [a-zæøå]+ [0-9]{4} nr\\. ?[0-9]+", "n": 8}
+  },
+  "pairs": {"hard_negative": 10, "underspecified": 6}
+}

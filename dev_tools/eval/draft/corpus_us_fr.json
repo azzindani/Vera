@@ -1,0 +1,22 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on us_fr (sample_corpus.py). Markers are English and case-insensitive (Postgres ~*). Every chunk is typed 'Federal Register' and every document is one daily issue (2,243), so there is one stratum. Federal Register text is rules, proposed rules and notices: the markers favour what a rule or notice decides over its preamble's boilerplate.",
+  "corpus": "us_fr",
+  "seed": 20261205,
+  "min_chars": 300,
+  "strata": [
+    {"types": "*", "share": 1.0}
+  ],
+  "types": {
+    "exact_ref":    {"marker": ".", "n": 12},
+    "conceptual":   {"marker": ".", "n": 20},
+    "definitional": {"marker": "\\m(means|is defined as)\\M", "n": 14},
+    "numeric":      {"marker": "\\m[0-9]+ (calendar |business )?(days?|months?|years?|hours?)\\M|percent|\\$ ?[0-9]", "n": 14},
+    "procedural":   {"marker": "\\m(comments must be received|submit comments|request for a hearing|petition)\\M", "n": 14},
+    "obligation":   {"marker": "\\m(must|shall|are required to)\\M", "n": 12},
+    "exception":    {"marker": "\\m(except|unless|does not apply|exempt(ion|ed)?|waiver)\\M", "n": 12},
+    "sanction":     {"marker": "\\m(civil penalty|civil money penalty|revocation|imprisonment|debar)", "n": 12},
+    "authority":    {"marker": "\\m(is amended|final rule|interim final rule|we are (amending|revising|adopting|establishing))\\M", "n": 10},
+    "multi_tier":   {"marker": "[0-9]+ U\\.S\\.C\\. [0-9]+|[0-9]+ CFR (part )?[0-9]+", "n": 8}
+  },
+  "pairs": {"hard_negative": 10, "underspecified": 6}
+}

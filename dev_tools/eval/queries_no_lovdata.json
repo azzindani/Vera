@@ -1,0 +1,2238 @@
+{
+  "_README": [
+    "A citation-labelled set on no_lovdata (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "no001",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hvilke sjøtrygdelag gjelder sjøtrygdelagloven § 1 for, og hvor stor trygd kan de tegne for egen regning?",
+      "source": "LOV-1953-07-03-2 § 1 — Lov om sjøtrygdelag [sjøtrygdelagloven]",
+      "answer_identifiers": [
+        "LOV-1953-07-03-2 § 1"
+      ],
+      "answer_documents": [
+        "LOV-1953-07-03-2"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 1e1286bccdc80efd5b6a9b0dca09885b of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no002",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hva sier barnelova § 6-5 om hvem som tar avgjørelser for barnet i personlige forhold?",
+      "source": "LOV-2025-06-20-40 § 6-5 — Lov om barn og foreldre (barnelova)",
+      "answer_identifiers": [
+        "LOV-2025-06-20-40 § 6-5"
+      ],
+      "answer_documents": [
+        "LOV-2025-06-20-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk a2627814878534b30332aafcabe3e2ad of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no003",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hvem gjelder instruksen om energieffektive innkjøp i sentralforvaltningen for, etter punkt 2?",
+      "source": "FOR-2025-06-20-1257 2 — Instruks om energieffektive innkjøp av varer og tjenester i sentralforvaltningen og forsvaret",
+      "answer_identifiers": [
+        "FOR-2025-06-20-1257 2"
+      ],
+      "answer_documents": [
+        "FOR-2025-06-20-1257"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 72c311cc8054ea652bc59a06b7282f8d of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no004",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hva kan Det økonomiske og sosiale råd oversende til Menneskerettighetskommisjonen etter artikkel 19 i ØSK-konvensjonen i menneskerettsloven?",
+      "source": "LOV-1999-05-21-30 oske Art 19 — Lov om styrking av menneskerettighetenes stilling i norsk rett (menneskerettsloven)",
+      "answer_identifiers": [
+        "LOV-1999-05-21-30 oske Art 19"
+      ],
+      "answer_documents": [
+        "LOV-1999-05-21-30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk c489f59113124c308cb1b669b6b20f62 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no005",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hva skal beredskapsplanen inneholde etter akvakulturdriftsforskriften § 7?",
+      "source": "FOR-2008-06-17-822 § 7 — Forskrift om drift av akvakulturanlegg (akvakulturdriftsforskriften)",
+      "answer_identifiers": [
+        "FOR-2008-06-17-822 § 7"
+      ],
+      "answer_documents": [
+        "FOR-2008-06-17-822"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk ab396f127329d45bed193a28efe353e4 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no006",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hvordan gir forbrukeren melding om bruk av angreretten etter tidspartloven § 13?",
+      "source": "LOV-2012-05-25-27 § 13 — Lov om avtaler om deltidsbruksrett og langtidsferieprodukter mv. (tidspartloven)",
+      "answer_identifiers": [
+        "LOV-2012-05-25-27 § 13"
+      ],
+      "answer_documents": [
+        "LOV-2012-05-25-27"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk b544e57f1e7896f772a1c6615e190847 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no007",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hva skal retningslinjene for aktivt eierskap beskrive etter forskrift til verdipapirfondloven § 8-6?",
+      "source": "FOR-2011-12-21-1467 § 8-6 — Forskrift til verdipapirfondloven",
+      "answer_identifiers": [
+        "FOR-2011-12-21-1467 § 8-6"
+      ],
+      "answer_documents": [
+        "FOR-2011-12-21-1467"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk cad3bd13197aaa5be5dc1e8d79c551c4 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no008",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hva sier rammeforskriften § 11 om risikoreduksjon i petroleumsvirksomheten?",
+      "source": "FOR-2010-02-12-158 § 11 — Forskrift om helse, miljø og sikkerhet i petroleumsvirksomheten og på enkelte landanlegg (rammeforskriften)",
+      "answer_identifiers": [
+        "FOR-2010-02-12-158 § 11"
+      ],
+      "answer_documents": [
+        "FOR-2010-02-12-158"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 2787f4f5247a7c293d37f558f4da628d of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no009",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Hva sier privatskolelova § 5A-3 om samarbeid mellom skole og foreldre?",
+      "source": "LOV-2003-07-04-84 § 5A-3 — Lov om private skolar med rett til statstilskot (privatskolelova)",
+      "answer_identifiers": [
+        "LOV-2003-07-04-84 § 5A-3"
+      ],
+      "answer_documents": [
+        "LOV-2003-07-04-84"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk ca4b587fbf05bf2c7853c08e42a160cb of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no010",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Når skal en kjøpt ting leveres hvis det ikke er avtalt noe tidspunkt?",
+      "source": "LOV-1988-05-13-27 § 9 — Lov om kjøp [kjøpsloven]",
+      "answer_identifiers": [
+        "LOV-1988-05-13-27 § 9"
+      ],
+      "answer_documents": [
+        "LOV-1988-05-13-27"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk bf8edbee413624b87a938a58ce95ebbb of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no011",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hva regnes som fusk på eksamen ved Jusutdanning?",
+      "source": "FOR-2021-07-28-2462 § 6-1 — Forskrift om opptak, studier og eksamen ved Jusutdanning AS",
+      "answer_identifiers": [
+        "FOR-2021-07-28-2462 § 6-1"
+      ],
+      "answer_documents": [
+        "FOR-2021-07-28-2462"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 1ede099f166129f207ba79479247775e of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no012",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hvilket EU-regelverk gjelder for flyging med seilfly i Norge?",
+      "source": "FOR-2019-05-15-663 § 1 — Forskrift om luftfart med seilfly",
+      "answer_identifiers": [
+        "FOR-2019-05-15-663 § 1"
+      ],
+      "answer_documents": [
+        "FOR-2019-05-15-663"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk f7226ee4a786fb33a4188a988357b812 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no013",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Kan Miljødirektoratet forby ferdsel i deler av nasjonalparkene på Svalbard?",
+      "source": "FOR-2014-04-04-377 § 38 — Forskrift om nasjonalparkene Sør-Spitsbergen, Forlandet og Nordvest-Spitsbergen, om naturreservatene Nordaust-Svalbard og Søraust-Svalbard, og om naturreservatene for fugl på Svalbard",
+      "answer_identifiers": [
+        "FOR-2014-04-04-377 § 38"
+      ],
+      "answer_documents": [
+        "FOR-2014-04-04-377"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 182fff99c62e02f3ef337403598196cb of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no014",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hvor fort kan man kjøre snøscooter i terrenget?",
+      "source": "FOR-2001-12-14-1412 § 4 — Forskrift om kjøring med motorvogn i terrenget og på veg ikke åpen for alminnelig ferdsel.",
+      "answer_identifiers": [
+        "FOR-2001-12-14-1412 § 4"
+      ],
+      "answer_documents": [
+        "FOR-2001-12-14-1412"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk fcb21b01fc49ab1c50ad2a0ac0aaedf4 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no015",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hvor lenge kan møteplikten ved prøveløslatelse forlenges?",
+      "source": "FOR-2002-02-22-183 § 3-43 — Forskrift om straffegjennomføring",
+      "answer_identifiers": [
+        "FOR-2002-02-22-183 § 3-43"
+      ],
+      "answer_documents": [
+        "FOR-2002-02-22-183"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 2486a69bf46eb59e63893f43c9df28ef of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no016",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hva er straffen for å bryte tollmyndighetenes segl?",
+      "source": "LOV-2022-03-11-9 § 12-6 — Lov om inn- og utførsel av varer (vareførselsloven)",
+      "answer_identifiers": [
+        "LOV-2022-03-11-9 § 12-6"
+      ],
+      "answer_documents": [
+        "LOV-2022-03-11-9"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk e8b038b73c6dec0046c97921f952b83c of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no017",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Trenger man forhåndsgodkjenning ved kjøp av aksjer i et selskap som eier et fiskefartøy?",
+      "source": "FOR-2012-12-07-1144 § 4a — Forskrift om ervervstillatelse, registrering og merking av fiskefartøy mv. (ervervstillatelsesforskriften)",
+      "answer_identifiers": [
+        "FOR-2012-12-07-1144 § 4a"
+      ],
+      "answer_documents": [
+        "FOR-2012-12-07-1144"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 4527f5756bfc8e4c8f1f7cf5ca78b9b6 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no018",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hvordan beregnes morselskapets andel av suppleringsskatten?",
+      "source": "LOV-2024-01-12-1 § 2-4 — Lov om suppleringsskatt på underbeskattet inntekt i konsern (suppleringsskatteloven)",
+      "answer_identifiers": [
+        "LOV-2024-01-12-1 § 2-4"
+      ],
+      "answer_documents": [
+        "LOV-2024-01-12-1"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 1dcce349316b2f1b2abba064fe94bdcc of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no019",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hvordan regnes kundeforholdet når to forbrukere inngår samme finansavtale?",
+      "source": "LOV-2020-12-18-146 § 3-11 — Lov om finansavtaler (finansavtaleloven)",
+      "answer_identifiers": [
+        "LOV-2020-12-18-146 § 3-11"
+      ],
+      "answer_documents": [
+        "LOV-2020-12-18-146"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 6d271f0be853ca3cab9ada8cf110ac49 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no020",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hvilken kontroll skal grensekontrollstasjonen gjøre når høy og halm forlater EU?",
+      "source": "FOR-2020-03-09-711 KOMMISJONSFORORDNING (EU) 2019/2124 Artikkel 33 — Forskrift om offentlig kontroll – krav til transporten ved import og transitt, forordning (EU) 2019/1666, forordning (EU) 2019/2124 og forordning (EU) 2019/2128",
+      "answer_identifiers": [
+        "FOR-2020-03-09-711 KOMMISJONSFORORDNING (EU) 2019/2124 Artikkel 33"
+      ],
+      "answer_documents": [
+        "FOR-2020-03-09-711"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 7ccf720fd9b22c7a9344eb398b17249f of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no021",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Har EØS-borgere uten fast bopel i Norge rett til sosiale tjenester?",
+      "source": "FOR-2011-12-16-1251 § 1a — Forskrift om sosiale tjenester for personer uten fast bopel i Norge",
+      "answer_identifiers": [
+        "FOR-2011-12-16-1251 § 1a"
+      ],
+      "answer_documents": [
+        "FOR-2011-12-16-1251"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk c75db95251310d093a116003a5f99bfa of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no022",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Kan den skadelidte kreve erstatning fra skadevolderen når skaden dekkes av forsikring?",
+      "source": "LOV-1969-06-13-26 § 4-2 — Lov om skadeserstatning (skadeserstatningsloven)",
+      "answer_identifiers": [
+        "LOV-1969-06-13-26 § 4-2"
+      ],
+      "answer_documents": [
+        "LOV-1969-06-13-26"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 977f88eff53c41238999bbaa45c17115 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no023",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hvilket fradrag får pendlere for besøksreiser hjem innenfor EØS?",
+      "source": "FOR-1999-11-19-1158 § 6-44-5 — Forskrift til utfylling og gjennomføring mv. av skatteloven av 26. mars 1999 nr. 14",
+      "answer_identifiers": [
+        "FOR-1999-11-19-1158 § 6-44-5"
+      ],
+      "answer_documents": [
+        "FOR-1999-11-19-1158"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 4b6cc6212afc1817e065ddb1cccb87e5 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no024",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Mister krigspensjonister ytelsene hvis de flytter til utlandet?",
+      "source": "LOV-1946-12-13-21 § 23 — Lov om krigspensjonering for militærpersoner",
+      "answer_identifiers": [
+        "LOV-1946-12-13-21 § 23"
+      ],
+      "answer_documents": [
+        "LOV-1946-12-13-21"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 0a69825aee06878a9f3eb2ee6b73ba4e of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no025",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Når får en asylsøker registreringsbevis?",
+      "source": "FOR-2009-10-15-1286 § 17-22 — Forskrift om utlendingers adgang til riket og deres opphold her (utlendingsforskriften)",
+      "answer_identifiers": [
+        "FOR-2009-10-15-1286 § 17-22"
+      ],
+      "answer_documents": [
+        "FOR-2009-10-15-1286"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 798d6a41751e4255978cadd19b6286a0 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no026",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Hva skjer ved stemmelikhet ved valg av styreleder i et aksjeselskap?",
+      "source": "LOV-1997-06-13-44 § 6-26 — Lov om aksjeselskaper (aksjeloven)",
+      "answer_identifiers": [
+        "LOV-1997-06-13-44 § 6-26"
+      ],
+      "answer_documents": [
+        "LOV-1997-06-13-44"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk ad446d45189dc660bd4b643cd6028440 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no027",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Hva menes med internkontroll i forskriften om utsetting av utenlandske treslag?",
+      "source": "FOR-2012-05-25-460 § 3 — Forskrift om utsetting av utenlandske treslag til skogbruksformål",
+      "answer_identifiers": [
+        "FOR-2012-05-25-460 § 3"
+      ],
+      "answer_documents": [
+        "FOR-2012-05-25-460"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 95440e99b107f8d2f0fae69d1ef51cba of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no028",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Hvilke inntekter gir rett til minstefradrag?",
+      "source": "LOV-1999-03-26-14 § 6-31 — Lov om skatt av formue og inntekt (skatteloven)",
+      "answer_identifiers": [
+        "LOV-1999-03-26-14 § 6-31"
+      ],
+      "answer_documents": [
+        "LOV-1999-03-26-14"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk a1977ad92c17075ecea1866fd5876867 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no029",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Hva er definisjonen av hangglider og paraglider?",
+      "source": "FOR-2010-01-05-1 § 3 — Forskrift om bruk av hangglider og paraglider",
+      "answer_identifiers": [
+        "FOR-2010-01-05-1 § 3"
+      ],
+      "answer_documents": [
+        "FOR-2010-01-05-1"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 9c8f696f26aff00d1b28e386b2c427f2 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no030",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Regnes tidligere tjeneste i den avtalebaserte pensjonsordningen ved Operaen som pensjonsgivende tid?",
+      "source": "LOV-1998-08-21-65 § 6 — Lov om pensjonsordning for ballettdansere, sangsolister og korsangere ved Den Norske Opera & Ballett [operapensjonsloven]",
+      "answer_identifiers": [
+        "LOV-1998-08-21-65 § 6"
+      ],
+      "answer_documents": [
+        "LOV-1998-08-21-65"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk b308e6ba587e9624ab745884934d0114 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no031",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Hvor mange egne aksjer kan et allmennaksjeselskap eie?",
+      "source": "LOV-1997-06-13-45 § 9-2 — Lov om allmennaksjeselskaper (allmennaksjeloven)",
+      "answer_identifiers": [
+        "LOV-1997-06-13-45 § 9-2"
+      ],
+      "answer_documents": [
+        "LOV-1997-06-13-45"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 070a889b3a467c81b72582d9b24a23e0 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no032",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Regnes norske diplomater i utlandet som bosatt i Norge i folkeregisteret?",
+      "source": "FOR-2017-07-14-1201 § 4-4-4 — Forskrift til folkeregisterloven (folkeregisterforskriften)",
+      "answer_identifiers": [
+        "FOR-2017-07-14-1201 § 4-4-4"
+      ],
+      "answer_documents": [
+        "FOR-2017-07-14-1201"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk c53ba17b190e976142d145f71975ba9a of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no033",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Hva er et rovdyravvisende gjerde?",
+      "source": "FOR-2012-06-22-652 § 2 — Forskrift om rovdyravvisende gjerde",
+      "answer_identifiers": [
+        "FOR-2012-06-22-652 § 2"
+      ],
+      "answer_documents": [
+        "FOR-2012-06-22-652"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk c0de94a696f77bad5ecb98bac2daf503 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no034",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Når anses en eiendom å ha betydning for nasjonal sikkerhet?",
+      "source": "LOV-2018-06-01-24 § 7-6 — Lov om nasjonal sikkerhet (sikkerhetsloven)",
+      "answer_identifiers": [
+        "LOV-2018-06-01-24 § 7-6"
+      ],
+      "answer_documents": [
+        "LOV-2018-06-01-24"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 26cd10c8b64929c5b299f550f2086ec3 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no035",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Når er fraktføreren ikke ansvarlig for skade på gods under lufttransport?",
+      "source": "LOV-1993-06-11-101 § 10-19 — Lov om luftfart (luftfartsloven)",
+      "answer_identifiers": [
+        "LOV-1993-06-11-101 § 10-19"
+      ],
+      "answer_documents": [
+        "LOV-1993-06-11-101"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 814073c69bf4e5e51a23df75de5a603f of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no036",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Hva betyr tiltaksgrense ved kontroll av dioksiner i næringsmidler?",
+      "source": "FOR-2015-07-03-871 VEDLEGG I — Forskrift om prøvetaking og analyse for offentlig kontroll av visse forurensende stoffer i næringsmidler",
+      "answer_identifiers": [
+        "FOR-2015-07-03-871 VEDLEGG I"
+      ],
+      "answer_documents": [
+        "FOR-2015-07-03-871"
+      ],
+      "label_chunks": 7,
+      "provenance": "drafted 2026-12-05 from chunk 9fac3a5bf25f864d294322c5647435dd of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no037",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Hva menes med tapper i vinregelverket?",
+      "source": "FOR-2013-03-21-370 KOMMISJONSFORORDNING (EU) 2019/33 Artikkel 46 — Forskrift om vin (vinforskriften)",
+      "answer_identifiers": [
+        "FOR-2013-03-21-370 KOMMISJONSFORORDNING (EU) 2019/33 Artikkel 46"
+      ],
+      "answer_documents": [
+        "FOR-2013-03-21-370"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 96bcef5b5c3832ab3f0cad5d2aafcf78 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no038",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Hva er en sjøfartslege?",
+      "source": "FOR-2014-06-05-805 § 3 — Forskrift om helseundersøkelse av arbeidstakere på norske skip og flyttbare innretninger",
+      "answer_identifiers": [
+        "FOR-2014-06-05-805 § 3"
+      ],
+      "answer_documents": [
+        "FOR-2014-06-05-805"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 2c8f933e54457fa127b89b370b586396 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no039",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Kan konkursboet kreve tilbake urimelig premiebetaling fra forsikringsselskapet?",
+      "source": "LOV-1989-06-16-69 § 16-2 — Lov om forsikringsavtaler (forsikringsavtaleloven)",
+      "answer_identifiers": [
+        "LOV-1989-06-16-69 § 16-2"
+      ],
+      "answer_documents": [
+        "LOV-1989-06-16-69"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk cfde392470f5a8bd78853edb5664c69b of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no040",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hvor lenge skal tillatelser til frekvenser for trådløst bredbånd vare?",
+      "source": "LOV-2024-12-13-76 § 11-8 — Lov om elektronisk kommunikasjon (ekomloven)",
+      "answer_identifiers": [
+        "LOV-2024-12-13-76 § 11-8"
+      ],
+      "answer_documents": [
+        "LOV-2024-12-13-76"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk cbd23fbce9d6509e114a2de024923af1 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no041",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hvilke passasjeropplysninger fra flyselskaper kan politiet registrere?",
+      "source": "FOR-2013-09-20-1097 § 60-5 — Forskrift om behandling av opplysninger i politiet og påtalemyndigheten (politiregisterforskriften)",
+      "answer_identifiers": [
+        "FOR-2013-09-20-1097 § 60-5"
+      ],
+      "answer_documents": [
+        "FOR-2013-09-20-1097"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 73e44350fba9d073e636131fb162b64a of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no042",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hvordan beregnes pensjonsopptjening i offentlig tjenestepensjon mens man har uførepensjon?",
+      "source": "FOR-2015-06-19-710 § 2 — Forskrift om opptjening av pensjonsrettigheter i lovfestet offentlig tjenestepensjonsordning for personer som har midlertidig uførepensjon og uførepensjon",
+      "answer_identifiers": [
+        "FOR-2015-06-19-710 § 2"
+      ],
+      "answer_documents": [
+        "FOR-2015-06-19-710"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk c269c3c154eea791e59287c33e7b1984 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no043",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hvor lenge før en ny rettsforhandling skal innkallingen forkynnes for en domfelt i avsenderstaten?",
+      "source": "LOV-1991-07-20-67 igs Art 25 — Lov om overføring av domfelte",
+      "answer_identifiers": [
+        "LOV-1991-07-20-67 igs Art 25"
+      ],
+      "answer_documents": [
+        "LOV-1991-07-20-67"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 9332ec9d9717c15fb293016364fb6b00 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no044",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hvor lenge må adopsjonsmyndigheten lage oppfølgingsrapporter om et adoptert barn?",
+      "source": "LOV-2017-06-16-48 § 23 — Lov om adopsjon (adopsjonsloven)",
+      "answer_identifiers": [
+        "LOV-2017-06-16-48 § 23"
+      ],
+      "answer_documents": [
+        "LOV-2017-06-16-48"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 91b64a6a79fbea27f76d94bd9ae7a0c3 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no045",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Når kan en psykiatrisk pasient flyttes til en enhet med ekstra høy sikring?",
+      "source": "LOV-1999-07-02-62 § 4A-8 — Lov om etablering og gjennomføring av psykisk helsevern (psykisk helsevernloven)",
+      "answer_identifiers": [
+        "LOV-1999-07-02-62 § 4A-8"
+      ],
+      "answer_documents": [
+        "LOV-1999-07-02-62"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 3470e121a54e5ec25ab60b419a5133fc of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no046",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hva skal fangstdagboken på et fiskefartøy inneholde?",
+      "source": "FOR-2010-08-30-1230 § 9 — Forskrift om rapportering (posisjon, fangst og aktivitet) og kontroll mv. ved fiske og fangst i Svalbards territorialfarvann",
+      "answer_identifiers": [
+        "FOR-2010-08-30-1230 § 9"
+      ],
+      "answer_documents": [
+        "FOR-2010-08-30-1230"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 2,
+      "provenance": "drafted 2026-12-05 from chunk 4e65265e4d150d89689b9b50f047275e of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no047",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hvor lenge må takstdata ved skogbruksplanlegging med tilskudd oppbevares?",
+      "source": "FOR-2004-02-04-449 § 11 — Forskrift om tilskudd til skogbruksplanlegging med miljøregistreringer",
+      "answer_identifiers": [
+        "FOR-2004-02-04-449 § 11"
+      ],
+      "answer_documents": [
+        "FOR-2004-02-04-449"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 616dc2d4224360649d4ddca9530f74d2 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no048",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hva er leie til eie og deleie i et borettslag?",
+      "source": "LOV-2003-06-06-39 § 4-3 a — Lov om burettslag (burettslagslova)",
+      "answer_identifiers": [
+        "LOV-2003-06-06-39 § 4-3 a"
+      ],
+      "answer_documents": [
+        "LOV-2003-06-06-39"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 3319ef6bbc5821eb45e70b060ae36546 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no049",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Hvor lang fengselsstraff kan man få for et alvorlig angrep mot norske eller allierte soldater?",
+      "source": "LOV-2005-05-20-28 § 120 b — Lov om straff (straffeloven)",
+      "answer_identifiers": [
+        "LOV-2005-05-20-28 § 120 b"
+      ],
+      "answer_documents": [
+        "LOV-2005-05-20-28"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 55d55f030751b5a49129d74d11593c85 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no050",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Kan en ph.d.-kandidat ved Høgskulen i Volda rette feil i avhandlingen etter innlevering?",
+      "source": "FOR-2024-09-05-2677 § 15-4 — Forskrift om graden philosophiae doctor (ph.d.) ved Høgskulen i Volda",
+      "answer_identifiers": [
+        "FOR-2024-09-05-2677 § 15-4"
+      ],
+      "answer_documents": [
+        "FOR-2024-09-05-2677"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 66392edd78c42f5fae84fb06fea3a0f3 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no051",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Når må utkast til arbeidsreglement sendes Arbeidstilsynet?",
+      "source": "LOV-2005-06-17-62 § 14-18 — Lov om arbeidsmiljø, arbeidstid og stillingsvern mv. (arbeidsmiljøloven)",
+      "answer_identifiers": [
+        "LOV-2005-06-17-62 § 14-18"
+      ],
+      "answer_documents": [
+        "LOV-2005-06-17-62"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 6db8407828d6121d7ee85c93488104aa of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no052",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Hvilke opplysninger må et forsikringsforetak gi tilsynet før det etablerer en avdeling i et annet EØS-land?",
+      "source": "LOV-2015-04-10-17 § 4-2 — Lov om finansforetak og finanskonsern (finansforetaksloven)",
+      "answer_identifiers": [
+        "LOV-2015-04-10-17 § 4-2"
+      ],
+      "answer_documents": [
+        "LOV-2015-04-10-17"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 4f5a140ef1d14534b33d6b632a2bd24b of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no053",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Hva skal et forvaltningsorgan gjøre når det mottar en elektronisk henvendelse som skulle gått til et annet organ?",
+      "source": "FOR-2004-06-25-988 § 7 — Forskrift om elektronisk kommunikasjon med og i forvaltningen (eForvaltningsforskriften)",
+      "answer_identifiers": [
+        "FOR-2004-06-25-988 § 7"
+      ],
+      "answer_documents": [
+        "FOR-2004-06-25-988"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 8859d3cf4419196f0c62b3bf5440e6be of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no054",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Når faller en driftskonsesjon for mineraler bort?",
+      "source": "LOV-2025-06-20-107 § 6-8 — Lov om mineralvirksomhet og forvaltning av mineralressurser (mineralloven)",
+      "answer_identifiers": [
+        "LOV-2025-06-20-107 § 6-8"
+      ],
+      "answer_documents": [
+        "LOV-2025-06-20-107"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 5b2cf450dcb200f287a1fb89889a3086 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no055",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Hvor sendes søknad om infrastrukturkapasitet på jernbanen?",
+      "source": "FOR-2021-06-30-2315 § 8-2 — Forskrift om jernbanevirksomhet, serviceanlegg, avgifter og fordeling av infrastrukturkapasitet mv. (jernbaneforskriften)",
+      "answer_identifiers": [
+        "FOR-2021-06-30-2315 § 8-2"
+      ],
+      "answer_documents": [
+        "FOR-2021-06-30-2315"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 88589fa8df32f6ca2e9e3f767004981d of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no056",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Hva må statsforvalteren innhente før vedtak om vergemål?",
+      "source": "LOV-2010-03-26-9 § 59 — Lov om vergemål (vergemålsloven)",
+      "answer_identifiers": [
+        "LOV-2010-03-26-9 § 59"
+      ],
+      "answer_documents": [
+        "LOV-2010-03-26-9"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 386b822b10c620113d94b0efb884e826 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no057",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Hvilken rolle har den fiskerikyndige ved undersøkelser av havbunnsmineraler?",
+      "source": "FOR-2025-09-01-1767 § 10 — Forskrift om datainnsamling og dokumentasjon i mineralvirksomhet på kontinentalsokkelen (forskrift om datainnsamling for havbunnsmineraler)",
+      "answer_identifiers": [
+        "FOR-2025-09-01-1767 § 10"
+      ],
+      "answer_documents": [
+        "FOR-2025-09-01-1767"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk f1ef8b3a799e37646909c624a332a5bf of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no058",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Hva er fristen for å kreve erstatning ved vern av marin natur utenfor territorialfarvannet?",
+      "source": "LOV-2025-06-10-33 § 32 — Lov om vern av marin natur utenfor territorialfarvannet (havvernloven)",
+      "answer_identifiers": [
+        "LOV-2025-06-10-33 § 32"
+      ],
+      "answer_documents": [
+        "LOV-2025-06-10-33"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 997bc979c9b07d2c510eab80383cea26 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no059",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Plikter man å gi opplysninger til Norges Bank etter valutareguleringsloven?",
+      "source": "LOV-1950-07-14-10 § 7 — Lov om valutaregulering [valutalova]",
+      "answer_identifiers": [
+        "LOV-1950-07-14-10 § 7"
+      ],
+      "answer_documents": [
+        "LOV-1950-07-14-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 5d6d70d8beb5ca0ce541b43891132725 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no060",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Hvilke aksjer må stortingsrepresentanter registrere?",
+      "source": "FOR-2008-12-18-1617 § 9 — Reglement om register for stortingsrepresentantenes verv og økonomiske interesser",
+      "answer_identifiers": [
+        "FOR-2008-12-18-1617 § 9"
+      ],
+      "answer_documents": [
+        "FOR-2008-12-18-1617"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk d6212e9eba04a34dece8520dacf5da77 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no061",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Hva skal bedømmelseskomiteens innstilling om en doktoravhandling ved Høgskolen i Østfold inneholde?",
+      "source": "FOR-2024-09-17-3171 § 16-2 — Forskrift for graden philosophiae doctor (ph.d.) ved Høgskolen i Østfold",
+      "answer_identifiers": [
+        "FOR-2024-09-17-3171 § 16-2"
+      ],
+      "answer_documents": [
+        "FOR-2024-09-17-3171"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk c62bf25478cb2103aa70473946c653bb of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no062",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Hvilke krav gjelder for vernsystemer i transmisjons- og regionalnettet?",
+      "source": "FOR-2012-12-07-1157 § 7-16 — Forskrift om sikkerhet og beredskap i kraftforsyningen (kraftberedskapsforskriften)",
+      "answer_identifiers": [
+        "FOR-2012-12-07-1157 § 7-16"
+      ],
+      "answer_documents": [
+        "FOR-2012-12-07-1157"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 468fd437555d327fd47d030832f06429 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no063",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Hvilke veiledningsplikter har netteier om el-tilsynsloven?",
+      "source": "FOR-2007-06-29-830 § 16 — Forskrift om det lokale elektrisitetstilsyn og sakkyndige som utfører oppgaver for netteier",
+      "answer_identifiers": [
+        "FOR-2007-06-29-830 § 16"
+      ],
+      "answer_documents": [
+        "FOR-2007-06-29-830"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 3a1c07708ddfae2b33ac3ff14a429e5a of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no064",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Hvilke eiendommer overtok Finnmarkseiendommen fra Statskog?",
+      "source": "LOV-2005-06-17-85 § 49 — Lov om rettsforhold og forvaltning av grunn og naturressurser i Finnmark (Finnmarksloven)",
+      "answer_identifiers": [
+        "LOV-2005-06-17-85 § 49"
+      ],
+      "answer_documents": [
+        "LOV-2005-06-17-85"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk fd618e965e187e1d2075544e580b0c8b of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no065",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Har leger som godkjenner jernbanepersonell plikt til å rapportere til tilsynsmyndigheten?",
+      "source": "LOV-1993-06-11-100 § 3 e — Lov om anlegg og drift av jernbane, herunder sporvei, tunnelbane og forstadsbane m.m. (jernbaneloven)",
+      "answer_identifiers": [
+        "LOV-1993-06-11-100 § 3 e"
+      ],
+      "answer_documents": [
+        "LOV-1993-06-11-100"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk dcb3ae0bc396be5841403f0e268d616c of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no066",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Hva skal posttilbyderen gjøre med postsendinger som ikke kan leveres?",
+      "source": "LOV-2015-09-04-91 § 27 — Lov om posttjenester (postloven)",
+      "answer_identifiers": [
+        "LOV-2015-09-04-91 § 27"
+      ],
+      "answer_documents": [
+        "LOV-2015-09-04-91"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 25dbf02385926dafdd8d6bf348f7386d of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no067",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Hvem skal ha oppdatert dokumentasjon for arbeidsmaskiner på jernbanenettet?",
+      "source": "FOR-2022-05-25-924 § 2-2 — Forskrift om arbeidsmaskiner på jernbanenettet og infrastruktur for sporvei, tunnelbane og forstadsbane (arbeidsmaskinforskriften)",
+      "answer_identifiers": [
+        "FOR-2022-05-25-924 § 2-2"
+      ],
+      "answer_documents": [
+        "FOR-2022-05-25-924"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 7c7e8de7cbdf52ed035c89507e5ff1d9 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no068",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Har nyankomne flyktninger plikt til kompetansekartlegging etter bosetting i kommunen?",
+      "source": "LOV-2020-11-06-127 § 10 — Lov om integrering gjennom opplæring, utdanning og arbeid (integreringsloven)",
+      "answer_identifiers": [
+        "LOV-2020-11-06-127 § 10"
+      ],
+      "answer_documents": [
+        "LOV-2020-11-06-127"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 71609da0e7e84231a21901e974b41713 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no069",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Må skyldneren betale inkassokostnadene?",
+      "source": "LOV-1988-05-13-26 § 17 — Lov om inkassovirksomhet og annen inndriving av forfalte pengekrav (inkassoloven)",
+      "answer_identifiers": [
+        "LOV-1988-05-13-26 § 17"
+      ],
+      "answer_documents": [
+        "LOV-1988-05-13-26"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 4a95ec05d6488e9c10f7d06f4b0f7746 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no070",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Hvordan søker man om tilrettelegging ved Kunsthøgskolen i Oslo?",
+      "source": "FOR-2024-06-11-1304 § 3-4 — Forskrift om studiene ved Kunsthøgskolen i Oslo",
+      "answer_identifiers": [
+        "FOR-2024-06-11-1304 § 3-4"
+      ],
+      "answer_documents": [
+        "FOR-2024-06-11-1304"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk f10a7e6b90eaa9c647e5be1ef559c261 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no071",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Hvilke brannkrav gjelder for stall med hester?",
+      "source": "FOR-2005-06-02-505 § 12 — Forskrift om velferd for hest",
+      "answer_identifiers": [
+        "FOR-2005-06-02-505 § 12"
+      ],
+      "answer_documents": [
+        "FOR-2005-06-02-505"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 1c01c0591d9f1ee6c1e296580287141e of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no072",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Innen når skal kommunen vedta kommunal planstrategi etter kommunevalget?",
+      "source": "LOV-2008-06-27-71 § 34-2 — Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)",
+      "answer_identifiers": [
+        "LOV-2008-06-27-71 § 34-2"
+      ],
+      "answer_documents": [
+        "LOV-2008-06-27-71"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 4278038ee04a0b3dfd90f9e4b35271c3 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no073",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Hvordan kontrolleres norske statsborgere ved passering av Schengens yttergrense?",
+      "source": "FOR-2022-04-29-665 § 4-3 — Forskrift om grensetilsyn og grensekontroll av personer (grenseforskriften)",
+      "answer_identifiers": [
+        "FOR-2022-04-29-665 § 4-3"
+      ],
+      "answer_documents": [
+        "FOR-2022-04-29-665"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk a6508d5b6e1b4afb8005a416681cffcb of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no074",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Er det lov å behandle salmonellasmittet fjærkre med antimikrobielle midler?",
+      "source": "FOR-2005-12-23-1703 KOMMISJONSFORORDNING (EF) nr. 1177/2006 Artikkel 2 — Forskrift om kontroll av Salmonella og andre matbårne zoonotiske smittestoffer",
+      "answer_identifiers": [
+        "FOR-2005-12-23-1703 KOMMISJONSFORORDNING (EF) nr. 1177/2006 Artikkel 2"
+      ],
+      "answer_documents": [
+        "FOR-2005-12-23-1703"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 3bc1c79a830fb8baf9e10c41f20bf824 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no075",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Når kan myndighetene tillate pengeoverføringer til Nord-Korea?",
+      "source": "FOR-2006-12-15-1405 RÅDSFORORDNING (EU) 2017/1509 Artikkel 22 — Forskrift om sanksjoner og restriktive tiltak mot Nord-Korea",
+      "answer_identifiers": [
+        "FOR-2006-12-15-1405 RÅDSFORORDNING (EU) 2017/1509 Artikkel 22"
+      ],
+      "answer_documents": [
+        "FOR-2006-12-15-1405"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 7a6f92f935f37d6ba6d1bfb11d6ef33e of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no076",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Må norske studenter i utlandet være fysisk til stede ved lærestedet for å få studiestøtte?",
+      "source": "FOR-2019-03-15-254 § 3-1 — Forskrift om tildeling av utdanningsstøtte for undervisningsåret 2019–2020",
+      "answer_identifiers": [
+        "FOR-2019-03-15-254 § 3-1"
+      ],
+      "answer_documents": [
+        "FOR-2019-03-15-254"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 53afe5b9aa7fef8344fe29027a2e0ce8 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no077",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Hvor lenge må et idrettsanlegg som har fått spillemidler holdes åpent for allmennheten?",
+      "source": "FOR-2026-06-05-1024 § 23 — Forskrift om tilskudd til bygging og rehabilitering av anlegg for idrett og fysisk aktivitet fra spilloverskuddet til Norsk Tipping (anleggsforskriften)",
+      "answer_identifiers": [
+        "FOR-2026-06-05-1024 § 23"
+      ],
+      "answer_documents": [
+        "FOR-2026-06-05-1024"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 9581e1dc83cbf9a87fa56444be6aa352 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no078",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Har Finanstilsynet taushetsplikt om identiteten til varslere om brudd på verdipapirreglene?",
+      "source": "LOV-2007-06-29-75 § 19-6 — Lov om verdipapirhandel (verdipapirhandelloven)",
+      "answer_identifiers": [
+        "LOV-2007-06-29-75 § 19-6"
+      ],
+      "answer_documents": [
+        "LOV-2007-06-29-75"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk e01ded98967b8a88e9d810223b5d799c of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no079",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Når skal en utenlandsk dom ikke anerkjennes etter Luganokonvensjonen?",
+      "source": "LOV-2005-06-17-90 lk Art 34 — Lov om mekling og rettergang i sivile tvister (tvisteloven)",
+      "answer_identifiers": [
+        "LOV-2005-06-17-90 lk Art 34"
+      ],
+      "answer_documents": [
+        "LOV-2005-06-17-90"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 8b12631d0e5b958ce9af9343985a3f60 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no080",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Trengs konsesjon for å arve et vannfall?",
+      "source": "LOV-1917-12-14-16 § 3 — Lov om konsesjon for rettigheter til vannfall mv. (vannfallrettighetsloven)",
+      "answer_identifiers": [
+        "LOV-1917-12-14-16 § 3"
+      ],
+      "answer_documents": [
+        "LOV-1917-12-14-16"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 555c5cc878ace9c760cb4632557def60 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no081",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Gjelder forbudene i Iran-sanksjonene for kontrakter inngått før september 2025?",
+      "source": "FOR-2007-02-09-149 Rådsforordning (EU) nr. 267/2012 Artikkel 10f — Forskrift om sanksjoner og tiltak mot Iran",
+      "answer_identifiers": [
+        "FOR-2007-02-09-149 Rådsforordning (EU) nr. 267/2012 Artikkel 10f"
+      ],
+      "answer_documents": [
+        "FOR-2007-02-09-149"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 46dd2bba96e0af94c13642534b849adf of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no082",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Må man betale kringkastingsavgift for flere TV-apparater i samme hjem?",
+      "source": "FOR-1980-10-23-8798 § 4 — Forskrifter om fjernsynsmottakere",
+      "answer_identifiers": [
+        "FOR-1980-10-23-8798 § 4"
+      ],
+      "answer_documents": [
+        "FOR-1980-10-23-8798"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 7988168a583831f0c4138f620d0a4532 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no083",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Kan Norges Bank ilegge tvangsmulkt hvis noen ikke gir opplysninger?",
+      "source": "LOV-2019-06-21-31 § 5-4 — Lov om Norges Bank og pengevesenet mv. (sentralbankloven)",
+      "answer_identifiers": [
+        "LOV-2019-06-21-31 § 5-4"
+      ],
+      "answer_documents": [
+        "LOV-2019-06-21-31"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 8480230187cde091637a35e9adda6d37 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no084",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Hvem fører tilsyn med nasjonal beredskap på jernbanen og kan ilegge tvangsmulkt?",
+      "source": "FOR-2022-01-20-102 § 9 — Forskrift om nasjonal beredskap på jernbane",
+      "answer_identifiers": [
+        "FOR-2022-01-20-102 § 9"
+      ],
+      "answer_documents": [
+        "FOR-2022-01-20-102"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 71a122383a321f6a3386ac1219cef550 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no085",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Kan det fastsettes tvangsmulkt etter loven om eksplosive varer på Svalbard?",
+      "source": "LOV-1974-06-14-39 § 42 — Lov om eksplosive varer [gjelder bare for Svalbard]",
+      "answer_identifiers": [
+        "LOV-1974-06-14-39 § 42"
+      ],
+      "answer_documents": [
+        "LOV-1974-06-14-39"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk bb123117a7558a00b575ac65d36caf36 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no086",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Hva er straffen for brudd på fredningsbestemmelsene for Moffen naturreservat?",
+      "source": "FOR-1983-06-03-1029 VII — Forskrift om fredning for Moffen naturreservat på Svalbard",
+      "answer_identifiers": [
+        "FOR-1983-06-03-1029 VII"
+      ],
+      "answer_documents": [
+        "FOR-1983-06-03-1029"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 646df7ab8024eff23d0f775579b66881 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no087",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Hva skal den anmodede staten gjøre med en anmodning om overføring av straffeforfølgning?",
+      "source": "LOV-1977-03-25-22 oas Art 9 — Lov om overføring av straffeforfølging fra eller til annet europeisk land",
+      "answer_identifiers": [
+        "LOV-1977-03-25-22 oas Art 9"
+      ],
+      "answer_documents": [
+        "LOV-1977-03-25-22"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 7e5ccc6288829a5f4ca527647d401499 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no088",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Hvor høyt kan overtredelsesgebyret etter digitalsikkerhetsloven være?",
+      "source": "FOR-2025-06-20-1131 § 24 — Forskrift om digital sikkerhet (digitalsikkerhetsforskriften)",
+      "answer_identifiers": [
+        "FOR-2025-06-20-1131 § 24"
+      ],
+      "answer_documents": [
+        "FOR-2025-06-20-1131"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 9322ca8f1f92abfcc965638b5c30e7db of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no089",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Hvordan straffes brudd på reglene om ålefangst?",
+      "source": "FOR-2011-12-20-1463 § 3 — Forskrift om fangst av ål",
+      "answer_identifiers": [
+        "FOR-2011-12-20-1463 § 3"
+      ],
+      "answer_documents": [
+        "FOR-2011-12-20-1463"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 5bcaf9310e04766d32e9e37fc731ba28 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no090",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Hva er straffen for å bryte atomenergiloven?",
+      "source": "LOV-1972-05-12-28 § 55 — Lov om atomenergivirksomhet [atomenergiloven]",
+      "answer_identifiers": [
+        "LOV-1972-05-12-28 § 55"
+      ],
+      "answer_documents": [
+        "LOV-1972-05-12-28"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk fe24d4203edd2e414586a4bc1dd7abdf of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no091",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Kan Sysselmesteren ilegge tvangsmulkt for brudd på avfallsreglene i Longyearbyen?",
+      "source": "FOR-2023-03-01-435 § 17 — Forskrift om avfallshåndtering og avfalls- og avløpsgebyrer i Longyearbyen planområde",
+      "answer_identifiers": [
+        "FOR-2023-03-01-435 § 17"
+      ],
+      "answer_documents": [
+        "FOR-2023-03-01-435"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 03391ae0b433a48c06c2b7b137e63905 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no092",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Kan man få overtredelsesgebyr for ulovlig fiske i andre staters farvann?",
+      "source": "FOR-2016-07-25-943 § 2a — Forskrift om adgang til å drive fiske og fangst i farvann underlagt annen stats fiskerijurisdiksjon",
+      "answer_identifiers": [
+        "FOR-2016-07-25-943 § 2a"
+      ],
+      "answer_documents": [
+        "FOR-2016-07-25-943"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk b649f032c891308ecd7bff44c198fda1 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no093",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Er det forbudt å bruke en beskyttet gradstittel uten å ha graden?",
+      "source": "LOV-2024-03-08-9 § 3-10 — Lov om universiteter og høyskoler (universitets- og høyskoleloven)",
+      "answer_identifiers": [
+        "LOV-2024-03-08-9 § 3-10"
+      ],
+      "answer_documents": [
+        "LOV-2024-03-08-9"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk bf88392f7f0c366a5ccbbfd905ea6ecd of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no094",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Kan tilsynsmyndigheten ilegge tvangsmulkt ved manglende varsling om eksport av farlige kjemikalier?",
+      "source": "FOR-2020-11-04-2293 § 11 — Forskrift om varsling ved eksport av visse farlige kjemikalier",
+      "answer_identifiers": [
+        "FOR-2020-11-04-2293 § 11"
+      ],
+      "answer_documents": [
+        "FOR-2020-11-04-2293"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 9748cb466f7b6fe88d28a68697e72835 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no095",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Hvem skal kontrollere tegningene ved bygging av fiskefartøy mellom 8 og 15 meter?",
+      "source": "FOR-2013-11-22-1404 § 101 — Forskrift om fiskefartøy med største lengde under 15 meter",
+      "answer_identifiers": [
+        "FOR-2013-11-22-1404 § 101"
+      ],
+      "answer_documents": [
+        "FOR-2013-11-22-1404"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk e0cf72df9d9c85d41bd416de12c28966 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no096",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Hvilke utdanninger ved Fagskolen Innlandet har skikkethetsvurdering?",
+      "source": "FOR-2023-12-04-2342 § 4-2 — Forskrift om høyere yrkesfaglig utdanning ved Fagskolen Innlandet",
+      "answer_identifiers": [
+        "FOR-2023-12-04-2342 § 4-2"
+      ],
+      "answer_documents": [
+        "FOR-2023-12-04-2342"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk b4199f732153d7771257aa3076757e2f of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no097",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Hva skjer med samordningsfradraget når sivilstanden endres for en alderspensjonist i offentlig tjenestepensjon?",
+      "source": "FOR-2020-05-28-1084 § 11 — Forskrift om samordning av alderspensjon fra offentlig tjenestepensjonsordning med alderspensjon etter folketrygdloven kapittel 20",
+      "answer_identifiers": [
+        "FOR-2020-05-28-1084 § 11"
+      ],
+      "answer_documents": [
+        "FOR-2020-05-28-1084"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 00c117e6489f9e84405046223f5e8ce7 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no098",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Kan Husbanken behandle sensitive personopplysninger i saker om bostøtte?",
+      "source": "LOV-2012-08-24-64 § 8 — Lov om bustøtte og kommunale bustadtilskot (bustøttelova)",
+      "answer_identifiers": [
+        "LOV-2012-08-24-64 § 8"
+      ],
+      "answer_documents": [
+        "LOV-2012-08-24-64"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 6e3c785143da3f2ead9f41c9edf5f89e of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no099",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Hvilke krav gjelder for målemodeller ved fiskal måling i petroleumsvirksomheten?",
+      "source": "FOR-2023-04-21-532 § 14 — Forskrift om fiskal måling i petroleumsvirksomheten (måleforskriften)",
+      "answer_identifiers": [
+        "FOR-2023-04-21-532 § 14"
+      ],
+      "answer_documents": [
+        "FOR-2023-04-21-532"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 908744c166c2bfb671572cedcd156f4c of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no100",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Hvem har myndighet til å justere konsesjonsavgifter for vannkraft?",
+      "source": "FOR-1987-12-04-945 § 4 — Forskrift om justering av konsesjonsavgifter, årlige erstatninger og fond m.v. i medhold av vassdragslovgivningen",
+      "answer_identifiers": [
+        "FOR-1987-12-04-945 § 4"
+      ],
+      "answer_documents": [
+        "FOR-1987-12-04-945"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 722d8dd2800e227eac86eaaf7f7bafdc of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no101",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Hvor skal forsikringsformidlere plassere klientmidler?",
+      "source": "LOV-2021-12-22-163 § 8-3 — Lov om forsikringsformidling (forsikringsformidlingsloven)",
+      "answer_identifiers": [
+        "LOV-2021-12-22-163 § 8-3"
+      ],
+      "answer_documents": [
+        "LOV-2021-12-22-163"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk e4f2e8171a065a796d01bcf74f206ae6 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no102",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Gjelder advokatloven for norske advokater i utenlandske advokatforetak?",
+      "source": "LOV-2022-05-12-28 § 1 — Lov om advokater og andre som yter rettslig bistand (advokatloven)",
+      "answer_identifiers": [
+        "LOV-2022-05-12-28 § 1"
+      ],
+      "answer_documents": [
+        "LOV-2022-05-12-28"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 63e25e33dffe9815a3e47fb39dd2e004 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no103",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Hva må nettbutikken gjøre før forbrukeren trykker på bestillingsknappen?",
+      "source": "LOV-2014-06-20-27 § 16 — Lov om opplysningsplikt og angrerett ved fjernsalg og salg utenom faste forretningslokaler (angrerettloven).",
+      "answer_identifiers": [
+        "LOV-2014-06-20-27 § 16"
+      ],
+      "answer_documents": [
+        "LOV-2014-06-20-27"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 3a96d3a7c5d124bd794e8f69adfec560 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no104",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Hva skal kraftforetakets strategi for forsyningssikkerhet inneholde?",
+      "source": "FOR-2011-10-28-1058 § 5b — Forskrift om internkontroll etter vassdragslovgivningen (IK-vassdrag)",
+      "answer_identifiers": [
+        "FOR-2011-10-28-1058 § 5b"
+      ],
+      "answer_documents": [
+        "FOR-2011-10-28-1058"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk b1deb3af3e049a9bc3a75e40112a3ef8 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no105",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Når må en organisasjon med pengespilltillatelse sende rapport til Lotteritilsynet?",
+      "source": "FOR-2022-11-17-1978 § 58 — Forskrift om pengespill (pengespillforskriften)",
+      "answer_identifiers": [
+        "FOR-2022-11-17-1978 § 58"
+      ],
+      "answer_documents": [
+        "FOR-2022-11-17-1978"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 591d484517e9a86f27882fe61b3631cf of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no106",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Kan NAV kreve å utbetale trygdeytelser til en norsk bankkonto?",
+      "source": "LOV-1997-02-28-19 § 22-18 — Lov om folketrygd (folketrygdloven)",
+      "answer_identifiers": [
+        "LOV-1997-02-28-19 § 22-18"
+      ],
+      "answer_documents": [
+        "LOV-1997-02-28-19"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 817471a8d4a2a5011a404957f287c722 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no107",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Hvilket departement fikk delegert Kongens myndighet etter anskaffelsesloven § 11a?",
+      "source": "FOR-2011-02-11-150 — Delegering av Kongens myndighet etter lov 16. juli 1999 nr. 69 om offentlige anskaffelser § 11a [nå § 7] til Arbeidsdepartementet",
+      "answer_identifiers": [
+        "FOR-2011-02-11-150"
+      ],
+      "answer_documents": [
+        "FOR-2011-02-11-150"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 4cf408967cab758cb4f880f467221134 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no108",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Får man omsorgspoeng for omsorg utført i institusjon?",
+      "source": "FOR-1997-03-11-204 § 4 — Forskrift om godskriving av pensjonspoeng (omsorgspoeng) for omsorgsarbeid for en syk, en funksjonshemmet eller en eldre person",
+      "answer_identifiers": [
+        "FOR-1997-03-11-204 § 4"
+      ],
+      "answer_documents": [
+        "FOR-1997-03-11-204"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk a1b928eb5884f797c7bb587573c47c6a of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no109",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Hvem må etter energiloven bli sertifisert som systemansvarlig for sentralnettet, og hvem sjekker vilkårene?",
+      "source": "LOV-1990-06-29-50 § 4-10 — Lov om produksjon, omforming, overføring, omsetning, fordeling og bruk av energi m.m. (energiloven)",
+      "answer_identifiers": [
+        "LOV-1990-06-29-50 § 4-10"
+      ],
+      "answer_documents": [
+        "LOV-1990-06-29-50"
+      ],
+      "must_not_rank_first": [
+        "4bd2f8b0eebb40bb86244ad581d5c995"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk e248ba1cd558261a6b131f34b9018a4b of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no110",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Kan disputasen ved OsloMet holdes digitalt?",
+      "source": "FOR-2024-09-17-2297 § 7-2 — Forskrift om graden philosophiae doctor (ph.d.) ved OsloMet – storbyuniversitetet",
+      "answer_identifiers": [
+        "FOR-2024-09-17-2297 § 7-2"
+      ],
+      "answer_documents": [
+        "FOR-2024-09-17-2297"
+      ],
+      "must_not_rank_first": [
+        "5d3d6cb4055b41c4771b6727d0541628"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 809970177a3bc3694dfcce9e42a035a2 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no111",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Hvor stort sikkerhetsområde skal det være rundt FATO på store helikopterplasser godkjent for IFR?",
+      "source": "FOR-2005-04-29-418 § 9 — Forskrift om utforming av store helikopterplasser (BSL E 3-5).",
+      "answer_identifiers": [
+        "FOR-2005-04-29-418 § 9"
+      ],
+      "answer_documents": [
+        "FOR-2005-04-29-418"
+      ],
+      "must_not_rank_first": [
+        "b22f97a4078b910330e09f801b21a432"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 7f12508ea3901a7e126a3b739c29deec of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no112",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Hvor mange brannslokningsapparater skal fiskefartøy på 15 meter eller mer ha i oppholds- og arbeidsrom?",
+      "source": "FOR-2000-06-13-660 § 5-39 — Forskrift om konstruksjon, utstyr og drift av fiskefartøy med lengde 15 meter eller mer",
+      "answer_identifiers": [
+        "FOR-2000-06-13-660 § 5-39"
+      ],
+      "answer_documents": [
+        "FOR-2000-06-13-660"
+      ],
+      "must_not_rank_first": [
+        "8c829acc0a353947b0af1b04b739ce11"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk df11f89260501b5ac5428d2fd8d0f0e0 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no113",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Når må alderspensjon fra foretakspensjon senest utbetales?",
+      "source": "LOV-2000-03-24-16 § 5-7 b — Lov om foretakspensjon (foretakspensjonsloven)",
+      "answer_identifiers": [
+        "LOV-2000-03-24-16 § 5-7 b"
+      ],
+      "answer_documents": [
+        "LOV-2000-03-24-16"
+      ],
+      "must_not_rank_first": [
+        "3dae0b9f19bd1e6274575e4639d14a05"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk b17a434fea2d058a4a12e63e3ef8dfc7 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no114",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Hvilke regler gjelder for konsernregnskap i skadeforsikringsforetak?",
+      "source": "FOR-2015-12-18-1775 § 1-4 — Forskrift om årsregnskap for skadeforsikringsforetak",
+      "answer_identifiers": [
+        "FOR-2015-12-18-1775 § 1-4"
+      ],
+      "answer_documents": [
+        "FOR-2015-12-18-1775"
+      ],
+      "must_not_rank_first": [
+        "c737fcf70cd20a536a6329548d0bfa55"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk d0f5a4addbbc693eecde46d5e9b3b8bb of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no115",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Kan frosne midler frigis på grunnlag av voldgiftsdom etter sanksjonene mot Russlands destabiliserende aktiviteter?",
+      "source": "FOR-2025-03-14-466 RÅDSFORORDNING (EU) 2024/2642 Artikkel 5 — Forskrift om restriktive tiltak i lys av Russlands destabiliserende aktiviteter",
+      "answer_identifiers": [
+        "FOR-2025-03-14-466 RÅDSFORORDNING (EU) 2024/2642 Artikkel 5"
+      ],
+      "answer_documents": [
+        "FOR-2025-03-14-466"
+      ],
+      "must_not_rank_first": [
+        "e17758552ff4526a76a324d8132a78b8"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk ba72cc9115ec5161de71406cc1ee7c7c of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no116",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Hva koster det årlig per areal å ha rett til å utvinne mineraler som staten eier?",
+      "source": "FOR-2026-06-12-1092 § 9-3 — Forskrift til mineralloven",
+      "answer_identifiers": [
+        "FOR-2026-06-12-1092 § 9-3"
+      ],
+      "answer_documents": [
+        "FOR-2026-06-12-1092"
+      ],
+      "must_not_rank_first": [
+        "ecec0f9ef23cf7d9dcf41eb3e849670e"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 9fb8e846200fb4aeabda30913389b6f3 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no117",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Gjelder EØS-utvidelsesavtalens overgangsordninger på matområdet for Polen og Baltikum som forskrift i Norge?",
+      "source": "FOR-2004-05-20-756 § 3 — Forskrift om tekniske tilpasninger og overgangsordninger på matområdet i forbindelse med EØS-utvidelsen.",
+      "answer_identifiers": [
+        "FOR-2004-05-20-756 § 3"
+      ],
+      "answer_documents": [
+        "FOR-2004-05-20-756"
+      ],
+      "must_not_rank_first": [
+        "c63a23f5eb887e5efd6c1264ccea8580"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk f892b9630514926b11143b500e485f66 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no118",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Hvilke norskkrav gjelder for søkere til fagskole med videregående fra land utenfor Norden?",
+      "source": "FOR-2023-01-02-96 § 2-4 — Forskrift om opptak, disiplinære sanksjoner, klagebestemmelser og eksamen ved Fagskolen GET Academy AS",
+      "answer_identifiers": [
+        "FOR-2023-01-02-96 § 2-4",
+        "FOR-2025-08-04-1620 § 2-4",
+        "FOR-2021-08-01-4016 § 2-4",
+        "FOR-2023-08-30-2528 § 2-4",
+        "FOR-2025-12-01-2991 § 2-4",
+        "FOR-2022-01-17-2725 § 2-4"
+      ],
+      "answer_documents": [
+        "FOR-2023-01-02-96",
+        "FOR-2025-08-04-1620",
+        "FOR-2021-08-01-4016",
+        "FOR-2023-08-30-2528",
+        "FOR-2025-12-01-2991",
+        "FOR-2022-01-17-2725"
+      ],
+      "label_chunks": 6,
+      "provenance": "drafted 2026-12-05 from chunk 311e9e3f11e1028ac5ce14d550fe6f86 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no119",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Hvor stort er purregebyret på studielånet?",
+      "source": "FOR-2019-12-17-1872 § 4-2 — Forskrift om tilbakebetaling av utdanningslån 2020",
+      "answer_identifiers": [
+        "FOR-2019-12-17-1872 § 4-2",
+        "FOR-2020-12-17-3022 § 4-2",
+        "FOR-2021-12-15-3636 § 4-2",
+        "FOR-2022-12-15-2259 § 19"
+      ],
+      "answer_documents": [
+        "FOR-2019-12-17-1872",
+        "FOR-2020-12-17-3022",
+        "FOR-2021-12-15-3636",
+        "FOR-2022-12-15-2259"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-05 from chunk 847e485a095d9b841540ec80803c274d of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no120",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Hva regnes som fusk på eksamen ved fagskolen?",
+      "source": "FOR-2025-08-04-1620 § 4-10 — Forskrift om opptak, disiplinære sanksjoner, klagebestemmelser og eksamen ved fagskolen Din Kompetanse Fagskole AS",
+      "answer_identifiers": [
+        "FOR-2025-08-04-1620 § 4-10",
+        "FOR-2021-08-01-4016 § 4-9",
+        "FOR-2023-01-02-96 § 4-10",
+        "FOR-2023-08-30-2528 § 4-9",
+        "FOR-2025-12-01-2991 § 4-9",
+        "FOR-2022-01-17-2725 § 4-9",
+        "FOR-2021-06-22-2204 § 4-9"
+      ],
+      "answer_documents": [
+        "FOR-2025-08-04-1620",
+        "FOR-2021-08-01-4016",
+        "FOR-2023-01-02-96",
+        "FOR-2023-08-30-2528",
+        "FOR-2025-12-01-2991",
+        "FOR-2022-01-17-2725",
+        "FOR-2021-06-22-2204"
+      ],
+      "label_chunks": 7,
+      "provenance": "drafted 2026-12-05 from chunk 0502262c63b354ace73743d22b572341 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no121",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Hva skjer hvis man ikke betaler studielånet etter andre purring?",
+      "source": "FOR-2021-12-15-3636 § 5-1 — Forskrift om tilbakebetaling av utdanningslån 2022",
+      "answer_identifiers": [
+        "FOR-2021-12-15-3636 § 5-1",
+        "FOR-2020-12-17-3022 § 5-1",
+        "FOR-2019-12-17-1872 § 5-1",
+        "FOR-2022-12-15-2259 § 21"
+      ],
+      "answer_documents": [
+        "FOR-2021-12-15-3636",
+        "FOR-2020-12-17-3022",
+        "FOR-2019-12-17-1872",
+        "FOR-2022-12-15-2259"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-05 from chunk 4d55411c50a00b26a8bb959ca47ce62e of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "no122",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Hva er satsen for formuesskatt til staten?",
+      "source": "FOR-2025-12-18-2747 § 2-1 — Stortingsvedtak om skatt av inntekt og formue mv. for inntektsåret 2026 (Stortingets skattevedtak)",
+      "answer_identifiers": [
+        "FOR-2025-12-18-2747 § 2-1",
+        "FOR-2024-12-13-3203 § 2-1",
+        "FOR-2021-12-14-3571 § 2-1",
+        "FOR-2022-12-13-2199 § 2-1",
+        "FOR-2023-12-14-2071 § 2-1",
+        "FOR-2020-12-15-2878 § 2-1",
+        "FOR-2018-12-12-1992 § 2-1",
+        "FOR-2017-12-12-2183 § 2-1",
+        "FOR-2016-12-17-1666 § 2-1"
+      ],
+      "answer_documents": [
+        "FOR-2025-12-18-2747",
+        "FOR-2024-12-13-3203",
+        "FOR-2021-12-14-3571",
+        "FOR-2022-12-13-2199",
+        "FOR-2023-12-14-2071",
+        "FOR-2020-12-15-2878",
+        "FOR-2018-12-12-1992",
+        "FOR-2017-12-12-2183",
+        "FOR-2016-12-17-1666"
+      ],
+      "label_chunks": 9,
+      "provenance": "drafted 2026-12-05 from chunk cbe877f0c922109d1c3e18d7227610ef of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "no123",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Hvem kan ikke være budgiver ved tildeling av produksjonskapasitet til lakseoppdrett?",
+      "source": "FOR-2024-06-05-924 § 11 — Forskrift om tildeling av produksjonskapasitet til akvakultur med matfisk i sjø av laks, ørret og regnbueørret i 2024 gjennom auksjon (auksjonsforskriften 2024)",
+      "answer_identifiers": [
+        "FOR-2024-06-05-924 § 11",
+        "FOR-2026-10-01-2143 § 11",
+        "FOR-2022-07-22-1386 § 12",
+        "FOR-2020-05-15-1012 § 12"
+      ],
+      "answer_documents": [
+        "FOR-2024-06-05-924",
+        "FOR-2026-10-01-2143",
+        "FOR-2022-07-22-1386",
+        "FOR-2020-05-15-1012"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-05 from chunk 8366e4763f6bcc027e644b9e36cf40c8 of no_lovdata; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "noo01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Hvordan baker man gode skillingsboller?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "noo02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Når er beste tid å plante poteter?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "noo03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Hvordan fjerner jeg rødvinsflekker fra en duk?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Hvilke øvelser styrker ryggen?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Hvem vant herrenes 50 km i Holmenkollen i 2019?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Hvordan setter jeg opp et trådløst nettverk hjemme?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "noo07",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Hvor mange timer søvn trenger en tenåring?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo08",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Hvilken hunderase passer best i en liten leilighet?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo09",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I wax cross-country skis?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "noo10",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Hvordan regner man ut arealet av en sirkel?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo11",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Hva er aldersgrensen for å kjøpe alkohol i Sverige?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "noo12",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Hvordan søker man dansk statsborgerskap?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo13",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Hvor lang oppsigelsestid gjelder i finsk arbeidsrett?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo14",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Hvor lang er foreldrepermisjonen på Island?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "noo15",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Hvordan beskattes arv i Sverige?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "noo16",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Hva er fartsgrensen på motorvei i Danmark?",
+      "answer_chunks": [],
+      "source": "not answerable from no_lovdata",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on eu_lex (sample_corpus.py). Markers are English and case-insensitive (Postgres ~*). Strata follow the corpus (chunks, std 2026-12-05): 172,670 Regulation from 11,404 acts, 88,059 Decision from 10,063, 22,154 Directive from 974, guidelines, agreements and the rest ~7K.",
+  "corpus": "eu_lex",
+  "seed": 20261205,
+  "min_chars": 200,
+  "strata": [
+    {"types": ["Regulation"], "share": 0.50},
+    {"types": ["Directive"], "share": 0.25},
+    {"types": ["Decision"], "share": 0.20},
+    {"types": "*", "share": 0.05}
+  ],
+  "types": {
+    "exact_ref":    {"marker": ".", "n": 12},
+    "conceptual":   {"marker": ".", "n": 20},
+    "definitional": {"marker": "\\m(means|shall mean)\\M|for the purposes of this (Regulation|Directive|Decision)", "n": 14},
+    "numeric":      {"marker": "\\m[0-9]+ (calendar |working )?(days?|months?|years?|hours?)\\M|per ?cent|[0-9] ?%|EUR ?[0-9]", "n": 14},
+    "procedural":   {"marker": "\\m(shall (submit|notify|inform|apply|forward|communicate)|application shall)\\M", "n": 14},
+    "obligation":   {"marker": "\\m(Member States shall|shall ensure|are required to)\\M", "n": 12},
+    "exception":    {"marker": "\\m(by way of derogation|except|unless|shall not apply|notwithstanding)\\M", "n": 12},
+    "sanction":     {"marker": "\\m(penalt(y|ies)|fines?|infringement|effective, proportionate and dissuasive)\\M", "n": 12},
+    "authority":    {"marker": "\\m(the Commission (shall|may) adopt|delegated acts?|implementing acts?|empowered to adopt)\\M", "n": 10},
+    "multi_tier":   {"marker": "(Regulation|Directive) \\((EU|EC|EEC)\\) (No )?[0-9]+/[0-9]+|Directive [0-9]+/[0-9]+/(EU|EC|EEC)", "n": 8}
+  },
+  "pairs": {"hard_negative": 10, "underspecified": 6}
+}
