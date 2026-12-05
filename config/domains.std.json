@@ -66,6 +66,12 @@
       "schema": "uk_legislation",
       "vocab": "/bundles/std/bundles/uk_legislation/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json"
+    },
+    {
+      "name": "tw_law",
+      "schema": "tw_law",
+      "vocab": "/bundles/std/bundles/tw_law/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json"
     }
   ]
 }
