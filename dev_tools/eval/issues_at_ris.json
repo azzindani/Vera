@@ -1,0 +1,2215 @@
+{
+ "_README": "Issue questions on at_ris (dev_tools/eval/draft/issues.py): a problem in a person's words, labelled with the provisions a court applied to it. Every labelled provision counts toward coverage; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "ati001",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Ich wurde als Auskunftsperson vor einen parlamentarischen Untersuchungsausschuss geladen und dort öffentlich in meiner Ehre und meinem wirtschaftlichen Ruf herabgesetzt – welche Rechte habe ich dagegen?",
+   "source": "Vfgh UA3/2015 (2015-10-08)",
+   "answer_identifiers": [
+    "Art. 53 Bundes-Verfassungsgesetz",
+    "§ 16 Allgemeines bürgerliches Gesetzbuch",
+    "§ 1330 Allgemeines bürgerliches Gesetzbuch",
+    "§ 111 Strafgesetzbuch",
+    "§ 30 Zivilprozessordnung"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20151008_15UA00003_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20151008_15UA00003_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati002",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ein Bundesminister einem Abgeordneten Auskunft über einen internen Prüfbericht seines Ministeriums geben?",
+   "source": "Vfgh E1380/2024 E1379/2024 (2024-12-02)",
+   "answer_identifiers": [
+    "Art. 20 Bundes-Verfassungsgesetz",
+    "Art. 30 Bundes-Verfassungsgesetz",
+    "Art. 32 Bundes-Verfassungsgesetz",
+    "Art. 33 Bundes-Verfassungsgesetz",
+    "Art. 52 Bundes-Verfassungsgesetz"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20241202_24E01380_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20241202_24E01380_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati003",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie kann ich mich dagegen wehren, dass jemand vor der Bundespräsidentenwahl nicht aus dem Wählerverzeichnis gestrichen wird, obwohl er dort nicht stehen dürfte?",
+   "source": "Vfgh WIV1/2016 (2016-10-15)",
+   "answer_identifiers": [
+    "Art. 6 Bundes-Verfassungsgesetz",
+    "§ 23 Nationalrats-Wahlordnung 1992",
+    "§ 28 Nationalrats-Wahlordnung 1992",
+    "§ 30 Nationalrats-Wahlordnung 1992",
+    "§ 32 Nationalrats-Wahlordnung 1992",
+    "§ 1 Meldegesetz 1991",
+    "§ 15a Meldegesetz 1991"
+   ],
+   "label_provisions": 7,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20161015_16W_IV00001_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20161015_16W_IV00001_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati004",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wenn mir die Gemeinde eine Information verweigert, die ich nach der Informationsfreiheit verlangt habe – an wen kann ich mich dann wenden?",
+   "source": "Vfgh G43/2026 ua (2026-06-24)",
+   "answer_identifiers": [
+    "Art. 22a Bundes-Verfassungsgesetz",
+    "Art. 115 Bundes-Verfassungsgesetz",
+    "Art. 118 Bundes-Verfassungsgesetz",
+    "§ 66 Allgemeines Verwaltungsverfahrensgesetz 1991",
+    "§ 73 Allgemeines Verwaltungsverfahrensgesetz 1991"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20260624_26G00043_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20260624_26G00043_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati005",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf ich als Bundesbeamter gegen meinen Willen zu einem Einsatz ins Ausland entsandt werden?",
+   "source": "Vfgh B1450/03 - B1451/03 (2005-03-16)",
+   "answer_identifiers": [
+    "§ 43 Beamten-Dienstrechtsgesetz 1979",
+    "§ 44 Beamten-Dienstrechtsgesetz 1979"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09949684_03B01450_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09949684_03B01450_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati006",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich Entscheidungen des Höchstgerichts in Zivil- und Strafsachen einsehen, auch wenn ich an dem Verfahren gar nicht beteiligt war?",
+   "source": "Vfgh B1368/90 (1992-06-13)",
+   "answer_identifiers": [
+    "§ 15 Oberster Gerichtshof",
+    "§ 82 Strafprozeßordnung 1975",
+    "§ 219 Zivilprozessordnung"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10079387_90B01368_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10079387_90B01368_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati007",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wer berät und vertritt Asylwerber rechtlich im Verfahren vor der Asylbehörde und dem Bundesverwaltungsgericht?",
+   "source": "Vfgh G328/2022 ua (G328-335/2022-47) (2023-12-14)",
+   "answer_identifiers": [
+    "Art. 17 Bundes-Verfassungsgesetz",
+    "Art. 20 Bundes-Verfassungsgesetz",
+    "§ 49 BFA-Verfahrensgesetz",
+    "§ 52 BFA-Verfahrensgesetz",
+    "§ 20 GmbH-Gesetz",
+    "§ 879 Allgemeines bürgerliches Gesetzbuch",
+    "§ 146 Zivilprozessordnung"
+   ],
+   "label_provisions": 7,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20231214_22G00328_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20231214_22G00328_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati008",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich zu Unrecht bezogene Leistungen der Sozialversicherung immer in voller Höhe zurückzahlen, oder kann das Gericht den Betrag herabsetzen?",
+   "source": "Vfgh G264/2019 (G264/2019-16) (2020-12-11)",
+   "answer_identifiers": [
+    "§ 89 Arbeits- und Sozialgerichtsgesetz",
+    "§ 76 Gewerbliches Sozialversicherungsgesetz",
+    "§ 196 Allgemeines Sozialversicherungsgesetz",
+    "§ 354 Allgemeines Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20201211_19G00264_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20201211_19G00264_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati009",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich vom Herausgeber einer Zeitung Geld verlangen, wenn dort ehrenrührige Behauptungen über mich veröffentlicht wurden?",
+   "source": "Vfgh G105/00 (2001-03-14)",
+   "answer_identifiers": [
+    "§ 6 Mediengesetz",
+    "§ 41 Mediengesetz",
+    "§ 8a Mediengesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09989686_00G00105_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09989686_00G00105_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati010",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Angaben muss ein Verein auf seiner Website über sich offenlegen, und welche Strafe droht, wenn er das nicht tut?",
+   "source": "Vfgh B181/2013, G48/2013 (2013-06-26)",
+   "answer_identifiers": [
+    "§ 25 Mediengesetz",
+    "§ 27 Mediengesetz"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20130626_13B00181_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20130626_13B00181_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati011",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Was kann ich tun, wenn mich die Polizei bei einer Festnahme geschlagen und ohne ausreichenden Verdacht festgehalten hat?",
+   "source": "Vfgh B270/85 (1987-02-26)",
+   "answer_identifiers": [
+    "§ 175 Strafprozeßordnung 1975",
+    "§ 177 Strafprozeßordnung 1975"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10129774_85B00270_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10129774_85B00270_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati012",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann der Vater eines unehelichen Kindes das Sorgerecht beantragen, wenn bisher nur die Mutter dafür zuständig ist?",
+   "source": "Vfgh G114/11 (2012-06-28)",
+   "answer_identifiers": [
+    "§ 166 Allgemeines bürgerliches Gesetzbuch",
+    "§ 167 Allgemeines bürgerliches Gesetzbuch",
+    "§ 176 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879372_11G00114_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879372_11G00114_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati013",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wer entscheidet nach einer Trennung, bei welchem Elternteil das Kind hauptsächlich wohnt, wenn beide das Sorgerecht behalten?",
+   "source": "Vfgh G152/2015 (2015-10-09)",
+   "answer_identifiers": [
+    "§ 177 Allgemeines bürgerliches Gesetzbuch",
+    "§ 179 Allgemeines bürgerliches Gesetzbuch",
+    "§ 180 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20151009_15G00152_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20151009_15G00152_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati014",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wir sind ein gleichgeschlechtliches Paar und haben in den Niederlanden geheiratet – können wir in Österreich noch einmal heiraten?",
+   "source": "Vfgh B166/2013 (2014-03-12)",
+   "answer_identifiers": [
+    "§ 44 Ehegesetz",
+    "Art. 19 Vertrag über die Arbeitsweise der Europäischen Union",
+    "Art. 267 Vertrag über die Arbeitsweise der Europäischen Union"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20140312_13B00166_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20140312_13B00166_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati015",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Organisationen dürfen zum Vertreter für einen Erwachsenen bestellt werden, der seine Angelegenheiten nicht mehr selbst regeln kann?",
+   "source": "Vfgh G289/2020, V482/2020 (2020-10-07)",
+   "answer_identifiers": [
+    "§ 274 Allgemeines bürgerliches Gesetzbuch",
+    "§ 275 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20201007_20G00289_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20201007_20G00289_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati016",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf ein Gericht anordnen, dass ein Urteil gegen ein Unternehmen wegen unfairer Vertragsklauseln öffentlich bekanntgemacht wird?",
+   "source": "Vfgh G346/2016 ua (2017-03-14)",
+   "answer_identifiers": [
+    "§ 29 Konsumentenschutzgesetz",
+    "§ 30 Konsumentenschutzgesetz",
+    "§ 25 Bundesgesetz gegen den unlauteren Wettbewerb"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170314_16G00346_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170314_16G00346_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati017",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Müssen große Aktiengesellschaften ihren Jahresabschluss öffentlich in einer Zeitung bekanntmachen?",
+   "source": "Vfgh G88/2011 (2013-10-03)",
+   "answer_identifiers": [
+    "§ 277 Unternehmensgesetzbuch",
+    "§ 280 Unternehmensgesetzbuch",
+    "§ 281 Unternehmensgesetzbuch",
+    "§ 282 Unternehmensgesetzbuch",
+    "§ 283 Unternehmensgesetzbuch"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20131003_11G00088_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20131003_11G00088_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati018",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie viel Kapital muss ich mindestens einbringen, wenn ich eine Gesellschaft mit beschränkter Haftung gründe?",
+   "source": "Vfgh G311/2016 (2017-03-14)",
+   "answer_identifiers": [
+    "§ 6 GmbH-Gesetz",
+    "§ 10 GmbH-Gesetz",
+    "§ 54 GmbH-Gesetz",
+    "§ 127 GmbH-Gesetz"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170314_16G00311_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170314_16G00311_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati019",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich als Verlierer eines Zivilprozesses auch die Kosten für die psychosoziale Begleitung der Gegenseite übernehmen?",
+   "source": "Vfgh G29/2012 (2013-06-25)",
+   "answer_identifiers": [
+    "Art. 94 Bundes-Verfassungsgesetz",
+    "§ 41 Zivilprozessordnung",
+    "§ 73b Zivilprozessordnung",
+    "§ 65 Strafprozeßordnung 1975",
+    "§ 66 Strafprozeßordnung 1975"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20130625_12G00029_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20130625_12G00029_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati020",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Kosten einer Pfändung beweglicher Sachen kann der Gläubiger vom Schuldner ersetzt verlangen?",
+   "source": "Vfgh G198/01 ua (2004-06-21)",
+   "answer_identifiers": [
+    "§ 74 Exekutionsordnung",
+    "§ 521a Zivilprozessordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09959379_01G00198_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09959379_01G00198_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati021",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie kann ich mich wehren, wenn bei einer Exekution gegen jemand anderen Gegenstände gepfändet werden, die eigentlich mir gehören?",
+   "source": "Vfgh G299/2020 (2020-11-28)",
+   "answer_identifiers": [
+    "§ 568 Zivilprozessordnung",
+    "§ 37 Exekutionsordnung",
+    "§ 42 Exekutionsordnung",
+    "§ 44 Exekutionsordnung"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20201128_20G00299_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20201128_20G00299_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati022",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Ist es in Österreich strafbar, einem schwer kranken Menschen dabei zu helfen, sein Leben zu beenden?",
+   "source": "Vfgh G139/2019 (G139/2019-71) (2020-12-11)",
+   "answer_identifiers": [
+    "§ 41 Strafgesetzbuch",
+    "§ 75 Strafgesetzbuch",
+    "§ 77 Strafgesetzbuch",
+    "§ 78 Strafgesetzbuch",
+    "§ 110 Strafgesetzbuch",
+    "§ 252 Allgemeines bürgerliches Gesetzbuch",
+    "§ 253 Allgemeines bürgerliches Gesetzbuch",
+    "§ 254 Allgemeines bürgerliches Gesetzbuch",
+    "§ 2 Ärztegesetz 1998",
+    "§ 49 Ärztegesetz 1998",
+    "§ 49a Ärztegesetz 1998"
+   ],
+   "label_provisions": 11,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20201211_19G00139_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20201211_19G00139_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati023",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Steht einem Häftling für die Arbeit, die er im Gefängnis leistet, eine Bezahlung zu?",
+   "source": "Vfgh A4/12 (2012-06-11)",
+   "answer_identifiers": [
+    "§ 120 Strafvollzugsgesetz",
+    "§ 63 Zivilprozessordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879389_12A00004_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879389_12A00004_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati024",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich mich bei Gericht beschweren, wenn die Kriminalpolizei ohne Anordnung des Staatsanwalts eine Zwangsmaßnahme gegen mich durchführt?",
+   "source": "Vfgh G259/09 ua (2010-12-16)",
+   "answer_identifiers": [
+    "Art. 90 Bundes-Verfassungsgesetz",
+    "Art. 94 Bundes-Verfassungsgesetz",
+    "§ 106 Strafprozeßordnung 1975",
+    "§ 107 Strafprozeßordnung 1975"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09898784_09G00259_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09898784_09G00259_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati025",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dürfen im Ausland sichergestellte Chatnachrichten in einem österreichischen Strafverfahren als Beweis verwendet werden?",
+   "source": "Vfgh G180/2025 (2026-09-29)",
+   "answer_identifiers": [
+    "§ 5 Strafprozeßordnung 1975",
+    "§ 55 Strafprozeßordnung 1975",
+    "§ 126 Strafprozeßordnung 1975",
+    "§ 134 Strafprozeßordnung 1975",
+    "§ 135 Strafprozeßordnung 1975",
+    "§ 137 Strafprozeßordnung 1975",
+    "§ 138 Strafprozeßordnung 1975",
+    "§ 140 Strafprozeßordnung 1975",
+    "§ 149 Strafprozeßordnung 1975",
+    "§ 210 Strafprozeßordnung 1975",
+    "§ 232 Strafprozeßordnung 1975",
+    "§ 238 Strafprozeßordnung 1975",
+    "§ 246 Strafprozeßordnung 1975",
+    "§ 247 Strafprozeßordnung 1975",
+    "§ 247a Strafprozeßordnung 1975",
+    "§ 248 Strafprozeßordnung 1975",
+    "§ 249 Strafprozeßordnung 1975",
+    "§ 250 Strafprozeßordnung 1975",
+    "§ 251 Strafprozeßordnung 1975",
+    "§ 252 Strafprozeßordnung 1975",
+    "§ 253 Strafprozeßordnung 1975",
+    "§ 254 Strafprozeßordnung 1975",
+    "§ 258 Strafprozeßordnung 1975",
+    "§ 281 Strafprozeßordnung 1975",
+    "§ 55a Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union",
+    "§ 55d Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union"
+   ],
+   "label_provisions": 26,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20260929_25G00180_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20260929_25G00180_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati026",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Unter welchen Voraussetzungen kann ich meine Haftstrafe mit einer Fußfessel zu Hause verbüßen?",
+   "source": "Vfgh G83/2013 (2013-11-21)",
+   "answer_identifiers": [
+    "§ 156c Strafvollzugsgesetz",
+    "§ 156d Strafvollzugsgesetz",
+    "§ 181 Strafvollzugsgesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20131121_13G00083_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20131121_13G00083_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati027",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dürfen Patentanwälte ihre Mandanten auch vor dem Höchstgericht vertreten oder nur ein Rechtsanwalt?",
+   "source": "Vfgh G95/2013 (2014-10-09)",
+   "answer_identifiers": [
+    "Art. 94 Bundes-Verfassungsgesetz",
+    "§ 1 Rechtsanwaltsordnung",
+    "§ 5 Rechtsanwaltsordnung",
+    "§ 5a Rechtsanwaltsordnung",
+    "§ 67 Zivilprozessordnung",
+    "§ 160 Zivilprozessordnung"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20141009_13G00095_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20141009_13G00095_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati028",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ein Anwalt, bei dem ich meine Ausbildung gemacht habe, mir meinen Ausweis als Konzipientin zurückgeben, oder muss ich ihn ihm zurückgeben?",
+   "source": "Vfgh B757/12 (2012-11-22)",
+   "answer_identifiers": [
+    "§ 2 Rechtsanwaltsordnung",
+    "§ 15 Rechtsanwaltsordnung",
+    "§ 27 Rechtsanwaltsordnung",
+    "§ 28 Rechtsanwaltsordnung",
+    "§ 31 Rechtsanwaltsordnung"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09878878_12B00757_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09878878_12B00757_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati029",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dürfen Rechtsanwälte Provisionen für die Vermittlung von Klienten zahlen oder annehmen?",
+   "source": "Vfgh V99/2015 (2017-06-28)",
+   "answer_identifiers": [
+    "§ 16 Rechtsanwaltsordnung",
+    "§ 37 Rechtsanwaltsordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170628_15V00099_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170628_15V00099_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati030",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ein in Liechtenstein zugelassener Anwalt mit österreichischer Staatsbürgerschaft hier als Anwalt arbeiten?",
+   "source": "Vfgh E1688/2015 (2016-03-02)",
+   "answer_identifiers": [
+    "§ 24 Europäisches Rechtsanwaltsgesetz",
+    "§ 25 Europäisches Rechtsanwaltsgesetz",
+    "§ 27 Europäisches Rechtsanwaltsgesetz",
+    "§ 1 Rechtsanwaltsordnung"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20160302_15E01688_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20160302_15E01688_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati031",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wer muss die Kosten für die Kontrolle von Bäumen am Ufer eines Flusses tragen, wenn das Ufer dem Bund gehört?",
+   "source": "Vfgh A6/2019 (2019-12-03)",
+   "answer_identifiers": [
+    "Art. 102 Bundes-Verfassungsgesetz",
+    "Art. 104 Bundes-Verfassungsgesetz",
+    "§ 4 Wasserrechtsgesetz 1959",
+    "§ 130 Wasserrechtsgesetz 1959",
+    "§ 131 Wasserrechtsgesetz 1959"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20191203_19A00006_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20191203_19A00006_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati032",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich verlangen, dass eine Steuer nicht eingehoben wird, solange meine Beschwerde gegen den Steuerbescheid noch läuft?",
+   "source": "Vfgh B131/95 (1996-06-27)",
+   "answer_identifiers": [
+    "§ 212a Bundesabgabenordnung",
+    "§ 254 Bundesabgabenordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10039373_95B00131_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10039373_95B00131_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati033",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie bekomme ich einen Bescheid darüber, ob ich zu viel Getränkesteuer bezahlt habe, und gibt es dafür eine Frist?",
+   "source": "Vfgh B1129/10 ua (2011-09-28)",
+   "answer_identifiers": [
+    "§ 216 Bundesabgabenordnung",
+    "§ 323a Bundesabgabenordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09889072_10B01129_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09889072_10B01129_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati034",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf ein Pflegeheim das Steuerguthaben eines verstorbenen Bewohners bekommen, um offene Pflegekosten zu decken?",
+   "source": "Vfgh E553/2025 (2026-03-02)",
+   "answer_identifiers": [
+    "§ 239 Bundesabgabenordnung",
+    "§ 324 Allgemeines Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20260302_25E00553_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20260302_25E00553_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati035",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Gibt es eine Steuerbegünstigung für Einkünfte aus dem Verkauf von Holz, das nach einem Sturm angefallen ist?",
+   "source": "Vfgh G3317/2023 (2024-09-18)",
+   "answer_identifiers": [
+    "§ 2 Einkommensteuergesetz 1988",
+    "§ 4 Einkommensteuergesetz 1988",
+    "§ 6 Einkommensteuergesetz 1988",
+    "§ 12 Einkommensteuergesetz 1988",
+    "§ 37 Einkommensteuergesetz 1988",
+    "§ 125 Bundesabgabenordnung",
+    "§ 173 Forstgesetz 1975"
+   ],
+   "label_provisions": 7,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20240918_23G03317_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20240918_23G03317_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati036",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Fällt eine Gebühr an, wenn ich einen Erwachsenen adoptiere, der nicht mein Stiefkind ist?",
+   "source": "Vfgh G104/2025 (2026-03-06)",
+   "answer_identifiers": [
+    "§ 7 Grunderwerbsteuergesetz 1987",
+    "§ 194 Allgemeines bürgerliches Gesetzbuch",
+    "§ 198 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20260306_25G00104_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20260306_25G00104_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati037",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie wird die Grunderwerbsteuer berechnet, wenn bei einer Umgründung meines Unternehmens Grundstücke übertragen werden?",
+   "source": "Vfgh G156/2019 (G156/2019-8) (2019-12-04)",
+   "answer_identifiers": [
+    "§ 1 Grunderwerbsteuergesetz 1987",
+    "§ 6 Grunderwerbsteuergesetz 1987"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20191204_19G00156_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20191204_19G00156_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati038",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wird bei der Bewertung meines Betriebsvermögens berücksichtigt, dass ich sicher noch Umsatzsteuer schulden werde?",
+   "source": "Vfgh B84/93 (1994-03-12)",
+   "answer_identifiers": [
+    "§ 14 Bewertungsgesetz 1955",
+    "§ 64 Bewertungsgesetz 1955"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10059688_93B00084_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10059688_93B00084_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati039",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Strafe droht mir, wenn ich in meinem Lokal ohne Konzession Glücksspielautomaten aufstelle?",
+   "source": "Vfgh E3282/2016 (2017-03-14)",
+   "answer_identifiers": [
+    "§ 25 Verwaltungsstrafgesetz 1991",
+    "Art. 56 Vertrag über die Arbeitsweise der Europäischen Union",
+    "Art. 267 Vertrag über die Arbeitsweise der Europäischen Union"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170314_16E03282_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170314_16E03282_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati040",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie bekomme ich Geld zurück, das der Zoll bei einem Finanzstrafverfahren bei mir beschlagnahmt hat?",
+   "source": "Vfgh A15/05 (2006-06-09)",
+   "answer_identifiers": [
+    "§ 4 Abgabenexekutionsordnung",
+    "§ 229 Bundesabgabenordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09939391_05A00015_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09939391_05A00015_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati041",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich Verluste aus meiner Land- und Forstwirtschaft in Portugal in Österreich steuerlich abziehen?",
+   "source": "Vfgh B758/88 B759/88 (1990-03-15)",
+   "answer_identifiers": [
+    "§ 292 Bundesabgabenordnung",
+    "§ 299 Bundesabgabenordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10099685_88B00758_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10099685_88B00758_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati042",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich mich beschweren, wenn mich die Polizei festgenommen hat, weil ich mich bei einer Kontrolle angeblich aggressiv verhalten habe?",
+   "source": "Vfgh B1404/11 (2012-06-12)",
+   "answer_identifiers": [
+    "§ 35 Verwaltungsstrafgesetz 1991",
+    "§ 63 Zivilprozessordnung",
+    "§ 64 Zivilprozessordnung"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879388_11B01404_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879388_11B01404_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati043",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Bekomme ich Zinsen, wenn mir das Land zu Unrecht bezahlte Verfahrenskosten erst verspätet zurückzahlt?",
+   "source": "Vfgh A10/2019 (2019-09-24)",
+   "answer_identifiers": [
+    "§ 1000 Allgemeines bürgerliches Gesetzbuch",
+    "§ 1333 Allgemeines bürgerliches Gesetzbuch",
+    "§ 1412 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20190924_19A00010_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20190924_19A00010_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati044",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich eine Polizeistrafe, die ich an Ort und Stelle bezahlt habe, nachträglich zurückfordern?",
+   "source": "Vfgh A22/2023 (2023-11-27)",
+   "answer_identifiers": [
+    "§ 102 Kraftfahrgesetz 1967",
+    "§ 50 Verwaltungsstrafgesetz 1991"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20231127_23A00022_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20231127_23A00022_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati045",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Habe ich Anspruch auf eine mündliche Verhandlung, wenn ich gegen eine Strafe wegen zu schnellen Fahrens vorgehe?",
+   "source": "Vfgh B954/2013 (2013-11-21)",
+   "answer_identifiers": [
+    "§ 103 Kraftfahrgesetz 1967",
+    "§ 52 Straßenverkehrsordnung 1960"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20131121_13B00954_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20131121_13B00954_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati046",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf Österreich einen Ausländer abschieben, der hier schon lange lebt und Familie hat?",
+   "source": "Vfgh U713/11 (2012-06-18)",
+   "answer_identifiers": [
+    "§ 3 Asylgesetz 2005",
+    "§ 8 Asylgesetz 2005",
+    "§ 10 Asylgesetz 2005"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879382_11U00713_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879382_11U00713_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati047",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Was kann ich tun, wenn mein Antrag auf internationalen Schutz zurückgewiesen wurde, weil ein anderer Staat zuständig sein soll?",
+   "source": "Vfgh U67/08 - U31/08 U555/08 U179/08 U180/08 U1125/08 (2008-11-07)",
+   "answer_identifiers": [
+    "§ 10 Asylgesetz 2005",
+    "§ 61 Asylgesetz 2005",
+    "§ 60 Allgemeines Verwaltungsverfahrensgesetz 1991",
+    "§ 67 Allgemeines Verwaltungsverfahrensgesetz 1991"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09918893_08U00067_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09918893_08U00067_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati048",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dürfen die Daten aus einer Abschnittskontrolle auf der Autobahn gespeichert und an andere Behörden weitergegeben werden?",
+   "source": "Vfgh G72/2019 ua (G72-74/2019-48, G181-182/2019-18) (2019-12-11)",
+   "answer_identifiers": [
+    "§ 98a Straßenverkehrsordnung 1960",
+    "§ 134 Strafprozeßordnung 1975"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20191211_19G00072_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20191211_19G00072_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati049",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Können Verkehrsstrafen dazu führen, dass mir die Staatsbürgerschaft wegen fehlenden Wohlverhaltens verweigert wird?",
+   "source": "Vfgh E1282/2026 (2026-06-15)",
+   "answer_identifiers": [
+    "§ 38 Straßenverkehrsordnung 1960",
+    "§ 52 Straßenverkehrsordnung 1960",
+    "§ 99 Straßenverkehrsordnung 1960"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20260615_26E01282_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20260615_26E01282_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati050",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Unter welchen Voraussetzungen bekommt ein abgelehnter Asylwerber trotzdem subsidiären Schutz statt einer Rückkehrentscheidung?",
+   "source": "Vfgh E4317/2017 E2776/2017 (2018-06-11)",
+   "answer_identifiers": [
+    "§ 3 Asylgesetz 2005",
+    "§ 8 Asylgesetz 2005",
+    "§ 10 Asylgesetz 2005",
+    "§ 57 Asylgesetz 2005"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20180611_17E04317_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20180611_17E04317_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati051",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann eine im Ausland geschehene Geburt oder Eheschließung in Österreich eingetragen werden, wenn ich hier nur als Niedergelassener lebe?",
+   "source": "Vfgh G170/2023 (2023-12-06)",
+   "answer_identifiers": [
+    "§ 3 Asylgesetz 2005",
+    "§ 8 Asylgesetz 2005",
+    "§ 19 Niederlassungs- und Aufenthaltsgesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20231206_23G00170_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20231206_23G00170_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati052",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf mir das Bundesheer als Soldat vorschreiben, wie ich meine Haare trage?",
+   "source": "Vfgh V243/2025 (V243/2025-8) (2026-03-09)",
+   "answer_identifiers": [
+    "§ 43 Beamten-Dienstrechtsgesetz 1979",
+    "§ 44 Beamten-Dienstrechtsgesetz 1979"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20260309_25V00243_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20260309_25V00243_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati053",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich eine versäumte Frist für den Antrag auf Zivildienst nachholen, wenn ich die Rechtslage nicht kannte?",
+   "source": "Vfgh B2378/94 (1995-03-06)",
+   "answer_identifiers": [
+    "§ 13 Allgemeines Verwaltungsverfahrensgesetz 1991",
+    "§ 146 Zivilprozessordnung",
+    "§ 148 Zivilprozessordnung"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10049694_94B02378_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10049694_94B02378_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati054",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ein gemeinnütziges Privatspital eine Kammerumlage zahlen?",
+   "source": "Vfgh B1119/09 ua (2010-03-04)",
+   "answer_identifiers": [
+    "Art. 120a Bundes-Verfassungsgesetz",
+    "§ 14 Krankenanstalten- und Kuranstaltengesetz",
+    "§ 16 Krankenanstalten- und Kuranstaltengesetz",
+    "§ 18 Krankenanstalten- und Kuranstaltengesetz",
+    "§ 20 Krankenanstalten- und Kuranstaltengesetz"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09899696_09B01119_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09899696_09B01119_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati055",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Sind Veranstaltungen politischer Parteien von der Steuer und der Gewerbeordnung ausgenommen?",
+   "source": "Vfgh G39/2017 (2017-09-26)",
+   "answer_identifiers": [
+    "§ 1 Körperschaftsteuergesetz 1988",
+    "§ 5 Körperschaftsteuergesetz 1988",
+    "§ 34 Bundesabgabenordnung"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170926_17G00039_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170926_17G00039_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati056",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann eine neue Busverbindung verweigert werden, weil sie einer bestehenden Buslinie Fahrgäste wegnehmen würde?",
+   "source": "Vfgh G132/2018 (2018-10-04)",
+   "answer_identifiers": [
+    "§ 7 Kraftfahrliniengesetz",
+    "§ 14 Kraftfahrliniengesetz",
+    "Art. 107 Vertrag über die Arbeitsweise der Europäischen Union"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20181004_18G00132_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20181004_18G00132_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati057",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Was kann ich tun, wenn mir eine Einfuhrbewilligung ohne nachvollziehbare Begründung verweigert wird?",
+   "source": "Vfgh B834/91 (1991-11-25)",
+   "answer_identifiers": [
+    "§ 58 Allgemeines Verwaltungsverfahrensgesetz 1991",
+    "§ 60 Allgemeines Verwaltungsverfahrensgesetz 1991"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10088875_91B00834_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10088875_91B00834_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati058",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Bekomme ich ein enteignetes Grundstück zurück, wenn es für den Bau der Straße oder Bahnstrecke doch nicht gebraucht wird?",
+   "source": "Vfgh G207/2025 (G207/2025-10) (2026-06-17)",
+   "answer_identifiers": [
+    "§ 20 Bundesstraßengesetz 1971",
+    "§ 20a Bundesstraßengesetz 1971",
+    "§ 365 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20260617_25G00207_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20260617_25G00207_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati059",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf die Regulierungsbehörde von Stromunternehmen die Herausgabe interner Geschäftsdaten für eine Marktuntersuchung verlangen?",
+   "source": "Vfgh B54/12 ua (2012-09-29)",
+   "answer_identifiers": [
+    "§ 4 Energie-Control-Gesetz",
+    "§ 21 Energie-Control-Gesetz",
+    "§ 24 Energie-Control-Gesetz",
+    "§ 34 Energie-Control-Gesetz"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879071_12B00054_3_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879071_12B00054_3_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati060",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Brauche ich eine Genehmigung, um auf meinem Grundstück Schotter abzubauen, und wann kann sie verweigert werden?",
+   "source": "Vfgh B1651/99 (2001-03-10)",
+   "answer_identifiers": [
+    "Art. 10 Bundes-Verfassungsgesetz",
+    "Art. 102 Bundes-Verfassungsgesetz",
+    "§ 82 Mineralrohstoffgesetz",
+    "§ 171 Mineralrohstoffgesetz",
+    "§ 217 Mineralrohstoffgesetz"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09989690_99B01651_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09989690_99B01651_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati061",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Müssen Pumpspeicherkraftwerke Netzentgelte für den Strom zahlen, den sie zum Hochpumpen verbrauchen?",
+   "source": "Vfgh V63/12 (2013-03-12)",
+   "answer_identifiers": [
+    "§ 51 Elektrizitätswirtschafts- und -organisationsgesetz 2010",
+    "§ 52 Elektrizitätswirtschafts- und -organisationsgesetz 2010"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20130312_12V00063_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20130312_12V00063_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati062",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ein Betriebsrat die Übertragung seiner Befugnisse an den Zentralbetriebsrat jederzeit widerrufen?",
+   "source": "Vfgh V72/11 (2012-06-30)",
+   "answer_identifiers": [
+    "§ 113 Arbeitsverfassungsgesetz",
+    "§ 114 Arbeitsverfassungsgesetz",
+    "§ 161 Arbeitsverfassungsgesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879370_11V00072_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879370_11V00072_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati063",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Ist eine Gleitzeitvereinbarung im Betrieb noch gültig, wenn sie nachträglich widerrufen wurde?",
+   "source": "Vfgh B1414/04 (2005-03-03)",
+   "answer_identifiers": [
+    "§ 97 Arbeitsverfassungsgesetz",
+    "§ 144 Arbeitsverfassungsgesetz",
+    "§ 146 Arbeitsverfassungsgesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09949697_04B01414_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09949697_04B01414_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati064",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Strafe droht einem Arbeitgeber, der bei einer Kontrolle keine Lohnunterlagen bereithält?",
+   "source": "Vfgh G326/2018 (2019-02-25)",
+   "answer_identifiers": [
+    "Art. 91 Bundes-Verfassungsgesetz",
+    "§ 22 Verwaltungsstrafgesetz 1991"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20190225_18G00326_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20190225_18G00326_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati065",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich zu Unrecht bezogenes Kinderbetreuungsgeld in voller Höhe zurückzahlen?",
+   "source": "Vfgh G108/2021 ua (2021-09-28)",
+   "answer_identifiers": [
+    "§ 352 Allgemeines Sozialversicherungsgesetz",
+    "§ 353 Allgemeines Sozialversicherungsgesetz",
+    "§ 354 Allgemeines Sozialversicherungsgesetz",
+    "§ 355 Allgemeines Sozialversicherungsgesetz",
+    "§ 414 Allgemeines Sozialversicherungsgesetz",
+    "§ 65 Arbeits- und Sozialgerichtsgesetz",
+    "§ 69 Arbeits- und Sozialgerichtsgesetz",
+    "§ 71 Arbeits- und Sozialgerichtsgesetz",
+    "§ 89 Arbeits- und Sozialgerichtsgesetz"
+   ],
+   "label_provisions": 9,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20210928_21G00108_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20210928_21G00108_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati066",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Habe ich Anspruch auf Familienbeihilfe und kann ich mich selbst versichern, wenn ich ein behindertes Kind pflege?",
+   "source": "Vfgh E2174/2022 (2023-06-13)",
+   "answer_identifiers": [
+    "§ 18a Allgemeines Sozialversicherungsgesetz",
+    "§ 18b Allgemeines Sozialversicherungsgesetz",
+    "§ 183 Allgemeines bürgerliches Gesetzbuch",
+    "§ 184 Allgemeines bürgerliches Gesetzbuch",
+    "§ 185 Allgemeines bürgerliches Gesetzbuch",
+    "§ 186 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20230613_22E02174_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20230613_22E02174_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati067",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Bekommt ein Unternehmen im Eigentum des Staates die Beiträge zur Absicherung der Löhne bei Insolvenz zurück?",
+   "source": "Vfgh B260/06 (2007-03-08)",
+   "answer_identifiers": [
+    "§ 1 Insolvenz-Entgeltsicherungsgesetz",
+    "§ 12 Insolvenz-Entgeltsicherungsgesetz"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09929692_06B00260_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09929692_06B00260_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati068",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Warum kann mir die Beschäftigung einer ausländischen Saisonarbeitskraft verweigert werden?",
+   "source": "Vfgh E503/2016 (2017-09-22)",
+   "answer_identifiers": [
+    "§ 5 Ausländerbeschäftigungsgesetz",
+    "§ 11 Ausländerbeschäftigungsgesetz"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170922_16E00503_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170922_16E00503_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati069",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf mich mein Dienstgeber als Beamter per Weisung auf einen schlechter bewerteten Arbeitsplatz versetzen?",
+   "source": "Vfgh B531/12 (2012-09-20)",
+   "answer_identifiers": [
+    "§ 38 Beamten-Dienstrechtsgesetz 1979",
+    "§ 40 Beamten-Dienstrechtsgesetz 1979",
+    "§ 141a Beamten-Dienstrechtsgesetz 1979",
+    "§ 113e Gehaltsgesetz 1956",
+    "§ 113h Gehaltsgesetz 1956"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879080_12B00531_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879080_12B00531_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati070",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Disziplinarstrafe droht einem Beamten wegen eines Sexualdelikts außerhalb des Dienstes?",
+   "source": "Vfgh B1702/98 (2000-09-30)",
+   "answer_identifiers": [
+    "§ 20 Beamten-Dienstrechtsgesetz 1979",
+    "§ 118 Beamten-Dienstrechtsgesetz 1979",
+    "§ 123 Beamten-Dienstrechtsgesetz 1979",
+    "§ 243 Beamten-Dienstrechtsgesetz 1979"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09999070_98B01702_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09999070_98B01702_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati071",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie werden Überstunden von Bediensteten des Bundesheeres angeordnet und abgegolten?",
+   "source": "Vfgh V282/2021 ua (V282-283/2021-7) (2022-03-01)",
+   "answer_identifiers": [
+    "§ 50 Beamten-Dienstrechtsgesetz 1979",
+    "§ 284 Beamten-Dienstrechtsgesetz 1979",
+    "§ 17a Gehaltsgesetz 1956",
+    "§ 174 Gehaltsgesetz 1956"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20220301_21V00282_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20220301_21V00282_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati072",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Entschädigung bekommen Polizisten, die privat einen Diensthund halten und betreuen?",
+   "source": "Vfgh V12/2024 (V12/2024-8) (2024-09-16)",
+   "answer_identifiers": [
+    "§ 15 Gehaltsgesetz 1956",
+    "§ 20 Gehaltsgesetz 1956"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20240916_24V00012_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20240916_24V00012_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati073",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Habe ich als Bewerber ein Mitspracherecht im Verfahren, wenn ich in den Besetzungsvorschlag für eine Leitungsfunktion aufgenommen wurde?",
+   "source": "Vfgh E2821/2020 (2020-10-07)",
+   "answer_identifiers": [
+    "§ 248d Beamten-Dienstrechtsgesetz 1979",
+    "§ 3 Dienstrechtsverfahrensgesetz 1984",
+    "§ 8 Allgemeines Verwaltungsverfahrensgesetz 1991"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20201007_20E02821_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20201007_20E02821_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati074",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wird eine überlange Dauer eines Disziplinarverfahrens gegen eine Lehrerin bei der Strafe berücksichtigt?",
+   "source": "Vfgh B1928/07 (2010-03-04)",
+   "answer_identifiers": [
+    "§ 71 Landeslehrer-Dienstrechtsgesetz",
+    "§ 34 Strafgesetzbuch"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09899696_07B01928_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09899696_07B01928_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati075",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie stark wird das Gehalt einer Richterin gekürzt, wenn sie ihre Arbeitszeit herabsetzt?",
+   "source": "Vfgh G219/2023 ua (2023-09-21)",
+   "answer_identifiers": [
+    "§ 66 Richter- und Staatsanwaltschaftsdienstgesetz",
+    "§ 75d Richter- und Staatsanwaltschaftsdienstgesetz",
+    "§ 75g Richter- und Staatsanwaltschaftsdienstgesetz",
+    "§ 76d Richter- und Staatsanwaltschaftsdienstgesetz",
+    "§ 83 Richter- und Staatsanwaltschaftsdienstgesetz",
+    "§ 50f Beamten-Dienstrechtsgesetz 1979",
+    "§ 12j Gehaltsgesetz 1956",
+    "§ 13c Gehaltsgesetz 1956",
+    "§ 141 Allgemeines Sozialversicherungsgesetz",
+    "§ 143d Allgemeines Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 10,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20230921_23G00219_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20230921_23G00219_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati076",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Bekommt meine geschiedene Ehefrau nach meinem Tod eine Pension, und wovon hängt die Höhe ab?",
+   "source": "Vfgh G138/88 G145/88 G213/88 (1989-03-03)",
+   "answer_identifiers": [
+    "§ 55 Ehegesetz",
+    "§ 69 Ehegesetz",
+    "§ 19 Pensionsgesetz 1965"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10109697_88G00138_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10109697_88G00138_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati077",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Unter welchen Voraussetzungen kann ich als Beamter früher in Pension gehen?",
+   "source": "Vfgh B113/2014 ua (2014-09-27)",
+   "answer_identifiers": [
+    "§ 15c Beamten-Dienstrechtsgesetz 1979",
+    "§ 237 Beamten-Dienstrechtsgesetz 1979",
+    "§ 5 Pensionsgesetz 1965",
+    "§ 53 Pensionsgesetz 1965",
+    "§ 56 Pensionsgesetz 1965",
+    "§ 97c Pensionsgesetz 1965"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20140927_14B00113_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20140927_14B00113_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati078",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Warum wird ein Medikament nicht von der Krankenkasse bezahlt, obwohl es mein Arzt verschrieben hat?",
+   "source": "Vfgh B283/10 (2012-12-04)",
+   "answer_identifiers": [
+    "§ 31 Allgemeines Sozialversicherungsgesetz",
+    "§ 351c Allgemeines Sozialversicherungsgesetz",
+    "§ 351g Allgemeines Sozialversicherungsgesetz",
+    "§ 351h Allgemeines Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09878796_10B00283_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09878796_10B00283_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati079",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Was können Ärzte tun, wenn die Krankenkasse Honorare für ihre Leistungen nicht bezahlt?",
+   "source": "Vfgh B1219/04 (2005-06-16)",
+   "answer_identifiers": [
+    "§ 341 Allgemeines Sozialversicherungsgesetz",
+    "§ 342 Allgemeines Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09949384_04B01219_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09949384_04B01219_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati080",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf das Sozialamt von meiner Pensionsnachzahlung einen Teil einbehalten, um die Sozialhilfe ersetzt zu bekommen?",
+   "source": "Vfgh A5/2015 (2015-06-12)",
+   "answer_identifiers": [
+    "§ 63 Zivilprozessordnung",
+    "§ 324 Allgemeines Sozialversicherungsgesetz",
+    "§ 327 Allgemeines Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20150612_15A00005_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20150612_15A00005_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati081",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie wird die Beitragsgrundlage für meine Sozialversicherung als Selbständiger berechnet?",
+   "source": "Vfgh G66/2022 (2023-02-28)",
+   "answer_identifiers": [
+    "§ 25 Gewerbliches Sozialversicherungsgesetz",
+    "§ 25a Gewerbliches Sozialversicherungsgesetz",
+    "§ 113 Gewerbliches Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20230228_22G00066_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20230228_22G00066_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati082",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann der Leiter einer kirchlichen Schule gegen seinen Willen an einen anderen Dienstort versetzt werden?",
+   "source": "Vfgh B2066/97 (1997-12-10)",
+   "answer_identifiers": [
+    "§ 38 Beamten-Dienstrechtsgesetz 1979",
+    "§ 205 Beamten-Dienstrechtsgesetz 1979",
+    "§ 210 Beamten-Dienstrechtsgesetz 1979"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10028790_97B02066_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10028790_97B02066_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati083",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wird bei meiner Studienbeihilfe berücksichtigt, wie viel Unterhalt meine Eltern und mein Ehemann zahlen könnten?",
+   "source": "Vfgh B1326/01 (2002-06-10)",
+   "answer_identifiers": [
+    "§ 30 Studienförderungsgesetz 1992",
+    "§ 31 Studienförderungsgesetz 1992"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09979390_01B01326_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09979390_01B01326_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati084",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich eine Studienbeihilfe zurückzahlen, und wie lange darf die Behörde für die Entscheidung darüber brauchen?",
+   "source": "Vfgh E1894/2025 (2025-10-07)",
+   "answer_identifiers": [
+    "§ 8 Studienförderungsgesetz 1992",
+    "§ 12 Studienförderungsgesetz 1992",
+    "§ 31 Studienförderungsgesetz 1992",
+    "§ 32 Studienförderungsgesetz 1992",
+    "§ 49 Studienförderungsgesetz 1992",
+    "§ 51 Studienförderungsgesetz 1992"
+   ],
+   "label_provisions": 6,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20251007_25E01894_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20251007_25E01894_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati085",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Dürfen Imame, die von ihrem Heimatstaat bezahlt werden, in Österreich einen Aufenthaltstitel bekommen oder behalten?",
+   "source": "Vfgh E3830/2018 ua (2019-03-13)",
+   "answer_identifiers": [
+    "§ 11 Niederlassungs- und Aufenthaltsgesetz",
+    "§ 25 Niederlassungs- und Aufenthaltsgesetz"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20190313_18E03830_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20190313_18E03830_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati086",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wer bekommt den Vorzug, wenn zwei geplante Projekte dasselbe Gewässer nutzen wollen?",
+   "source": "Vfgh B563/11 (2012-10-04)",
+   "answer_identifiers": [
+    "Art. 11 Bundes-Verfassungsgesetz",
+    "§ 17 Wasserrechtsgesetz 1959",
+    "§ 101 Wasserrechtsgesetz 1959",
+    "§ 109 Wasserrechtsgesetz 1959"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09878996_11B00563_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09878996_11B00563_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati087",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich als Fischereiberechtigter Einwände gegen die Bewilligung eines Kraftwerks an meinem Fluss erheben?",
+   "source": "Vfgh E46/2016 (2017-03-15)",
+   "answer_identifiers": [
+    "§ 15 Wasserrechtsgesetz 1959",
+    "§ 102 Wasserrechtsgesetz 1959",
+    "§ 111 Wasserrechtsgesetz 1959",
+    "§ 117 Wasserrechtsgesetz 1959",
+    "§ 11 Amtshaftungsgesetz"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170315_16E00046_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170315_16E00046_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati088",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf sich ein Arzt mit einer Zusatzqualifikation bezeichnen, die er nicht erworben hat, und was droht ihm dann?",
+   "source": "Vfgh B811/11 (2012-06-12)",
+   "answer_identifiers": [
+    "§ 53 Ärztegesetz 1998",
+    "§ 136 Ärztegesetz 1998",
+    "§ 139 Ärztegesetz 1998"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879388_11B00811_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879388_11B00811_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati089",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie wird berechnet, wie viel ich als Arzt an die Kammer zahlen muss?",
+   "source": "Vfgh V24/05 - V70/05 ua (2006-03-17)",
+   "answer_identifiers": [
+    "§ 91 Ärztegesetz 1998",
+    "§ 132 Ärztegesetz 1998"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09939683_05V00024_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09939683_05V00024_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati090",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf für Schönheitsoperationen öffentlich geworben werden?",
+   "source": "Vfgh G384/2015 (2016-02-29)",
+   "answer_identifiers": [
+    "Art. 10 Bundes-Verfassungsgesetz",
+    "Art. 12 Bundes-Verfassungsgesetz",
+    "§ 8 Durchführung von ästhetischen Behandlungen und Operationen",
+    "§ 9 Verwaltungsstrafgesetz 1991"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20160229_15G00384_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20160229_15G00384_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati091",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf ein Facharzt auch Patienten behandeln, deren Beschwerden nicht in sein Fachgebiet fallen?",
+   "source": "Vfgh B894/2013 (2014-02-21)",
+   "answer_identifiers": [
+    "§ 2 Ärztegesetz 1998",
+    "§ 31 Ärztegesetz 1998",
+    "§ 136 Ärztegesetz 1998"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20140221_13B00894_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20140221_13B00894_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati092",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wann muss für ein größeres Bauprojekt eine Prüfung der Auswirkungen auf die Umwelt durchgeführt werden?",
+   "source": "Vfgh E210/2025 ua (2025-12-09)",
+   "answer_identifiers": [
+    "Art. 10 Bundes-Verfassungsgesetz",
+    "Art. 11 Bundes-Verfassungsgesetz",
+    "§ 1 Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 2 Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 17 Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 18a Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 23a Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 24 Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 24f Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 46 Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 4 Bundesstraßengesetz 1971"
+   ],
+   "label_provisions": 11,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20251209_25E00210_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20251209_25E00210_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati093",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Braucht eine Industrieanlage eine neue Umweltprüfung, wenn sie deutlich mehr Abfall mitverbrennen will als bisher erlaubt?",
+   "source": "Vfgh E2796/2017 (2018-02-26)",
+   "answer_identifiers": [
+    "§ 3 Umweltverträglichkeitsprüfungsgesetz 2000",
+    "§ 46 Umweltverträglichkeitsprüfungsgesetz 2000"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20180226_17E02796_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20180226_17E02796_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati094",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wann ist eine Kurzparkzone in einer Altstadt rechtmäßig eingerichtet?",
+   "source": "Vfgh V17/11 ua (2012-06-11)",
+   "answer_identifiers": [
+    "Art. 119a Bundes-Verfassungsgesetz",
+    "§ 25 Straßenverkehrsordnung 1960",
+    "§ 94d Straßenverkehrsordnung 1960",
+    "§ 94f Straßenverkehrsordnung 1960"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09879389_11V00017_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09879389_11V00017_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati095",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich nach einem Unfall, bei dem nur ein Blechschaden entstanden ist, die Polizei rufen?",
+   "source": "Vfgh G267/99 ua (2001-03-09)",
+   "answer_identifiers": [
+    "§ 4 Straßenverkehrsordnung 1960",
+    "§ 99 Straßenverkehrsordnung 1960",
+    "§ 1 Verwaltungsstrafgesetz 1991"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09989691_99G00267_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09989691_99G00267_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati096",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Gilt ein Fahrverbot, wenn aus der Verordnung nicht klar hervorgeht, für welche Straßen genau es gilt?",
+   "source": "Vfgh V233/2021 (V233/2021-7) (2021-11-29)",
+   "answer_identifiers": [
+    "§ 43 Straßenverkehrsordnung 1960",
+    "§ 52 Straßenverkehrsordnung 1960",
+    "§ 99 Straßenverkehrsordnung 1960"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20211129_21V00233_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20211129_21V00233_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati097",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich mein Auto mit ausländischem Kennzeichen in Österreich anmelden, wenn ich hier wohne?",
+   "source": "Vfgh G72/2014 (2014-12-02)",
+   "answer_identifiers": [
+    "§ 82 Kraftfahrgesetz 1967",
+    "§ 135 Kraftfahrgesetz 1967"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20141202_14G00072_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20141202_14G00072_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati098",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Strafe droht für den falschen Transport gefährlicher Güter, und was gilt, wenn das Strafverfahren jahrelang dauert?",
+   "source": "Vfgh B361/2013 (2013-09-16)",
+   "answer_identifiers": [
+    "§ 19 Verwaltungsstrafgesetz 1991",
+    "§ 64 Verwaltungsstrafgesetz 1991"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20130916_13B00361_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20130916_13B00361_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati099",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Mitspracherechte hat die Personalvertretung, wenn ein Postbediensteter versetzt werden soll?",
+   "source": "Vfgh G34/06 (2007-06-28)",
+   "answer_identifiers": [
+    "§ 101 Arbeitsverfassungsgesetz",
+    "§ 38 Beamten-Dienstrechtsgesetz 1979",
+    "§ 40 Beamten-Dienstrechtsgesetz 1979"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09929372_06G00034_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09929372_06G00034_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati100",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf das Finanzamt eine Zwangsstrafe gegen mich verhängen, wenn ich als Ziviltechniker Auskünfte über meine Auftraggeber verweigere?",
+   "source": "Vfgh B663/90 (1991-10-16)",
+   "answer_identifiers": [
+    "§ 119 Bundesabgabenordnung",
+    "§ 143 Bundesabgabenordnung",
+    "§ 171 Bundesabgabenordnung"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10088984_90B00663_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10088984_90B00663_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati101",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann eine Verordnung über den Verlauf einer neuen Autobahn angefochten werden, wenn Umwelt und Wirtschaftlichkeit nicht geprüft wurden?",
+   "source": "Vfgh V159/90 (1991-12-13)",
+   "answer_identifiers": [
+    "§ 4 Bundesstraßengesetz 1971",
+    "§ 7 Bundesstraßengesetz 1971"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10088787_90V00159_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10088787_90V00159_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati102",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welcher Lärm ist für Anrainer einer neuen Schnellstraße zumutbar?",
+   "source": "Vfgh V162/2015 (2017-03-15)",
+   "answer_identifiers": [
+    "§ 4 Bundesstraßengesetz 1971",
+    "§ 7 Bundesstraßengesetz 1971",
+    "§ 7a Bundesstraßengesetz 1971",
+    "§ 24f Umweltverträglichkeitsprüfungsgesetz 2000"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170315_15V00162_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170315_15V00162_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati103",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Was passiert, wenn ich die Aufforderung zur Zahlung der Ersatzmaut gar nicht bekommen habe?",
+   "source": "Vfgh G66/2025 (2025-09-23)",
+   "answer_identifiers": [
+    "§ 49a Verwaltungsstrafgesetz 1991",
+    "§ 25 Verwaltungsstrafgesetz 1991",
+    "§ 50 Verwaltungsstrafgesetz 1991",
+    "§ 6 Konsumentenschutzgesetz",
+    "§ 862a Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20250923_25G00066_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20250923_25G00066_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati104",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf eine Behörde einen rechtskräftigen Bescheid über meine Abfertigung nachträglich von sich aus ändern?",
+   "source": "Vfgh B1448/02 (2004-11-30)",
+   "answer_identifiers": [
+    "§ 68 Allgemeines Verwaltungsverfahrensgesetz 1991",
+    "§ 2 Dienstrechtsverfahrensgesetz 1984",
+    "§ 13 Dienstrechtsverfahrensgesetz 1984"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09958870_02B01448_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09958870_02B01448_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati105",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich Parkgebühren zahlen, wenn die Gebührenverordnung der Gemeinde nicht richtig kundgemacht wurde?",
+   "source": "Vfgh V24/2018 (V24/2018-9) (2019-02-25)",
+   "answer_identifiers": [
+    "§ 25 Straßenverkehrsordnung 1960",
+    "§ 44 Straßenverkehrsordnung 1960"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20190225_18V00024_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20190225_18V00024_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati106",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich noch bestraft werden, wenn die Vorschrift, gegen die ich verstoßen habe, inzwischen aufgehoben wurde?",
+   "source": "Vfgh E1814/2016 (2017-02-23)",
+   "answer_identifiers": [
+    "§ 1 Verwaltungsstrafgesetz 1991",
+    "§ 44a Verwaltungsstrafgesetz 1991"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170223_16E01814_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170223_16E01814_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati107",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich eine versäumte Frist noch nachholen, wenn ich ohne mein Verschulden zu spät reagiert habe?",
+   "source": "Vfgh B324/2011 (2013-06-28)",
+   "answer_identifiers": [
+    "§ 8 Allgemeines Verwaltungsverfahrensgesetz 1991",
+    "§ 69 Allgemeines Verwaltungsverfahrensgesetz 1991",
+    "§ 71 Allgemeines Verwaltungsverfahrensgesetz 1991"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20130628_11B00324_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20130628_11B00324_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati108",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ein Wettanbieter die Kosten tragen, wenn die Behörde seine Geräte beschlagnahmt?",
+   "source": "Vfgh G221/2020 (2020-10-07)",
+   "answer_identifiers": [
+    "Art. 11 Bundes-Verfassungsgesetz",
+    "§ 64 Verwaltungsstrafgesetz 1991"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20201007_20G00221_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20201007_20G00221_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati109",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Haben im Bauverfahren nur die unmittelbar angrenzenden Nachbarn ein Mitspracherecht?",
+   "source": "Vfgh G222/01 (2003-09-27)",
+   "answer_identifiers": [
+    "§ 364a Allgemeines bürgerliches Gesetzbuch",
+    "§ 8 Allgemeines Verwaltungsverfahrensgesetz 1991"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09969073_01G00222_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09969073_01G00222_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati110",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Hat ein Kind, das mit seiner ausländischen Mutter mit Familienaufenthaltstitel hier lebt, Anspruch auf Mindestsicherung?",
+   "source": "Vfgh G415/2017 (G 415/2017-12) (2018-06-27)",
+   "answer_identifiers": [
+    "§ 8 Niederlassungs- und Aufenthaltsgesetz",
+    "§ 39 Niederlassungs- und Aufenthaltsgesetz",
+    "§ 47 Niederlassungs- und Aufenthaltsgesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20180627_17G00415_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20180627_17G00415_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati111",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich etwas dazuzahlen, wenn mein behinderter Angehöriger tagsüber und zum Wohnen betreut wird?",
+   "source": "Vfgh E4632/2018 E4633/2018 (2019-06-11)",
+   "answer_identifiers": [
+    "§ 330a Allgemeines Sozialversicherungsgesetz",
+    "§ 707a Allgemeines Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20190611_18E04632_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20190611_18E04632_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati112",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Haben Ausländer aus Nicht-EU-Staaten Anspruch auf Sozialhilfe, und welche Aufenthaltstitel braucht man dafür?",
+   "source": "Vfgh G42/2026 ua (2026-07-01)",
+   "answer_identifiers": [
+    "§ 2 Niederlassungs- und Aufenthaltsgesetz",
+    "§ 8 Niederlassungs- und Aufenthaltsgesetz",
+    "§ 41a Niederlassungs- und Aufenthaltsgesetz",
+    "§ 46 Niederlassungs- und Aufenthaltsgesetz"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20260701_26G00042_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20260701_26G00042_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati113",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf jemand, der wegen einer Straftat verurteilt wurde, ins Wählerverzeichnis aufgenommen werden und wählen?",
+   "source": "Vfgh WIV4/2016 WIV1/2017 (2017-03-02)",
+   "answer_identifiers": [
+    "§ 22 Nationalrats-Wahlordnung 1992",
+    "§ 446a Strafprozeßordnung 1975"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20170302_16W_IV00004_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20170302_16W_IV00004_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati114",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Rechte habe ich als Häftling, wenn ich mich gegen eine Entscheidung der Gefängnisleitung beschweren will?",
+   "source": "Vfgh G83/2021 (2021-12-15)",
+   "answer_identifiers": [
+    "§ 17 Strafvollzugsgesetz",
+    "§ 152 Strafvollzugsgesetz",
+    "§ 152a Strafvollzugsgesetz",
+    "§ 163 Strafvollzugsgesetz",
+    "§ 167 Strafvollzugsgesetz",
+    "§ 530 Zivilprozessordnung",
+    "§ 531 Zivilprozessordnung",
+    "§ 534 Zivilprozessordnung"
+   ],
+   "label_provisions": 8,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20211215_21G00083_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20211215_21G00083_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati115",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich eine versäumte Beschwerdefrist nachholen, wenn mir die Behörde eine falsche Frist genannt hat?",
+   "source": "Vfgh B567/2013 (2013-12-12)",
+   "answer_identifiers": [
+    "§ 61 Allgemeines Verwaltungsverfahrensgesetz 1991",
+    "§ 146 Zivilprozessordnung",
+    "§ 149 Zivilprozessordnung",
+    "§ 150 Zivilprozessordnung"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20131212_13B00567_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20131212_13B00567_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati116",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich verlangen, dass das Finanzamt alte Unterlagen über mich löscht und vernichtet?",
+   "source": "Vfgh E3249/2016 (2017-12-12)",
+   "answer_identifiers": [
+    "§ 48a Bundesabgabenordnung",
+    "§ 90 Bundesabgabenordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20171212_16E03249_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20171212_16E03249_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati117",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Ab wann läuft eine Frist, wenn mir das Gericht ein Schriftstück elektronisch zustellt?",
+   "source": "Vfgh G325/2015 ua (2015-12-09)",
+   "answer_identifiers": [
+    "§ 125 Zivilprozessordnung",
+    "§ 126 Zivilprozessordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20151209_15G00325_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20151209_15G00325_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati118",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welchen Programmauftrag hat der öffentlich-rechtliche Rundfunk, und wer bestimmt über seine Gremien?",
+   "source": "Vfgh G304/01 (2003-06-25)",
+   "answer_identifiers": [
+    "§ 4 ORF-Gesetz",
+    "§ 13 ORF-Gesetz",
+    "§ 20 ORF-Gesetz",
+    "§ 49 ORF-Gesetz",
+    "§ 21 ORF-Gesetz",
+    "§ 22 ORF-Gesetz",
+    "§ 23 ORF-Gesetz",
+    "§ 25 ORF-Gesetz",
+    "§ 26 ORF-Gesetz",
+    "§ 36 ORF-Gesetz"
+   ],
+   "label_provisions": 10,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09969375_01G00304_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09969375_01G00304_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati119",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie viel muss ein Medium für den Abdruck einer Gegendarstellung verlangen dürfen, wenn sich herausstellt, dass sie zu Unrecht verlangt wurde?",
+   "source": "Vfgh G297/2022 (G297/2022-24) (2023-03-15)",
+   "answer_identifiers": [
+    "§ 9 Mediengesetz",
+    "§ 11 Mediengesetz",
+    "§ 12 Mediengesetz",
+    "§ 13 Mediengesetz",
+    "§ 14 Mediengesetz",
+    "§ 15 Mediengesetz",
+    "§ 17 Mediengesetz"
+   ],
+   "label_provisions": 7,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20230315_22G00297_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20230315_22G00297_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati120",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wann verletzt ein Fernsehsender mit einer Sendung die Menschenwürde, und was kann die Medienbehörde dann tun?",
+   "source": "Vfgh E2908/2023 (2024-03-07)",
+   "answer_identifiers": [
+    "§ 30 Audiovisuelle Mediendienste-Gesetz",
+    "§ 41 Audiovisuelle Mediendienste-Gesetz",
+    "§ 62 Audiovisuelle Mediendienste-Gesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20240307_23E02908_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20240307_23E02908_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati121",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann nach einer Scheidung ein Elternteil allein das Sorgerecht für das Kind bekommen, oder behalten beide es?",
+   "source": "Vfgh G154/93 G171/94 (1995-10-10)",
+   "answer_identifiers": [
+    "§ 176 Allgemeines bürgerliches Gesetzbuch",
+    "§ 177 Allgemeines bürgerliches Gesetzbuch",
+    "§ 178 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10048990_93G00154_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10048990_93G00154_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati122",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie hoch ist die Entschädigung für einen gerichtlichen Erwachsenenvertreter, und wovon hängt sie ab?",
+   "source": "Vfgh G275/2021 ua (2021-12-06)",
+   "answer_identifiers": [
+    "§ 276 Allgemeines bürgerliches Gesetzbuch",
+    "§ 137 Außerstreitgesetz",
+    "§ 63 Zivilprozessordnung"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20211206_21G00275_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20211206_21G00275_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati123",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Ab welchem Alter darf man in Österreich heiraten, und gibt es Ausnahmen für Minderjährige?",
+   "source": "Vfgh G81/2026 (2026-10-07)",
+   "answer_identifiers": [
+    "§ 1 Ehegesetz",
+    "§ 6 Ehegesetz",
+    "§ 20 Ehegesetz",
+    "§ 21 Ehegesetz",
+    "§ 22 Ehegesetz",
+    "§ 23 Ehegesetz",
+    "§ 24 Ehegesetz",
+    "§ 25 Ehegesetz",
+    "§ 27 Ehegesetz",
+    "§ 28 Ehegesetz",
+    "§ 24 Allgemeines bürgerliches Gesetzbuch",
+    "§ 170 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 12,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20261007_26G00081_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20261007_26G00081_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati124",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wer muss die Maklerprovision zahlen, wenn ich eine Mietwohnung über einen Makler finde?",
+   "source": "Vfgh G168/2024 (2025-02-27)",
+   "answer_identifiers": [
+    "§ 1 Maklergesetz",
+    "§ 5 Maklergesetz",
+    "§ 6 Maklergesetz",
+    "§ 7 Maklergesetz",
+    "§ 8 Maklergesetz",
+    "§ 16 Maklergesetz",
+    "§ 17 Maklergesetz",
+    "§ 17a Maklergesetz",
+    "§ 18 Maklergesetz"
+   ],
+   "label_provisions": 9,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20250227_24G00168_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20250227_24G00168_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati125",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Welche Zwangsstrafe droht einer GmbH, die ihren Jahresabschluss nicht beim Firmenbuch einreicht?",
+   "source": "Vfgh G224/2015 ua (2015-10-07)",
+   "answer_identifiers": [
+    "Art. 87a Bundes-Verfassungsgesetz",
+    "Art. 92 Bundes-Verfassungsgesetz",
+    "§ 277 Unternehmensgesetzbuch",
+    "§ 283 Unternehmensgesetzbuch",
+    "Art. 267 Vertrag über die Arbeitsweise der Europäischen Union"
+   ],
+   "label_provisions": 5,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20151007_15G00224_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20151007_15G00224_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati126",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss ich als ausländischer Kläger eine Sicherheit für die Prozesskosten hinterlegen, und wie kann ich das abwenden?",
+   "source": "Vfgh G15/2016 (2016-12-02)",
+   "answer_identifiers": [
+    "§ 57 Zivilprozessordnung",
+    "§ 60 Zivilprozessordnung",
+    "§ 62 Zivilprozessordnung"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20161202_16G00015_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20161202_16G00015_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati127",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf ein übergangener Erbe in die Akten des Verlassenschaftsverfahrens Einsicht nehmen?",
+   "source": "Vfgh G231/2022 (2022-12-01)",
+   "answer_identifiers": [
+    "§ 823 Allgemeines bürgerliches Gesetzbuch",
+    "§ 824 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20221201_22G00231_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20221201_22G00231_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati128",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Muss eine öffentliche Stelle als Drittschuldner Auskunft geben, wenn bei ihr Forderungen meines Schuldners gepfändet werden?",
+   "source": "Vfgh G189/90 (1991-03-01)",
+   "answer_identifiers": [
+    "§ 302 Exekutionsordnung",
+    "§ 506 Zivilprozessordnung"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10089699_90G00189_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10089699_90G00189_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati129",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Gelten geschiedene Eltern im Strafrecht noch als Angehörige ihres Kindes?",
+   "source": "Vfgh G23/12 (2012-11-29)",
+   "answer_identifiers": [
+    "§ 72 Strafgesetzbuch",
+    "§ 299 Strafgesetzbuch"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09878871_12G00023_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09878871_12G00023_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati130",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Ist es strafbar, Waffen oder Kampfmittel aus Österreich in ein Kriegsgebiet auszuführen?",
+   "source": "Vfgh G280/91 G281/91 G325/91 (1991-12-13)",
+   "answer_identifiers": [
+    "Art. 55 Bundes-Verfassungsgesetz",
+    "Art. 94 Bundes-Verfassungsgesetz",
+    "§ 320 Strafgesetzbuch"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10088787_91G00280_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10088787_91G00280_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati131",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie oft muss überprüft werden, ob ein psychisch kranker Straftäter weiter im Maßnahmenvollzug bleiben muss?",
+   "source": "Vfgh G85/2017 (2018-03-06)",
+   "answer_identifiers": [
+    "§ 25 Strafgesetzbuch",
+    "§ 47 Strafgesetzbuch"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20180306_17G00085_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20180306_17G00085_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati132",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf ich als Beschuldigter Kopien von Videoaufnahmen aus meinem Strafakt bekommen?",
+   "source": "Vfgh G137/11 (2012-12-13)",
+   "answer_identifiers": [
+    "Art. 89 Bundes-Verfassungsgesetz",
+    "§ 51 Strafprozeßordnung 1975",
+    "§ 52 Strafprozeßordnung 1975",
+    "§ 363a Strafprozeßordnung 1975"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09878787_11G00137_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09878787_11G00137_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati133",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Unter welchen Bedingungen darf ich einen Häftling im Gefängnis besuchen?",
+   "source": "Vfgh B867/96 (1997-09-29)",
+   "answer_identifiers": [
+    "§ 94 Strafvollzugsgesetz",
+    "§ 95 Strafvollzugsgesetz"
+   ],
+   "label_provisions": 2,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10029071_96B00867_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10029071_96B00867_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  },
+  {
+   "id": "ati134",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Darf die Polizei mein Handy beschlagnahmen und die Daten darauf auswerten, und welche Voraussetzungen gelten dafür?",
+   "source": "Vfgh G352/2021 (G352/2021-46) (2023-12-14)",
+   "answer_identifiers": [
+    "§ 1 Strafprozeßordnung 1975",
+    "§ 5 Strafprozeßordnung 1975",
+    "§ 74 Strafprozeßordnung 1975",
+    "§ 75 Strafprozeßordnung 1975",
+    "§ 91 Strafprozeßordnung 1975",
+    "§ 106 Strafprozeßordnung 1975",
+    "§ 109 Strafprozeßordnung 1975",
+    "§ 110 Strafprozeßordnung 1975",
+    "§ 111 Strafprozeßordnung 1975",
+    "§ 112 Strafprozeßordnung 1975",
+    "§ 112a Strafprozeßordnung 1975",
+    "§ 113 Strafprozeßordnung 1975",
+    "§ 114 Strafprozeßordnung 1975",
+    "§ 115 Strafprozeßordnung 1975"
+   ],
+   "label_provisions": 14,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20231214_21G00352_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20231214_21G00352_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati135",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Bekomme ich als Häftling einen kostenlosen Anwalt, wenn ich mich gegen eine Maßnahme im Gefängnis beschwere?",
+   "source": "Vfgh G133/2024 (G133/2024-19) (2025-06-25)",
+   "answer_identifiers": [
+    "Art. 94 Bundes-Verfassungsgesetz",
+    "§ 11 Strafvollzugsgesetz",
+    "§ 16 Strafvollzugsgesetz",
+    "§ 16a Strafvollzugsgesetz",
+    "§ 17 Strafvollzugsgesetz",
+    "§ 18 Strafvollzugsgesetz",
+    "§ 18a Strafvollzugsgesetz",
+    "§ 22 Strafvollzugsgesetz",
+    "§ 119 Strafvollzugsgesetz",
+    "§ 120 Strafvollzugsgesetz",
+    "§ 121 Strafvollzugsgesetz",
+    "§ 121a Strafvollzugsgesetz",
+    "§ 121b Strafvollzugsgesetz",
+    "§ 121c Strafvollzugsgesetz",
+    "§ 126 Strafvollzugsgesetz",
+    "§ 164 Strafvollzugsgesetz",
+    "§ 165 Strafvollzugsgesetz",
+    "§ 166 Strafvollzugsgesetz",
+    "§ 167 Strafvollzugsgesetz",
+    "§ 21 Strafgesetzbuch",
+    "§ 25 Strafgesetzbuch",
+    "§ 13a Allgemeines Verwaltungsverfahrensgesetz 1991"
+   ],
+   "label_provisions": 22,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20250625_24G00133_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20250625_24G00133_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati136",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wie kann ich mich wehren, wenn die Staatsanwaltschaft im Ermittlungsverfahren meine Rechte verletzt?",
+   "source": "Vfgh G313/2022 (2023-06-28)",
+   "answer_identifiers": [
+    "Art. 22 Bundes-Verfassungsgesetz",
+    "§ 74 Strafprozeßordnung 1975",
+    "§ 76 Strafprozeßordnung 1975",
+    "§ 106 Strafprozeßordnung 1975",
+    "§ 107 Strafprozeßordnung 1975",
+    "§ 209b Strafprozeßordnung 1975",
+    "§ 168b Strafgesetzbuch"
+   ],
+   "label_provisions": 7,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_20230628_22G00313_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20230628_22G00313_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati137",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Wann kann ein Rechtsanwalt im Disziplinarverfahren von der Liste der Anwälte gestrichen werden?",
+   "source": "Vfgh B251/99 (1999-10-06)",
+   "answer_identifiers": [
+    "§ 28 Rechtsanwaltsordnung",
+    "§ 30 Rechtsanwaltsordnung",
+    "§ 34 Rechtsanwaltsordnung",
+    "§ 5a Rechtsanwaltsordnung"
+   ],
+   "label_provisions": 4,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_10008994_99B00251_2_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_10008994_99B00251_2_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "ati138",
+   "type": "issue",
+   "difficulty": "hard",
+   "query": "Kann ich eine Freiheitsstrafe durch gemeinnützige Arbeit abwenden, statt ins Gefängnis zu gehen?",
+   "source": "Vfgh B1070/11 (2012-10-11)",
+   "answer_identifiers": [
+    "§ 1 Strafvollzugsgesetz",
+    "§ 3 Strafvollzugsgesetz",
+    "§ 3a Strafvollzugsgesetz"
+   ],
+   "label_provisions": 3,
+   "provenance": "drafted 2026-12-05 from the court's summary of JFR_09878989_11B01070_01 (https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_09878989_11B01070_01); labels are the provisions it applied, mapped to at_ris identifiers; NOT reviewed by a domain expert",
+   "holdout": true
+  }
+ ]
+}

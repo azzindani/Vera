@@ -143,6 +143,27 @@
       },
       "_doc": "Issue questions (draft/issues.py): Cour de cassation / Conseil d'État summaries since 2017 rewritten as a person would ask; labels are the provisions each decision applied. Score with coverage, not only Recall."
     },
+    "std_at_ris_issues": {
+      "bundle": "work/std/bundles/at_ris",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "at_ris"
+      },
+      "domains": "domains.std.json",
+      "queries": "issues_at_ris.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Issue questions (draft/issues.py sample-at): VfGH headnotes (Leitsatz) rewritten as a person would ask, labelled with the norms each decision applied. Score with coverage, not only Recall."
+    },
     "std_no_lovdata": {
       "bundle": "work/std/bundles/no_lovdata",
       "db": {

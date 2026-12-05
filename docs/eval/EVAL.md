@@ -89,21 +89,25 @@ issue, rewritten as a person would ask it, never naming a labelled law. Built so
 
 | corpus | from | candidates | drafted | labels |
 |---|---|---|---|---|
-| `at_ris` | VfGH headnotes (`Leitsatz`) and norms (`Normen`) in RIS's Judikatur listing | 2,764 decisions with 2+ substantive provisions in force | 138 | checked when `at_ris` is in `std` |
+| `at_ris` | VfGH headnotes (`Leitsatz`) and norms (`Normen`) in RIS's Judikatur listing | 2,764 decisions with 2+ substantive provisions in force | 138 | 138 kept, every label resolves (`issues_at_ris.json`) |
 | `fr_legi` | Cour de cassation / Conseil d'État abstracts (`ANA`) since 2017 and the articles their `LIENS` name, procedure codes dropped (`sample-fr`) | 899 of 400,000 decisions scanned; 300 sampled over 187 areas | 265 | 265 kept, every label resolves (`issues_fr_legi.json`) |
 
-`fr_legi`, 265 questions, one engine over the 13 domains of `std`
-(`eval_corpus.py std_fr_legi_issues --label issues1`, 2026-12-05):
+One engine over the domains of `std` (`eval_corpus.py std_<corpus>_issues --label issues1`;
+France 2026-12-05 with 13 domains, Austria 2026-12-06 with 14):
 
-| | @5 | @10 | @15 | @20 | @25 |
-|---|---|---|---|---|---|
-| Recall (any labelled provision) | 30.6 | 38.5 | 41.1 | 43.4 | 48.3 |
-| coverage (share of labelled provisions) | 15.6 | 20.6 | 23.1 | 25.2 | 27.8 |
+| set | n | | @5 | @10 | @15 | @20 | @25 | MRR |
+|---|---|---|---|---|---|---|---|---|
+| `fr_legi` | 265 | Recall (any labelled provision) | 30.6 | 38.5 | 41.1 | 43.4 | 48.3 | 0.208 |
+| | | coverage (share of labelled provisions) | 15.6 | 20.6 | 23.1 | 25.2 | 27.8 | |
+| `at_ris` | 138 | Recall | 21.7 | 25.4 | 25.4 | 27.5 | 29.0 | 0.175 |
+| | | coverage | 8.6 | 12.0 | 12.0 | 13.0 | 13.3 | |
 
-MRR 0.208, ±5.9 points on Recall@5. The single-provision French set is 53.6 / 72.0 @5 / @25
+France ±5.9 points on Recall@5, Austria ±8.2. The single-provision French set is 53.6 / 72.0 @5 / @25
 in the same engine (`std_all --label calibrated`): a question in a person's words, with no
 article number and no law named, loses another 24 points @25, and the engine finds under a
-third of what the court applied. The gate refused none of the 265.
+third of what the court applied. Austria is lower again: a VfGH headnote states a
+constitutional question, and its norms are the statute under review and the guarantee it is
+measured against, often in different laws. The gate refused none of the 265 or 138.
 
 In progress: German federal decisions (`sample-de`: `titelzeile`/headnote + `<norm>`, the
 same "§ 4 InsO" form `de_gii` uses; 85,294 decisions on rechtsprechung-im-internet.de),
