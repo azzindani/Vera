@@ -32,9 +32,10 @@ that is not listed.
 | `queries_no_lovdata.json` | Norway (Lovdata), citation-labelled, drafted in Norwegian; 123 + 16, of which 9 hard negatives and 6 underspecified. Gate calibrated in `std` (floor 0.48, `calibration/`) |
 | `queries_es_boe.json` | Spain (BOE consolidated law), citation-labelled, drafted in Spanish; 87 + 16. A citation names no region (`Ley 7/2002, Artículo 12`), so regional laws sharing a number share a label (6-18 chunks). Gate calibrated in `std` (floor 0.51) |
 | `queries_us_fr.json` | the US Federal Register, citation-labelled; 98 + 16. Gate calibrated in `std` (floor 0.47, `calibration/`); ✗ yet in `std_all` |
+| `issues_fr_legi.json` | France, issue questions (`draft/issues.py sample-fr`): 265 lay questions from Cour de cassation / Conseil d'État abstracts since 2017, labelled with the articles each decision applied; scored with coverage (`EVAL.md` §2) |
 | `calibration/` | each set's training split (`holdout: false`), as `ravel db calibrate <corpus> --queries calibration/<corpus>.train.json` read it for database `std` on 2026-12-05 (`SCALING.md` §4). Norway's holds 9 off-topic questions and the calibration needs 10: 6 general off-topic training questions of the Canadian, German and Spanish sets are added to it, off-topic for every domain |
 | `review/` | the legal reviewers' sheets and their instructions (`review/README.md`) |
-| `draft/` | drafting a set: `sample.py` / `sample_corpus.py` (+ `corpus_*.json`, one per corpus) sample clauses, `check.py` / `check_citation.py` label and merge, `review.py` and `alternatives.py` export and import domain review |
+| `draft/` | drafting a set: `sample.py` / `sample_corpus.py` (+ `corpus_*.json`, one per corpus) sample clauses, `check.py` / `check_citation.py` label and merge, `review.py` and `alternatives.py` export and import domain review; `issues.py` samples and checks issue sets (`issues_<corpus>.json` candidates, `.drafts*.json` drafts) |
 
 ## Agent-side inputs to the simulations
 
