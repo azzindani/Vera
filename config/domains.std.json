@@ -167,6 +167,20 @@
         "HKSAR",
         "香港"
       ]
+    },
+    {
+      "name": "at_ris",
+      "schema": "at_ris",
+      "vocab": "/bundles/std/bundles/at_ris/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Austria",
+        "Austrian",
+        "Österreich",
+        "österreichisch",
+        "österreichischen",
+        "österreichische"
+      ]
     }
   ]
 }
