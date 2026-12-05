@@ -105,8 +105,8 @@ France 2026-12-05 with 13 domains, Austria 2026-12-06 with 14):
 France ±5.9 points on Recall@5, Austria ±8.2. The single-provision French set is 53.6 / 72.0 @5 / @25
 in the same engine (`std_all --label calibrated`): a question in a person's words, with no
 article number and no law named, loses another 24 points @25, and the engine finds under a
-third of what the court applied. Austria is lower again: a VfGH headnote states a
-constitutional question, and its norms are the statute under review and the guarantee it is
+third of what the court applied. Austria is lower again, likely (✗ measured) because a VfGH
+headnote states a constitutional question, and its norms are the statute under review and the guarantee it is
 measured against, often in different laws. The gate refused none of the 265 or 138.
 
 In progress: German federal decisions (`sample-de`: `titelzeile`/headnote + `<norm>`, the
