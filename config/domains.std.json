@@ -54,6 +54,12 @@
       "schema": "es_boe",
       "vocab": "/bundles/std/bundles/es_boe/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json"
+    },
+    {
+      "name": "no_lovdata",
+      "schema": "no_lovdata",
+      "vocab": "/bundles/std/bundles/no_lovdata/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json"
     }
   ]
 }
