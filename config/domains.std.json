@@ -48,6 +48,12 @@
       "schema": "fr_legi",
       "vocab": "/bundles/std/bundles/fr_legi/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json"
+    },
+    {
+      "name": "es_boe",
+      "schema": "es_boe",
+      "vocab": "/bundles/std/bundles/es_boe/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json"
     }
   ]
 }
