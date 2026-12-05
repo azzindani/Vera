@@ -60,6 +60,12 @@
       "schema": "no_lovdata",
       "vocab": "/bundles/std/bundles/no_lovdata/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json"
+    },
+    {
+      "name": "uk_legislation",
+      "schema": "uk_legislation",
+      "vocab": "/bundles/std/bundles/uk_legislation/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json"
     }
   ]
 }
