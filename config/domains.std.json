@@ -72,6 +72,12 @@
       "schema": "tw_law",
       "vocab": "/bundles/std/bundles/tw_law/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json"
+    },
+    {
+      "name": "hk_elegislation",
+      "schema": "hk_elegislation",
+      "vocab": "/bundles/std/bundles/hk_elegislation/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json"
     }
   ]
 }
