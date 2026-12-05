@@ -377,10 +377,12 @@ EVAL_DB_PASSWORD=… python -X utf8 dev_tools/eval/eval_corpus.py std_all --labe
 
 Off-topic refused 74/156. The gate moved all eight sets from 58.6 to 87.3 at @25, and the
 six sets unified also holds read as they did there (unified plain, §4a: 87.7 over 1078). !
-Open: US CFR is 79.1 against 93.9 in `unified`, and 21 of its 115 questions select another
-domain, so the loss is at least in part selection. Which domain takes them is ✗ measured
-here; US FR, served beside it in `std` and not in `unified`, is the first to check. France
-stays the weakest at @5. The US FR set is not yet in `std_all`. No blind run yet on `std`.
+Open: US CFR is 79.1 against 93.9 in `unified`, and the loss is all selection: its 21
+questions answered elsewhere all go to US FR (`std_all_calibrated.std_us_cfr.cases.json`),
+which `unified` did not hold, and of the 94 it selects itself 91 hit at @25 (96.8%). A
+Federal Register rule document prints the CFR text it amends, so its nearest chunk can be
+as near as the CFR's own; the question set labels the CFR section only. France stays the
+weakest at @5. The US FR set is not yet in `std_all`. No blind run yet on `std`.
 
 ## 5. Order of work
 
