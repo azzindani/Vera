@@ -151,7 +151,14 @@ Two deployments, one engine:
 | for | production: corpora on different machines, scaled and replaced apart | local and personal: every corpus on one box |
 | storage | one database per corpus, its tables in `public` | one database, one **schema** per corpus (`id_reg`, `ca_laws`, `fr_legi` …) |
 | containers | one Postgres per corpus, one engine over all | one Postgres, one volume, one engine |
-| today | ✓ `vera-v6` (Indonesia, 15 GB), `vera-ca` (Canada, 1.5 GB) | ✓ database `unified`, six schemas (`id_reg`, `ca_laws`, `us_cfr`, `jp_egov`, `de_gii`, `fr_legi`), one engine (`config/domains.unified.json`): with two, each corpus scores as it does alone; with six, 91.0% at @25 over all with blind rewordings, 87.7% plain (below) |
+| today | ✓ `vera-ca` (Canada, 1.5 GB) | ✓ database `std`, one schema per corpus rebuilt to the Ravel 1.0 standard, one engine (`config/domains.std.json`); 9 served on 2026-12-05, 4.5M chunks, 58 GB |
+| until 2026-12-05 | `vera` (Indonesia, 15 GB) | database `unified`, six schemas (`id_reg`, `ca_laws`, `us_cfr`, `jp_egov`, `de_gii`, `fr_legi`), one engine (`config/domains.unified.json`): with two, each corpus scores as it does alone; with six, 91.0% at @25 over all with blind rewordings, 87.7% plain (below) |
+
+! **`unified` and `vera` were dropped on 2026-12-05**, with the six pre-standard Ravel
+bundles they were prepared from (`bundle_ca_laws_v2`, `bundle_id_reg_markdown_v6` …), to
+free disk for `std`. The numbers below stay as measured, each with its command, but they no
+longer rerun as they stand: `domains.unified.json` and the `unified*` entries of
+`dev_tools/eval/corpora.json` name what is gone. Their successor is `std`, ✗ yet measured.
 
 **A domain is `(database, schema)`.** Each domain keeps everything it has today, in its own
 schema: `chunks`, `corpus_meta`, centroids, the sparse vocabulary, the scoring vocabulary,
