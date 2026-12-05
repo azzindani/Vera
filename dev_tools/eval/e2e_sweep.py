@@ -12,7 +12,7 @@ difference between rows IS the scoring layer.
 this is what it is for: measuring a configuration before it becomes a profile.
 Nothing here should reach a caller as advice.
 
-Rows are the configurations `docs/eval/EVAL.md` §4 and `docs/design/SCORING.md` §3 quote.
+Rows are the configurations `docs/eval/EVAL.md` §3 and `docs/design/SCORING.md` §3 quote.
 """
 
 from __future__ import annotations

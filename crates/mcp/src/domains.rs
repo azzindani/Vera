@@ -1,4 +1,4 @@
-//! Several domains, one engine (`docs/operations/SCALING.md` §4a).
+//! Several domains, one engine (`docs/operations/SCALING.md` §4).
 //!
 //! ! A domain is `(database, schema)`. **Separated** is a database per corpus, for
 //! production, where corpora live and are replaced apart; **unified** is one database
@@ -193,7 +193,7 @@ pub(crate) struct Verdict<'a> {
 /// ! The nearest chunk, ✗ the nearest centroid. Both are cosines in the one vector space
 /// every domain declares, but a centroid is an average whose height depends on how its
 /// corpus was clustered, and it does not compare across corpora. Measured with six domains
-/// loaded (`unified_all`, 2026-11-28, `SCALING.md` §4a): by centroid, 37 of 114 Canadian
+/// loaded (2026-11-28, `SCALING.md` §4): by centroid, 37 of 114 Canadian
 /// questions went to another domain, 26 of them to US CFR, whose centroids lay nearer
 /// though its passages did not (ca024: US 0.657 against Canada 0.573 by centroid, Canada
 /// 0.707 against US 0.669 by chunk). Chosen on the training questions of all six sets

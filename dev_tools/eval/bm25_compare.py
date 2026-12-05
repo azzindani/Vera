@@ -1,6 +1,6 @@
 """ParadeDB `pg_search` BM25 against the two lexical arms it would replace.
 
-`HARDWARE.md` §6 measures the wall: at 5M rows the sparse arm is 6,282 ms and the
+`HARDWARE.md` §4 measures the wall: at 5M rows the sparse arm is 6,282 ms and the
 text arm 6,428 ms, together 99% of a query. Both are lexical, and neither uses an
 index built for ranked keyword retrieval -- `sparse` has no index at all and is a
 sequential scan of a `sparsevec` column, while `tsv` has RUM but OR semantics
@@ -23,7 +23,7 @@ table. Index-scan cost dominates the `LIMIT 60` heap fetch either way, but the
 table is narrower on the ParadeDB side and that is not nothing.
 
 ! An arm is only replaceable if it loses nothing at the WIDE k a caller is handed
-(`EVAL.md` §4b). A lexical arm that is faster and worse is not an upgrade.
+(`EVAL.md` §3). A lexical arm that is faster and worse is not an upgrade.
 """
 
 from __future__ import annotations

@@ -23,7 +23,7 @@ that is not listed.
 | | |
 |---|---|
 | `queries.json` | the Indonesian set, 604 cases with out-of-domain ones (its `_README`) |
-| `queries_fresh.json` | the Indonesian fresh set, drafted after the levers were chosen; nothing is tuned on it (`EVAL.md` §2d) |
+| `queries_fresh.json` | the Indonesian fresh set, drafted after the levers were chosen; nothing is tuned on it (`EVAL.md` §2) |
 | `queries_ca_laws.json` | Canada, citation-labelled |
 | `queries_us_cfr.json` | the US CFR, citation-labelled; 115 + 16, gate calibrated on its training split (floor 0.48) |
 | `queries_de_gii.json` | Germany (gesetze-im-internet), citation-labelled; 121 + 16, gate calibrated on its training split (floor 0.45) |
@@ -31,7 +31,7 @@ that is not listed.
 | `queries_fr_legi.json` | France (Légifrance LEGI), citation-labelled, drafted in French; 125 + 16, gate calibrated on its training split (floor 0.54) |
 | `queries_no_lovdata.json` | Norway (Lovdata), citation-labelled, drafted in Norwegian; 123 + 16, of which 9 hard negatives and 6 underspecified. Gate calibrated in `std` (floor 0.48, `calibration/`) |
 | `queries_es_boe.json` | Spain (BOE consolidated law), citation-labelled, drafted in Spanish; 87 + 16. A citation names no region (`Ley 7/2002, Artículo 12`), so regional laws sharing a number share a label (6-18 chunks). Gate calibrated in `std` (floor 0.51) |
-| `calibration/` | each set's training split (`holdout: false`), as `ravel db calibrate <corpus> --queries calibration/<corpus>.train.json` read it for database `std` on 2026-12-05 (`SCALING.md` §4b). Norway's holds 9 off-topic questions and the calibration needs 10: 6 general off-topic training questions of the Canadian, German and Spanish sets are added to it, off-topic for every domain |
+| `calibration/` | each set's training split (`holdout: false`), as `ravel db calibrate <corpus> --queries calibration/<corpus>.train.json` read it for database `std` on 2026-12-05 (`SCALING.md` §4). Norway's holds 9 off-topic questions and the calibration needs 10: 6 general off-topic training questions of the Canadian, German and Spanish sets are added to it, off-topic for every domain |
 | `review/` | the legal reviewers' sheets and their instructions (`review/README.md`) |
 | `draft/` | drafting a set: `sample.py` / `sample_corpus.py` (+ `corpus_*.json`, one per corpus) sample clauses, `check.py` / `check_citation.py` label and merge, `review.py` and `alternatives.py` export and import domain review |
 
@@ -107,5 +107,6 @@ pgvector and Qdrant on it with `algorithms.json`, and `results/` holds what they
 (`BEIR.md`).
 
 `rewrites/unified_all_blind_hyde.json`: one HyDE-style rewording per real question of
-`unified_all` (1078/1078), written from the question text alone, never the clause, for
-`EVAL_REWRITES` (`SCALING.md` §4a: 87.7 → 91.0 at @25).
+six sets (Indonesia fresh, Canada, US CFR, Japan, Germany, France; 1078/1078), written from
+the question text alone, never the clause, for `EVAL_REWRITES`. With six corpora loaded
+it lifted @25 from 87.7 to 91.0 (2026-11-28); ✗ yet re-measured on `std`.

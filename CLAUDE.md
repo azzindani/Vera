@@ -10,7 +10,7 @@
 ## 1. What Vera is
 
 **Vera** is an MCP retrieval server: a routed, hybrid search engine over a large
-document corpus (current domain: Indonesian regulations) that returns **ranked,
+document corpus (today: the law and government records of 13 jurisdictions) that returns **ranked,
 source-cited results** for an AI agent to reason over and a human to independently
 verify.
 
@@ -19,7 +19,7 @@ exists and hands back the receipt. Every result is traceable to its origin — d
 plus page or section.
 
 **One-line purpose:** turn a query against a large corpus into a handful of verifiable,
-cited results — fast enough to feel interactive, light enough to run on 2 vCPU / 4 GB,
+cited results — fast enough to feel interactive, light enough to run on 2 vCPU / 8 GB,
 and structured so the calling agent can summarize and the human can double-check.
 
 Vera is **composable infrastructure**: a tool an agent calls, not an application a
@@ -97,25 +97,27 @@ Vera reads.
    pooling, instruction — all read from `corpus_meta`, never compiled in. A startup
    canary re-embeds a stored chunk and refuses to serve if the space does not reproduce.
 3. **Routing accelerates; the global arms guarantee.** Semantic routing may miss, so the
-   sparse and text arms scan globally and an exact identifier bypasses routing entirely.
-   Measured at 14× the corpus: the dense arm goes 46 → 57 ms while sparse goes 150 →
-   6,282 ms. Routing is proven; **the global arms are what does not scale**, and that is
-   the accepted cost of the guarantee, ✗ an oversight (`docs/operations/HARDWARE.md` §6).
+   sparse arm scans globally and an exact identifier bypasses routing entirely. Measured
+   from 1.7M to 20.6M rows: the dense arm stays at 54 ms cold while BM25 goes 35-52 →
+   123 ms and its index to 6.3 GB. Routing is proven; **the global arms are what does not
+   scale**, and that is the accepted cost of the guarantee, ✗ an oversight
+   (`docs/operations/HARDWARE.md` §4).
 4. **OOM is impossible by construction, and the reason is measured.** The engine's
    **per-request** cost is flat — it never materialises the corpus, every arm returns
    `(id, score)` rows under a `LIMIT`, so Postgres does the scanning and the
    cluster-sized working set is the **database's**. Measured 14/12/14 MB at
    `CLUSTER_BATCH` 1/2/5, and 39 → 42 MB from idle to a 12-way burst at 5.1M rows.
    ! Its **fixed** cost is O(k), ✗ constant: centroids are held hot and `k ∝ n`, so
-   the engine's floor is 9 MB at 355K and 39 MB at 5.1M, before any query.
-   `docs/operations/HARDWARE.md` §2.
+   the engine is 30 MB at 1.7M, 74 MB serving 13 domains and 5.1M chunks, and 184 MB at
+   20.6M, until two-level routing holds √k of them (15 MB at 20.6M).
+   `docs/operations/HARDWARE.md` §3.
 5. **Provenance is captured at ingestion and immutable.** Never synthesize a source link
    at query time; omit what ingestion did not record. Immutability is a database
    trigger (`migrations/0002_provenance_immutable.sql`), ✗ a convention — and it is only true for a corpus the
    trigger has been applied to.
 6. **The query path is read-only.** Enforced, not promised: the engine container runs
    with a read-only root filesystem.
-7. **Design for 2 vCPU / 4 GB; let bigger hardware benefit automatically.** Never
+7. **Design for 2 vCPU / 8 GB; let bigger hardware benefit automatically.** Never
    hardcode a limit — read it from the environment.
 8. **Measure, then claim.** Every number in `docs/` names the command that produced it,
    and anything designed but not built says so.

@@ -103,9 +103,9 @@ actionable on its own: a lexical failure means rephrase, a centroid failure mean
 may be the wrong engine, and the caller cannot tell which from a bare `null`.
 
 ! This costs a real sparse retrieval — the gate's lexical half needs retrieved evidence
-(`CONFIGURATION.md` §6). Measured on `spike-02`: **~210 ms**, against **61 ms** for a
-query naming a regulation (invariant 4 bypasses the gate, so there is nothing to
-retrieve) and a **691 ms** p50 for `search_knowledge`. `explain` used to skip retrieval
+(`CONFIGURATION.md` §6). Measured on Vera's first 355K corpus: **~210 ms**, against
+**61 ms** for a query naming a regulation (invariant 4 bypasses the gate, so there is
+nothing to retrieve) and a **691 ms** p50 for `search_knowledge`. `explain` used to skip retrieval
 and report `domain: self.meta.id` unconditionally, which made the transparency tool
 disagree with the tool it explains — and a transparency tool cheaper than the thing it
 explains is explaining something else.
@@ -210,10 +210,11 @@ to test is a guarantee nobody tests.
 ## 5. The OOM guarantee
 
 **Engine peak RSS is flat per request** — 14 / 12 / 14 MB measured at `CLUSTER_BATCH`
-1 / 2 / 5 (`HARDWARE.md` §6a). It does not scale with the batch or with
+1 / 2 / 5 (`HARDWARE.md` §5). It does not scale with the batch or with
 `CLUSTERS_PROBED`. It **does** scale with the corpus through the hot centroid
-table — 14 MB at 355K, 42 MB at 5.1M — which is a startup cost, ✗ a per-request
-one (`HARDWARE.md` §2).
+table (30 MB at 1.7M, 74 MB for 13 domains and 5.1M chunks, 184 MB at 20.6M), which is a
+startup cost, ✗ a per-request one, and two-level routing removes most of it
+(`HARDWARE.md` §3).
 
 The guarantee is structural, ✗ budgeted: **the engine never materialises the corpus.**
 Every arm returns ranked addresses under a `LIMIT` —
@@ -246,7 +247,7 @@ which reads as a corpus that simply has no match.
 ! The `MAX_CONCURRENCY` multiplier is **untested** — the sweep ran at concurrency 1.
 It is a bound on in-flight requests regardless, and §4 is about why it must exist.
 
-Full measured budget for the whole stack in `HARDWARE.md` §2.
+Full measured budget for the whole stack in `HARDWARE.md` §3.
 
 ---
 

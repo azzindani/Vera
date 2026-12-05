@@ -1,4 +1,4 @@
-# Memory-pressure measurement overlay · a true ~4 GB box, swap OFF. See docs/operations/HARDWARE.md §8.1.
+# Memory-pressure measurement overlay · a true ~4 GB box, swap OFF. See docs/operations/HARDWARE.md §4.
 #
 #   docker compose -f docker-compose.yml -f docker-compose.vps.yml -f docker-compose.squeeze.yml up -d
 #
@@ -6,7 +6,7 @@
 # engine 64M (3.7 GB of limits). memswap_limit equals each limit so pressure shows up as an OOM-kill or as latency,
 # never as hidden swap. A compose `command` REPLACES the base one, so every flag is repeated.
 # ! A measurement harness, ✗ a deployment profile: at 355K it ran with the same latency and throughput as the 8 GB
-# profile; at 5.0M rows it is not usable (HARDWARE.md §8.2).
+# profile; at 5.0M rows it is not usable (HARDWARE.md §4).
 
 services:
   db:

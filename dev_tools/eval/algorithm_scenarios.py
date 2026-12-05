@@ -167,7 +167,7 @@ def group_a(h: Http) -> None:
                "both algorithms not present")
 
     # A7 -- determinism. ! A comparison on 40 cases is only worth making against an
-    # engine that returns the same answer twice (`EVAL.md` §4).
+    # engine that returns the same answer twice (`EVAL.md` §3).
     one = h.tool("search_knowledge", query=QUERY, profile="balanced")
     two = h.tool("search_knowledge", query=QUERY, profile="balanced")
     same = [x["id"] for x in one.get("results", [])] == [

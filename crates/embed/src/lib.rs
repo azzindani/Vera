@@ -50,7 +50,7 @@ pub enum EmbedError {
 /// A source of query embeddings.
 ///
 /// Deliberately narrow: `embed_query` and nothing else. Document embedding
-/// happens offline on GPU (`dev_tools/PRE_EMBEDDING.md`), never on the query path.
+/// happens offline on GPU, in Ravel, never on the query path.
 #[async_trait]
 pub trait EmbeddingProvider: Send + Sync {
     /// Embed a query into the corpus's vector space.

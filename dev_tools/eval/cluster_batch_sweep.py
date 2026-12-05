@@ -31,7 +31,7 @@ rather than a number from a different measurement.
 
 ! Latency here is END TO END through the deployed server, so it carries the
 embed call and both global arms. The dense arm is ~31% of it (`HARDWARE.md`
-§3): a 3x saving on that arm is not a 3x saving on the row.
+§4): a 3x saving on that arm is not a 3x saving on the row.
 """
 
 from __future__ import annotations

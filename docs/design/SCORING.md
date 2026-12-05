@@ -2,16 +2,12 @@
 
 How Vera ranks. Retrieval finds candidates; this decides their order.
 
-> **Status.** §2 (the factors) and §3 (the relevance gate) are **built and
-> shipping** — `crates/engine/src/factors.rs`, fitted by
-> `dev_tools/eval/fit_factors.py`. §4 (per-query-type weights) is **designed,
-> not implemented**, and now has somewhere to live: algorithms are named and
-> declared in `config/algorithms.json`, so a fitted per-type vector ships as a
-> file entry rather than a release.
->
-> §5 (viewpoints, consensus) and §6 (tiered effort) are **dropped, ✗ pending** —
-> the reasoning is in those sections and the designs are kept folded beneath it.
-> §9 is the ledger of what actually runs.
+> **Status.** §2 (the factors), §3 (the relevance floor), §7 (expansion, opt-in), §10
+> (assembled scoring) and §11 (currency) are **built and shipping**
+> (`crates/engine/src/factors.rs`). §4 (per-query-type weights) is designed, ✗ built: a
+> fitted per-type vector would ship as an entry in `config/algorithms.json`. §5
+> (viewpoints, consensus) and §6 (tiered effort) are **dropped**, with the reasoning kept.
+> §8 is what runs.
 >
 > ! The tables §2 reads are the **corpus's**, not the engine's
 > (`corpus_meta.scoring_vocabulary`, written by Ravel). Vera is a retrieval
@@ -457,7 +453,7 @@ the real server on the 44-case set:
 exactly **one** of them was a labelled answer, and it landed in the top five.
 That is clean attribution — the gain is traceable to a specific expanded chunk
 rather than to a shuffle — and it is still one case on a 44-case set, which this
-eval cannot separate from noise (`EVAL.md` §4).
+eval cannot separate from noise (`EVAL.md` §3).
 
 Bucket B is 4 cases of 40 at depth 60, so the ceiling was +10 points and the
 measurement reached a quarter of it. It cannot touch bucket C.
@@ -489,240 +485,76 @@ strong? return", and they are cheap to evaluate.
 
 ---
 
-## 8. What the code does today, and what has to move
-
-Read from the source, ✗ assumed. Each is a concrete blocker or enabler.
-
-### The blocker: the pool is cut before metadata is fetched
-
-`crates/mcp/src/pipeline.rs`:
-
-```rust
-let top: Vec<_> = fused.into_iter().take(self.cfg.top_k).collect();  // ~60 → 10
-let rows = self.ops.chunks_by_id(&ids).await?;                       // metadata for 10
-```
-
-Factors would only re-rank the ten candidates that already won. A chunk at rank
-15 carrying the governing law can never be rescued, which is precisely the case
-the factor model exists for.
-
-! **`take(top_k)` must move after factor scoring**, and `chunks_by_id` must run
-over the whole fused pool. That is the one structural change the design needs;
-everything else is additive.
-
-### Already there
+## 8. What ships today
 
 | | |
 |---|---|
-| `bm25::evidence(query, texts)` | matched IDF-mass over query IDF-mass — **this is the §3 relevance gate**, already written, already used by the domain gate |
-| `ChunkRow` | carries `regulation_type`, `regulation_number`, `year`, `chapter`, `article`, `body` |
-| `Fused.contributions` | `(arm, rank)` per candidate — the per-arm input a viewpoint needs |
-| `identifier::extract` | the `exactness` factor's input, with the regulation-tier table |
-
-### Needs adding
-
-- ~~`about` is not selected by `chunks_by_id`~~ — **fixed.** It was a live bug,
-  not a latent one: `topical` ships at weight 0.25 and was fitted against real
-  subject lines, while the engine evaluated it against `NULL` for every
-  candidate. A weight that cannot act is indistinguishable from a weight of
-  zero, and only a test that asserts on the *input* catches it.
-- `enacting_body` is still not selected, and should stay that way — the column
-  is unusable (§2).
-- `ComponentScores` publishes `dense` and `bm25` only — **the text arm, the
-  best performer at 40.9%, is invisible in the output.** Factors will need their
-  own scores published alongside, so this changes anyway.
-- **A siblings query on `SearchOps`** (§7). `chunks_identifier_idx` already
-  serves it; what is missing is the method, a per-seed cap, and `WHERE indexable`.
-  A candidate admitted this way needs its provenance recorded — a result that
-  was never matched by any arm must not report an arm score it did not earn.
-
-### Will be replaced
-
-`engine::trust_from` thresholds confidence on absolute RRF scores (`0.030` /
-`0.020`). Those values depend on the arm weights and on `k`, so changing
-`TEXT_WEIGHT` silently redefines what "high confidence" means. Consensus (§5)
-replaces it; until then it is a latent bug, ✗ a design.
-
-### Dead
-
-`engine::routing::{detect_domain, route, DomainAnchor, Route}` are exported and
-never called — the pipeline implements its own gate. `routing.rs` still
-describes domain detection as "anchor match on the query vector", which is not
-what the engine does.
-
-### Not reachable from this corpus
-
-`Locator.page` is hardcoded `None` in `to_results`, and there is **no page
-column in the schema**. `OUTPUT_CONTRACT.md` §2 shows `"page": 14` in its
-example; no result from this corpus can carry one.
-
----
-
-## 9. What actually ships today
-
-| | |
-|---|---|
-| arms | dense (weight 0.0 **at the time of this fit**; now 2.0), sparse, text |
-| fusion | RRF over ranks |
-| **relevance floor** | **0.3 of the query's content terms · ranks candidates below it last (✗ drops them, since 2026-11-14, §9b), reported in `progress`** |
-| **factors** | **authority 0.5 · structural 0.25 · topical 0.25 · completeness 0.0 · temporal 0.0** |
-| **prior bound** | **2.00×, against a pool spanning 2.56× median** |
-| arm tie-breaks | each arm over-reads 3× and settles ties on id (`store::search::settle`) |
-| weights | one global set, ✗ per query type (§4) |
-| viewpoints / consensus | **dropped** (§5), ✗ pending |
-| effort tiers | **dropped** (§6) · the caller retries |
-| algorithms | named, declared in `config/algorithms.json`, validated at startup |
+| arms | dense (weight 2.0), sparse BM25 (1.0), exact, region (2.0); text built, weight 0, not run |
+| fusion | RRF over ranks, `RRF_K` 60, configurable |
+| relevance floor | 0.3 of the query's content terms · a candidate below it is ranked after every candidate above it, ✗ dropped (§9) · reported in `progress` |
+| factors (`balanced`) | authority 0.5 · structural 0.25 · topical 0.25 · completeness 0 · temporal 0 |
+| prior bound | `1 + Σw ≤ 2.00` |
+| algorithms | named in `config/algorithms.json` (or `algorithms.no_prior.json`), validated at startup; an algorithm whose tables the corpus does not declare is refused, ✗ silently a no-op |
 | scoring vocabulary | the corpus's, from `corpus_meta.scoring_vocabulary` |
-| exact identifiers | retrieved globally, fused normally |
-| confidence | heuristic over score spread |
-| effort | single round, always · escalation is the caller's second call |
-| pool | 60 fused candidates, no expansion |
-| Recall@5 / Recall@10 / MRR | **54.5% / 59.1% / 0.454** |
+| named references | the named regulation and article are promoted to rank 1, routing bypassed |
+| currency | a revoked document never above its revoker in the pool (§11) |
+| expansion | siblings, opt-in (§7) |
+| ties | each arm over-reads 3× and settles ties on id (`store::search::settle`): the same query ranks the same twice |
+| per-query-type weights, viewpoints, consensus, effort tiers | ✗: §4 designed, §5 and §6 dropped |
 
-Measured in situ, three identical runs, against **50.0% / 52.3% / 0.360** for
-the same binary with `factor_weights` zeroed.
+! **On `std` every domain is ranked by `algorithms.no_prior.json`**, Indonesia included:
+the Ravel 1.0 bundles do not declare authority or structural tables yet, so the relevance
+floor, the named lookup and the currency rule order the pool, and no metadata prior does.
+Declaring the tables is Ravel's (`Ravel/docs/pipeline/ENRICHMENT.md`).
 
-! **Both columns predate the 2026-09-19 re-embed** (`EMBEDDING.md` §5d) and were
-fitted on a corpus where the dense arm contributed 0.0%. The weights are therefore
-fitted to a retrieval mix that no longer exists and **must be refitted** before this
-section's numbers mean anything. `EVAL.md` §4b's `DENSE_WEIGHT` sweep runs with
-*default* factor weights for exactly this reason. The refit is the open work.
-
-! What the layer was worth could not be measured at all until the arms stopped
-returning different rows for the same query. Two identical evaluations scored
-52.3% and 54.5% before `store::search::settle` existed — the same 2.3 points
-that separate several of the configurations compared here. `EVAL.md` §4 carries
-that story; the rule it leaves behind is that **a comparison on 40 cases is only
-worth making against an engine that returns the same answer twice.**
-
----
-
-## 9b. Refitted on the 1.7M corpus · 2026-11-14
+## 9. What the factors are worth, measured
 
 `dev_tools/eval/fit_pool.py` fits against the pool **the engine builds**: the engine at
-`TOP_K=60` with every factor off returns its whole fused pool, and a Python mirror of
-`factors.rs` (the corpus's vocabulary, the floor, and the currency rule) reranks it. The
-mirror reproduces the engine's top 10 at the shipped weights on **196 of 196** queries;
-it reached 163 until the currency rule was mirrored too. `fit_factors.py` is not used:
-its pool is the text arm plus sparsevec BM25 with no dense arm, which nothing serves.
-
-196 cases (`EVAL.md` §2b), 166 to fit and 30 held out:
+`TOP_K=60` with every factor off returns its fused pool, and a Python mirror of
+`factors.rs` (vocabulary, floor, currency rule) reranks it. The mirror reproduces the
+engine's top 10 on 196 of 196 questions. Measured on Indonesia's 1.7M corpus, 166 questions
+to fit and 30 held out:
 
 | | Recall@5 | Recall@10 | MRR | answer inside top 60 |
 |---|---|---|---|---|
 | `literal` (factors off) | 55.1% | 65.8% | 0.415 | 85.2% |
-| **`balanced` (shipped, unchanged)** | **57.7%** | **68.9%** | **0.439** | 78.1% |
-| `balanced` without the floor | 56.6% | 67.9% | 0.429 | 85.2% |
-| best of 300 on train (`topical` 0.5, `structural` 0) | train MRR 0.451 vs 0.444 shipped | | | |
+| **`balanced`, floor demotes (shipped)** | **57.1%** | **68.4%** | **0.438** | **85.2%** |
+| `balanced`, floor removes | 57.7% | 68.9% | 0.439 | 78.1% |
+| best of 300 weight vectors on train | train MRR +0.007, worse on the holdout | | | |
 
-- **The shipped weights stand.** The top of the grid is flat; the best configuration is
-  0.007 MRR above the shipped one on the training cases and worse on the holdout.
-- **The factors are not a significant gain.** Against `literal` they win 16 cases and lose
-  11: +2.6 points Recall@5, 95% bootstrap CI **[-2.6, +7.7]**.
-- **Ranking is the bottleneck, and the factors cannot close it.** The answer is in the
-  fused pool for 85% of questions and in the top 5 for 58%; no weight vector in the grid
-  moves that by more than noise. What could: a better relevance signal inside the pool
-  (fusion depth and arm weights, query-side term weighting), ✗ more metadata prior.
-- **The relevance floor now demotes, ✗ removes.** Removing cost the answer from the top 50
-  for 7.1% of questions and bought +1.1 points at top 5, inside the noise. Ranking a
-  below-floor candidate after every candidate above it keeps the top of the answer within
-  one case and returns the depth:
+- **The shipped weights stand.** The top of the grid is flat.
+- **The factors are not a significant gain:** against `literal` +2.6 points Recall@5, 95%
+  bootstrap CI [−2.6, +7.7].
+- **Ranking inside the pool is the bottleneck**, and more metadata prior cannot close it.
+  Better relevance inside the pool can: rewordings, the region arm and the named lookup
+  each moved it where reweighting did not (`ROADMAP.md`).
+- **The floor demotes, ✗ removes.** Removing cost the answer from the top 50 for 7.1% of
+  questions for +0.6 at top 5, inside the noise. Demoting keeps the depth, and the "never
+  empties the answer" rule of §3 holds by construction.
 
-  | floor | @5 | @10 | @20 | @50 | MRR |
-  |---|---|---|---|---|---|
-  | removes (before) | 57.7% | 68.9% | 75.5% | 78.1% | 0.439 |
-  | off | 56.6% | 67.9% | 73.0% | 85.2% | 0.429 |
-  | **demotes (shipped)** | **57.1%** | **68.4%** | **76.5%** | **85.2%** | **0.438** |
+## 10. Scoring is assembled
 
-  (`fit_pool.py`, the 196 cases, the engine's own pool; through the rebuilt engine
-  `e2e.py` gives the same 57.1% / 68.4% / 0.438, case for case.) The one case lost at
-  top 5 is the currency rule meeting the tail: a revoked chunk above the floor now waits
-  for its revoker, which used to be removed and is now ranked last. `progress` says how many were
-  ranked last. The "never empties the answer" rule of §3 now holds by construction.
-
-## 10. Scoring is assembled · validated at 355K
-
-`SCORING.md` §2's factors are no longer five compiled functions. A factor is
-`variable × transform × weight`, declared, and the combination rule is fixed:
+A factor is `variable × transform × weight`, declared, and the combination rule is fixed:
 
 ```text
 final = relevance × (1 + Σ wᵢ · fᵢ(variableᵢ))
 ```
 
-**variable** — any column (`regulation_type`, `article`, `chapter`, `about`,
-`body`, `body_len`, `year`) or `number:<key>` / `text:<key>` for an enrichment
-value the engine has never heard of. **transform** — a closed set of bounded
-shapes: `authority`, `structural`, `half_life`, `range`, `saturate`,
-`match_share`, `present`, `at_least`. **weight** — fitted, as before.
+**variable**: any column (`regulation_type`, `article`, `chapter`, `about`, `body`,
+`body_len`, `year`) or `number:<key>` / `text:<key>` for an enrichment value the engine has
+never heard of. **transform**: a closed set of bounded shapes (`authority`, `structural`,
+`half_life`, `range`, `saturate`, `match_share`, `present`, `at_least`). **weight**: fitted.
 
-! **The grammar is constrained so the assembly can be free.** `1 + Σw ≤ 2.00` is
-the only mechanical guard in this layer, and it is checkable only because every
-term is bounded by construction. Given a formula as text you cannot compute that
-bound by inspection, and invariant 9 goes back to being a comment — guarding the
-failure that *looks correct* in the output: a real law, correctly cited, ranked
-first for every query.
+! **The grammar is closed so the bound stays checkable.** `1 + Σw ≤ 2.00` is the one
+mechanical guard in this layer, and it holds only because every term is bounded by
+construction. The multiplication by relevance is not declarable: it is what encodes
+"factors rank, but only after relevance".
 
-The multiplication by relevance is **not** declarable and is not meant to be. It
-is what encodes "factors rank, but only after relevance", and it is the one part
-of the formula with nothing to gain from being configurable.
-
-### What was measured
-
-```bash
-MSYS_NO_PATHCONV=1 python -X utf8 dev_tools/eval/scale_validate.py --only vera2
-```
-
-`vera2`, **367,069 chunks**, 12 labelled queries, 2 vCPU / 8 GB overlay:
-
-| | |
-|---|---|
-| composed ranking == compiled ranking | **every query** |
-| reproducible on a second call | **every query** |
-| distinct from `literal` | 12 / 12 |
-| p50 · compiled | 2,964 ms |
-| p50 · composed | 2,956 ms |
-| **assembly cost at p50** | **−7 ms (−0.3%)** |
-| engine RSS (anon) | 6 MB |
-
-Declaring a scoring function costs nothing measurable against compiling one. The
-equality is asserted **per query**, ✗ on an aggregate: two scorers can agree on
-average and disagree on individual queries, which is the shape of error that
-quietly moves a fitted weight.
-
-! The first run of this harness reported the cost as **−632 ms**, which is not a
-speed-up. Whichever algorithm ran first per query absorbed that query's cold
-embedding and cold pages, and the second looked faster by construction. Each
-query is now warmed with a discarded call before anything is timed. A negative
-number was the only reason the artefact was visible at all — a +632 ms version of
-the same bug would have been published.
-
-### 5.1M · startup verified, latency NOT measured
-
-The `vera5m` leg reached `ready` with **2,478 clusters** and a passing canary, so
-the engine starts and serves at that scale. **No query timings were taken** — the
-run was stopped before the measurement completed, and there is no partial number
-worth quoting from it.
-
-What that leaves unproven is **latency at 5.1M**, which is a property of the
-global arms and is already measured in `HARDWARE.md` §6. It does not affect the
-result above: ranking equivalence is a property of the scorer over a pool, not of
-how large the corpus behind the pool is.
-
-```bash
-# the missing leg, when the box is free
-MSYS_NO_PATHCONV=1 python -X utf8 dev_tools/eval/scale_validate.py --only vera5m --queries 10
-```
-
-### Not validated here
-
-! **Recall.** `vera5m` is a 14× synthetic clone: every answer chunk exists
-fourteen times, so every arm finds it trivially and any Recall@5 from it is
-meaningless. `e2e.py` owns recall, against the real corpus.
-
-! **That the weights are right.** They were fitted before the 2026-09-19
-re-embed, on a corpus where the dense arm contributed 0.0%, and must be refitted
-(§9). This validates that the layer is *faithful and fast*, ✗ that its numbers
-are good.
+Assembly costs nothing measurable (`scale_validate.py`, 367,069 chunks, 12 questions):
+composed and compiled rankings equal on every query, reproducible on a second call, p50
+2,956 against 2,964 ms. Equality is asserted per query, ✗ on an aggregate. Each query is
+warmed with a discarded call first, or whichever algorithm runs first pays the cold
+embedding.
 
 ---
 
@@ -751,13 +583,13 @@ map otherwise, so every corpus loaded before Ravel wrote relations serves as it 
      gave it.
    * **Why lifting, ✗ holding down.** Holding the revoked chunk below its revoker
      dropped it out of the reply whenever the revoker ranked low. That chunk is often
-     the answer, because the question uses its words. Measured on the 1.7M corpus
-     (`ROADMAP.md` Stage 3, "Later rounds"), all 604 [holdout 168]: Recall@5
+     the answer, because the question uses its words. Measured on Indonesia's 1.7M corpus,
+     all 604 [holdout 168]: Recall@5
      67.2 → 68.5% [64.9 → 65.5%], Recall@10 75.8 → 78.5% [72.0 → 75.6%], 23 wins and 7
      losses at 10.
 
 **Why it is an ordering rule and not a weight.** A multiplier on revoked documents would be
-a number nobody has measured, in a ranking whose weights are already waiting to be refitted
+a number nobody has measured, in a ranking whose weights the grid could not improve
 (§9). This moves nothing unless both documents are candidates and one has revoked the
 other, never removes a result, and does nothing for a revoked regulation whose revoker is
 not in the pool: that one keeps its place and is labelled instead. A revoked regulation is

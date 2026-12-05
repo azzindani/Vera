@@ -13,7 +13,7 @@ FIT_DEPTH sets the pool harvested (default 60) and must equal the engine's CANDI
 
 Why a new harness. `fit_factors.py` rebuilds the pool from the text arm and the
 sparsevec BM25 with no dense arm, which is not what the engine ranks any more: dense
-carries weight 2.0, BM25 is pg_search, the text arm is off (`HARDWARE.md` §9).
+carries weight 2.0, BM25 is pg_search, the text arm is off (`HARDWARE.md` §4).
 `EVAL.md` §6 lists four silent divergences that harness had to have found and fixed;
 asking the engine for its pool removes the class.
 
@@ -320,7 +320,7 @@ def fit(path: str) -> None:
         w = {"relevance_floor": fl, "authority": au, "structural": st,
              "temporal": 0.0, "completeness": co, "topical": to, "region": re_}
         grid.append((score(train, meta, v, w, ft), w))
-    # ! Ranked on MRR, ✗ Recall@5 alone: EVAL.md §3 and SCORING.md §3 record that a
+    # ! Ranked on MRR, ✗ Recall@5 alone: EVAL.md §4 and SCORING.md §3 record that a
     # Recall@5 maximum can be the worse ranker (positions 6-10 found nothing).
     grid.sort(key=lambda g: (-g[0][2], -g[0][1], -g[0][0]))
     print(f"grid {len(grid)} configurations, top 8 on train MRR:")

@@ -205,7 +205,7 @@ pub fn connect(
 
 /// [`connect`], with every connection's `search_path` set to `schema, public`.
 ///
-/// ! A domain is `(database, schema)` (`docs/operations/SCALING.md` §4a): one database can
+/// ! A domain is `(database, schema)` (`docs/operations/SCALING.md` §4): one database can
 /// hold several corpora, a schema each. Every query here is unqualified, so the path is
 /// the only thing that says which corpus a pool reads. `public` stays on it, after the
 /// schema, because the extensions' types (`halfvec`, `sparsevec`) live there.

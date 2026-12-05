@@ -2,7 +2,7 @@
 
 This is the one comparison that touches the claim the whole architecture rests on:
 that routing to a handful of clusters beats carrying a global index, on a small box.
-`HARDWARE.md` §6 measures Vera's side -- 46 ms at 355K, 57 ms at 5M, ~13 MB of
+`HARDWARE.md` §4 measures Vera's side -- 46 ms at 355K, 57 ms at 5M, ~13 MB of
 engine -- but has never measured it against anyone.
 
 ParadeDB turns out to build an IVF index, which is the same idea: centroids plus

@@ -1,5 +1,5 @@
 {
-  "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database `std`, one schema each, served beside `unified` by a second engine. Same shape as domains.unified.json; vocabularies are each bundle's own, mounted read-only at /bundles from Ravel's work/. `jurisdiction`: the names a query gives each domain's country; a query naming one searches it too when DOMAINS_PER_QUERY > 1 (SCALING.md §4c).",
+  "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database `std`, one schema each. Vocabularies are each bundle's own, mounted read-only at /bundles from Ravel's work/. `jurisdiction`: the names a query gives each domain's country; a query naming one searches it too when DOMAINS_PER_QUERY > 1 (SCALING.md §6).",
   "domains": [
     {
       "name": "ca_laws",

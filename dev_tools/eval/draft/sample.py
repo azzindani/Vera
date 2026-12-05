@@ -5,7 +5,7 @@
 
 Writes one `<type>.json` per question type: the clause(s) a drafter turns into a question,
 with the metadata the label needs. Nothing here writes a question; that is the drafter's
-job, under the rules in `EVAL.md` §2b, and every draft is then machine-checked
+job, under the rules in `EVAL.md` §2, and every draft is then machine-checked
 (`check.py`) and read against its clause by a second, independent reader.
 
 Strata, as in the 2026-11-14 expansion: 45% national, 15% provincial, 40% regency/city;

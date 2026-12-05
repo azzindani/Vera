@@ -1,0 +1,1874 @@
+{
+  "_README": [
+    "A citation-labelled set on us_fr (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "usfr001",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What did commenters say about bank service providers' notification obligations in the computer-security incident rule at 86 FR 66424?",
+      "source": "86 FR 66424 — Computer-Security Incident Notification Requirements for Banking Organizations and Their Bank Service Providers",
+      "answer_identifiers": [
+        "86 FR 66424"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-25510"
+      ],
+      "label_chunks": 8,
+      "provenance": "drafted 2026-12-05 from chunk aa39eae4f76ca8753196e9a2313392b2 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr002",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What survey is NMFS proposing to authorize incidental marine mammal takes for in the notice at 84 FR 51886?",
+      "source": "84 FR 51886 — Takes of Marine Mammals Incidental to Specified Activities; Taking Marine Mammals Incidental to a Low-Energy Geophysical Survey in the South Atlantic Ocean",
+      "answer_identifiers": [
+        "84 FR 51886"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-21090"
+      ],
+      "label_chunks": 20,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 7cdb5a96bd6f26cb2768ff8d3a68b30a of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr003",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "How did CMS respond to comments on disclosing private equity owners on the Medicare enrollment application, at 88 FR 77676?",
+      "source": "88 FR 77676 — Medicare Program; Calendar Year (CY) 2024 Home Health (HH) Prospective Payment System Rate Update; HH Quality Reporting Program Requirements; HH Value-Based Purchasing Expanded Model Requirements; Home Intravenous Immune Globulin Items and Services; Hospice Informal Dispute Resolution and Special Focus Program Requirements, Certain Requirements for Durable Medical Equipment Prosthetics and Orthotics Supplies; and Provider and Supplier Enrollment Requirements",
+      "answer_identifiers": [
+        "88 FR 77676"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-24455"
+      ],
+      "label_chunks": 57,
+      "provenance": "drafted 2026-12-05 from chunk e30ab7539153c296a3456c2179a575a5 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr004",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What information collection does the VA announce at 88 FR 43012?",
+      "source": "88 FR 43012 — Agency Information Collection Activity: Application for Reinstatement",
+      "answer_identifiers": [
+        "88 FR 43012"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-14135"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk eded4ad3e8a2459641e0653002b941db of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr005",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What does 89 FR 68986 say about aligning TEAM's health-related social needs screening with existing measures?",
+      "source": "89 FR 68986 — Medicare and Medicaid Programs and the Children's Health Insurance Program; Hospital Inpatient Prospective Payment Systems for Acute Care Hospitals and the Long-Term Care Hospital Prospective Payment System and Policy Changes and Fiscal Year 2025 Rates; Quality Programs Requirements; and Other Policy Changes",
+      "answer_identifiers": [
+        "89 FR 68986"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-17021"
+      ],
+      "label_chunks": 343,
+      "provenance": "drafted 2026-12-05 from chunk e6d979d047778d8d07c6c1018b12a994 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr006",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under what authority are the NINDS meetings noticed at 86 FR 71903 closed to the public?",
+      "source": "86 FR 71903 — National Institute of Neurological Disorders and Stroke; Notice of Closed Meetings",
+      "answer_identifiers": [
+        "86 FR 71903"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-27484"
+      ],
+      "label_chunks": 3,
+      "near_duplicates": 20,
+      "provenance": "drafted 2026-12-05 from chunk 791e058b8d4dd461c9b1c2b548cd8c26 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr007",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What does the NRC propose for the Holtec HI-STAR 100 cask certificate at 86 FR 54410?",
+      "source": "86 FR 54410 — List of Approved Spent Fuel Storage Casks: Holtec International HI-STAR 100 Cask System, Certificate of Compliance No. 1008, Renewal of Initial Certificate and Amendment Nos. 1, 2, and 3",
+      "answer_identifiers": [
+        "86 FR 54410"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-21428"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk c485156bed433092013b67461970a027 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr008",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Which Delaware Bay safety zones are added to the Fifth District's recurring events list at 86 FR 57358?",
+      "source": "86 FR 57358 — Safety Zones; Recurring Marine Events and Fireworks Displays Within the Fifth Coast Guard District",
+      "answer_identifiers": [
+        "86 FR 57358"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-22496"
+      ],
+      "label_chunks": 10,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk e51e1f964f81fbc30e360c11e4a558cc of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr009",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What fee change did MIAX Sapphire file in the notice at 90 FR 22415?",
+      "source": "90 FR 22415 — Self-Regulatory Organizations; MIAX Sapphire, LLC; Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Amend the MIAX Sapphire Fee Schedule To Adopt New Fee Categories for the Exchange's Proprietary Market Data Feeds",
+      "answer_identifiers": [
+        "90 FR 22415"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-09409"
+      ],
+      "label_chunks": 7,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk a7cb854dd4b4183774f876e1e304493f of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr010",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What did EPA's technical correction at 86 FR 53557 fix for metaflumizone?",
+      "source": "86 FR 53557 — Metaflumizone; Pesticide Tolerances; Technical Correction",
+      "answer_identifiers": [
+        "86 FR 53557"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-20357"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk 4b75dd000e54c6df26fe789aa574534c of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr011",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What product did Nasdaq propose to list in the notice at 88 FR 85945?",
+      "source": "88 FR 85945 — Self-Regulatory Organizations; The Nasdaq Stock Market LLC; Notice of Filing of Proposed Rule Change To List and Trade Shares of the iShares Ethereum Trust Under Nasdaq Rule 5711(d) (Commodity-Based Trust Shares)",
+      "answer_identifiers": [
+        "88 FR 85945"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-27062"
+      ],
+      "label_chunks": 6,
+      "provenance": "drafted 2026-12-05 from chunk cd29a9b268b70ab60992e5c23097c544 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr012",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Has the BLM released a record of decision for sage-grouse habitat management in Wyoming?",
+      "source": "86 FR 3184 — Notice of Availability of the Record of Decision for Greater Sage-Grouse Management, Wyoming",
+      "answer_identifiers": [
+        "86 FR 3184"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-00666"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk f17f6bc94e178095465e35f55619a1b8 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr013",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Why did FDA propose moving alcohol and povidone-iodine out of Category I as health care antiseptics?",
+      "source": "82 FR 60474 — Safety and Effectiveness of Health Care Antiseptics; Topical Antimicrobial Drug Products for Over-the-Counter Human Use",
+      "answer_identifiers": [
+        "82 FR 60474"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-27317"
+      ],
+      "label_chunks": 17,
+      "provenance": "drafted 2026-12-05 from chunk 4a7c4914eab906b886f55801c569c859 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr014",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Did Cboe C2 offer a temporary discount on one-off purchases of historical depth data?",
+      "source": "90 FR 38837 — Self-Regulatory Organizations; Cboe C2 Exchange, Inc.; Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Amend its Fee Schedule To Provide a Temporary Discount for Ad Hoc Purchases of C2 Historical Depth Data",
+      "answer_identifiers": [
+        "90 FR 38837"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-15262"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 69d4270c600c62aacfc71ac79a6ee079 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr015",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Do offshore wind survey vessels using only echosounders need shutdown and ramp-up procedures for marine mammals?",
+      "source": "87 FR 32123 — Takes of Marine Mammals Incidental to Specified Activities; Taking Marine Mammals Incidental to New England Wind, Phase 1 Park City Wind Marine Site Characterization Surveys",
+      "answer_identifiers": [
+        "87 FR 32123"
+      ],
+      "answer_documents": [
+        "FR Doc. 2022-11485"
+      ],
+      "label_chunks": 11,
+      "provenance": "drafted 2026-12-05 from chunk 4b2633f8caa5aa02a25acb80742c78e2 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr016",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Did the ITC review the initial determination letting the complainant amend its complaint in the carburetor investigation?",
+      "source": "84 FR 24181 — Carburetors and Products Containing Such Carburetors; Notice of a Commission Determination Not To Review an Initial Determination Granting In-Part a Motion for Leave To Amend the Complaint and Notice of Investigation",
+      "answer_identifiers": [
+        "84 FR 24181"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-10852"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk c0971fcdde4c22030e08a96f124abb48 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr017",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Does MSHA's silica rule require mine operators to have a written respirator program?",
+      "source": "89 FR 28218 — Lowering Miners' Exposure to Respirable Crystalline Silica and Improving Respiratory Protection",
+      "answer_identifiers": [
+        "89 FR 28218"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-06920"
+      ],
+      "label_chunks": 85,
+      "provenance": "drafted 2026-12-05 from chunk a9115fe941aaab3a6f48601ba82d1877 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr018",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Were comment deadlines extended for the FCC proposal on upper microwave spectrum use?",
+      "source": "90 FR 59784 — Space Bureau Extends Comment and Reply Comment Deadlines for Notice of Proposed Rulemaking Regarding Facilitating More Intensive Use of Upper Microwave Spectrum",
+      "answer_identifiers": [
+        "90 FR 59784"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-23625"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 878d73cff48c79e9aff2f14de6dd7529 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr019",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Did NYSE American change its fees for co-location services?",
+      "source": "84 FR 25848 — Self-Regulatory Organizations; NYSE American LLC; Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend its NYSE American Equities Price List and the NYSE American Options Fee Schedule Related to Co-location Services",
+      "answer_identifiers": [
+        "84 FR 25848"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-11557"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 777f8c9b79e92646604977ef3b98aaaa of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr020",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What marine mammal density data did Scripps use for its seismic survey north of the Falkland Islands?",
+      "source": "84 FR 39896 — Takes of Marine Mammals Incidental to Specified Activities; Taking Marine Mammals Incidental to a Low-Energy Geophysical Survey in the Southwest Atlantic Ocean",
+      "answer_identifiers": [
+        "84 FR 39896"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-17062"
+      ],
+      "label_chunks": 23,
+      "provenance": "drafted 2026-12-05 from chunk 6c0a696fe1115ffba253417b22c3a801 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr021",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Is the NRC planning to revise which actions are categorically excluded from environmental review?",
+      "source": "86 FR 24514 — Categorical Exclusions From Environmental Review",
+      "answer_identifiers": [
+        "86 FR 24514"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-09675"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 07af23f1974efa46445a30be319adb34 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr022",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "How is the indirect allocator calculated for practice expense RVUs under the physician fee schedule?",
+      "source": "86 FR 39104 — Medicare Program; CY 2022 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment Policies; Medicare Shared Savings Program Requirements; Provider Enrollment Regulation Updates; Provider and Supplier Prepayment and Post-Payment Medical Review Requirements.",
+      "answer_identifiers": [
+        "86 FR 39104"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-14973"
+      ],
+      "label_chunks": 155,
+      "near_duplicates": 3,
+      "provenance": "drafted 2026-12-05 from chunk 784cc5e57c321bbdf8aa0bd3133c937e of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr023",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What did Commerce preliminarily find for Metalco in the corrosion-resistant steel antidumping review?",
+      "source": "87 FR 47714 — Corrosion-Resistant Steel Products From the People's Republic of China: Preliminary Results of Antidumping Duty Administrative Review; 2020-2021",
+      "answer_identifiers": [
+        "87 FR 47714"
+      ],
+      "answer_documents": [
+        "FR Doc. 2022-16727"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 232a8455e71778ffbea935b670a643d6 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr024",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Is MSHA renewing the paperwork for permits to detonate over twenty boreholes at once in mines?",
+      "source": "90 FR 29575 — Proposed Extension of Information Collection: Applications for Permits To Fire More than 20 Boreholes and for Use of Nonpermissible Blasting Units, Explosives, and Shot-Firing Units; and Posting Notices of Misfires",
+      "answer_identifiers": [
+        "90 FR 29575"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-12436"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 2,
+      "provenance": "drafted 2026-12-05 from chunk 0bf1d0e4b92ee8a391926a64d98948fe of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr025",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Is USDA holding a listening session on its rural community facilities loans and grants?",
+      "source": "88 FR 74975 — Community Facilities Program: Virtual Public Listening Session",
+      "answer_identifiers": [
+        "88 FR 74975"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-24119"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk e7f3b83fb9946098f66b502e973c67af of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr026",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "How would the CFTC value commodities held in inventory in a commodity broker bankruptcy?",
+      "source": "85 FR 36000 — Bankruptcy Regulations",
+      "answer_identifiers": [
+        "85 FR 36000"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-08482"
+      ],
+      "label_chunks": 42,
+      "provenance": "drafted 2026-12-05 from chunk ff32795227b024766fdb37c20f7f6bf5 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr027",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Did NMFS issue a final rule on marine mammal takes from Navy training in the Pacific Northwest?",
+      "source": "85 FR 72312 — Taking and Importing Marine Mammals; Taking Marine Mammals Incidental to the U.S. Navy Training and Testing Activities in the Northwest Training and Testing (NWTT) Study Area",
+      "answer_identifiers": [
+        "85 FR 72312"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-23757"
+      ],
+      "label_chunks": 106,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 68bb9311f6a6a8af1f6316583a2903c6 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr028",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Will the NRC consider requiring reporting of nuclear medicine injection extravasations?",
+      "source": "87 FR 80474 — Reporting Nuclear Medicine Injection Extravasations as Medical Events",
+      "answer_identifiers": [
+        "87 FR 80474"
+      ],
+      "answer_documents": [
+        "FR Doc. 2022-28356"
+      ],
+      "label_chunks": 3,
+      "provenance": "drafted 2026-12-05 from chunk 68227676f4f17fa668dd39c8efdd3aa2 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr029",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Which foreign persons count as covered persons under the rule on access to Americans' sensitive personal data?",
+      "source": "90 FR 1636 — Preventing Access to U.S. Sensitive Personal Data and Government-Related Data by Countries of Concern or Covered Persons",
+      "answer_identifiers": [
+        "90 FR 1636"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-31486"
+      ],
+      "label_chunks": 62,
+      "provenance": "drafted 2026-12-05 from chunk 271ed4ec43daf28255da13cd493d7e29 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr030",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Did EPA consider requiring third-party certification for lead-free plumbing products?",
+      "source": "82 FR 4805 — Use of Lead Free Pipes, Fittings, Fixtures, Solder and Flux for Drinking Water",
+      "answer_identifiers": [
+        "82 FR 4805"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-00743"
+      ],
+      "label_chunks": 22,
+      "provenance": "drafted 2026-12-05 from chunk 0eb7526dcdd56f530d6e778ac6e688c6 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr031",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Who must report cyber incidents to the National Response Center under the maritime cybersecurity rule?",
+      "source": "90 FR 6298 — Cybersecurity in the Marine Transportation System",
+      "answer_identifiers": [
+        "90 FR 6298"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-00708"
+      ],
+      "label_chunks": 35,
+      "provenance": "drafted 2026-12-05 from chunk 420279a4766e95f3966498e923d21b2e of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr032",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "What is Phlx charging for FPGA delivery of PSX TotalView?",
+      "source": "88 FR 58324 — Self-Regulatory Organizations; Nasdaq PHLX LLC; Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Set Fees for the Purchase of Field-Programmable Gate Array Technology as an Optional Delivery Mechanism for PSX TotalView",
+      "answer_identifiers": [
+        "88 FR 58324"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-18307"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 2,
+      "provenance": "drafted 2026-12-05 from chunk fbde641391ec0617af9ce68477925d1d of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr033",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "How did NMFS reclassify foreign fisheries as export or exempt under the marine mammal import provisions?",
+      "source": "85 FR 63527 — Fish and Fish Product Import Provisions of the Marine Mammal Protection Act; Final 2020 List of Foreign Fisheries",
+      "answer_identifiers": [
+        "85 FR 63527"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-22290"
+      ],
+      "label_chunks": 7,
+      "provenance": "drafted 2026-12-05 from chunk 4260ba0948d66be74134ae3c3eac81f0 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr034",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Why did the Coast Guard set a special local regulation on the Maumee River in Toledo?",
+      "source": "84 FR 28216 — Special Local Regulation; Rock the River Toledo, Maumee River, Toledo, OH",
+      "answer_identifiers": [
+        "84 FR 28216"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-12845"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk cbb25bc4d03f7a0fddb2500337726497 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr035",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "How many drivers applied for exemption from the FMCSA vision standard in early 2019?",
+      "source": "84 FR 5550 — Qualification of Drivers; Exemption Applications; Vision",
+      "answer_identifiers": [
+        "84 FR 5550"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-02966"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 28,
+      "provenance": "drafted 2026-12-05 from chunk e65a200e4a9396d6135506c62ad100b2 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr036",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Why is the Coast Guard proposing a safety zone on the Cuyahoga River in Cleveland?",
+      "source": "89 FR 68122 — Safety Zone, Cuyahoga River, Cleveland, OH",
+      "answer_identifiers": [
+        "89 FR 68122"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-18874"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 76407b6e28653839824999eca9ef10de of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr037",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How is the regular rate computed for tipped employees of federal contractors working overtime?",
+      "source": "86 FR 67126 — Increasing the Minimum Wage for Federal Contractors",
+      "answer_identifiers": [
+        "86 FR 67126"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-25317"
+      ],
+      "label_chunks": 59,
+      "provenance": "drafted 2026-12-05 from chunk af21e260d82ee68f5d2e9ba233c6831f of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr038",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What rule did MEMX adopt on collecting exchange fees and billing?",
+      "source": "85 FR 56672 — Self-Regulatory Organizations; MEMX LLC; Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Adopt Rule 15.3, Collection of Exchange Fees and Other Claims and Billing Policy",
+      "answer_identifiers": [
+        "85 FR 56672"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-20129"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk 93279cc6227a0c74f75005573a701643 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr039",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What are the budgeted CAT cloud hosting costs for the second half of 2025?",
+      "source": "90 FR 30274 — Self-Regulatory Organizations; New York Stock Exchange LLC; Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Establish Fees for Industry Members Related to Reasonably Budgeted Costs of the National Market System Plan Governing the Consolidated Audit Trail for the Period From July 1, 2025 Through December 31, 2025",
+      "answer_identifiers": [
+        "90 FR 30274"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-12719"
+      ],
+      "label_chunks": 19,
+      "near_duplicates": 3,
+      "provenance": "drafted 2026-12-05 from chunk 5d456db3191be4ef6d318daec0a2a244 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr040",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How many populations of Everglades bully lie in the proposed critical habitat units?",
+      "source": "87 FR 62564 — Endangered and Threatened Wildlife and Plants; Designation of Critical Habitat for Sideroxylon reclinatum ssp. austrofloridense (Everglades bully), Digitaria pauciflora (Florida pineland crabgrass), Chamaesyce deltoidea ssp. pinetorum (pineland sandmat), and Dalea carthagenensis var. floridana (Florida prairie-clover)",
+      "answer_identifiers": [
+        "87 FR 62564"
+      ],
+      "answer_documents": [
+        "FR Doc. 2022-21604"
+      ],
+      "label_chunks": 17,
+      "provenance": "drafted 2026-12-05 from chunk 577d92c59003970571147fdb1081b682 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr041",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What multicollinearity criticism was raised in the cable royalty distribution proceeding?",
+      "source": "89 FR 54166 — Distribution of Cable Royalty Funds",
+      "answer_identifiers": [
+        "89 FR 54166"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-13597"
+      ],
+      "label_chunks": 73,
+      "provenance": "drafted 2026-12-05 from chunk 39dadb5eabb7ef869f6cf234c27e5267 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr042",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "When is the New England council's groundfish committee meeting by webinar?",
+      "source": "87 FR 2765 — New England Fishery Management Council; Public Meeting",
+      "answer_identifiers": [
+        "87 FR 2765"
+      ],
+      "answer_documents": [
+        "FR Doc. 2022-00914"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk c17df6e9a128c48b68c2b30891c96a47 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr043",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "How must the drilling journal be kept when plugging oil or gas wells under a mine safety standard modification?",
+      "source": "85 FR 72687 — Petitions for Modification of Application of Existing Mandatory Safety Standards",
+      "answer_identifiers": [
+        "85 FR 72687"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-25103"
+      ],
+      "label_chunks": 6,
+      "provenance": "drafted 2026-12-05 from chunk 3388f485e15f1bbcb61a4767be1af70b of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr044",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Is the CPSC seeking ideas to reduce the burden of its rules?",
+      "source": "82 FR 27636 — Request for Information on Potentially Reducing Regulatory Burdens Without Harming Consumers",
+      "answer_identifiers": [
+        "82 FR 27636"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-12434"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk a887aaa1888e81adcbae0a268d940308 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr045",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "How often must facilities recertify the substantial harm determination for Clean Water Act hazardous substance response plans?",
+      "source": "89 FR 21924 — Clean Water Act Hazardous Substance Facility Response Plans",
+      "answer_identifiers": [
+        "89 FR 21924"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-05870"
+      ],
+      "label_chunks": 20,
+      "provenance": "drafted 2026-12-05 from chunk cc4db96616e2d803f3c6a3ffa034f1ff of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr046",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Is GSA preparing an environmental impact statement for expanding the land port of entry in Douglas, Arizona?",
+      "source": "88 FR 62573 — Revised Draft Environmental Impact Statement and Draft Finding of No Practicable Alternative for the Expansion and Modernization of the Raul Hector Castro Land Port of Entry and Proposed Commercial Land Port of Entry in Douglas, Arizona",
+      "answer_identifiers": [
+        "88 FR 62573"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-19611"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk 24f5c71d5a30f094990e90e58281244e of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr047",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Did the ITC find U.S. industry injured by quartz surface product imports from China?",
+      "source": "84 FR 32216 — Quartz Surface Products From China; Determinations",
+      "answer_identifiers": [
+        "84 FR 32216"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-14312"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 82ea9f7799adad0f56d43ab776e2b2c8 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr048",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Which rail line in Athens, Georgia is Athens Transportation Partners acquiring?",
+      "source": "84 FR 31976 — Athens Transportation Partners, LLC—Acquisition Exemption—The Athens Line, LLC",
+      "answer_identifiers": [
+        "84 FR 31976"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-14260"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk 0d0ecc05c41f5f41e637036e778d42c1 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr049",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "What NMFS lending program covers fishing vessels and individual fishing quotas?",
+      "source": "83 FR 55137 — Shipping Act, Merchant Marine, and Magnuson-Stevens Fishery Conservation and Management Act (Magnuson-Stevens Act) Provisions; Fishing Vessel, Fishing Facility and Individual Fishing Quota Lending Program",
+      "answer_identifiers": [
+        "83 FR 55137"
+      ],
+      "answer_documents": [
+        "FR Doc. 2018-23956"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk 1807d844076177c7b5150a7fb2e6beae of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr050",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Is MSHA extending the information collection on mine escape and evacuation plans?",
+      "source": "82 FR 14752 — Proposed Extension of Information Collection; Escape and Evacuation Plans",
+      "answer_identifiers": [
+        "82 FR 14752"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-05636"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 2,
+      "provenance": "drafted 2026-12-05 from chunk 34bc801169ca03fd0d951df64d7934aa of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr051",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "How does DOE do the engineering analysis for expanded scope electric motors?",
+      "source": "88 FR 87062 — Energy Conservation Program: Energy Conservation Standards for Expanded Scope Electric Motors",
+      "answer_identifiers": [
+        "88 FR 87062"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-26531"
+      ],
+      "label_chunks": 110,
+      "provenance": "drafted 2026-12-05 from chunk 0d86dd8e342d47f6c3dcf85109eec841 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr052",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What does the Affordable Care Act require for the inpatient rehabilitation facility quality reporting program?",
+      "source": "86 FR 19086 — Medicare Program; Inpatient Rehabilitation Facility Prospective Payment System for Federal Fiscal Year 2022 and Updates to the IRF Quality Reporting Program",
+      "answer_identifiers": [
+        "86 FR 19086"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-07343"
+      ],
+      "label_chunks": 11,
+      "provenance": "drafted 2026-12-05 from chunk 71470475544cfd848e59c309e7d7b98b of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr053",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "How did Georgia select sources for its second regional haze plan?",
+      "source": "89 FR 47481 — Air Plan Approval; Georgia; Second Period Regional Haze Plan",
+      "answer_identifiers": [
+        "89 FR 47481"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-12025"
+      ],
+      "label_chunks": 14,
+      "provenance": "drafted 2026-12-05 from chunk 9bf916552aef7bbd2cff14c25e81c058 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr054",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What work RVU did CMS propose for CPT code 33880 instead of the RUC's recommendation?",
+      "source": "90 FR 49266 — Medicare and Medicaid Programs; CY 2026 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program",
+      "answer_identifiers": [
+        "90 FR 49266"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-19787"
+      ],
+      "label_chunks": 243,
+      "provenance": "drafted 2026-12-05 from chunk 18e1623cc4598eff9e907ca30cb0a7b0 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr055",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Did Commerce postpone the preliminary determination in the ceramic tile from China investigation?",
+      "source": "84 FR 46711 — Ceramic Tile From the People's Republic of China: Postponement of Preliminary Determination in the Less-Than-Fair-Value Investigation",
+      "answer_identifiers": [
+        "84 FR 46711"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-19193"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-05 from chunk 52940dd5444bdea2975838f53e0c5f8b of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr056",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Has the University of Illinois completed a NAGPRA inventory of human remains?",
+      "source": "89 FR 106562 — Notice of Inventory Completion: University of Illinois Urbana-Champaign, Champaign, IL",
+      "answer_identifiers": [
+        "89 FR 106562"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-31302"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 3,
+      "provenance": "drafted 2026-12-05 from chunk 59339ea205bc2e89acc09f89918c69ef of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr057",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What did the FCC change about the LPFM holding period certification on Forms 314 and 315?",
+      "source": "85 FR 34440 — Information Collection Being Reviewed by the Federal Communications Commission",
+      "answer_identifiers": [
+        "85 FR 34440"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-12091"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-05 from chunk 1b8f5c2be3eb51e2bda1d78e2010398d of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr058",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Which VA form is the back conditions disability benefits questionnaire?",
+      "source": "82 FR 12913 — Agency Information Collection Activity Under OMB Review: (Back (Thoracolumbar Spine) Conditions Disability Benefits Questionnaire (VA Form 21-0960M-14)",
+      "answer_identifiers": [
+        "82 FR 12913"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-04423"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk 4b1a32300b7537297c9150ecd3ba21f8 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr059",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "How does the 2014 federal plan limit NOx emissions from the Navajo Generating Station?",
+      "source": "83 FR 55994 — Revisions to the Source-Specific Federal Implementation Plan for Navajo Generating Station, Navajo Nation",
+      "answer_identifiers": [
+        "83 FR 55994"
+      ],
+      "answer_documents": [
+        "FR Doc. 2018-24482"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-05 from chunk 30116c4f432b1c46be37da54377f8645 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr060",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "How does section 822 of the FY2022 NDAA change prizes for advanced technology achievement?",
+      "source": "88 FR 10966 — Introduction to the Unified Agenda of Federal Regulatory and Deregulatory Actions—Fall 2022",
+      "answer_identifiers": [
+        "88 FR 10966"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-02113"
+      ],
+      "label_chunks": 328,
+      "provenance": "drafted 2026-12-05 from chunk 2ec6e79eca87cef6288cb4e35fb809df of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr061",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Did NMFS transfer bluefin tuna quota from the Harpoon to the General category?",
+      "source": "82 FR 55520 — Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries",
+      "answer_identifiers": [
+        "82 FR 55520"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-25202"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 13,
+      "provenance": "drafted 2026-12-05 from chunk 58d80edb2acf87cee35a0cc7f800dfbe of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr062",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Did the Fish and Wildlife Service revise its eagle incidental take and nest take permit rules?",
+      "source": "82 FR 7708 — Eagle Permits; Revisions to Regulations for Eagle Incidental Take and Take of Eagle Nests",
+      "answer_identifiers": [
+        "82 FR 7708"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-01284"
+      ],
+      "label_chunks": 3,
+      "provenance": "drafted 2026-12-05 from chunk c6c65e231dc03a21860d2a2b2e4889bf of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr063",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "When can a rear seat belt reminder reset its change-of-status warning?",
+      "source": "90 FR 390 — Federal Motor Vehicle Safety Standards; Occupant Crash Protection, Seat Belt Reminder Systems, Controls and Displays",
+      "answer_identifiers": [
+        "90 FR 390"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-30340"
+      ],
+      "label_chunks": 55,
+      "provenance": "drafted 2026-12-05 from chunk ff42d5f94bc326479d88a3671a134a39 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr064",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "How will CMS pay for COVID-19 vaccine administration in a patient's home in 2023 under the outpatient rule?",
+      "source": "87 FR 71748 — Medicare Program: Hospital Outpatient Prospective Payment and Ambulatory Surgical Center Payment Systems and Quality Reporting Programs; Organ Acquisition; Rural Emergency Hospitals: Payment Policies, Conditions of Participation, Provider Enrollment, Physician Self-Referral; New Service Category for Hospital Outpatient Department Prior Authorization Process; Overall Hospital Quality Star Rating; COVID-19",
+      "answer_identifiers": [
+        "87 FR 71748"
+      ],
+      "answer_documents": [
+        "FR Doc. 2022-23918"
+      ],
+      "label_chunks": 180,
+      "provenance": "drafted 2026-12-05 from chunk 53442c0c3f19c60504c7a9226b809edd of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr065",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Why did NMFS make the June 2018 bluefin tuna General category retention limit change effective quickly?",
+      "source": "83 FR 21936 — Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries",
+      "answer_identifiers": [
+        "83 FR 21936"
+      ],
+      "answer_documents": [
+        "FR Doc. 2018-09960"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 4f3bfacbb0f4dd93a0f3aa4e0a2e60d6 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr066",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Under the DTS petition, when would signal spillover beyond a TV station's service area be allowed?",
+      "source": "85 FR 28586 — Rules Governing the Use of Distributed Transmission System Technologies, Authorizing Permissive Use of the “Next Generation” Broadcast Television Standard",
+      "answer_identifiers": [
+        "85 FR 28586"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-09625"
+      ],
+      "label_chunks": 5,
+      "provenance": "drafted 2026-12-05 from chunk 3665675d7868c07e84d4a27366e73a4e of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr067",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What must a federal agency certify when requesting beneficial ownership information from FinCEN?",
+      "source": "87 FR 77404 — Beneficial Ownership Information Access and Safeguards, and Use of FinCEN Identifiers for Entities",
+      "answer_identifiers": [
+        "87 FR 77404"
+      ],
+      "answer_documents": [
+        "FR Doc. 2022-27031"
+      ],
+      "label_chunks": 18,
+      "provenance": "drafted 2026-12-05 from chunk d1a37b588c2a5e8260a7eeac74c984c6 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr068",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What airspace changes did the FAA make at Youngstown/Warren, Ohio?",
+      "source": "89 FR 99064 — Amendment of Class D and Class E Airspace and Revocation of Class E Airspace; Youngstown/Warren, OH",
+      "answer_identifiers": [
+        "89 FR 99064"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-28922"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 9e459d013ba8c16b526f3d0970eecf53 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr069",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Why did the DEA revoke Zion Clinic Pharmacy's registration?",
+      "source": "83 FR 10876 — Pharmacy Doctors Enterprises d/b/a Zion Clinic Pharmacy; Decision and Order",
+      "answer_identifiers": [
+        "83 FR 10876"
+      ],
+      "answer_documents": [
+        "FR Doc. 2018-05020"
+      ],
+      "label_chunks": 20,
+      "provenance": "drafted 2026-12-05 from chunk b19cf042f7a28891d005e373c539f15c of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr070",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "How much weight did the DEA give patient testimony in the Carol Hippenmeyer decision?",
+      "source": "86 FR 33748 — Carol Hippenmeyer, M.D.; Decision and Order",
+      "answer_identifiers": [
+        "86 FR 33748"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-13526"
+      ],
+      "label_chunks": 13,
+      "provenance": "drafted 2026-12-05 from chunk ed79213457a0a1e020ba3c486c9d6d8b of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr071",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Did the ITC find that revoking duties on Chinese and Taiwanese solar products would lead to injury?",
+      "source": "85 FR 55319 — Certain Crystalline Silicon Photovoltaic Products From China and Taiwan",
+      "answer_identifiers": [
+        "85 FR 55319"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-19638"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk b3d722bd95a11be86d61ee1d437b561e of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr072",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Did BLM adjust civil penalties for onshore oil and gas operations for inflation?",
+      "source": "83 FR 3992 — Onshore Oil and Gas Operations—Annual Civil Penalties Inflation Adjustments",
+      "answer_identifiers": [
+        "83 FR 3992"
+      ],
+      "answer_documents": [
+        "FR Doc. 2018-01628"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 4,
+      "provenance": "drafted 2026-12-05 from chunk 933fd24275db3d30aaa56ca4490e36d4 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr073",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "How long do emergency regulations last in the Lake Ontario National Marine Sanctuary?",
+      "source": "89 FR 48272 — Lake Ontario National Marine Sanctuary; Final Regulations",
+      "answer_identifiers": [
+        "89 FR 48272"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-11982"
+      ],
+      "label_chunks": 8,
+      "provenance": "drafted 2026-12-05 from chunk cb289b90526257f519e4f6925da40f80 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr074",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Why was the SDVOSB certification acquisition rule issued as an interim rule?",
+      "source": "89 FR 13950 — Federal Acquisition Regulation: Certification of Service-Disabled Veteran-Owned Small Businesses",
+      "answer_identifiers": [
+        "89 FR 13950"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-02797"
+      ],
+      "label_chunks": 7,
+      "provenance": "drafted 2026-12-05 from chunk 81a64d6c21cc8dae40e7a657e02be7c4 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr075",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "How was the National Vaccine Program Office reorganized?",
+      "source": "84 FR 14951 — Statement of Organization, Functions, and Delegations of Authority",
+      "answer_identifiers": [
+        "84 FR 14951"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-07126"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-05 from chunk faf742df2ee97413d7b50c97a40ad5b3 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr076",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "How did the reduced out-of-pocket maximum affect actuarial values of cost-sharing reduction plans for 2022?",
+      "source": "85 FR 78572 — Patient Protection and Affordable Care Act; HHS Notice of Benefit and Payment Parameters for 2022 and Pharmacy Benefit Manager Standards; Updates To State Innovation Waiver (Section 1332 Waiver) Implementing Regulations",
+      "answer_identifiers": [
+        "85 FR 78572"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-26534"
+      ],
+      "label_chunks": 59,
+      "provenance": "drafted 2026-12-05 from chunk 179e8f0215ebde0b543cfc6c3dc3be4d of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr077",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Why did the Coast Guard set a safety zone on Lake Erie in Madison Township?",
+      "source": "82 FR 34855 — Safety Zone; Madison Light Up the Park Fireworks Display; Lake Erie, Madison Township, OH",
+      "answer_identifiers": [
+        "82 FR 34855"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-15863"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 2,
+      "provenance": "drafted 2026-12-05 from chunk de96b080585ecab28fe7c1c036b52646 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr078",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "What are the new compliance deadlines for CCR management units under the direct final rule?",
+      "source": "90 FR 34358 — Hazardous and Solid Waste Management System: Disposal of Coal Combustion Residuals From Electric Utilities; CCR Management Unit Deadline Extension Rule",
+      "answer_identifiers": [
+        "90 FR 34358"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-13698"
+      ],
+      "label_chunks": 5,
+      "provenance": "drafted 2026-12-05 from chunk 9566de96eb675a12b34c651a8c66980e of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr079",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "When would a bottled water fluoride final rule take effect?",
+      "source": "84 FR 12975 — Beverages: Bottled Water",
+      "answer_identifiers": [
+        "84 FR 12975"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-06201"
+      ],
+      "label_chunks": 5,
+      "provenance": "drafted 2026-12-05 from chunk c91c07cf53e8aa2bfc8afcc206ee0859 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr080",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Which vessels no longer have to report ballast water management annually?",
+      "source": "83 FR 47284 — Ballast Water Management—Annual Reporting Requirement",
+      "answer_identifiers": [
+        "83 FR 47284"
+      ],
+      "answer_documents": [
+        "FR Doc. 2018-20374"
+      ],
+      "label_chunks": 10,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk a4424f165efb2a751153975a5bf06976 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr081",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Has the VA announced its senior executive performance review board members?",
+      "source": "84 FR 48385 — Notice of Performance Review Board Members",
+      "answer_identifiers": [
+        "84 FR 48385"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-19873"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 10,
+      "provenance": "drafted 2026-12-05 from chunk fccb50f288294c07aeb8ae0377a95470 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr082",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Is the FAA considering releasing airport property at Seattle-Tacoma International Airport?",
+      "source": "89 FR 56001 — Public Notice of ADAP and AIP Property Release; Seattle-Tacoma International Airport, Seattle, Washington",
+      "answer_identifiers": [
+        "89 FR 56001"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-14774"
+      ],
+      "label_chunks": 3,
+      "provenance": "drafted 2026-12-05 from chunk b89c628ac93657e3911a2cbf67b3ca09 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr083",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Did the President continue the national emergency on the stabilization of Iraq in 2020?",
+      "source": "85 FR 31031 — Continuation of the National Emergency With Respect to the Stabilization of Iraq",
+      "answer_identifiers": [
+        "85 FR 31031"
+      ],
+      "answer_documents": [
+        "FR Doc. 2020-11217"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 8,
+      "provenance": "drafted 2026-12-05 from chunk 87794c940a8d7915537f8fe2c5a58278 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr084",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Did NYSE Arca delete its Order Audit Trail System rules?",
+      "source": "86 FR 52225 — Self-Regulatory Organizations; NYSE Arca, Inc.; Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Delete the Order Audit Trail System Rules in the Rule 6.7400-E Series",
+      "answer_identifiers": [
+        "86 FR 52225"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-20217"
+      ],
+      "label_chunks": 3,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 7a4221355e19f1bb64be9c1bb4e77178 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr085",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Will there be a safety zone in Charleston Harbor during Charleston Race Week?",
+      "source": "83 FR 9249 — Safety Zone; Charleston Race Week, Charleston Harbor, Charleston, SC",
+      "answer_identifiers": [
+        "83 FR 9249"
+      ],
+      "answer_documents": [
+        "FR Doc. 2018-04366"
+      ],
+      "must_not_rank_first": [
+        "74a0b02417a49c29d88f139d268bf99f"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 2,
+      "provenance": "drafted 2026-12-05 from chunk a4a72266d9c5334609e337b49d138ff2 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr086",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "What is the Senate coordinated expenditure limit for Alabama in the 2019 elections?",
+      "source": "84 FR 2504 — Price Index Adjustments for Contribution and Expenditure Limitations and Lobbyist Bundling Disclosure Threshold",
+      "answer_identifiers": [
+        "84 FR 2504"
+      ],
+      "answer_documents": [
+        "FR Doc. 2019-01516"
+      ],
+      "must_not_rank_first": [
+        "f66a0785227ff004066b40bb2f9fa71d"
+      ],
+      "label_chunks": 3,
+      "provenance": "drafted 2026-12-05 from chunk 6be70e9789775b0b9c6b7616899a9fde of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr087",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "How does CMS view access to specialty care like maternity and psychiatric care for Medicaid patients in the FY2024 inpatient proposed rule?",
+      "source": "88 FR 26658 — Medicare Program; Proposed Hospital Inpatient Prospective Payment Systems for Acute Care Hospitals and the Long-Term Care Hospital Prospective Payment System and Policy Changes and Fiscal Year 2024 Rates; Quality Programs and Medicare Promoting Interoperability Program Requirements for Eligible Hospitals and Critical Access Hospitals; Rural Emergency Hospital and Physician-Owned Hospital Requirements; and Provider and Supplier Disclosure of Ownership",
+      "answer_identifiers": [
+        "88 FR 26658"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-07389"
+      ],
+      "must_not_rank_first": [
+        "0a078fd8caaf758682ee4b21b00a2f42"
+      ],
+      "label_chunks": 176,
+      "provenance": "drafted 2026-12-05 from chunk a9cd7101a84e6bbd35116da40958cf5c of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr088",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Did CDC submit the Health Message Testing System to OMB for 30-day review?",
+      "source": "86 FR 44727 — Agency Forms Undergoing Paperwork Reduction Act Review",
+      "answer_identifiers": [
+        "86 FR 44727"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-17350"
+      ],
+      "must_not_rank_first": [
+        "e1cc7d7e51a67b507c2c313f77877243"
+      ],
+      "label_chunks": 2,
+      "near_duplicates": 2,
+      "provenance": "drafted 2026-12-05 from chunk df2941a505673d572ffd3cf73add5ce6 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr089",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "What reporting burden does FDA estimate in its final rule for nonprescription drugs with an additional condition for nonprescription use?",
+      "source": "89 FR 105288 — Nonprescription Drug Product With an Additional Condition for Nonprescription Use",
+      "answer_identifiers": [
+        "89 FR 105288"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-30261"
+      ],
+      "must_not_rank_first": [
+        "98f01c2c2103e3e46968afc57e8b393c"
+      ],
+      "label_chunks": 22,
+      "provenance": "drafted 2026-12-05 from chunk d4656395e95b9b3b0fc16bc9ea91c679 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr090",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "What cash deposit rate applies to Zhejiang Xingyi on metal lockers from China in the 2021 orders?",
+      "source": "86 FR 46826 — Certain Metal Lockers and Parts Thereof From the People's Republic of China: Antidumping and Countervailing Duty Orders",
+      "answer_identifiers": [
+        "86 FR 46826"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-17865"
+      ],
+      "must_not_rank_first": [
+        "d124727bcd1220a7d513b79356c7a421"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-05 from chunk 96900811b590d38c8a654b73c3df5a38 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr091",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Which existing sections does HHS keep in its proposed section 504 disability rule?",
+      "source": "88 FR 63392 — Discrimination on the Basis of Disability in Health and Human Service Programs or Activities",
+      "answer_identifiers": [
+        "88 FR 63392"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-19149"
+      ],
+      "must_not_rank_first": [
+        "5f17eff6616c7c39228bd19468dbd006"
+      ],
+      "label_chunks": 53,
+      "provenance": "drafted 2026-12-05 from chunk eb0c29b12970e1fe42fc3ed7f271108c of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr092",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "What does Venezuela general license 5P authorize?",
+      "source": "89 FR 72986 — Publication of Venezuela Sanctions Regulations Web General License 5P",
+      "answer_identifiers": [
+        "89 FR 72986"
+      ],
+      "answer_documents": [
+        "FR Doc. 2024-20224"
+      ],
+      "must_not_rank_first": [
+        "31f81c6d09770158a9867f8b52b97769"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-05 from chunk 0fd30aebf6f18abb80fa770bf1654e32 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr093",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Will light-sport aircraft with retractable gear need consensus standards under the airworthiness modernization rule?",
+      "source": "90 FR 35034 — Modernization of Special Airworthiness Certification",
+      "answer_identifiers": [
+        "90 FR 35034"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-13972"
+      ],
+      "must_not_rank_first": [
+        "e10c16d040b2e8caad70da957f8104dc"
+      ],
+      "label_chunks": 92,
+      "provenance": "drafted 2026-12-05 from chunk e42a3b80a37fe4795ae4d5ef95dc733a of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr094",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Why are Center for Scientific Review grant review meetings closed to the public?",
+      "source": "86 FR 41854 — Center for Scientific Review; Notice of Closed Meeting",
+      "answer_identifiers": [
+        "86 FR 41854",
+        "86 FR 41983",
+        "85 FR 44912",
+        "84 FR 37327",
+        "83 FR 54365",
+        "86 FR 17849",
+        "84 FR 1758",
+        "86 FR 38348",
+        "84 FR 43610"
+      ],
+      "answer_documents": [
+        "FR Doc. 2021-16509",
+        "FR Doc. 2021-16609",
+        "FR Doc. 2020-16020",
+        "FR Doc. 2019-16268",
+        "FR Doc. 2018-23514",
+        "FR Doc. 2021-06990",
+        "FR Doc. 2019-00990",
+        "FR Doc. 2021-15329",
+        "FR Doc. 2019-17989"
+      ],
+      "label_chunks": 27,
+      "provenance": "drafted 2026-12-05 from chunk 723dc30c3c5c40fb4130a417c533066b of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr095",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "When does the Hanford site-specific advisory board meet?",
+      "source": "88 FR 17201 — Environmental Management Site-Specific Advisory Board, Hanford",
+      "answer_identifiers": [
+        "88 FR 17201",
+        "87 FR 34676",
+        "88 FR 69",
+        "87 FR 58079",
+        "87 FR 63765"
+      ],
+      "answer_documents": [
+        "FR Doc. 2023-05841",
+        "FR Doc. 2022-12098",
+        "FR Doc. 2022-28502",
+        "FR Doc. 2022-20647",
+        "FR Doc. 2022-22741"
+      ],
+      "label_chunks": 7,
+      "provenance": "drafted 2026-12-05 from chunk c52f482ea6d9950233646114eaf3f293 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr096",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Is CBP renewing the information collection for transferring cargo to a container station?",
+      "source": "83 FR 33233 — Agency Information Collection Activities: Transfer of Cargo to a Container Station",
+      "answer_identifiers": [
+        "83 FR 33233",
+        "83 FR 56089",
+        "90 FR 42023",
+        "90 FR 54356",
+        "87 FR 51439",
+        "87 FR 17098"
+      ],
+      "answer_documents": [
+        "FR Doc. 2018-15249",
+        "FR Doc. 2018-24595",
+        "FR Doc. 2025-16499",
+        "FR Doc. 2025-21145",
+        "FR Doc. 2022-17953",
+        "FR Doc. 2022-06280"
+      ],
+      "label_chunks": 9,
+      "provenance": "drafted 2026-12-05 from chunk 996205b3e2eb88da47bf3a3602dba446 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfr097",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Why are CAT fees for top-tier industry members different from execution venues?",
+      "source": "82 FR 23083 — Self-Regulatory Organizations; MIAX PEARL, LLC; Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Amend the Fee Schedule",
+      "answer_identifiers": [
+        "82 FR 23083",
+        "82 FR 23344",
+        "82 FR 23398",
+        "82 FR 23915",
+        "82 FR 23416",
+        "82 FR 23363",
+        "82 FR 23864",
+        "82 FR 23325",
+        "82 FR 25404"
+      ],
+      "answer_documents": [
+        "FR Doc. 2017-10131",
+        "FR Doc. 2017-10295",
+        "FR Doc. 2017-10301",
+        "FR Doc. 2017-10595",
+        "FR Doc. 2017-10298",
+        "FR Doc. 2017-10297",
+        "FR Doc. 2017-10589",
+        "FR Doc. 2017-10296",
+        "FR Doc. 2017-11361"
+      ],
+      "label_chunks": 243,
+      "provenance": "drafted 2026-12-05 from chunk 692e59ee120c0ad638484ecaac35af77 of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usfr098",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "When does the 21st Century Energy Workforce Advisory Board meet?",
+      "source": "90 FR 24112 — 21st Century Energy Workforce Advisory Board",
+      "answer_identifiers": [
+        "90 FR 24112",
+        "89 FR 51323",
+        "89 FR 20459",
+        "88 FR 73329",
+        "88 FR 69628",
+        "88 FR 73327",
+        "88 FR 88058",
+        "88 FR 88057",
+        "89 FR 67936"
+      ],
+      "answer_documents": [
+        "FR Doc. 2025-10329",
+        "FR Doc. 2024-13234",
+        "FR Doc. 2024-06099",
+        "FR Doc. 2023-23492",
+        "FR Doc. 2023-22300",
+        "FR Doc. 2023-23494",
+        "FR Doc. 2023-27977",
+        "FR Doc. 2023-27976",
+        "FR Doc. 2024-18776"
+      ],
+      "label_chunks": 12,
+      "provenance": "drafted 2026-12-05 from chunk 58a6d1c8d353a2cda44dbc2bca475afe of us_fr; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usfro01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I make sourdough bread rise better?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "usfro02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What is the best time of year to plant tomatoes?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "usfro03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I remove a red wine stain from a tablecloth?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "usfro04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What exercises strengthen the lower back?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Who won the 2010 FIFA World Cup?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I set up a home wifi network?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro07",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How many hours of sleep does a teenager need?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro08",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Which dog breed suits a small apartment?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro09",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "¿Cómo se hace una paella valenciana?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro10",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do you calculate the area of a circle?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "usfro11",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "What is the legal drinking age in Brazil?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro12",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How do I apply for Mexican citizenship by naturalization?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro13",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "What notice period does Australian employment law require for dismissal?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro14",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How long is paid maternity leave in South Korea?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": true
+    },
+    {
+      "id": "usfro15",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How is inheritance taxed in South Africa?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    },
+    {
+      "id": "usfro16",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "What is the speed limit on Indian national highways?",
+      "answer_chunks": [],
+      "source": "not answerable from us_fr",
+      "provenance": "written 2026-12-05",
+      "holdout": false
+    }
+  ]
+}

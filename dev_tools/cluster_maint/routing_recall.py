@@ -7,9 +7,9 @@ answer** does, which is stronger evidence and only possible where an eval set ex
 
 ! This could not be measured while the dense arm carried weight 0.0. Layers 2 and 3
 exist to prune the dense search, so with dense contributing nothing they pruned
-nothing that mattered. It became meaningful on 2026-09-19 (`EMBEDDING.md` §5d).
+nothing that mattered. It became meaningful on 2026-09-19 (`EMBEDDING.md` §5).
 
-Three columns, per `EVAL.md` §3:
+Three columns, per `EVAL.md` §4:
 
   routing recall   is a labelled answer in a probed cluster AT ALL? Low here means
                    the clustering or CLUSTERS_PROBED; high here with flat Recall@5

@@ -1,6 +1,6 @@
 """What does `CLUSTERS_PROBED` actually buy? Recall and latency at every width.
 
-`HARDWARE.md` §6b put a number on the cost of routing for the first time:
+`HARDWARE.md` §5 put a number on the cost of routing for the first time:
 
     routed (probe 5)     49 ms    71.8% @20
     flat scan           948 ms    82.1% @20
@@ -47,7 +47,7 @@ DEPTH = 60
 REPEATS = int(os.environ.get("REPEATS", "2"))
 # ! Every width costs a full pass over the eval set, so the default stops at 45.
 # The wide end is already known and does not need re-measuring per run: probing
-# all 177 IS the flat scan, 948 ms and 82.1% @20 (`HARDWARE.md` §6b). Override
+# all 177 IS the flat scan, 948 ms and 82.1% @20 (`HARDWARE.md` §5). Override
 # with WIDTHS=... to see it anyway.
 WIDTHS = tuple(int(w) for w in
                os.environ.get("WIDTHS", "1,3,5,8,12,20,30,45").split(","))

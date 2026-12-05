@@ -4,7 +4,7 @@
     python dev_tools/eval/cluster_layout.py test  <dbname>    # cold + warm dense arm, original vs ordered layout
     python dev_tools/eval/cluster_layout.py drop  <dbname>
 
-Measured on the 5.1M-row replica (`HARDWARE.md` §8): the cold dense arm over 5 probed clusters took 5,477 ms in
+Measured on the 5.1M-row replica (`HARDWARE.md` §4): the cold dense arm over 5 probed clusters took 5,477 ms in
 the `chunks` heap and 91 ms in a table whose rows are stored in cluster order. Warm: 58 ms against 20 ms.
 
 Why: `kmeans.py` assigns `cluster_id` AFTER ingest, so a cluster's ~2,000 rows sit wherever ingest put them, and

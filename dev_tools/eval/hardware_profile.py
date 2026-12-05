@@ -15,7 +15,7 @@ whole VM on a fixed interval, tagging each sample with the phase that produced i
 
 ! `docker stats` memory is the cgroup's `memory.current`, which INCLUDES page
 cache the kernel would hand back under pressure. For Postgres that is most of the
-number and it is not a requirement -- `HARDWARE.md` §2 splits anon from file for
+number and it is not a requirement -- `HARDWARE.md` §3 splits anon from file for
 exactly this reason. Treat the db row as "what it has taken", ✗ "what it needs".
 
 ! The VM row is Docker Desktop's Linux VM, not the Windows host. On a real VPS

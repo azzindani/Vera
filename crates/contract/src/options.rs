@@ -32,7 +32,7 @@ pub enum Mode {
     /// Sparse (BM25) + text (`tsvector`) only.
     ///
     /// The two arms that carry this corpus: 38.6% and 40.9% Recall@5 alone
-    /// (`EVAL.md` §4). Cheaper than `Hybrid` by one embedding call.
+    /// (`EVAL.md` §3). Cheaper than `Hybrid` by one embedding call.
     Keyword,
     /// The dense arm alone.
     ///

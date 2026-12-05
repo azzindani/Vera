@@ -11,13 +11,13 @@ name alone (`SCORING.md` §3) is unambiguous; this page says where it lives.
 | [`design/ARCHITECTURE.md`](design/ARCHITECTURE.md) | how Vera is built; §0 is the whole engine in one screen |
 | [`operations/OPERATIONS.md`](operations/OPERATIONS.md) | bringing it up, reading its health, what each refusal means |
 | [`eval/EVAL.md`](eval/EVAL.md) | how quality is measured; §1 runs a corpus's eval in one command |
-| [`project/ROADMAP.md`](project/ROADMAP.md) | the accuracy targets every change is held to |
+| [`project/ROADMAP.md`](project/ROADMAP.md) | where Vera stands today, and what is next |
 
 ## design/ — what the engine is
 
 | doc | what it fixes |
 |---|---|
-| [`ARCHITECTURE.md`](design/ARCHITECTURE.md) | the routing layers, the arms, fusion, the containers |
+| [`ARCHITECTURE.md`](design/ARCHITECTURE.md) | domains, routing, the arms, fusion, the merge, what `std` holds |
 | [`MCP_ENGINE.md`](design/MCP_ENGINE.md) | the six tools, how a request travels, what bounds it |
 | [`TOOL_SURFACE.md`](design/TOOL_SURFACE.md) | what a calling agent may steer per request, and what it may not |
 | [`OUTPUT_CONTRACT.md`](design/OUTPUT_CONTRACT.md) | what `search_knowledge` returns, and why none of it is prose |
@@ -31,14 +31,14 @@ name alone (`SCORING.md` §3) is unambiguous; this page says where it lives.
 |---|---|
 | [`OPERATIONS.md`](operations/OPERATIONS.md) | bring-up, health, refusals |
 | [`CONFIGURATION.md`](operations/CONFIGURATION.md) | every tunable, where it is read, what moving it costs |
-| [`HARDWARE.md`](operations/HARDWARE.md) | budgets and what they are measured against (2 vCPU / 4 GB and up) |
-| [`SCALING.md`](operations/SCALING.md) | 20M → 100M rows across databases: two-level routing built, the rest designed |
+| [`HARDWARE.md`](operations/HARDWARE.md) | what Vera costs, measured: `std` today, one corpus to 20.6M rows |
+| [`SCALING.md`](operations/SCALING.md) | two-level routing, several corpora as domains, one query in several domains |
 
 ## eval/ — how it is judged
 
 | doc | |
 |---|---|
-| [`EVAL.md`](eval/EVAL.md) | the question sets, the metrics, the current results |
+| [`EVAL.md`](eval/EVAL.md) | the question sets, how they are made, the current results |
 | [`BEIR.md`](eval/BEIR.md) | public benchmarks, against pgvector and Qdrant |
 
 The per-corpus serving, the question sets and every eval script are in `dev_tools/eval/`,
@@ -48,7 +48,7 @@ indexed by [`../dev_tools/eval/README.md`](../dev_tools/eval/README.md).
 
 | doc | |
 |---|---|
-| [`ROADMAP.md`](project/ROADMAP.md) | v0.2.0: accuracy on regulations, staged |
+| [`ROADMAP.md`](project/ROADMAP.md) | what is built and what it was worth; what is next |
 | [`STANDARDS_COMPLIANCE.md`](project/STANDARDS_COMPLIANCE.md) | how Vera maps to the upstream local-MCP standard, and where it diverges |
 
 ## Beside the code
@@ -56,7 +56,7 @@ indexed by [`../dev_tools/eval/README.md`](../dev_tools/eval/README.md).
 | doc | |
 |---|---|
 | [`../dev_tools/README.md`](../dev_tools/README.md) | the offline tools: what each does, none on the query path |
-| [`../dev_tools/PRE_EMBEDDING.md`](../dev_tools/PRE_EMBEDDING.md) | the original ingest → embed → load path, superseded by Ravel |
+| [`../dev_tools/PRE_EMBEDDING.md`](../dev_tools/PRE_EMBEDDING.md) | the embedding server the query path uses (`dev_tools/pre_embed/server.py`) |
 | [`../dev_tools/CLUSTER_MAINTENANCE.md`](../dev_tools/CLUSTER_MAINTENANCE.md) | k-means and routing recall |
 | [`../migrations/README.md`](../migrations/README.md) | the post-ingest SQL, applied by hand |
 

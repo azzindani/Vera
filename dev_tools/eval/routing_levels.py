@@ -4,7 +4,7 @@
         python dev_tools/eval/routing_levels.py [--parents 1,2,4,8] [--probe 5]
 
 Routing recall is the share of labelled questions whose answer chunk sits in one of the
-probed clusters: the ceiling the dense arm can reach (`EVAL.md` §4d). One level probes
+probed clusters: the ceiling the dense arm can reach (`EVAL.md` §3). One level probes
 the `--probe` nearest of every leaf centroid; two levels probe the nearest leaves among
 the children of the S nearest parents (`docs/operations/SCALING.md` §2). The gap between the two
 columns is exactly what the parent level costs, independent of fusion and ranking.

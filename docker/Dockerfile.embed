@@ -5,7 +5,7 @@
 # MKL's SGEMM faults. See dev_tools/pre_embed/server.py's own header.
 #
 # ! More importantly, it is what the corpus was re-embedded with on 2026-09-19
-# (docs/design/EMBEDDING.md §5d). The TEI image the compose file used before produced a
+# (docs/design/EMBEDDING.md §5). The TEI image the compose file used before produced a
 # space this corpus no longer lives in -- 2.6% Recall@5 against 79.5%. An engine
 # pointed at TEI now fails its startup canary and refuses to serve, which is the
 # guard working, and is also why this image has to exist in the repository

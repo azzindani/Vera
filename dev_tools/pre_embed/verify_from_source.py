@@ -9,11 +9,11 @@ metadata columns (`MANIFEST.tsv` is optional; every `*.parquet` under the direct
 `vocab` refits BM25 the way `ingest.py --fit-on-full-corpus` does -- `chunking.split_article` over EVERY article,
 then `Bm25Vectorizer.fit(max_features=20000)` -- and compares the sha256 with the one `corpus_meta` stored. A match
 means the artifact is exactly the one the corpus was built with; no reconstruction is involved. Reproduced on
-2026-11-02: ea8949e3...3d96d, n_docs 1,657,712 (`EMBEDDING.md` §6).
+2026-11-02: ea8949e3...3d96d, n_docs 1,657,712 (`EMBEDDING.md` §8).
 
 `chunks` re-chunks the source with the CURRENT chunking.py and compares to a deployed export: ids, bodies, the
 `indexable` flag and the metadata columns. It is the check that re-chunking has not drifted, which would silently
-invalidate every stored vector (`EMBEDDING.md` §6).
+invalidate every stored vector (`EMBEDDING.md` §8).
 
 ! CPU only, read-only. `vocab` holds a document-frequency table for the whole 1.66M-part corpus: ~20 minutes and a
 few GB of RAM.

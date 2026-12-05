@@ -11,7 +11,7 @@ cp .env.example .env      # fill in at minimum DATABASE_URL, EMBED_ENDPOINT, BM2
 docker compose up -d
 ```
 
-Under the target hardware profile — 2 vCPU / 4 GB, with db and engine pinned to the
+Under the target hardware profile, 2 vCPU / 8 GB with the whole stack pinned to the
 same two cores:
 
 ```bash
@@ -19,7 +19,7 @@ docker compose -f docker-compose.yml -f docker-compose.vps.yml up -d
 ```
 
 ! The overlay is not decoration. Testing on 14 cores proves nothing about the target
-box: the OOM guarantee and every latency number are claims about 2 vCPU / 4 GB, and
+box: the OOM guarantee and every latency number are claims about 2 vCPU / 8 GB, and
 they are only under test with it on.
 
 Startup order is enforced by healthchecks, not by hope. The embedding container accepts
@@ -153,11 +153,6 @@ this corpus was embedded in.
 required 0.9800. The engine will not start. The fp16 variant's apparent 4 ms is
 an HTTP 500. Do not reach for it.
 
-! This section previously said the opposite — that `bfloat16` was a prerequisite
-— because the embedder had been squeezed into a 1,280 MB budget that fits no
-usable configuration. The budget was the bug. `docker-compose.vps.yml` now
-allows 3,072 MB.
-
 ! `corpus_meta` does not record dtype, although the embed server calls it part
 of the contract. Nothing declares which dtype a corpus was built with; the canary
 catches a mismatch empirically, which is how both quantized configurations above
@@ -173,8 +168,8 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/0004_bm25_index.sql
 docker compose restart engine     # has_bm25 is cached for the process's life
 ```
 
-7 s on 355K rows, 95 s on 5.1M. The engine picks the index up on restart and
-needs no configuration change.
+95 s on a 5.1M-row corpus. A corpus prepared by Ravel's `db prepare` has it already. The
+engine picks the index up on restart and needs no configuration change.
 
 ! **`shared_preload_libraries` is the trap.** `pg_search` must be preloaded. The
 image writes it into `postgresql.conf.sample`, which only reaches a cluster

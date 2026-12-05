@@ -26,10 +26,10 @@ operator knows, and each fails *silently* if guessed wrong rather than loudly.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `DOMAINS_FILE` | *(unset)* | A JSON file of domains (`config/domains.unified.json`): each its `name`, `schema`, BM25 `vocab`, `algorithms` and `dsn_env`, the variable holding its connection string. Unset serves the one database `DATABASE_URL` names, by the same code as before. Set, each domain's own gate judges a query and the best one that would serve it answers; the reply's first `progress` line says how each domain judged it (`SCALING.md` §4a). |
+| `DOMAINS_FILE` | *(unset)* | A JSON file of domains (`config/domains.std.json`): each its `name`, `schema`, BM25 `vocab`, `algorithms` and `dsn_env`, the variable holding its connection string. Unset serves the one database `DATABASE_URL` names, by the same code as before. Set, each domain's own gate judges a query and the best one that would serve it answers; the reply's first `progress` line says how each domain judged it (`SCALING.md` §4). |
 | `BUNDLES_DIR` | `./config/.bundles` (empty) | Host directory mounted read-only at `/bundles`, where each domain's `vocab` is read: Ravel's `work/`. |
-| `DOMAIN_SELECT_LEXICAL` | `0.2` | Of the domains that would serve, one whose own top documents hold less than this share of the question (lexical evidence) answers only if none holds it; the nearest centroid decides among the rest. Chosen on the training questions: every value from 0.20 to 0.30 selected all 670 correctly, and the lowest a right domain scored was 0.24 (`SCALING.md` §4a). 0 to 1, checked at startup. |
-| `DOMAINS_PER_QUERY` | `1` | How many domains one query searches (`domains::select`). 1 is the domain that answers, alone, as every number before 2026-12-05 was measured. Above 1: the domains the query names (each domain's `jurisdiction` in `DOMAINS_FILE`), then those within `DOMAIN_MARGIN`, never past this cap and only when the winner serves (`SCALING.md` §4c). Each is a full search. Positive, checked at startup. |
+| `DOMAIN_SELECT_LEXICAL` | `0.2` | Of the domains that would serve, one whose own top documents hold less than this share of the question (lexical evidence) answers only if none holds it; the nearest centroid decides among the rest. Chosen on the training questions: every value from 0.20 to 0.30 selected all 670 correctly, and the lowest a right domain scored was 0.24 (`SCALING.md` §4). 0 to 1, checked at startup. |
+| `DOMAINS_PER_QUERY` | `1` | How many domains one query searches (`domains::select`). 1 is the domain that answers, alone, as every number before 2026-12-05 was measured. Above 1: the domains the query names (each domain's `jurisdiction` in `DOMAINS_FILE`), then those within `DOMAIN_MARGIN`, never past this cap and only when the winner serves (`SCALING.md` §6). Each is a full search. Positive, checked at startup. |
 | `DOMAIN_MARGIN` | `0.0` | A domain that serves the query and whose nearest chunk is within this cosine of the winner's is searched too. 1 takes every domain that serves: the "blind" search across all data. 0 to 1, checked at startup. |
 | `DOMAIN_MERGE` | `dense` | `dense`: one list of `top_k`, each domain's own order kept, the next result taken from the domain whose next result is nearest by dense cosine (the one score that compares across corpora). `grouped`: each domain's list whole, winner first, for comparing jurisdictions. |
 | `DOMAIN_CONCURRENCY` | `1` | How many of one query's domains are searched at once. 1 keeps a request to one search's connections and CPU (2 vCPU); more trades connections for latency. Positive, checked at startup. |
@@ -55,14 +55,14 @@ queue, so `QUEUE_WAIT_MS` has no effect there.
 ## 3. Concurrency — the OOM guarantee
 
 ```
-engine   14 MB @ 355K, 42 MB @ 5.1M   the delta is the hot centroid table,
-         which is O(k) and k grows with the corpus. Per-REQUEST it is flat:
+engine   30 MB @ 1.7M, 74 MB @ 13 domains / 5.1M   the delta is the hot centroid
+         table, O(k), and k grows with the corpus. Per-REQUEST it is flat:
          14/12/14 MB at CLUSTER_BATCH 1/2/5, and 39->42 MB under a burst.
 postgres bounded by shared_buffers + work_mem + its container limit
 ```
 
 The engine never materialises the corpus — arms return `(id, score)` under a `LIMIT`
-— so nothing here is a memory dial for it. `HARDWARE.md` §2 and §6a.
+— so nothing here is a memory dial for it. `HARDWARE.md` §3 and §6a.
 
 | Variable | Default | Notes |
 |---|---|---|
@@ -112,7 +112,7 @@ safe.
 | `NAMED_CHUNKS` | `5` | a query naming a regulation (and optionally its article, tier and region) gets this many of the named chunks ranked first: the named article's, or the named regulation's best matches to the query. Bypasses routing and the gate. `ROADMAP.md` Stage 1 |
 | `PARENTS_PROBED` | `8` | two-level routing: parents searched first when the database carries a parent level (`cluster_parents`, built by Ravel `db prepare` at ≥ 256 clusters); the engine then holds only the ~√k parents, ✗ every leaf. `0` = one level. Recall cost and memory saved: `SCALING.md` §2 |
 | `TWO_LEVEL_FROM` | `8192` | leaf clusters from which two-level routing is used; below it every leaf is held and scanned (no routing-recall cost, small memory) · `SCALING.md` §2 |
-| `CLUSTER_BATCH` | `1` | How many probed clusters are resident at once. The second term of the OOM guarantee: `peak RAM = fixed + (MAX_CONCURRENCY × CLUSTER_BATCH × one cluster)`, worst case 23.4 MB per cluster measured. `1` reproduces the original one-at-a-time scan and is the 2 vCPU / 4 GB number; higher buys back the 187 ms that separate statements cost. **Raise the container's memory limit with it** — they are one decision (`ARCHITECTURE.md` §4). |
+| `CLUSTER_BATCH` | `1` | How many probed clusters one statement scans. A **latency** knob only (§7.5): engine memory is flat across 1/2/5 (14/12/14 MB), and batch ≥ `CLUSTERS_PROBED` saves 182 ms p50 against 1 on the measured profile (`HARDWARE.md` §5). The useful settings are 1 and ≥ `CLUSTERS_PROBED`. |
 | `PER_CLUSTER_K` | `20` | candidates kept per cluster per arm |
 | `PER_ARM_K` | `20` | candidates each global arm contributes |
 | `TOP_K` | `10` | results returned |
@@ -133,12 +133,12 @@ safe.
 
 | Variable | Default | |
 |---|---|---|
-| `DENSE_WEIGHT` | `2.0` | fitted 2026-09-19 · `EVAL.md` §4b |
+| `DENSE_WEIGHT` | `2.0` | fitted 2026-09-19 · `EVAL.md` §3 |
 | `SPARSE_WEIGHT` | `1.0` | |
-| `TEXT_WEIGHT` | `0.0` | the tsvector arm · an arm at weight 0 is **not run** · off since 2026-11-14: 2.1 s of a 3.2 s query at 1.7M rows for one case of 42 in Recall@5 (`HARDWARE.md` §9) · also empties `mode: keyword` down to BM25 alone |
+| `TEXT_WEIGHT` | `0.0` | the tsvector arm · an arm at weight 0 is **not run** · off since 2026-11-14: 2.1 s of a 3.2 s query at 1.7M rows for one case of 42 in Recall@5 (`HARDWARE.md` §4) · also empties `mode: keyword` down to BM25 alone |
 | `RRF_K` | `60` | the `k` of fusion, `weight / (k + rank)` · read from the environment since 2026-11-15, ✗ compiled in · on the regulation corpus `k` 2 and `k` 60 rank within a point of each other once the currency rule is mirrored (`ROADMAP.md` Stage 3), so 60 stands |
 | `REGION_WEIGHT` | `2.0` | fusion weight of the region arm: BM25 within the region a question names, region words stripped (`crates/mcp/src/region.rs`) · runs only when the question names a region in `corpus_regions` and `chunks_bm25` carries `enacting_body` (migration 0007), otherwise off whatever the weight · `0` turns it off · fitted on train over 0–6 (peak 2), holdout Recall@5 54.2 → 57.7% (`ROADMAP.md` Stage 3) |
-| `TEXT_MIN_IDF` | `0` (off) | corpus IDF below which a query term is withheld from the `text` arm only · `2.0` took that arm alone from 6.2 s to 1.4 s at 5.0M rows (`HARDWARE.md` §8.3), but through the whole engine it cost Recall@5 63.6% -> 59.1% at 355K and saved only 3-6% of latency at 5M (§8.5) · leave it off · never prunes a query to nothing |
+| `TEXT_MIN_IDF` | `0` (off) | corpus IDF below which a query term is withheld from the `text` arm only · `2.0` took that arm alone from 6.2 s to 1.4 s at 5.0M rows (`HARDWARE.md` §4), but through the whole engine it cost Recall@5 63.6% -> 59.1% at 355K and saved only 3-6% of latency at 5M (§8.5) · leave it off · never prunes a query to nothing |
 
 ! These are properties of the **corpus**, not of the engine, and a corpus is
 re-chunked far more often than the engine is rebuilt. Refitting must not require a
@@ -150,7 +150,7 @@ weights. Stale weights are silent: every arm still runs and the results still lo
 reasonable.
 
 Measured through the deployed server, 44 retrievable cases, **re-measured
-2026-09-19 after the re-embed** (`EMBEDDING.md` §5d):
+2026-09-19 after the re-embed** (`EMBEDDING.md` §5):
 
 | dense | sparse | text | Recall@5 | Recall@10 | MRR |
 |---|---|---|---|---|---|
@@ -165,7 +165,7 @@ so every gap in the Recall@5 column is one or two cases and it moves
 non-monotonically. MRR rises monotonically across the whole range and Recall@10
 moves +13.6 points, which is 6 cases and clear of the noise.
 
-! **And do not fit it at k=5 at all.** `EVAL.md` §4b measures the same corpus at the
+! **And do not fit it at k=5 at all.** `EVAL.md` §3 measures the same corpus at the
 width a caller actually receives: fusion *loses* to dense-alone at k=5 and *wins*
 from k=20 up (82.1% at k=20, 94.9% at k=100). A k=5 fit therefore over-weights
 dense for the way the engine is used. `2.0` is shipped rather than `8.0` for that
@@ -265,6 +265,7 @@ only `e2e.py` scores what ships.
 | mechanism | Tantivy BM25, indexed | `sparsevec` inner product, **no index** |
 | 355K | 86 ms | 170 ms |
 | 5.1M | 1,858 ms | 6,282 ms |
+| 1.7M → 20.6M, top-k then key join | 35-52 → 123 ms | |
 | needs | migration 0004 + the extension | `BM25_VOCAB` |
 
 Chosen at runtime by `SearchOps::has_bm25`, probed once and cached. Nothing is
@@ -272,7 +273,7 @@ configured: an engine pointed at a database with the index uses it.
 
 ! `BM25_VOCAB` stays **required**. It feeds the fallback, and a deployment that
 loses `pg_search` — a stock image, a volume restored elsewhere — must still
-answer. This is the same arrangement as GIN backing RUM (`HARDWARE.md` §5).
+answer. This is the same arrangement as GIN backing RUM (`HARDWARE.md` §7).
 
 ! The vocabulary must still be the one the corpus was built with. The fallback
 compares vocabulary **positions**, so a mismatched file scores unrelated
@@ -285,8 +286,8 @@ dimensions and returns plausible nonsense rather than failing.
 | Variable | Default | Effect |
 |---|---|---|
 | `CANARY_MIN_COSINE` | `0.98` | startup vector-space check |
-| `DOMAIN_FLOOR` | `0.52` | nearest-centroid similarity below which the query is refused · refitted 2026-11-14 on 193 real + 46 off-topic questions: 0/193 real and 35/46 off-topic refused (`EVAL.md` §4f) · a property of the vector space, refit with the corpus |
-| `DOMAIN_LEXICAL_FLOOR` | `0.0` (off) | minimum IDF-mass of the query the evidence must account for · off since 2026-11-14: AUC 0.52 against off-topic questions with pg_search, and the cause of every false refusal (`EVAL.md` §4f) · still reported in `progress` |
+| `DOMAIN_FLOOR` | `0.52` | nearest-centroid similarity below which the query is refused · refitted 2026-11-14 on 193 real + 46 off-topic questions: 0/193 real and 35/46 off-topic refused (`EVAL.md` §3) · a property of the vector space, refit with the corpus |
+| `DOMAIN_LEXICAL_FLOOR` | `0.0` (off) | minimum IDF-mass of the query the evidence must account for · off since 2026-11-14: AUC 0.52 against off-topic questions with pg_search, and the cause of every false refusal (`EVAL.md` §3) · still reported in `progress` |
 | `GATE_SAMPLE` | `5` | how many sparse hits the lexical evidence pools over |
 
 ! Loosening the canary is a deliberate, visible act. There is no code path that
@@ -346,13 +347,10 @@ Read by `docker-compose.yml`, not by the engine.
 | `PG_EFFECTIVE_CACHE_SIZE` | `4GB` | |
 | `PG_MAINTENANCE_WORK_MEM` | `512MB` | |
 | `PG_WORK_MEM` | `32MB` | |
-| `PG_MAX_CONNECTIONS` | `32` | |
+| `PG_MAX_CONNECTIONS` | `120` | ≥ `MAX_CONCURRENCY × DOMAIN_CONCURRENCY × 4`, plus the gates' reads (`FAILURE_MODES.md` §5b) |
 | `MODEL_DIR` | — | required; model weights, mounted read-only |
 | `VOCAB_DIR` | — | required; directory holding `BM25_VOCAB` |
-| `EMBED_IMAGE` | TEI `86-1.7.2` | pinned, ✗ `:latest` — this container defines the vector space |
-| `EMBED_POOLING` | `last-token` | must match the model's `1_Pooling/config.json` |
-| `EMBED_DTYPE` | `float16` | |
-| `EMBED_MAX_BATCH_TOKENS` | `32768` | the model's full context; lower silently truncates long chunks |
+| `EMBED_DTYPE` | `float32` | the embedder's dtype; narrower is 22× slower on CPU, and quantized moves the space (`HARDWARE.md` §3) |
 | `EMBED_PORT` | `8080` | published on `127.0.0.1` only |
 | `ENGINE_BIND` / `ENGINE_PORT` | `127.0.0.1` / `8081` | |
 | `VPS_CPUSET` | `0,1` | overlay only; db and engine share the same pair on purpose |

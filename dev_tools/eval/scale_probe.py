@@ -1,6 +1,6 @@
 """Build a synthetic corpus N times the real one, so scaling stops being arithmetic.
 
-Every claim about 5M or 10M rows in `HARDWARE.md` §6 is an extrapolation from
+Every claim about 5M or 10M rows in `HARDWARE.md` §4 is an extrapolation from
 355,621. The two arms that scan globally are linear in `n` by construction, so the
 extrapolation is *probably* right -- and "probably" is what §5.8 exists to forbid.
 This builds the corpus and lets the real server answer.

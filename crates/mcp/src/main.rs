@@ -226,7 +226,7 @@ struct Settings {
     embed_endpoint: String,
     bm25_vocab: std::path::PathBuf,
     /// `DOMAINS_FILE`: the domains to serve, when more than the one `DATABASE_URL` names
-    /// (`docs/operations/SCALING.md` §4a). `None` serves exactly that one, as before.
+    /// (`docs/operations/SCALING.md` §4). `None` serves exactly that one, as before.
     domains_file: Option<std::path::PathBuf>,
     max_concurrency: usize,
     transport: Transport,
@@ -1124,7 +1124,7 @@ fn parse_rewordings(args: &Value) -> Result<Vec<String>, &'static str> {
     }
 }
 
-/// One query searched in several domains, merged (`domains::merge`, `SCALING.md` §4c).
+/// One query searched in several domains, merged (`domains::merge`, `SCALING.md` §5).
 ///
 /// ! At most `DOMAIN_CONCURRENCY` at once: each is a full search with its own connections,
 /// and the request already holds one concurrency permit for all of them. The winner's

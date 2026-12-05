@@ -5,7 +5,7 @@
 
 The engine currently sends EVERY query term to both arms. At 5.1M rows the tsvector arm matches ~62% of the
 corpus with an OR query and takes 6.2 s; the cost is the match count, ✗ the ranking. Pruning terms by IDF
-(the BM25 artifact already carries it) shrinks the match set. `HARDWARE.md` §8 records the result.
+(the BM25 artifact already carries it) shrinks the match set. `HARDWARE.md` §4 records the result.
 
 Modes: `full`, `idf>=T` (keep terms whose corpus IDF is at least T), `topN` (keep the N rarest terms).
 Unknown words are charged the maximum IDF, exactly as `QueryVectorizer::evidence` does, so they are always kept.

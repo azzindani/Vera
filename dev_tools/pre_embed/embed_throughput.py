@@ -13,7 +13,7 @@ Database I/O is excluded -- the number is the model's, not the writer's. `ingest
 Measured 2026-11-02, RTX 3070 Ti Laptop 8 GB, fp16, 2,048 random chunks (mean 552 chars):
     batch 16  57.8 chunks/s  11,214 tok/s  peak 2.7 GB   -> 355,621 chunks in ~1.7 h
     batch 32  51.9 chunks/s  10,072 tok/s  peak 4.2 GB   -> ~1.9 h
-(batch 64 was not run). The corpus's last full embedding took ~6 h end to end (`HARDWARE.md` §5).
+(batch 64 was not run). The corpus's last full embedding took ~6 h end to end (`HARDWARE.md` §7).
 ! fp16 here matches `reembed.py`. The SERVING embedder is float32 on CPU (`docker/embed_cpu`); the two agree to
 cosine 0.99999 on the canary chunk, which is why a corpus built on the GPU is servable from the CPU.
 """

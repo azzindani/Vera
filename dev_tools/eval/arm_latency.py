@@ -1,6 +1,6 @@
 """Time each arm separately, so the scaling law is measured per arm, ✗ inferred.
 
-`HARDWARE.md` §6 claims dense is flat in `n` while sparse and text are linear.
+`HARDWARE.md` §4 claims dense is flat in `n` while sparse and text are linear.
 That is an argument from how each arm is written -- routed scan against global
 scan -- and it has never been checked against a corpus of a different size.
 
@@ -155,7 +155,7 @@ def main() -> None:
         print(f"{arm:<10}{med[arm]:>10.0f}{med[arm] / total:>8.0%}")
     print(f"{'TOTAL':<10}{total:>10.0f}")
     print("\n! Sequential, as pipeline.rs runs them. Concurrent arms would be"
-          "\n  max(), ✗ sum() -- see the note in HARDWARE.md §3.")
+          "\n  max(), ✗ sum() -- see the note in HARDWARE.md §4.")
 
 
 if __name__ == "__main__":

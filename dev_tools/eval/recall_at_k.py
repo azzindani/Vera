@@ -1,6 +1,6 @@
 """Recall at the width a caller is actually handed, not just the k=5 gate.
 
-`EVAL.md` §3 makes Recall@5 the primary gate, and it should stay that way: a strict
+`EVAL.md` §4 makes Recall@5 the primary gate, and it should stay that way: a strict
 metric is what makes a regression visible. But it is a STRICTNESS KNOB, ✗ the
 operating point. An agent receives 20-50 results and reasons over them, and the
 ordering between configurations changes with k -- fusion loses to dense-alone at

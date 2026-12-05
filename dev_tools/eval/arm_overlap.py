@@ -5,7 +5,7 @@ Two of the three arms are lexical. `sparse` is BM25 over a `sparsevec` column an
 words, and `EVAL.md` reports them within 2.3 points of each other (38.6% against
 40.9% Recall@5). If they find the same rows, one of them is costing a **global
 scan** for nothing, and global scans are the wall this corpus hits at scale
-(`HARDWARE.md` §6).
+(`HARDWARE.md` §4).
 
 This asks two questions the per-arm table cannot:
 
@@ -19,7 +19,7 @@ This asks two questions the per-arm table cannot:
     DATABASE_URL=... EMBED_ENDPOINT=... BM25_VOCAB=... python arm_overlap.py
 
 ! Deleting an arm is a RETRIEVAL change, so it is judged at the width a caller is
-handed (20-50), ✗ only at k=5 (`EVAL.md` §4b). An arm that looks redundant at 5
+handed (20-50), ✗ only at k=5 (`EVAL.md` §3). An arm that looks redundant at 5
 and rescues queries at 50 stays.
 
 ! Unweighted RRF, matching `run.py`. The engine's weighted fusion does better, so

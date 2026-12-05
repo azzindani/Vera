@@ -4,7 +4,7 @@
         python dev_tools/eval/gate_signals.py <queries.json> [more.json ...] > signals.jsonl
 
 The gate today is `lexical >= 0.40 AND centroid >= 0.39` (`pipeline.rs::domain_gate`), and
-`EVAL.md` §4c records that no setting of those two floors separates real questions from
+`EVAL.md` §3 records that no setting of those two floors separates real questions from
 off-topic ones: fluent Indonesian about plumbing lands near legal centroids, and BM25 finds
 chunks containing every word of it. This measures the candidates beside them:
 

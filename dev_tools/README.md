@@ -13,7 +13,7 @@ operator's own hardware, not on the VPS.
 ## Layout
 
 ```
-pre_embed/       the legacy ingest path (superseded by Ravel); the fixtures use it
+pre_embed/       the query embedder (server.py) and the original ingest path the fixtures use
 cluster_maint/   k-means over the dense vectors; layer-2 centroids
 eval/            the harness that gates retrieval quality (eval/README.md)
 fixtures/        a ~30-row corpus so integration tests can run in CI
@@ -21,7 +21,7 @@ fixtures/        a ~30-row corpus so integration tests can run in CI
 
 | Doc | |
 |---|---|
-| [PRE_EMBEDDING.md](PRE_EMBEDDING.md) | the original ingestion pipeline, superseded by Ravel |
+| [PRE_EMBEDDING.md](PRE_EMBEDDING.md) | the query embedder: what it serves, its switches, what it was measured at |
 | [eval/README.md](eval/README.md) | every eval script and question set, by what it is for |
 | [CLUSTER_MAINTENANCE.md](CLUSTER_MAINTENANCE.md) | cluster drift, and the design for handling it |
 | [../docs/eval/EVAL.md](../docs/eval/EVAL.md) | what the eval measures and what it gates |
@@ -31,55 +31,24 @@ fixtures/        a ~30-row corpus so integration tests can run in CI
 ## Deploying a Ravel bundle
 
 There is no Vera pipeline for this. A corpus built by [Ravel](https://github.com/azzindani/Ravel)
-arrives as a sealed bundle, and the one process that makes a database ready to serve is
-Ravel's, run here unchanged:
+arrives as a sealed bundle, and Ravel's own process makes it a domain: a schema of its own
+in the serving database, beside the live ones.
 
 ```bash
-ravel db prepare <bundle dir> --dsn "host=... dbname=vera user=vera password=..."   --vocabulary-to <dir the engine reads BM25_VOCAB from>/corpus.bm25.json
-# --replace   the corpus is already loaded and is to be replaced
+ravel db prepare <bundle dir> --dsn "host=... dbname=std user=vera options=-csearch_path=<corpus>,public"
+ravel db calibrate <corpus> --queries dev_tools/eval/calibration/<corpus>.train.json --dsn "..."
 ```
 
-It places (fits the routing structure from the bundle's vectors), loads with each row's
-cluster in the same pass, applies the provenance guard and the optional RUM and BM25 indexes,
-records the corpus canary, and reports ready only when the database itself says so. Measured
-on the 1.7M-chunk corpus: about 16.5 minutes, and the engine starts on the result with no
-canary override. Full description: Ravel's `docs/pipeline/DATABASE.md`.
+`db prepare` fits the clusters (and their parents past 256), loads each row with its cluster,
+writes `chunk_vectors` in cluster order, applies the provenance guard and the BM25 and RUM
+indexes, records the canary, and reports ready only when the database says so. `db calibrate`
+measures the gate's floor on the corpus's own training questions and records it in its
+`corpus_meta`; an uncalibrated domain keeps the default floor and refuses real questions
+(`SCALING.md` §4). Then add the domain to `config/domains.std.json` and restart the engine.
+Full description: Ravel's `docs/pipeline/DATABASE.md`.
 
-! **The canary comes from the bundle.** Chunk bodies cannot serve as one for a corpus whose
-documents were embedded behind a header: a correct provider scores 0.84 against the stored
-vector and a wrong one 0.73. The bundle's reference sentence, embedded through the same
-query path on both sides, is held to the usual 0.98 (`docs/design/EMBEDDING.md`). A corpus with no
-`corpus_canary` row keeps the old chunk-body check.
-
----
-
-## Building a corpus the legacy way
-
-! **Superseded by Ravel** (`ravel build`, then the section above). `pre_embed/` stays for
-the fixtures and the eval tools that import it (`PRE_EMBEDDING.md`).
-
-```bash
-python pre_embed/ingest.py --manifest <manifest.json> --run-id <run-id>
-python cluster_maint/kmeans.py
-```
-
-`ingest.py` produces text, dense vector and sparse vector in **one pass over one text**.
-That is the load-bearing property: the corpus this project inherited had them produced
-by separate runs, which is why its vectors could not be reproduced from its text.
-
-It is streaming and resumable. Each batch is embedded, written and committed, so
-`ingest_progress` makes a re-run continue rather than restart — a crash at 90% does not
-throw away the GPU time.
-
-The run records its own recipe into `corpus_meta`: model, dimension, pooling,
-normalization, dtype, instruction, tokenizer hash, and the BM25 vocabulary hash. The
-engine reads that at startup and builds itself to match, rather than asserting a model
-the corpus may not share.
-
-! **The vocabulary is part of the corpus.** Sparse vectors are indexed by vocabulary
-position. Keep the `.bm25.json` artifact with the database it was built from, and point
-`BM25_VOCAB` at that one — another run's vocabulary compares unrelated dimensions and
-returns plausible nonsense rather than failing.
+! **The canary comes from the bundle.** The bundle's reference sentence, embedded through
+the same query path on both sides, is held to 0.98 (`docs/design/EMBEDDING.md` §3).
 
 ---
 
@@ -94,10 +63,10 @@ Spherical k-means, not Euclidean: the vectors are L2-normalised, so cosine simil
 *is* the dot product and centroids must be renormalised after each update. Plain
 Lloyd's on normalised vectors quietly optimises the wrong objective.
 
-Cluster count is a config value, not a constant. Around 2,000 rows per cluster is what
-makes routing meaningful at this corpus size — probing 5 touches ~6% of the corpus, the
-same pruning ratio a much larger deployment would target. Leave clusters an order of
-magnitude larger and probing 5 touches 29%, at which point routing proves nothing.
+Cluster count is a config value, not a constant: about 2,000 rows per cluster, so `k`
+grows with the corpus and a probe reads the same number of rows at any size. Ravel's
+`db prepare` fits the clusters of every corpus it loads; these scripts are for measuring
+and refitting a served one.
 
 numpy only, no sklearn. The recipe is short enough to own outright, and owning it means
 the assignment rule is inspectable rather than a library default.

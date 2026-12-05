@@ -1,6 +1,6 @@
 """Can `dense + bm25` replace `dense + sparse + text`? Fused recall decides.
 
-`HARDWARE.md` §6 measures the text arm at 6,428 ms and the sparse arm at 6,282 ms
+`HARDWARE.md` §4 measures the text arm at 6,428 ms and the sparse arm at 6,282 ms
 on 5M rows -- together 99% of a query. `bm25_compare.py` shows `pg_search` doing
 the sparse arm's job 3.4× faster, and `arm_overlap.py` reports that dropping the
 text arm costs **+0.0% at @50** when three arms are fused.
@@ -23,7 +23,7 @@ configuration scores ~100% and the comparison is worthless.
 ! Unweighted RRF, matching `run.py` and `arm_overlap.py`, so the rows here are
 comparable to those and are a floor against the engine's weighted fusion.
 
-! Read @20 and @50, ✗ @5 (`EVAL.md` §4b). Dropping an arm is exactly the kind of
+! Read @20 and @50, ✗ @5 (`EVAL.md` §3). Dropping an arm is exactly the kind of
 change that looks fine at k=5 and costs real recall at the width a caller sees.
 """
 

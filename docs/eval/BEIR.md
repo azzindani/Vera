@@ -3,7 +3,7 @@
 > **Status (2026-11-14):** measured on three BEIR test sets. Every number below names the
 > run that produced it (`dev_tools/eval/beir/results/*.json`). Small corpora (3.6K-57.6K
 > documents): this compares **ranking quality** on public labels. It is ✗ a scale test;
-> that is `HARDWARE.md` §9 and `SCALING.md`.
+> that is `HARDWARE.md` §4 and `SCALING.md`.
 
 ---
 
@@ -64,7 +64,7 @@ a cluster has 29, so 5 cover 17%. The same bundle was prepared again at 200 rows
 | Vera `balanced`, generic prior | 0.372 | |
 
 Routing to 1.7% of a corpus keeps 93% of exact dense nDCG@10. That is the same figure
-`EVAL.md` §4d measured for the dense arm's recall on the legal corpus at 355K, now on a
+`EVAL.md` §3 measured for the dense arm's recall on the legal corpus at 355K, now on a
 public benchmark.
 
 ## 3. Latency, and what it does not compare
@@ -81,10 +81,10 @@ own container on the same two cores (`--cpuset-cpus 0,1 -m 2g`):
 
 pgvector and Qdrant are timed on the search call with a precomputed vector, so the two
 rows do not measure the same work. Nearly all of Vera's time is the CPU embedder
-(`HARDWARE.md` §9); its search is in the same tens of milliseconds as the others at these
+(`HARDWARE.md` §4); its search is in the same tens of milliseconds as the others at these
 sizes. What separates the engines is memory at 20M rows, not speed at 57K: an HNSW graph
 wants the vectors in RAM (~42 GB of `halfvec(1024)` at 20M), while Vera's routed scan
-serves 20.6M from 8 GB (`HARDWARE.md` §9.2). That difference is not measured here.
+serves 20.6M from 8 GB (`HARDWARE.md` §4). That difference is not measured here.
 
 ## 4. The `balanced` prior on a corpus it was not built for
 

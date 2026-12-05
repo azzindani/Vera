@@ -82,7 +82,7 @@ pub struct Config {
     ///
     /// ! `0.0` (off) by default, so every published number stays reproducible. At
     /// 5.0M rows `2.0` took that arm from 6.2 s to 1.4 s with the hit rate
-    /// unchanged on the 44 labelled queries (`docs/operations/HARDWARE.md` §8.3); it applies
+    /// unchanged on the 44 labelled queries (`docs/operations/HARDWARE.md` §4); it applies
     /// to the `text` arm ONLY -- `pg_search`'s cost does not depend on the terms.
     pub text_min_idf: f32,
     /// Minimum cosine for the startup canary round-trip.
@@ -311,7 +311,7 @@ impl Gate {
 /// ! The CORPUS's when declared, the same rule as the scoring vocabulary: a floor in a
 /// vector space belongs to that space and to the clusters it was measured on (`ravel db
 /// calibrate`). One fitted on another corpus sat below the median OFF-topic question of
-/// this one (`EVAL.md` §4c-ter). A calibration made against a different cluster count is
+/// this one (`EVAL.md` §3). A calibration made against a different cluster count is
 /// stale and is not used; startup says so rather than serving a floor nobody measured
 /// on these clusters.
 fn apply_corpus_gate(
@@ -420,7 +420,7 @@ fn log_canary(chunk_id: &str, got: f32) {
 /// ! A constant, ✗ `SystemTime::now()`. `Transform::HalfLife` is the only factor
 /// shape that can drift with the wall clock, and a scorer that returns different
 /// numbers tomorrow for the same corpus makes every eval run unreproducible —
-/// which is the property `EVAL.md` §4 spent the most effort recovering. Ravel
+/// which is the property `EVAL.md` §3 spent the most effort recovering. Ravel
 /// injects the same value for the factors it computes at ingest.
 const CORPUS_NOW: i32 = 2026;
 
@@ -729,7 +729,7 @@ impl Pipeline {
 
         // ! Two levels when the database has them and the operator has not turned them
         // off: only the ~√k parents are held, so the resident set stops growing with the
-        // corpus (184 MB of leaf centroids at 20.6M rows, `HARDWARE.md` §9.2).
+        // corpus (184 MB of leaf centroids at 20.6M rows, `HARDWARE.md` §4).
         let leaf_count = ops.leaf_count().await?;
         let two_level =
             cfg.parents_probed > 0 && leaf_count >= cfg.two_level_from && ops.has_parents().await?;
@@ -1237,7 +1237,7 @@ impl Pipeline {
     /// them for exactly one of the three.
     ///
     /// ! Concurrent, ✗ three awaits in a row. The arms are independent read-only
-    /// queries and `HARDWARE.md` §6 measured sparse and text at 99% of the time
+    /// queries and `HARDWARE.md` §4 measured sparse and text at 99% of the time
     /// at scale, so the total was their SUM where it can be their MAX. Results are
     /// unchanged: each arm is deterministic (`settle`), and `try_join!` returns
     /// them in the order written. It needs connections to match: the pool is
@@ -1251,7 +1251,7 @@ impl Pipeline {
     /// it (`fusion.rs`), so its rows could only cost time, and on two cores the
     /// time is CPU the other arms are waiting for: measured on the 1.7M corpus,
     /// the text arm is 2.1 s of a 3.2 s query and moves Recall@5 by one case of
-    /// 42 (`HARDWARE.md` §9). The **sparse** arm always runs, whatever its
+    /// 42 (`HARDWARE.md` §4). The **sparse** arm always runs, whatever its
     /// weight, because the domain gate reads its top hits (`domain_gate`), and a
     /// gate that silently lost its lexical half would admit what it refuses now.
     async fn arms(
@@ -2100,7 +2100,7 @@ impl Pipeline {
     /// ! This loop is **not** the OOM guarantee, though it was documented as one.
     /// The store returns `(id, score)` rows under a `LIMIT`, so no shape of this
     /// loop puts a cluster in this process — measured peak RSS is flat across
-    /// `cluster_batch` (`docs/operations/HARDWARE.md` §6a). What the loop decides is how
+    /// `cluster_batch` (`docs/operations/HARDWARE.md` §5). What the loop decides is how
     /// many round trips the dense arm costs.
     ///
     /// ! `cluster_batch` is validated at startup, so the chunk size here cannot

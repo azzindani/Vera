@@ -12,7 +12,7 @@ WHAT IS BEING VALIDATED, AND WHAT IS NOT
 
   validated    an assembled composition ranks IDENTICALLY to the compiled
                shorthand, at both scales and on every query
-  validated    the same request twice returns the same ranking -- `EVAL.md` §4:
+  validated    the same request twice returns the same ranking -- `EVAL.md` §3:
                a comparison is only worth making against an engine that does
   validated    the algorithms are genuinely distinct, so selection is not theatre
   validated    what assembly costs in latency, measured rather than assumed ·

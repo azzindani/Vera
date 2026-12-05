@@ -3,7 +3,7 @@
 -- The `sparse` arm is BM25 over a `sparsevec` column with NO index: pgvector's
 -- `<#>` walks every row. That is affordable at 355K (150 ms) and is the worst
 -- scaling in the system at 5M (6,282 ms — 41.9x for 14x the rows, because the
--- 1.6 GB column stops fitting the page cache). `docs/operations/HARDWARE.md` §6.
+-- 1.6 GB column stops fitting the page cache). `docs/operations/HARDWARE.md` §4.
 --
 -- `pg_search` is Tantivy — Lucene's algorithms in Rust — as a Postgres index
 -- type. Same arm, same job, with posting lists instead of a scan.
@@ -23,7 +23,7 @@
 -- still answers. It answers more slowly, never differently.
 --
 -- ! That is why `BM25_VOCAB` and the `sparse` column are NOT removed. They are
--- the fallback path, exactly as the GIN index backs RUM (`HARDWARE.md` §5).
+-- the fallback path, exactly as the GIN index backs RUM (`HARDWARE.md` §7).
 --
 -- ! Apply it only where pg_search is installed. `docker/Dockerfile.db` ships it;
 -- a stock `pgvector/pgvector:pg16` does not, and CREATE EXTENSION will fail

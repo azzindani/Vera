@@ -58,7 +58,7 @@ services:
       - -c
       - random_page_cost=1.1
       - -c
-      - max_connections=${PG_MAX_CONNECTIONS:-32}
+      - max_connections=${PG_MAX_CONNECTIONS:-120}
       - -c
       - log_min_duration_statement=1000
     # ! Bound to loopback. The database is reachable by the engine over the
@@ -83,7 +83,7 @@ services:
     # file. This service used to run
     # ghcr.io/huggingface/text-embeddings-inference:86-1.7.2. That image produced
     # the vector space the corpus was re-embedded AWAY from on 2026-09-19
-    # (docs/design/EMBEDDING.md §5d): 2.6% Recall@5 against the reference
+    # (docs/design/EMBEDDING.md §5): 2.6% Recall@5 against the reference
     # implementation's 79.5%. An engine pointed at it now fails its startup
     # canary and refuses to serve -- correctly, and it meant `docker compose up`
     # could not serve the corpus in this repository.
@@ -102,9 +102,8 @@ services:
       # and dtype is also the largest LATENCY decision in the stack. Measured
       # on CPU, one query: float32 333 ms, bfloat16 7,483 ms, float16 9,285 ms
       # -- PyTorch has no optimised narrow-dtype kernels on CPU and upcasts
-      # per operation. End to end that is 864 ms against 10,251 ms p50.
-      # float32 is also the space this corpus was embedded in. It needs
-      # ~2.6 GB, which is why the vps overlay's embed budget was raised.
+      # per operation. float32 needs ~2.9 GB, which is why the vps overlay's
+      # embed budget is 3 GB.
       DTYPE: ${EMBED_DTYPE:-float32}
       MODEL_DIR: /data/model
     volumes:
@@ -157,7 +156,7 @@ services:
       NAMED_CHUNKS: ${NAMED_CHUNKS:-5}
       # ! Latency only. Engine RSS measured flat at 14/12/14 MB across 1/2/5,
       # because the engine never holds a cluster -- Postgres does the scan and
-      # returns ranked ids (docs/operations/HARDWARE.md §6a). 5 is worth -182 ms.
+      # returns ranked ids (docs/operations/HARDWARE.md §5). 5 is worth -182 ms.
       CLUSTER_BATCH: ${CLUSTER_BATCH:-1}
       # ! 2.0, ✗ the 0.0 this carried until 2026-09-19. The old corpus was
       # embedded by a provider that did not reproduce the declared space, so the
@@ -217,12 +216,12 @@ services:
       # `corpus_meta.scoring_vocabulary`.
       ALGORITHMS_PATH: ${ALGORITHMS_PATH:-}
       VOCABULARY_PATH: ${VOCABULARY_PATH:-}
-      # Several domains, one engine (docs/operations/SCALING.md §4a): a JSON file listing
+      # Several domains, one engine (docs/operations/SCALING.md §4): a JSON file listing
       # each domain's schema, vocabulary and algorithms (config/domains.*.json). Unset
       # serves the one database DATABASE_URL names, as always.
       DOMAINS_FILE: ${DOMAINS_FILE:-}
       DOMAIN_SELECT_LEXICAL: ${DOMAIN_SELECT_LEXICAL:-}
-      # Multi-domain search (docs/operations/SCALING.md §4c). Unset: one domain per query.
+      # Multi-domain search (docs/operations/SCALING.md §5). Unset: one domain per query.
       DOMAINS_PER_QUERY: ${DOMAINS_PER_QUERY:-}
       DOMAIN_MARGIN: ${DOMAIN_MARGIN:-}
       DOMAIN_MERGE: ${DOMAIN_MERGE:-}

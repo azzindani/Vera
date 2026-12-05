@@ -7,7 +7,7 @@ Why it exists: `pg_search` vs `sparsevec` is chosen by what the database HAS (`s
 comparing the two arms through the engine would mean dropping an index from the live database. This runs the
 engine's own SQL for every arm, the same RRF / floor / factor arithmetic in float32 where the Rust is f32, and
 only ever SELECTs. It prints, for each sparse arm: Recall@5 / @10 / MRR, real questions refused, out-of-domain
-refused, and the gate's lexical evidence per out-of-domain query (`EVAL.md` §4c-bis).
+refused, and the gate's lexical evidence per out-of-domain query (`EVAL.md` §3).
 
 ! The mirror is only worth anything while it AGREES with the engine. With VERA_HTTP set it compares the top-10 of
 all 50 queries against the live server; on 2026-11-02 that was 50 of 50 identical, in order. If that line is not

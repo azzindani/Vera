@@ -3,7 +3,7 @@
     python dev_tools/eval/eval_corpus.py ca_laws
     python dev_tools/eval/eval_corpus.py id_reg_markdown --split fresh --label v6
     python dev_tools/eval/eval_corpus.py ca_laws --set DOMAIN_FLOOR=0.45   # sweep a knob
-    python dev_tools/eval/eval_corpus.py unified_all                       # every corpus, one engine
+    python dev_tools/eval/eval_corpus.py std_all                           # every corpus, one engine
 
 Everything a run depends on is in git: how the corpus is served (`corpora.json`), the
 algorithms (`config/`), the overlay (`docker-compose.eval.yml`) and the question set. The
@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DB_IMAGE = "vera-db:pg16-rum-bm25"
 DB_ARGS = [
     "postgres", "-c", "shared_preload_libraries=pg_search", "-c", "shared_buffers=512MB",
-    "-c", "maintenance_work_mem=1GB", "-c", "max_connections=32",
+    "-c", "maintenance_work_mem=1GB", "-c", "max_connections=120",
 ]  # fmt: skip
 
 
@@ -203,7 +203,7 @@ def main() -> None:
     password = _password()
 
     _database(db)
-    # ! A domain is (database, schema) (`SCALING.md` §4a). Unified mode names a schema; the
+    # ! A domain is (database, schema) (`SCALING.md` §4). Unified mode names a schema; the
     # connection's search path reaches it, `public` after it for the extensions' types.
     schema = db.get("schema")
     # ! `domains` serves every domain a file in config/ lists, one engine over all of

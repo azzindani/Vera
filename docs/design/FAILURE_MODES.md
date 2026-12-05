@@ -92,23 +92,21 @@ guarantee nobody tests.
 
 ---
 
-## 5b. Extra cores buy nothing, silently
+## 5b. Connections run out before cores do
 
-`search_arms` (`crates/mcp/src/pipeline.rs`) awaits the three arms one after
-another. They are independent read-only queries with no data dependency, so a
-box with spare cores runs one of them at a time and the other cores idle. Nothing
-reports this; the server is simply slower than its hardware.
+The arms of one request run concurrently (`tokio::try_join!` in `pipeline.rs`), so a
+request holds up to four statements at once. A query searched in several domains holds
+that many per domain, `DOMAIN_CONCURRENCY` of them at a time, and `MAX_CONCURRENCY`
+requests run together. Their product is connections, and Postgres's `max_connections` is
+fixed when the database starts. Nothing in the engine reports the shortfall: a statement
+waits for a connection and the request is simply slow, or fails at its pool timeout.
 
-It costs little at 355K, where the arms are 649 ms combined. At 5M they are
-12,853 ms and sparse and text are within 3% of each other, so `sum` against `max`
-is **roughly half the total** (`HARDWARE.md` §6).
+Met on 2026-12-05: the blind search over 13 domains needed more than the 32 connections the
+database was started with. `vera-db` runs with `max_connections=120`, and the eval harness
+starts it the same way (`eval_corpus.py`).
 
-**Not yet stopped.** `tokio::try_join!` is the change. It is left undone
-deliberately rather than forgotten: three concurrent statements per request times
-`MAX_CONCURRENCY` multiplies the load on Postgres, which on the 2-core target
-profile is the contended process. It needs the pool size, `max_connections` and
-the concurrency ceiling moved together, and measuring — which is exactly the
-shape of `CLAUDE.md` §5.7, design for the small box and let a bigger one benefit.
+**Stopped by** sizing them together: `MAX_CONCURRENCY × DOMAIN_CONCURRENCY × 4` plus the
+gates' reads must stay under `max_connections`. ✗ checked at startup yet.
 
 ---
 
@@ -120,9 +118,9 @@ OOM two weeks later.
 
 **Stopped by** the engine never holding a cluster at all. Arms return `(id, score)`
 rows under a `LIMIT`; Postgres does the scanning. Engine peak RSS is flat across
-`CLUSTER_BATCH` 1/2/5 (`HARDWARE.md` §6a) and barely moves between idle and a
+`CLUSTER_BATCH` 1/2/5 (`HARDWARE.md` §5) and barely moves between idle and a
 12-way burst, so probe width cannot drag it anywhere. Corpus size can, through
-the hot centroid table — a different term, measured in `HARDWARE.md` §2.
+the hot centroid table — a different term, measured in `HARDWARE.md` §3.
 
 ! **This failure mode was mis-attributed, and the fix was real for the wrong reason.**
 The concern was that loading all probed clusters at once would put `CLUSTERS_PROBED ×

@@ -23,7 +23,7 @@ more than one clause:
 * `underspecified`: a clause with at least three near-identical twins (distance < 0.03) in
   other documents, for a generic question every twin answers.
 
-! Nothing here writes a question. The drafter writes them under `EVAL.md` §2b, and every
+! Nothing here writes a question. The drafter writes them under `EVAL.md` §2, and every
 draft is machine-checked (`check.py`) before it is scored.
 """
 
