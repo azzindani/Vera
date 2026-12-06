@@ -225,6 +225,10 @@ def main() -> None:
         **dict(s.split("=", 1) for s in args.set),
     )
     _engine(engine_env)
+    # ! As many questions in flight as the engine serves at once: Recall is the same at any
+    # number (`e2e.replies`), and a run of 1,444 questions one at a time took 95 min.
+    # EVAL_CLIENTS in the shell overrides it; 1 gives the old one-at-a-time run.
+    clients = os.environ.get("EVAL_CLIENTS") or engine_env.get("MAX_CONCURRENCY") or "1"
 
     args.out.mkdir(parents=True, exist_ok=True)
     stem = args.out / f"{args.corpus}_{args.label}"
@@ -232,7 +236,7 @@ def main() -> None:
     # scored against its own schema, then reported together. Vera is one engine over many
     # corpora in many languages; this is the measurement of that, ✗ of each alone.
     if corpus.get("sets"):
-        base = dict(os.environ, VERA_HTTP="http://127.0.0.1:8081")
+        base = dict(os.environ, VERA_HTTP="http://127.0.0.1:8081", EVAL_CLIENTS=clients)
         parts, failed = [], 0
         for entry in corpus["sets"]:
             part = registry[entry["corpus"]]
@@ -248,6 +252,7 @@ def main() -> None:
         os.environ,
         BM25_VOCAB=str(vocab),
         VERA_HTTP="http://127.0.0.1:8081",
+        EVAL_CLIENTS=clients,
         DATABASE_URL=(
             f"host=127.0.0.1 port={db['port']} dbname={db['name']} user={db['user']} "
             f"password={password}{harness_options}"

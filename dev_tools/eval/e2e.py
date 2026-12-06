@@ -24,10 +24,13 @@ any good". Only the second one is a promise to a user.
 
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import psycopg
@@ -129,26 +132,39 @@ PASSTHROUGH = (
 class HttpServer:
     """A deployment already running somewhere, spoken to over POST /mcp."""
 
+    #: How many times a refusal (503, the engine's backpressure) is retried before it fails.
+    RETRIES = 30
+
     def __init__(self, base):
         self.base = base.rstrip("/")
-        self._n = 0
+        # ! A counter several client threads share: `next` on it is atomic, `+= 1` is not.
+        self._ids = itertools.count(1)
         self.call("initialize", {
             "protocolVersion": "2024-11-05", "capabilities": {},
             "clientInfo": {"name": "eval-e2e", "version": "0"},
         })
 
     def call(self, method, params):
+        import urllib.error
         import urllib.request
-        self._n += 1
         body = json.dumps({
-            "jsonrpc": "2.0", "id": self._n, "method": method, "params": params,
+            "jsonrpc": "2.0", "id": next(self._ids), "method": method, "params": params,
         }).encode()
-        req = urllib.request.Request(
-            f"{self.base}/mcp", data=body,
-            headers={"Content-Type": "application/json"},
-        )
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.load(r)
+        for attempt in range(self.RETRIES + 1):
+            req = urllib.request.Request(
+                f"{self.base}/mcp", data=body,
+                headers={"Content-Type": "application/json"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as exc:
+                # ! A refusal is the engine's bounded queue doing its job (invariant 6),
+                # ✗ a failed question: wait as long as it asks, then ask again.
+                if exc.code != 503 or attempt == self.RETRIES:
+                    raise
+                time.sleep(float(exc.headers.get("Retry-After") or 1))
+        raise AssertionError("unreachable")
 
     def search(self, query):
         r = self.call("tools/call", {
@@ -221,6 +237,38 @@ class Server:
         self.p.kill()
 
 
+def replies(srv, cases, clients):
+    """Each case's reply, in case order, `clients` questions in flight at once.
+
+    ! Concurrency changes how fast, ✗ what: the engine is deterministic and the replies
+    are scored in the order of the set, so Recall at any `clients` is the Recall at one.
+    A latency read off a concurrent run is latency under load (`load_test.py` measures
+    that on purpose). The stdio server is one channel, so it always asks one at a time.
+    """
+    if clients <= 1 or not isinstance(srv, HttpServer):
+        return [srv.search(q["query"]) for q in cases]
+    with ThreadPoolExecutor(max_workers=clients, thread_name_prefix="eval") as pool:
+        return list(pool.map(lambda q: srv.search(q["query"]), cases))
+
+
+def selected(q, split) -> bool:
+    """Whether a case is scored in this run (`EVAL_SPLIT`, `EVAL_TYPES`, `EVAL_REVIEWED`)."""
+    held = bool(q.get("holdout"))
+    # A `fresh` case found in `queries.json` (merged there by mistake) is still left
+    # out of every other split, so numbers recorded before it existed stay comparable.
+    if (split == "fresh") != bool(q.get("fresh")):
+        return False
+    if (split == "train" and held) or (split == "holdout" and not held):
+        return False
+    # EVAL_TYPES=exact_ref,out_of_domain scores only those types (for iterating).
+    if os.environ.get("EVAL_TYPES") and q["type"] not in os.environ["EVAL_TYPES"].split(","):
+        return False
+    # ! EVAL_REVIEWED=1 scores only labels a domain reviewer marked BENAR
+    # (`draft/review.py`); out-of-domain cases are kept, they have no label to review.
+    return not (os.environ.get("EVAL_REVIEWED") == "1" and q["type"] != "out_of_domain"
+                and q.get("review", {}).get("verdict") != "BENAR")
+
+
 def main():
     http = os.environ.get("VERA_HTTP")
     srv = HttpServer(http) if http else Server()
@@ -248,23 +296,12 @@ def main():
     # case found when ANY of them is; a person with an issue needs all of them.
     cover: dict[int, list[float]] = {k: [] for k in (5, 10, 15, 20, 25)}
 
-    for q in spec["queries"]:
+    cases = [q for q in spec["queries"] if selected(q, split)]
+    # EVAL_CLIENTS: questions in flight at once (`eval_corpus.py` sends the engine's
+    # MAX_CONCURRENCY). One by default, as every run before it was.
+    clients = int(os.environ.get("EVAL_CLIENTS", "1"))
+    for q, d in zip(cases, replies(srv, cases, clients), strict=True):
         held = bool(q.get("holdout"))
-        # A `fresh` case found in `queries.json` (merged there by mistake) is still left
-        # out of every other split, so numbers recorded before it existed stay comparable.
-        if (split == "fresh") != bool(q.get("fresh")):
-            continue
-        if (split == "train" and held) or (split == "holdout" and not held):
-            continue
-        # EVAL_TYPES=exact_ref,out_of_domain scores only those types (for iterating).
-        if os.environ.get("EVAL_TYPES") and q["type"] not in os.environ["EVAL_TYPES"].split(","):
-            continue
-        # ! EVAL_REVIEWED=1 scores only labels a domain reviewer marked BENAR
-        # (`draft/review.py`); out-of-domain cases are kept, they have no label to review.
-        if (os.environ.get("EVAL_REVIEWED") == "1" and q["type"] != "out_of_domain"
-                and q.get("review", {}).get("verdict") != "BENAR"):
-            continue
-        d = srv.search(q["query"])
         ids = [r.get("id") for r in d.get("results", [])]
         answered_by = d.get("detected_domain") if ids else None
 
@@ -356,7 +393,7 @@ def main():
     else:
         print(f"  weights  dense={w('DENSE_WEIGHT', '0.0')} "
               f"sparse={w('SPARSE_WEIGHT', '1.0')} text={w('TEXT_WEIGHT', '1.0')}")
-    print(f"  split {split}" + (f" · args {os.environ['EVAL_ARGS']}"
+    print(f"  split {split} · {clients} in flight" + (f" · args {os.environ['EVAL_ARGS']}"
                                  if os.environ.get("EVAL_ARGS") else ""))
     if not n:
         # ! A split with no case in the file read is a wrong file, ✗ a score of nothing.

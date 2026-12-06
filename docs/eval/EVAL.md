@@ -29,7 +29,10 @@ It writes a summary and per-case results to `.test/eval/<entry>_<label>.*`.
 
 Options: `--set KEY=VAL` (an engine setting for this run), `--label` (names the output),
 `--split fresh|holdout`, `EVAL_REWRITES=<file>` (rewordings sent with each question),
-`EVAL_ARGS='{"expand":["siblings"]}'` (per-request arguments).
+`EVAL_ARGS='{"expand":["siblings"]}'` (per-request arguments), `EVAL_CLIENTS=<n>` (questions in
+flight at once; the engine's `MAX_CONCURRENCY` by default, 1 for one at a time). Replies are
+scored in the set's order, so Recall is the same at any number (`test_e2e.py`); latency read
+off such a run is latency under load (`load_test.py`).
 
 ! `e2e.py` scores **through the shipped binary**. A harness that reimplements routing and
 fusion measures itself: the first one reported 50.0% for an engine that delivered 38.6%.
