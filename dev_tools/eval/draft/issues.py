@@ -18,7 +18,7 @@ can, and did: a decision states the provisions it applied.
 * **The question is drafted from the court's own statement of the issue** (`Leitsatz`),
   rewritten as a person would ask it, without the norms: `check-issues` rejects a draft
   that names a labelled law's abbreviation or short title, or shares six words in a row
-  with the Leitsatz.
+  with the Leitsatz; `precheck` flags the same without a database, at five words.
 * **Only decisions with two or more substantive provisions.** The courts' own procedure
   (VfGG, VwGG, VwGVG, and B-VG Art. 129-148, which say what a court may hear) is dropped:
   it is why the court could decide, ✗ what the person asked.
@@ -579,6 +579,10 @@ def held_out(qid: str, per_100: int) -> bool:
     return int(hashlib.md5(qid.encode()).hexdigest(), 16) % 100 < per_100
 
 
+LEAK_RUN = 6
+"""Words in a row a draft may not share with the source's summary."""
+
+
 def _label_title(label: str) -> str:
     """The law a label names: 'Code civil, art. 1240' -> 'Code civil'; '§ 4 InsO' -> 'InsO';
     'Housing Act 1988 s. 21' -> 'Housing Act 1988'."""
@@ -589,14 +593,46 @@ def _label_title(label: str) -> str:
     return label.split(" ", 2)[-1]
 
 
+def leak(question: str, cand: dict, run: int = LEAK_RUN) -> str | None:
+    """Why a draft gives its answer away, or None: it shares `run` words in a row with the
+    source's summary, or names a labelled law."""
+    shared = longest_shared_run(question, cand["issue"])
+    if shared >= run:
+        return f"shares {shared} words in a row with the source's summary"
+    named = [lab for lab in cand["labels"] if _label_title(lab).lower() in question.lower()]
+    if named:
+        return f"names a labelled law: {named[0]}"
+    return None
+
+
+def _load(candidates: str, drafts: list[str]) -> tuple[dict[str, dict], dict[str, str]]:
+    cands = {c["key"]: c for c in json.loads(Path(candidates).read_text("utf-8"))["candidates"]}
+    merged: dict[str, str] = {}
+    for path in drafts:
+        merged |= json.loads(Path(path).read_text("utf-8"))
+    return cands, merged
+
+
+def precheck(args: argparse.Namespace) -> int:
+    """Drafts against their candidates, no database: what `check-issues` would reject as a
+    leak, at a run one word shorter so a redraft clears it with margin. Exit 1 if any."""
+    cands, drafts = _load(args.candidates, args.drafts)
+    flagged = 0
+    for key, question in drafts.items():
+        cand = cands.get(key)
+        why = "no such candidate" if cand is None else leak(question, cand, args.run)
+        if why:
+            flagged += 1
+            print(f"  {key}: {why} | {question[:90]}")
+    print(json.dumps({"drafts": len(drafts), "flagged": flagged}))
+    return 1 if flagged else 0
+
+
 def check_issues(args: argparse.Namespace) -> None:
     """Drafts + candidates -> a labelled set, rejecting leaks and unresolvable labels."""
     import psycopg  # only the check needs the database
 
-    cands = {c["key"]: c for c in json.loads(Path(args.candidates).read_text("utf-8"))["candidates"]}
-    drafts: dict[str, str] = {}
-    for path in args.drafts:
-        drafts |= json.loads(Path(path).read_text("utf-8"))
+    cands, drafts = _load(args.candidates, args.drafts)
     rejected: list[tuple[str, str]] = []
     queries: list[dict] = []
     wanted = sorted({lab for k in drafts if k in cands for lab in cands[k]["labels"]})
@@ -609,13 +645,9 @@ def check_issues(args: argparse.Namespace) -> None:
         if cand is None:
             rejected.append((key, "no such candidate"))
             continue
-        run = longest_shared_run(question, cand["issue"])
-        if run >= 6:
-            rejected.append((key, f"shares {run} words in a row with the court's summary"))
-            continue
-        named = [lab for lab in cand["labels"] if _label_title(lab).lower() in question.lower()]
-        if named:
-            rejected.append((key, f"names a labelled law: {named[0]}"))
+        why = leak(question, cand)
+        if why:
+            rejected.append((key, why))
             continue
         resolved = [lab for lab in cand["labels"] if lab in present]
         if len(resolved) < 2:
@@ -685,6 +717,12 @@ def main() -> None:
     g.add_argument("--out", required=True)
     g.set_defaults(fn=sample_de)
 
+    pc = sub.add_parser("precheck")
+    pc.add_argument("--candidates", required=True)
+    pc.add_argument("--drafts", nargs="+", required=True)
+    pc.add_argument("--run", type=int, default=LEAK_RUN - 1)
+    pc.set_defaults(fn=precheck)
+
     c = sub.add_parser("check-issues")
     c.add_argument("--dsn", required=True)
     c.add_argument("--corpus", required=True)
@@ -695,7 +733,7 @@ def main() -> None:
     c.add_argument("--out", required=True)
     c.set_defaults(fn=check_issues)
     args = ap.parse_args()
-    args.fn(args)
+    raise SystemExit(args.fn(args) or 0)
 
 
 if __name__ == "__main__":

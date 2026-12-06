@@ -37,7 +37,7 @@ that is not listed.
 | `issues_uk_legislation.json` | the UK, issue questions (`draft/issues.py sample-uk`): 82 lay questions from GOV.UK detailed guides, labelled with the sections of Acts each guide cites |
 | `calibration/` | each set's training split (`holdout: false`), as `ravel db calibrate <corpus> --queries calibration/<corpus>.train.json` read it for database `std` on 2026-12-05 (`SCALING.md` §4). Norway's holds 9 off-topic questions and the calibration needs 10: 6 general off-topic training questions of the Canadian, German and Spanish sets are added to it, off-topic for every domain |
 | `review/` | the legal reviewers' sheets and their instructions (`review/README.md`) |
-| `draft/` | drafting a set: `sample.py` / `sample_corpus.py` (+ `corpus_*.json`, one per corpus) sample clauses, `check.py` / `check_citation.py` label and merge, `review.py` and `alternatives.py` export and import domain review; `issues.py` samples and checks issue sets (`issues_<corpus>.json` candidates, `.drafts*.json` drafts) |
+| `draft/` | drafting a set: `sample.py` / `sample_corpus.py` (+ `corpus_*.json`, one per corpus) sample clauses, `check.py` / `check_citation.py` label and merge, `review.py` and `alternatives.py` export and import domain review; `issues.py` samples and checks issue sets (`issues_<corpus>.json` candidates, `.drafts*.json` drafts; `precheck` flags leaking drafts without a database, `test_issues.py` tests the rules) |
 
 ## Agent-side inputs to the simulations
 

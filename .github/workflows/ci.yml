@@ -137,6 +137,11 @@ jobs:
       - name: Chunker tests
         run: python dev_tools/pre_embed/test_chunking.py
 
+      # The issue sets' leak rules: a draft that copies its source or names its law
+      # would make every Recall number on the set measure string matching.
+      - name: Issue-set leak tests
+        run: python dev_tools/eval/draft/test_issues.py
+
       # Every docs/<dir>/X.md path, relative link and index entry resolves.
       - name: Docs references
         run: python dev_tools/check_docs.py
