@@ -181,6 +181,35 @@
         "österreichischen",
         "österreichische"
       ]
+    },
+    {
+      "name": "fi_finlex",
+      "schema": "fi_finlex",
+      "vocab": "/bundles/std/bundles/fi_finlex/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "Finland",
+        "Finnish",
+        "Suomi",
+        "Suomen",
+        "suomalainen"
+      ]
+    },
+    {
+      "name": "fr_kali",
+      "schema": "fr_kali",
+      "vocab": "/bundles/std/bundles/fr_kali/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "France",
+        "French",
+        "français",
+        "française",
+        "francais",
+        "francaise",
+        "convention collective",
+        "conventions collectives"
+      ]
     }
   ]
 }
