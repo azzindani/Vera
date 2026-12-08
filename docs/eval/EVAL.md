@@ -54,8 +54,9 @@ fusion measures itself: the first one reported 50.0% for an engine that delivere
 | `queries_es_boe.json` | Spain | 87 | 16 | 41 | Spanish |
 | `queries_us_fr.json` | US Federal Register | 98 | 16 | 28 | ✗ yet in `std_all` |
 | `queries_eu_lex.json` | EU | 88 | 16 | 35 | ✗ yet in `std_all` |
+| `queries_hk_elegislation.json` | Hong Kong | 131 | 16 | 51 | ✗ yet in `std_all` |
 
-uk_legislation, tw_law and hk_elegislation have no citation set yet.
+uk_legislation and tw_law have no citation set yet.
 
 **How a set is made** (`dev_tools/eval/draft/`):
 

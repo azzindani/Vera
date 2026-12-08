@@ -1,0 +1,2349 @@
+{
+  "_README": [
+    "A citation-labelled set on hk_elegislation (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "hk001",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under Cap. 571H, what fine does an intermediary face for breaching the client securities rules, and is it higher when there was an intent to defraud?",
+      "source": "Cap. 571H s. 13 — Securities and Futures (Client Securities) Rules",
+      "answer_identifiers": [
+        "Cap. 571H s. 13"
+      ],
+      "answer_documents": [
+        "571H"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fb1197b0753fe4c49586a0eb25ad6d6d of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk002",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "How much does Cap. 607 charge to apply for approval to release a genetically modified organism, and what does a variation request cost?",
+      "source": "Cap. 607 Sch. 5 — Genetically Modified Organisms (Control of Release) Ordinance",
+      "answer_identifiers": [
+        "Cap. 607 Sch. 5"
+      ],
+      "answer_documents": [
+        "607"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-08 from chunk 5861d543226e5b7b4d903e0e1ee38d84 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk003",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "In Cap. 382, does the Chamber of the Legislative Council include the public galleries and the lobbies used for its proceedings?",
+      "source": "Cap. 382 s. 2 — Legislative Council (Powers and Privileges) Ordinance",
+      "answer_identifiers": [
+        "Cap. 382 s. 2"
+      ],
+      "answer_documents": [
+        "382"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0e96dc5ab54b3d8c25724ca43e3914ca of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk004",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under Cap. 537AE, may a Hong Kong company accept technical training or brokering help from a person linked to North Korea?",
+      "source": "Cap. 537AE s. 7 — United Nations Sanctions (Democratic People’s Republic of Korea) Regulation",
+      "answer_identifiers": [
+        "Cap. 537AE s. 7"
+      ],
+      "answer_documents": [
+        "537AE"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk dc603045bb8d8a1aa20c2c457cee3dc4 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk005",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under Cap. 311P, what does the Authority give someone once their name is put on, or restored to, the asbestos register?",
+      "source": "Cap. 311P s. 9 — Air Pollution Control (Asbestos) (Administration) Regulation",
+      "answer_identifiers": [
+        "Cap. 311P s. 9"
+      ],
+      "answer_documents": [
+        "311P"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c372b8208fda89f9ce179d2517824a1f of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk006",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under Cap. 572, can the authority seal the doors of a building while a closure order is in force?",
+      "source": "Cap. 572 s. 19P — Fire Safety (Buildings) Ordinance",
+      "answer_identifiers": [
+        "Cap. 572 s. 19P"
+      ],
+      "answer_documents": [
+        "572"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a8e14db4ec81c51139906f5bf7df0e59 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk007",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Which registers of schools does the Permanent Secretary have to keep under Cap. 279, and what is written in them?",
+      "source": "Cap. 279 s. 8 — Education Ordinance",
+      "answer_identifiers": [
+        "Cap. 279 s. 8"
+      ],
+      "answer_documents": [
+        "279"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 601fd6e806dfc349dfa9b8db961cfe8d of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk008",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under Cap. 29, on what terms may trustees appoint a nominee or custodian, and when are they barred from agreeing certain terms?",
+      "source": "Cap. 29 s. 41K — Trustee Ordinance",
+      "answer_identifiers": [
+        "Cap. 29 s. 41K"
+      ],
+      "answer_documents": [
+        "29"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ce627b384d2c83e52044c40d92e63883 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk009",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under Cap. 653, when can the Commissioner send an officer to look into an incident affecting a critical computer system?",
+      "source": "Cap. 653 s. 29 — An Ordinance to protect the security of the computer systems of Hong Kong’s critical infrastructures; to regulate the operators of such infrastructures; to provide for the investigation into, and response to, computer-system security threats and incidents in respect of such computer systems; and to provide for related matters.",
+      "answer_identifiers": [
+        "Cap. 653 s. 29"
+      ],
+      "answer_documents": [
+        "653"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 695eea4a1539b1312b8ca1178c8d07c9 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk010",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "How can the heat of oil fuel where it ignites be checked under the dust and grit emission rules, and which thermometers are allowed?",
+      "source": "Cap. 311B Sch. Fifth s. 1 — Air Pollution Control (Dust and Grit Emission) Regulations",
+      "answer_identifiers": [
+        "Cap. 311B Sch. Fifth s. 1"
+      ],
+      "answer_documents": [
+        "311B"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c199ae0775d9b58dd1728bcd202fc77a of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk011",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Who appoints the Collector of Stamp Revenue, and where is the Collector's office?",
+      "source": "Cap. 117 s. 3 — Stamp Duty Ordinance",
+      "answer_identifiers": [
+        "Cap. 117 s. 3"
+      ],
+      "answer_documents": [
+        "117"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk f79465b63a0fe48d8d770b9d13e682a8 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk012",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "What does a digital signature on a traffic fixed penalty document need in order to be valid?",
+      "source": "Cap. 237 s. 15AAE — Fixed Penalty (Traffic Contraventions) Ordinance",
+      "answer_identifiers": [
+        "Cap. 237 s. 15AAE"
+      ],
+      "answer_documents": [
+        "237"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7619e8af245bfe5a76d9b9ed919e9f0e of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk013",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Do the Hague-Visby carriage rules apply to goods shipped from Hong Kong even when the voyage is not between two States?",
+      "source": "Cap. 462 s. 3 — Carriage of Goods by Sea Ordinance",
+      "answer_identifiers": [
+        "Cap. 462 s. 3"
+      ],
+      "answer_documents": [
+        "462"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 35f60acd6c90d83d5a3a112d7cea4744 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk014",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "What counts as artificial insemination under Hong Kong's reproductive technology law?",
+      "source": "Cap. 561 s. 2 — Human Reproductive Technology Ordinance",
+      "answer_identifiers": [
+        "Cap. 561 s. 2"
+      ],
+      "answer_documents": [
+        "561"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d906d1fe7b9821ada851a999f5257db4 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk015",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "For ship tonnage measurement, does crew accommodation include mess rooms and store rooms used by the crew?",
+      "source": "Cap. 415C Sch. 5 — Merchant Shipping (Registration) (Tonnage) Regulations",
+      "answer_identifiers": [
+        "Cap. 415C Sch. 5"
+      ],
+      "answer_documents": [
+        "415C"
+      ],
+      "label_chunks": 10,
+      "provenance": "drafted 2026-12-08 from chunk 75ab7c2daa6c136b7055684d094a8759 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk016",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "In the summary disposal of complaints against solicitors, who is a Council representative?",
+      "source": "Cap. 159AD s. 2 — Summary Disposal of Complaints (Solicitors) Rules",
+      "answer_identifiers": [
+        "Cap. 159AD s. 2"
+      ],
+      "answer_documents": [
+        "159AD"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ad64b45b65c430a471f9447904d2dd5c of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk017",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Under the double taxation agreement, which places count as a permanent establishment, for example a branch, a workshop or a quarry?",
+      "source": "Cap. 112DA Sch. Pt. 1 s. 2 — Inland Revenue (Double Taxation Relief and Prevention of Fiscal Evasion with respect to Taxes on Income) (Republic of Latvia) Order",
+      "answer_identifiers": [
+        "Cap. 112DA Sch. Pt. 1 s. 2"
+      ],
+      "answer_documents": [
+        "112DA"
+      ],
+      "label_chunks": 23,
+      "provenance": "drafted 2026-12-08 from chunk 2b5da1dc06cdddb3b7ef7fd8846c3ff4 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk018",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "When is a product model treated as meeting the energy label requirements if it was already registered under the voluntary scheme?",
+      "source": "Cap. 598 s. 56 — Energy Efficiency (Labelling of Products) Ordinance",
+      "answer_identifiers": [
+        "Cap. 598 s. 56"
+      ],
+      "answer_documents": [
+        "598"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 9508119a8cc6f8b4737ae0454c49aae3 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk019",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "For cargo ships built after September 1984, which spaces count as accommodation spaces?",
+      "source": "Cap. 369S s. 1 — Merchant Shipping (Safety) (Cargo Ship Construction and Survey) (Ships Built On or After 1 September 1984) Regulations",
+      "answer_identifiers": [
+        "Cap. 369S s. 1"
+      ],
+      "answer_documents": [
+        "369S"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-08 from chunk 9c561f7b92e1341b1fc3c8894b5e6884 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk020",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Is it an offence to bring asbestos into Hong Kong when it is only goods in transit, and who has to prove that?",
+      "source": "Cap. 311 s. 82 — Air Pollution Control Ordinance",
+      "answer_identifiers": [
+        "Cap. 311 s. 82"
+      ],
+      "answer_documents": [
+        "311"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 8fa81b702381dcf8773aaf353bc2045c of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk021",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Did notaries public registered before 1 July 1997 keep their powers after the handover?",
+      "source": "Cap. A601 s. 14 — Hong Kong Reunification Ordinance",
+      "answer_identifiers": [
+        "Cap. A601 s. 14"
+      ],
+      "answer_documents": [
+        "A601"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2ac7ab868e97cf2e164d9e00dcfb2759 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk022",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "For a category 1 bank's liquidity calculation, what does it mean for an asset to have no encumbrances?",
+      "source": "Cap. 155Q s. 59 — Banking (Liquidity) Rules",
+      "answer_identifiers": [
+        "Cap. 155Q s. 59"
+      ],
+      "answer_documents": [
+        "155Q"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4fd9dd411e71b0885ee930551a6b03af of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk023",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What must a bank show the Monetary Authority about its models before it may use the internal model method for counterparty credit risk?",
+      "source": "Cap. 155L Sch. 2A s. 2 — Banking (Capital) Rules",
+      "answer_identifiers": [
+        "Cap. 155L Sch. 2A s. 2"
+      ],
+      "answer_documents": [
+        "155L"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 371ce3ca7631e1bfc3d3f22599960d81 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk024",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Once a fire safety direction has been complied with, does the authority have to issue a compliance certificate, and can it do so without being asked?",
+      "source": "Cap. 636 s. 27 — An Ordinance to provide for a mechanism for fire safety improvements to be made to certain industrial buildings and for related matters; to rectify a textual error in the application section of the Fire Safety (Commercial Premises) Ordinance; and to amend specified exceptions to the offences of disclosing information obtained officially under that Ordinance and under the Fire Safety (Buildings) Ordinance.",
+      "answer_identifiers": [
+        "Cap. 636 s. 27"
+      ],
+      "answer_documents": [
+        "636"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 75997464ba1128d19d1e1f3e95997daf of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk025",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What paperwork has to travel with a shipment of GMOs intended for contained use crossing Hong Kong's border?",
+      "source": "Cap. 607A s. 4 — Genetically Modified Organisms (Documentation for Import and Export) Regulation",
+      "answer_identifiers": [
+        "Cap. 607A s. 4"
+      ],
+      "answer_documents": [
+        "607A"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 6d5eb2b19742f954facbac7d4b9bb3f7 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk026",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "After the court makes an order about a patent in someone's favour, who must file a sealed copy with the Registrar?",
+      "source": "Cap. 514C s. 52 — None",
+      "answer_identifiers": [
+        "Cap. 514C s. 52"
+      ],
+      "answer_documents": [
+        "514C"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3df35d9db04e29d23210472dfefaea56 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk027",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What happens to a person who knowingly gives false particulars when registering as an elector for a rural representative election?",
+      "source": "Cap. 541K s. 32 — Electoral Affairs Commission (Registration of Electors) (Rural Representative Election) Regulation",
+      "answer_identifiers": [
+        "Cap. 541K s. 32"
+      ],
+      "answer_documents": [
+        "541K"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b2ab83d55be2c58339b65acdbc5ffa33 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk028",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Who can the accounting regulator appoint as a CPA inspector, and what qualification must that inspector hold?",
+      "source": "Cap. 588 s. 20ZZA — Accounting and Financial Reporting Council Ordinance",
+      "answer_identifiers": [
+        "Cap. 588 s. 20ZZA"
+      ],
+      "answer_documents": [
+        "588"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 776d119d74b1e1977119241175585341 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk029",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What height limits apply to small local craft entering Tseung Kwan O's interchange zones unless the Director allows it?",
+      "source": "Cap. 548F s. 18D — Merchant Shipping (Local Vessels) (General) Regulation",
+      "answer_identifiers": [
+        "Cap. 548F s. 18D"
+      ],
+      "answer_documents": [
+        "548F"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 023eb6fdb331e6cdf5828b9f6044165f of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk030",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "When a bank advertises an interest rate on deposits, what details must the advertisement also give?",
+      "source": "Cap. 155 Sch. Fifth s. 6 — Banking Ordinance",
+      "answer_identifiers": [
+        "Cap. 155 Sch. Fifth s. 6"
+      ],
+      "answer_documents": [
+        "155"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a0b53da6b26ea4349155bd75aea5bbf8 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk031",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "If I have a licence to broadcast a musical work, am I also treated as licensed to record it for the broadcast?",
+      "source": "Cap. 528 s. 77 — Copyright Ordinance",
+      "answer_identifiers": [
+        "Cap. 528 s. 77"
+      ],
+      "answer_documents": [
+        "528"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4f3bb14da24410f1a523b70107db609c of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk032",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "If a partner assigns his share, can the person who receives it interfere in running the partnership or inspect its books?",
+      "source": "Cap. 38 s. 33 — Partnership Ordinance",
+      "answer_identifiers": [
+        "Cap. 38 s. 33"
+      ],
+      "answer_documents": [
+        "38"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 63182c2c4ea8379ec635216c5fa2ac07 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk033",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "While a resolution authority has deferred disclosure for a listed entity, must the Securities and Futures Commission consider suspending its shares?",
+      "source": "Cap. 155L s. 152 — An Ordinance to establish a regime for the orderly resolution of financial institutions with a view to avoiding or mitigating the risks otherwise posed by their non-viability to the stability and effective working of the financial system of Hong Kong, including to the continued performance of critical financial functions; for that purpose to confer powers on the Insurance Authority, the Monetary Authority and the Securities and Futures Commission; to make consequential and related amendments to certain enactments; and to provide for incidental and related matters.",
+      "answer_identifiers": [
+        "Cap. 155L s. 152"
+      ],
+      "answer_documents": [
+        "155L"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-08 from chunk 7d83581fe13a65782603b96721e5d6b4 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk034",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Can the Director change the conditions of a mercury permit on their own initiative, and what notice must the permit holder get?",
+      "source": "Cap. 442 s. 30 — An Ordinance to implement the Minamata Convention on Mercury; to regulate the export, import, keeping and use of mercury, mercury mixtures and mercury compounds; to control the export, import, manufacture and supply of certain mercury-added products; to control certain manufacturing processes in which mercury or mercury compounds are used; and to provide for related matters.",
+      "answer_identifiers": [
+        "Cap. 442 s. 30"
+      ],
+      "answer_documents": [
+        "442"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-08 from chunk 3a68716b68d9394730a977d971a229de of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk035",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "When can the High Court stop a debtor from leaving Hong Kong?",
+      "source": "Cap. 4 s. 21B — High Court Ordinance",
+      "answer_identifiers": [
+        "Cap. 4 s. 21B"
+      ],
+      "answer_documents": [
+        "4"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3557cf9a8c9f13ba706703d6c7f90101 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk036",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What penalty applies to someone who pretends to hold a stablecoin issuer licence when they do not?",
+      "source": "Cap. 155 s. 155 — An Ordinance to provide for the supervision of activities involving stablecoins; to provide the Monetary Authority with investigatory and enforcement powers; and to provide for incidental and related matters.",
+      "answer_identifiers": [
+        "Cap. 155 s. 155"
+      ],
+      "answer_documents": [
+        "155"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a9afdfa78b6fe35e2e3c981dc07f29f8 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk037",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Is it an offence in Hong Kong to wear a mask that hides your identity at an unauthorized assembly?",
+      "source": "Cap. 241K s. 3 — Prohibition on Face Covering Regulation",
+      "answer_identifiers": [
+        "Cap. 241K s. 3"
+      ],
+      "answer_documents": [
+        "241K"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4124b03106ce30f5c9d2ba4d0c8e6364 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk038",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How long does a grant of plant breeders' rights last, and is it longer for some species?",
+      "source": "Cap. 490 s. 22 — Plant Varieties Protection Ordinance",
+      "answer_identifiers": [
+        "Cap. 490 s. 22"
+      ],
+      "answer_documents": [
+        "490"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ccbaab1b8647e32d300575f215ade1f9 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk039",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Must a licensed insurance broker company carry professional indemnity insurance, and how is the minimum cover set?",
+      "source": "Cap. 41L s. 5 — Insurance (Financial and Other Requirements for Licensed Insurance Broker Companies) Rules",
+      "answer_identifiers": [
+        "Cap. 41L s. 5"
+      ],
+      "answer_documents": [
+        "41L"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 70705e8538561dbbb06c1789f219c182 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk040",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "When does a ship's deck officer count as qualified, and which certificates or licences are accepted?",
+      "source": "Cap. 478J s. 4 — Merchant Shipping (Seafarers) (Certification of Officers) Regulation",
+      "answer_identifiers": [
+        "Cap. 478J s. 4"
+      ],
+      "answer_documents": [
+        "478J"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 43611a8caa822308cfd1361b55c70a67 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk041",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What is the penalty for knowingly loading a lift beyond its rated load?",
+      "source": "Cap. 618 s. 11 — Lifts and Escalators Ordinance",
+      "answer_identifiers": [
+        "Cap. 618 s. 11"
+      ],
+      "answer_documents": [
+        "618"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b6cc9a34c63052093a4ca8354a7dbe3f of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk042",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Which matrimonial orders, such as a divorce decree or a maintenance order, can be recognised under the mainland judgments arrangement?",
+      "source": "Cap. 639 Sch. 3 — An Ordinance to provide for the recognition and enforcement in Hong Kong of judgments in matrimonial and family cases given in the Mainland, for facilitating the recognition and enforcement in the Mainland of such judgments given in Hong Kong, and for the recognition of Mainland divorce certificates, so as to give effect to the Arrangement on Reciprocal Recognition and Enforcement of Civil Judgments in Matrimonial and Family Cases by the Courts of the Mainland and of the Hong Kong Special Administrative Region made between the Supreme People’s Court of the People’s Republic of China and the Government of the Hong Kong Special Administrative Region; and to provide for related matters.",
+      "answer_identifiers": [
+        "Cap. 639 Sch. 3"
+      ],
+      "answer_documents": [
+        "639"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 1b1d13ceb5d3da0d7cc47bc4f5268b5e of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk043",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Who are the members of the URA's governing board, and can the person chairing it be a civil servant?",
+      "source": "Cap. 563 s. 4 — Urban Renewal Authority Ordinance",
+      "answer_identifiers": [
+        "Cap. 563 s. 4"
+      ],
+      "answer_documents": [
+        "563"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0d156e3c9fb939efc82bab6caee52424 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk044",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Within how many days must an open-ended fund company notify the Registrar after appointing a director, and what must the notice contain?",
+      "source": "Cap. 571AQ s. 106 — Securities and Futures (Open-ended Fund Companies) Rules",
+      "answer_identifiers": [
+        "Cap. 571AQ s. 106"
+      ],
+      "answer_documents": [
+        "571AQ"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 9345c8e7f2136972f8499993717ee04d of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk045",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What requirements apply to the machines used for proof load and breaking load tests of anchors and chain cables?",
+      "source": "Cap. 369Q s. 4 — Merchant Shipping (Safety) (Anchors and Chain Cables) Regulations",
+      "answer_identifiers": [
+        "Cap. 369Q s. 4"
+      ],
+      "answer_documents": [
+        "369Q"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 04d587af18e0d8043a9a0be7517144cf of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk046",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How many days' notice must a Legislative Council member give before asking the Government a question at a meeting?",
+      "source": "Cap. A501 s. 24 — Rules of Procedure of the Legislative Council of the Hong Kong Special Administrative Region",
+      "answer_identifiers": [
+        "Cap. A501 s. 24"
+      ],
+      "answer_documents": [
+        "A501"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk f805ee3868326a227825964b7d6bdbe0 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk047",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How much does it cost to apply for a two-year licence as a broker's technical representative selling general insurance?",
+      "source": "Cap. 41B Sch. Pt. 1 s. 2 — Insurance (Prescribed Fees) Regulation",
+      "answer_identifiers": [
+        "Cap. 41B Sch. Pt. 1 s. 2"
+      ],
+      "answer_documents": [
+        "41B"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 480f6005831d64afb747c7f9bef0a8fb of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk048",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Under a double tax agreement, does the usual treatment of dividends or interest still apply when the income is connected with a permanent establishment in the other territory?",
+      "source": "Cap. 112BV Sch. Pt. 1 s. 2 — Inland Revenue (Double Taxation Relief and Prevention of Fiscal Evasion with respect to Taxes on Income) (New Zealand) Order",
+      "answer_identifiers": [
+        "Cap. 112BV Sch. Pt. 1 s. 2"
+      ],
+      "answer_documents": [
+        "112BV"
+      ],
+      "label_chunks": 44,
+      "provenance": "drafted 2026-12-08 from chunk f71a0950893dcc3e7cf6a87719df90e0 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk049",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Who can the court appoint as trustee of a bankrupt's property under a regulating order, and on whose application?",
+      "source": "Cap. 6 s. 100D — Bankruptcy Ordinance",
+      "answer_identifiers": [
+        "Cap. 6 s. 100D"
+      ],
+      "answer_documents": [
+        "6"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk cdfc4fc952795227db7fe210a68ea28e of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk050",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Who may ask the Competition Tribunal to reconsider a ruling on a commitment or on ending a leniency deal?",
+      "source": "Cap. 619 s. 85 — Competition Ordinance",
+      "answer_identifiers": [
+        "Cap. 619 s. 85"
+      ],
+      "answer_documents": [
+        "619"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk dd0c6afd21b13417bdbed0fc4312fc25 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk051",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "How do you apply for a committal order in a divorce case, and is it heard in open court?",
+      "source": "Cap. 179A s. 90 — Matrimonial Causes Rules",
+      "answer_identifiers": [
+        "Cap. 179A s. 90"
+      ],
+      "answer_documents": [
+        "179A"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 11fe7c5938b5487e84c3a5bbb9f121b7 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk052",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Can a local fishing vessel keep fishing while its registration application is still pending?",
+      "source": "Cap. 171 s. 45 — Fisheries Protection Ordinance",
+      "answer_identifiers": [
+        "Cap. 171 s. 45"
+      ],
+      "answer_documents": [
+        "171"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 39fd151bde413d76e449cc7101e3d7ec of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk053",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Is a foreign lawyer in Hong Kong allowed to advertise or promote their practice?",
+      "source": "Cap. 159R s. 3 — Foreign Lawyers Practice Rules",
+      "answer_identifiers": [
+        "Cap. 159R s. 3"
+      ],
+      "answer_documents": [
+        "159R"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 1584da35d203391a0ca7514b86951601 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk054",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "How do I start a claim for compensation in the Lands Tribunal, and what must I file with the registrar?",
+      "source": "Cap. 17A s. 35 — Lands Tribunal Rules",
+      "answer_identifiers": [
+        "Cap. 17A s. 35"
+      ],
+      "answer_documents": [
+        "17A"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0efe963de87cd752a25b040c1a5dbf12 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk055",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "What must the statement say when applying for a warrant to retrieve surveillance devices used under a prescribed authorization?",
+      "source": "Cap. A303 Sch. 6 Pt. 5 s. 26 — Implementation Rules for Article 43 of the Law of the People’s Republic of China on Safeguarding National Security in the Hong Kong Special Administrative Region",
+      "answer_identifiers": [
+        "Cap. A303 Sch. 6 Pt. 5 s. 26"
+      ],
+      "answer_documents": [
+        "A303"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 90b4348d433ae8479a7b19f143c08271 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk056",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "When a liquidator in a court winding up has a special bank account, how must money be paid out of it?",
+      "source": "Cap. 32H s. 157 — Companies (Winding-up) Rules",
+      "answer_identifiers": [
+        "Cap. 32H s. 157"
+      ],
+      "answer_documents": [
+        "32H"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 95c3f5b113e75c5712f8d16564dca36e of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk057",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Can a sea carrier's contract with a passenger lower its liability for injury or lost luggage below the convention limits?",
+      "source": "Cap. 434 Sch. 1 — Merchant Shipping (Limitation of Shipowners Liability) Ordinance",
+      "answer_identifiers": [
+        "Cap. 434 Sch. 1"
+      ],
+      "answer_documents": [
+        "434"
+      ],
+      "label_chunks": 12,
+      "provenance": "drafted 2026-12-08 from chunk dcd0cd69160bf1863316dc4af50a42fb of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk058",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "When someone is convicted of practising dentistry illegally, can their dental equipment be forfeited?",
+      "source": "Cap. 156 s. 28 — Dentists Registration Ordinance",
+      "answer_identifiers": [
+        "Cap. 156 s. 28"
+      ],
+      "answer_documents": [
+        "156"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fc42f84856eb20484d944a472aeee8d2 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk059",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Can the Market Misconduct Tribunal award costs to witnesses or to the person whose conduct was examined?",
+      "source": "Cap. 571 s. 260 — Securities and Futures Ordinance",
+      "answer_identifiers": [
+        "Cap. 571 s. 260"
+      ],
+      "answer_documents": [
+        "571"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ba48e43c32e9631f9621608999d6dde5 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk060",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What is the penalty for carelessly losing or damaging the special register of births?",
+      "source": "Cap. 175 s. 10 — Births Registration (Special Registers) Ordinance",
+      "answer_identifiers": [
+        "Cap. 175 s. 10"
+      ],
+      "answer_documents": [
+        "175"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c3c95ab2a34edecfd51afb5d6b2aa01c of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk061",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What happens if someone refuses to give information the Equal Opportunities Commission asks for in a sex discrimination investigation?",
+      "source": "Cap. 480B s. 5 — Sex Discrimination (Investigation and Conciliation) Rules",
+      "answer_identifiers": [
+        "Cap. 480B s. 5"
+      ],
+      "answer_documents": [
+        "480B"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0d6e6748b6958128c65c3135afe0a1a1 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk062",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Is it an offence to carry a restricted article on board an aircraft or inside an airport in Hong Kong?",
+      "source": "Cap. 494 s. 10 — Aviation Security Ordinance",
+      "answer_identifiers": [
+        "Cap. 494 s. 10"
+      ],
+      "answer_documents": [
+        "494"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b1447d9b4599d593c982ce830e2e0e19 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk063",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Can a pilotage disciplinary board make a person attend and answer questions, and what if they fail to come?",
+      "source": "Cap. 84B s. 9 — Pilotage (Disciplinary Procedure) Regulations",
+      "answer_identifiers": [
+        "Cap. 84B s. 9"
+      ],
+      "answer_documents": [
+        "84B"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 98270bcb1f4931582121d81fbfdd9593 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk064",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What is the punishment for forging or knowingly using a forged pass of the national security office in Hong Kong?",
+      "source": "Cap. A305A s. 14 — Safeguarding National Security (Office for Safeguarding National Security of the Central People’s Government in the Hong Kong Special Administrative Region) Regulation",
+      "answer_identifiers": [
+        "Cap. A305A s. 14"
+      ],
+      "answer_documents": [
+        "A305A"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 60f847cc2664409e46a938fac51f4748 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk065",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What penalty does a ship's master face for navigating with a certificate of registry that is not validly in force?",
+      "source": "Cap. 415 s. 34 — Merchant Shipping (Registration) Ordinance",
+      "answer_identifiers": [
+        "Cap. 415 s. 34"
+      ],
+      "answer_documents": [
+        "415"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 1628ed88592b6dc12aac120a21439166 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk066",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Who is barred from being appointed a member of the Nursing Council, for example an undischarged bankrupt?",
+      "source": "Cap. 164 s. 3C — Nurses Registration Ordinance",
+      "answer_identifiers": [
+        "Cap. 164 s. 3C"
+      ],
+      "answer_documents": [
+        "164"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2034e23f02a57b65383af88e1d64637b of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk067",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Which fire safety rules apply to vehicle and ro-ro spaces on ships built after July 2002?",
+      "source": "Cap. 369BE s. 15 — Merchant Shipping (Safety) (Fire-fighting Appliances and Fire Protection) Regulation",
+      "answer_identifiers": [
+        "Cap. 369BE s. 15"
+      ],
+      "answer_documents": [
+        "369BE"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a29d1690f6378a4aa014e3048891dae7 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk068",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Is it a crime to plant ore at a site to mislead people about how rich the mineral deposit is?",
+      "source": "Cap. 285 s. 57 — Mining Ordinance",
+      "answer_identifiers": [
+        "Cap. 285 s. 57"
+      ],
+      "answer_documents": [
+        "285"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 91bb7ebcaac9b0a0702ceafb255720b4 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk069",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "When can the Director of Health make a laboratory hand over a dangerous infectious agent for disposal?",
+      "source": "Cap. 599A s. 42 — Prevention and Control of Disease Regulation",
+      "answer_identifiers": [
+        "Cap. 599A s. 42"
+      ],
+      "answer_documents": [
+        "599A"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fbad1157d1c20ac246e79aa7e8fffd8e of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk070",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What fine do the owner and master face when a ship breaks the sewage pollution rules?",
+      "source": "Cap. 413K s. 30 — Merchant Shipping (Prevention of Pollution by Sewage) Regulation",
+      "answer_identifiers": [
+        "Cap. 413K s. 30"
+      ],
+      "answer_documents": [
+        "413K"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 1f3f321f36d594803dfbe4effd99ccf2 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk071",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Is it an offence to tip off someone or destroy material when you know a national security investigation is under way?",
+      "source": "Cap. 4127 s. 88 — An Ordinance to improve the law for safeguarding national security in the Hong Kong Special Administrative Region of the People’s Republic of China; and to provide for related matters.",
+      "answer_identifiers": [
+        "Cap. 4127 s. 88"
+      ],
+      "answer_documents": [
+        "4127"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 696ddbbbce85af62eea4df1f3486e899 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk072",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Who can amend the lists of chemicals under the chemical weapons law to follow changes in the Convention?",
+      "source": "Cap. 578 s. 40 — Chemical Weapons (Convention) Ordinance",
+      "answer_identifiers": [
+        "Cap. 578 s. 40"
+      ],
+      "answer_documents": [
+        "578"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 27e4ba9fba994d23cc28226f35e78bdb of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk073",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "How quickly must a car alarm stop sounding, and what must it be fitted with to avoid false alarms?",
+      "source": "Cap. 400 s. 13B — Noise Control Ordinance",
+      "answer_identifiers": [
+        "Cap. 400 s. 13B"
+      ],
+      "answer_documents": [
+        "400"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 24df191fff39d1aa161ec3f2215e3909 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk074",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Is it allowed to use the national anthem in adverts, or to play it as ambient music in shops and other public spaces?",
+      "source": "Cap. A405 s. 6 — An Ordinance to provide for the playing and singing of the national anthem, for the protection of the national anthem, and for the promotion of the national anthem, in Hong Kong; and for incidental matters.",
+      "answer_identifiers": [
+        "Cap. A405 s. 6"
+      ],
+      "answer_documents": [
+        "A405"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 168ea699de9f12084843421fc1ed0dfc of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk075",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "What choices does a teacher have about their provident fund account on joining a grant school straight after other teaching service?",
+      "source": "Cap. 279D s. 15 — Subsidized Schools Provident Fund Rules",
+      "answer_identifiers": [
+        "Cap. 279D s. 15"
+      ],
+      "answer_documents": [
+        "279D"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-08 from chunk c89283fc0fc8129264b8374dcd4f0559 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk076",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "If my compensation claim over sewerage works is not settled within 7 months, can I take it to the Lands Tribunal?",
+      "source": "Cap. 358AL s. 18 — Water Pollution Control (Sewerage) Regulation",
+      "answer_identifiers": [
+        "Cap. 358AL s. 18"
+      ],
+      "answer_documents": [
+        "358AL"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c246edd810f06ac74ecf552cd3387329 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk077",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "How long do I have to bring a family status discrimination claim in the District Court?",
+      "source": "Cap. 527 s. 64 — Family Status Discrimination Ordinance",
+      "answer_identifiers": [
+        "Cap. 527 s. 64"
+      ],
+      "answer_documents": [
+        "527"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 34fc17276a78dce58f59a6efbf21b811 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk078",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "May the Fire Services welfare fund corporation invest money that is surplus to the fund's current needs?",
+      "source": "Cap. 95E s. 4 — Fire Services Department (Welfare Fund) Regulation",
+      "answer_identifiers": [
+        "Cap. 95E s. 4"
+      ],
+      "answer_documents": [
+        "95E"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 89c512d72567a3e588a9e346e81e7797 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk079",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "How can I transfer my car's registration mark to another vehicle, or keep it on hold until I buy one?",
+      "source": "Cap. 374E s. 16 — Road Traffic (Registration and Licensing of Vehicles) Regulations",
+      "answer_identifiers": [
+        "Cap. 374E s. 16"
+      ],
+      "answer_documents": [
+        "374E"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 8329f0e503dc8416896cb22f5edefcd2 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk080",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "What can the regulations on weighing and measuring equipment used for trade cover, and who makes them?",
+      "source": "Cap. 68 s. 37 — Weights and Measures Ordinance",
+      "answer_identifiers": [
+        "Cap. 68 s. 37"
+      ],
+      "answer_documents": [
+        "68"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fc0d6c67a3955c9de14517d35229618b of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk081",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Who has power to make rules to carry out the juvenile offenders law?",
+      "source": "Cap. 226 s. 21 — Juvenile Offenders Ordinance",
+      "answer_identifiers": [
+        "Cap. 226 s. 21"
+      ],
+      "answer_documents": [
+        "226"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b6fde3628e967552e4f8aff84913ece4 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk082",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Where is the salary of a resident of one treaty party taxed when the work is done in the other party?",
+      "source": "Cap. 112CI Sch. Pt. 1 s. 1 — Inland Revenue (Double Taxation Relief and Prevention of Fiscal Evasion with respect to Taxes on Income) (Italian Republic) Order",
+      "answer_identifiers": [
+        "Cap. 112CI Sch. Pt. 1 s. 1"
+      ],
+      "answer_documents": [
+        "112CI"
+      ],
+      "label_chunks": 46,
+      "provenance": "drafted 2026-12-08 from chunk 39cf9aab4a4626a8cb48adab016abb6f of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk083",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "After a conviction for animal cruelty, can the magistrate order that the animal not be used or be kept somewhere else?",
+      "source": "Cap. 169 s. 5 — Prevention of Cruelty to Animals Ordinance",
+      "answer_identifiers": [
+        "Cap. 169 s. 5"
+      ],
+      "answer_documents": [
+        "169"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 27479d152b6488fe9867d784f56e984b of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk084",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "What conditions apply to carrying manure or pigwash through a street in Hong Kong?",
+      "source": "Cap. 132BK s. 14 — Public Cleansing and Prevention of Nuisances Regulation",
+      "answer_identifiers": [
+        "Cap. 132BK s. 14"
+      ],
+      "answer_documents": [
+        "132BK"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 6a2bb6a8677de1075cf05789090ceb47 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk085",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "For which purposes may an aircraft in the private category fly, and may it carry paying passengers?",
+      "source": "Cap. 448C Sch. 3 — Air Navigation (Hong Kong) Order 1995",
+      "answer_identifiers": [
+        "Cap. 448C Sch. 3"
+      ],
+      "answer_documents": [
+        "448C"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 1016e0792f9020cda7f8063b39c7e4a3 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk086",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Can an insurer combine linked long term business with other classes of insurance in one contract?",
+      "source": "Cap. 41 Sch. 1 Pt. 1 s. 3A — Insurance Ordinance",
+      "answer_identifiers": [
+        "Cap. 41 Sch. 1 Pt. 1 s. 3A"
+      ],
+      "answer_documents": [
+        "41"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c7bca693cab92679ca3852971ba546bb of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk087",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Can a student appeal a disciplinary penalty to the University Council, and within how many days?",
+      "source": "Cap. 1053 Sch. Pt. XXXI s. 7 — University of Hong Kong Ordinance",
+      "answer_identifiers": [
+        "Cap. 1053 Sch. Pt. XXXI s. 7"
+      ],
+      "answer_documents": [
+        "1053"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3a50788f1dd9053bb77b59a5bc07db1d of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk088",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "How is the subdivision of large passenger ships behind the fore peak worked out, and can a machinery compartment be longer when compliance is impracticable?",
+      "source": "Cap. 369C s. 12 — Merchant Shipping (Instructions to Surveyors) (Passenger Ships) Regulations",
+      "answer_identifiers": [
+        "Cap. 369C s. 12"
+      ],
+      "answer_documents": [
+        "369C"
+      ],
+      "label_chunks": 3,
+      "provenance": "drafted 2026-12-08 from chunk 55d5c8d6a216840c4b60857faca7ba0a of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk089",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Which existing mortgages and interests continue to burden land under the new Cheung Chau Government leases?",
+      "source": "Cap. 488 s. 8 — Government Lease (Cheung Chau) Ordinance",
+      "answer_identifiers": [
+        "Cap. 488 s. 8"
+      ],
+      "answer_documents": [
+        "488"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fafb8013376befadbec2dd6930cb3e4e of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk090",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Can a minor who is a member of a co-operative society sign documents and enter into binding contracts with the society?",
+      "source": "Cap. 33 s. 26 — Co-operative Societies Ordinance",
+      "answer_identifiers": [
+        "Cap. 33 s. 26"
+      ],
+      "answer_documents": [
+        "33"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c3ee721eff67b05ccdc5274f5d5462e0 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk091",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "May a worker remove a guard rail or ladder required on a local vessel, and who has to put it back?",
+      "source": "Cap. 548I s. 65 — Merchant Shipping (Local Vessels) (Works) Regulation",
+      "answer_identifiers": [
+        "Cap. 548I s. 65"
+      ],
+      "answer_documents": [
+        "548I"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ed8879990ecd5afbee9067faebf3f831 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk092",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Who can act as Chairman of the water pollution appeal boards when the Chairman is ill or out of Hong Kong?",
+      "source": "Cap. 358 s. 32 — Water Pollution Control Ordinance",
+      "answer_identifiers": [
+        "Cap. 358 s. 32"
+      ],
+      "answer_documents": [
+        "358"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 02fe53934b9951df6befb69a35b01340 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk093",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "If I threaten someone through a third party rather than to their face, can I argue the threat never reached them directly?",
+      "source": "Cap. 200 s. 26 — Crimes Ordinance",
+      "answer_identifiers": [
+        "Cap. 200 s. 26"
+      ],
+      "answer_documents": [
+        "200"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk cf8f4511bae1516a245c42349bd5c0c6 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk094",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "In the rules on moving waste across borders, what is a competent authority?",
+      "source": "Cap. 354 s. 20I — Waste Disposal Ordinance",
+      "answer_identifiers": [
+        "Cap. 354 s. 20I"
+      ],
+      "answer_documents": [
+        "354"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 060facf30d54f57e6476bcd3add39a43 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk095",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "If the Registrar intends to cancel a trade union's registration, can a voting member challenge it, and on what grounds?",
+      "source": "Cap. 332 s. 12 — Trade Unions Ordinance",
+      "answer_identifiers": [
+        "Cap. 332 s. 12"
+      ],
+      "answer_documents": [
+        "332"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a7773503ff040620252d224625b9f91d of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk096",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "If the developer does not finish a first-hand flat development on time and gets no extension, can the buyer cancel the purchase?",
+      "source": "Cap. 621 Sch. 5 Pt. 1 s. 6 — Residential Properties (First-hand Sales) Ordinance",
+      "answer_identifiers": [
+        "Cap. 621 Sch. 5 Pt. 1 s. 6"
+      ],
+      "answer_documents": [
+        "621"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 441b82bcc9e911bdad4fb699ce5acf1f of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk097",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Can the columbarium appeal board send a question of law to the Court of Appeal before deciding an appeal?",
+      "source": "Cap. 630 s. 89 — An Ordinance to provide for the licensing of non-Government columbaria for keeping cremated human remains, the establishment of the Private Columbaria Licensing Board and for related matters.",
+      "answer_identifiers": [
+        "Cap. 630 s. 89"
+      ],
+      "answer_documents": [
+        "630"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 84e275ece1f4885b27e856faa70c8022 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk098",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Where can gains from selling land situated in the other treaty party be taxed?",
+      "source": "Cap. 112CF Sch. Pt. 1 s. 1 — Inland Revenue (Double Taxation Relief and Prevention of Fiscal Evasion with respect to Taxes on Income) (Canada) Order",
+      "answer_identifiers": [
+        "Cap. 112CF Sch. Pt. 1 s. 1"
+      ],
+      "answer_documents": [
+        "112CF"
+      ],
+      "label_chunks": 23,
+      "provenance": "drafted 2026-12-08 from chunk b7b734d4bcc16d03c576460455c25c6a of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk099",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "When may the national flag be flown at half staff in Hong Kong?",
+      "source": "Cap. A401 Sch. 3 s. 2 — National Flag and National Emblem Ordinance",
+      "answer_identifiers": [
+        "Cap. A401 Sch. 3 s. 2"
+      ],
+      "answer_documents": [
+        "A401"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk cf4d300bbf855aefd5c77daea3d8d31d of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk100",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "How soon must a vacancy in a rural representative's office be declared in the Gazette?",
+      "source": "Cap. 576 s. 12 — Rural Representative Election Ordinance",
+      "answer_identifiers": [
+        "Cap. 576 s. 12"
+      ],
+      "answer_documents": [
+        "576"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 62cffde80687fd2f19304632008dfd1b of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk101",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What must an employer with an MPF exemption certificate do with it, and do scheme members get a copy?",
+      "source": "Cap. 485B s. 18 — Mandatory Provident Fund Schemes (Exemption) Regulation",
+      "answer_identifiers": [
+        "Cap. 485B s. 18"
+      ],
+      "answer_documents": [
+        "485B"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0535004bb14fd1aab404f2a143f35489 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk102",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Who pays the costs of proceedings over legal aid costs after the aided person's certificate has been discharged?",
+      "source": "Cap. 91C s. 14 — Legal Aid (Scale of Fees) Regulations",
+      "answer_identifiers": [
+        "Cap. 91C s. 14"
+      ],
+      "answer_documents": [
+        "91C"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ac0e88a6eed1d9d9bb762307c08373c8 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk103",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Must a factory provide eye protection to workers near a dangerous process even if they are not working on it?",
+      "source": "Cap. 59S s. 6 — Factories and Industrial Undertakings (Protection of Eyes) Regulations",
+      "answer_identifiers": [
+        "Cap. 59S s. 6"
+      ],
+      "answer_documents": [
+        "59S"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 60e721622934b6efe805761701ffc71f of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk104",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What must a person who makes a torture claim in Hong Kong fill in and return to the immigration officer?",
+      "source": "Cap. 115 s. 37Y — Immigration Ordinance",
+      "answer_identifiers": [
+        "Cap. 115 s. 37Y"
+      ],
+      "answer_documents": [
+        "115"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk eb2f3becb99cb5361059d854454e6862 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk105",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Can the MPF Authority share confidential information with other regulators, and under what conditions?",
+      "source": "Cap. 485 s. 42AA — Mandatory Provident Fund Schemes Ordinance",
+      "answer_identifiers": [
+        "Cap. 485 s. 42AA"
+      ],
+      "answer_documents": [
+        "485"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3532b38ca3858b20e00580b9568ba607 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk106",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Once a winding up order is made against a non-Hong Kong company, can creditors still sue it for its debts?",
+      "source": "Cap. 32 s. 325 — Companies (Winding Up and Miscellaneous Provisions) Ordinance",
+      "answer_identifiers": [
+        "Cap. 32 s. 325"
+      ],
+      "answer_documents": [
+        "32"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 14e7543b538691222828eebdce6ef561 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk107",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "After a stop notice on shares is served, how long must the company wait before registering a transfer?",
+      "source": "Cap. 336H O. 50 r. 12 — The Rules of the District Court",
+      "answer_identifiers": [
+        "Cap. 336H O. 50 r. 12"
+      ],
+      "answer_documents": [
+        "336H"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3e079b64dd02893b841e1c23afe621a6 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk108",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "In the tax treaty, does the term central bank cover the Hong Kong Monetary Authority, and which statutory bodies are included?",
+      "source": "Cap. 112BX Sch. Pt. 2 s. 4 — Inland Revenue (Double Taxation Relief and Prevention of Fiscal Evasion with respect to Taxes on Income) (Kingdom of Spain) Order",
+      "answer_identifiers": [
+        "Cap. 112BX Sch. Pt. 2 s. 4"
+      ],
+      "answer_documents": [
+        "112BX"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-08 from chunk c064e39e1a37b42354c8d0cb9c385a7a of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk109",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Which workers are excluded from the rule on payment of wages, for example the employer's spouse or outworkers?",
+      "source": "Cap. 57 s. 31F — To provide for the protection of the wages of employees, to regulate general conditions of employment and employment agencies, and for matters connected therewith.",
+      "answer_identifiers": [
+        "Cap. 57 s. 31F"
+      ],
+      "answer_documents": [
+        "57"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 26c91e6b586b8c3cd6b18feff3ffbba8 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk110",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "In the broadcasting licence rules, who counts as an associate of an individual voting controller?",
+      "source": "Cap. 562 Sch. 1 Pt. 1 s. 1 — Broadcasting Ordinance",
+      "answer_identifiers": [
+        "Cap. 562 Sch. 1 Pt. 1 s. 1"
+      ],
+      "answer_documents": [
+        "562"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 057097f7869887a6e8e0a24eca20efb5 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk111",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "When will the Commissioner issue a full motorcycle driving licence after the probationary period?",
+      "source": "Cap. 374B s. 11 — Road Traffic (Driving Licences) Regulations",
+      "answer_identifiers": [
+        "Cap. 374B s. 11"
+      ],
+      "answer_documents": [
+        "374B"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 5ad68681ab06b46fbe8b52ad57ec4db1 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk112",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Can a claim that falls within the Labour Tribunal's jurisdiction be brought in another court instead?",
+      "source": "Cap. 25 s. 7 — Labour Tribunal Ordinance",
+      "answer_identifiers": [
+        "Cap. 25 s. 7"
+      ],
+      "answer_documents": [
+        "25"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d1cf639807fe16780584cefc6fcc4b1a of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk113",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "What did the Standing Committee decide in 2014 about choosing Hong Kong's Chief Executive by universal suffrage?",
+      "source": "Cap. A212 — Decision of the Standing Committee of the National People’s Congress on Issues Relating to the Selection of the Chief Executive of the Hong Kong Special Administrative Region by Universal Suffrage and on the Method for Forming the Legislative Council of the Hong Kong Special Administrative Region in the Year 2016(Adopted by the Standing Committee of the Twelfth National People’s Congress at its Tenth Session on 31 August, 2014) Editorial Notes: 1.This instrument was not given a chapter number under the Legislation Publication Ordinance (Cap. 614). An unofficial reference number, however, is assigned to this instrument in Hong Kong e-Legislation (http://www.elegislation.gov.hk) for identification purposes. This also enables users to carry out a search by reference to the unofficial reference number. 2.This English translation is for reference only and has no legislative effect. The Standing Committee of the Twelfth National People’s Congress considered at its Tenth Session the Report by the Chief Executive of the Hong Kong Special Administrative Region to the Standing Committee of the National People’s Congress on whether there is a need to amend the methods for selecting the Chief Executive of the Hong Kong Special Administrative Region in 2017 and for forming the Legislative Council of the Hong Kong Special Administrative Region in 2016 submitted by Leung Chun-ying, the Chief Executive of the Hong Kong Special Administrative Region, on 15 July 2014. In the course of deliberation, the relevant views and suggestions of the Hong Kong community were given full consideration. The Session points out that according to the Decision of the Standing Committee of the National People’s Congress on Issues Relating to the Methods for Selecting the Chief Executive of the Hong Kong Special Administrative Region and for Forming the Legislative Council of the Hong Kong Special Administrative Region in the Year 2012 and on Issues Relating to Universal Suffrage adopted by the Standing Committee of the Tenth National People’s Congress at its Thirty-first Session on 29 December 2007, the election of the fifth Chief Executive of the Hong Kong Special Administrative Region in the year 2017 may be implemented by the method of universal suffrage; at an appropriate time prior to the selection of the Chief Executive of the Hong Kong Special Administrative Region by universal suffrage, the Chief Executive shall make a report to the Standing Committee of the National People’s Congress as regards the issue of amending the method for selecting the Chief Executive in accordance with the relevant provisions of the Hong Kong Basic Law and the Interpretation by the Standing Committee of the National People’s Congress of Article 7 of Annex I and Article III of Annex II to the Basic Law of the Hong Kong Special Administrative Region of the People’s Republic of China, and a determination thereon shall be made by the Standing Committee of the National People’s Congress. From 4 December 2013 to 3 May 2014, the Government of the Hong Kong Special Administrative Region conducted an extensive and in-depth public consultation on the methods for selecting the Chief Executive in 2017 and for forming the Legislative Council in 2016. In the course of consultation, the Hong Kong community generally expressed the hope to see the selection of the Chief Executive by universal suffrage in 2017, and broad consensus was reached on important principles such as: the method for selecting the Chief Executive by universal suffrage shall comply with the Hong Kong Basic Law and the relevant Decisions of the Standing Committee of the National People’s Congress and the Chief Executive shall be a person who loves the country and loves Hong Kong. With respect to the methods for selecting the Chief Executive by universal suffrage in 2017 and for forming the Legislative Council in 2016, the Hong Kong community put forward various views and suggestions. It was on this basis that the Chief Executive of the Hong Kong Special Administrative Region made a report to the Standing Committee of the National People’s Congress on issues relating to amending the methods for selecting the Chief Executive in 2017 and for forming the Legislative Council in 2016. The Session is of the view that the report complies with the requirements of the Hong Kong Basic Law, the Interpretation by the Standing Committee of the National People’s Congress of Article 7 of Annex I and Article III of Annex II to the Hong Kong Basic Law and the relevant Decisions of the Standing Committee of the National People’s Congress, and reflects comprehensively and objectively the views collected during the public consultation; and is thus a positive, responsible and pragmatic report. The Session is of the view that implementing universal suffrage for the selection of the Chief Executive represents a historic progress in Hong Kong’s democratic development and a significant change in the political structure of the Hong Kong Special Administrative Region. Since the long-term prosperity and stability of Hong Kong and the sovereignty, security and development interests of the country are at stake, there is a need to proceed in a prudent and steady manner. The selection of the Chief Executive of the Hong Kong Special Administrative Region by universal suffrage has its origin in Paragraph 2 of Article 45 of the Hong Kong Basic Law: “The method for selecting the Chief Executive shall be specified in the light of the actual situation in the Hong Kong Special Administrative Region and in accordance with the principle of gradual and orderly progress. The ultimate aim is the selection of the Chief Executive by universal suffrage upon nomination by a broadly representative nominating committee in accordance with democratic procedures.” The formulation of the method for selecting the Chief Executive by universal suffrage must strictly comply with the relevant provisions of the Hong Kong Basic Law, accord with the principle of “one country, two systems”, and befit the legal status of the Hong Kong Special Administrative Region. It must meet the interests of different sectors of the society, achieve balanced participation, be conducive to the development of the capitalist economy, and make gradual and orderly progress in developing a democratic system that suits the actual situation in Hong Kong. Given the divergent views within the Hong Kong community on how to implement the Hong Kong Basic Law provisions on universal suffrage for selecting the Chief Executive, and in light of the constitutional responsibility of the Standing Committee of the National People’s Congress for the proper implementation of the Hong Kong Basic Law and for deciding on the method for the selection of the Chief Executive, the Standing Committee of the National People’s Congress finds it necessary to make provisions on certain core issues concerning the method for selecting the Chief Executive by universal suffrage, so as to facilitate the building of consensus within the Hong Kong community and the attainment of universal suffrage for the selection of the Chief Executive smoothly and in accordance with law. The Session is of the view that since the Chief Executive of the Hong Kong Special Administrative Region shall be accountable to both the Hong Kong Special Administrative Region and the Central People’s Government in accordance with the provisions of the Hong Kong Basic Law, the principle that the Chief Executive has to be a person who loves the country and loves Hong Kong must be upheld. This is a basic requirement of the policy of “one country, two systems”. It is determined by the legal status as well as important functions and duties of the Chief Executive, and is called for by the actual need to maintain long-term prosperity and stability of Hong Kong and uphold the sovereignty, security and development interests of the country. The method for selecting the Chief Executive by universal suffrage must provide corresponding institutional safeguards for this purpose. The Session is of the view that the amendments made to the method for forming the fifth term Legislative Council in 2012 represented major strides towards the direction of enhancing democracy. The existing formation method and voting procedures for the Legislative Council as prescribed in Annex II to the Hong Kong Basic Law will not be amended, and will continue to apply in respect of the sixth term Legislative Council in 2016. This is consistent with the principle of gradual and orderly progress in developing a democratic system that suits Hong Kong’s actual situation and conforms to the majority view in the Hong Kong community. It also helps the various sectors of the Hong Kong community to focus their efforts on addressing the issues concerning universal suffrage for selecting the Chief Executive first, thus creating the conditions for attaining the aim of electing all the members of the Legislative Council by universal suffrage after the implementation of universal suffrage for the selection of the Chief Executive. Accordingly, pursuant to the relevant provisions of the Basic Law of the Hong Kong Special Administrative Region of the People’s Republic of China, the Interpretation by the Standing Committee of the National People’s Congress of Article 7 of Annex I and Article III of Annex II to the Basic Law of the Hong Kong Special Administrative Region of the People’s Republic of China and the Decision of the Standing Committee of the National People’s Congress on Issues Relating to the Methods for Selecting the Chief Executive of the Hong Kong Special Administrative Region and for Forming the Legislative Council of the Hong Kong Special Administrative Region in the Year 2012 and on Issues Relating to Universal Suffrage, the Standing Committee of the National People’s Congress makes the following decision: I. Starting from 2017, the selection of the Chief Executive of the Hong Kong Special Administrative Region may be implemented by the method of universal suffrage. II. When the selection of the Chief Executive of the Hong Kong Special Administrative Region is implemented by the method of universal suffrage: (1) A broadly representative nominating committee shall be formed. The provisions for the number of members, composition and formation method of the nominating committee shall be made in accordance with the number of members, composition and formation method of the Election Committee for the Fourth Chief Executive. (2) The nominating committee shall nominate two to three candidates for the office of Chief Executive in accordance with democratic procedures. Each candidate must have the endorsement of more than half of all the members of the nominating committee. (3) All eligible electors of the Hong Kong Special Administrative Region have the right to vote in the election of the Chief Executive and elect one of the candidates for the office of Chief Executive in accordance with law. (4) The Chief Executive-elect, after being selected through universal suffrage, will have to be appointed by the Central People’s Government. III. The specific method of universal suffrage for selecting the Chief Executive shall be prescribed in accordance with legal procedures through amending Annex I to the Basic Law of the Hong Kong Special Administrative Region of the People’s Republic of China: The Method for the Selection of the Chief Executive of the Hong Kong Special Administrative Region. The bill on the amendments and the proposed amendments to such bill shall be introduced by the Hong Kong Special Administrative Region Government to the Legislative Council of the Hong Kong Special Administrative Region in accordance with the Hong Kong Basic Law and the provisions of this Decision. Such amendments shall obtain the endorsement of a two-thirds majority of all the members of the Legislative Council and the consent of the Chief Executive before being submitted to the Standing Committee of the National People’s Congress for approval. IV. If the specific method of universal suffrage for selecting the Chief Executive is not adopted in accordance with legal procedures, the method used for selecting the Chief Executive for the preceding term shall continue to apply. V. The existing formation method and voting procedures for the Legislative Council as prescribed in Annex II to the Hong Kong Basic Law will not be amended. The formation method and procedures for voting on bills and motions of the fifth term Legislative Council will continue to apply to the sixth term Legislative Council of the Hong Kong Special Administrative Region in 2016. After the election of the Chief Executive by universal suffrage, the election of all the members of the Legislative Council of the Hong Kong Special Administrative Region may be implemented by the method of universal suffrage. At an appropriate time prior to the election of the Legislative Council by universal suffrage, the Chief Executive elected by universal suffrage shall submit a report to the Standing Committee of the National People’s Congress in accordance with the relevant provisions of the Hong Kong Basic Law and the Interpretation by the Standing Committee of the National People’s Congress of Article 7 of Annex I and Article III of Annex II to the Basic Law of the Hong Kong Special Administrative Region of the People’s Republic of China as regards the issue of amending the method for forming the Legislative Council. A determination thereon shall be made by the Standing Committee of the National People’s Congress. The Session stresses that it is the consistent position of the central authorities to implement resolutely and firmly the principles of “one country, two systems”, “Hong Kong people administering Hong Kong” and a high degree of autonomy, strictly adhere to the Hong Kong Basic Law and steadily take forward the selection of the Chief Executive by universal suffrage in 2017. It is hoped that the Hong Kong Special Administrative Region Government and all sectors of the Hong Kong community will act in accordance with the provisions of the Hong Kong Basic Law and this Decision and jointly work towards the attainment of the aim of selecting the Chief Executive by universal suffrage.",
+      "answer_identifiers": [
+        "Cap. A212"
+      ],
+      "answer_documents": [
+        "A212"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ba2292d2c3de2ee2e9f70347b2c3e766 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk114",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Where are the water quality objectives for the Southern Water Control Zone set out, and which waters do they cover?",
+      "source": "Cap. 358I — Southern Water Control Zone Statement of Water Quality Objectives",
+      "answer_identifiers": [
+        "Cap. 358I"
+      ],
+      "answer_documents": [
+        "358I"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 641d465c3237704a63ba7142d0d6b7ee of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk115",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "How must a notice under the consumer goods safety law be served on an individual or on a company?",
+      "source": "Cap. 456 s. 35 — Consumer Goods Safety Ordinance",
+      "answer_identifiers": [
+        "Cap. 456 s. 35"
+      ],
+      "answer_documents": [
+        "456"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c2e42ee097713634e36bdc2073800801 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk116",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Under Hong Kong's double taxation agreement with Austria, how are profits attributed to a permanent establishment?",
+      "source": "Cap. 112BO Sch. Pt. 1 s. 2 — Inland Revenue (Double Taxation Relief and Prevention of Fiscal Evasion with respect to Taxes on Income and Capital) (Republic of Austria) Order",
+      "answer_identifiers": [
+        "Cap. 112BO Sch. Pt. 1 s. 2"
+      ],
+      "answer_documents": [
+        "112BO"
+      ],
+      "must_not_rank_first": [
+        "040517b38c43c4a9a4ea98248514490a"
+      ],
+      "label_chunks": 46,
+      "provenance": "drafted 2026-12-08 from chunk 150ca919116a801232ec79999ded1dcf of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk117",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "In a High Court action begun by writ, may a defendant acknowledge service and defend the case in person?",
+      "source": "Cap. 4A O. 12 r. 1 — The Rules of the High Court",
+      "answer_identifiers": [
+        "Cap. 4A O. 12 r. 1"
+      ],
+      "answer_documents": [
+        "4A"
+      ],
+      "must_not_rank_first": [
+        "3f6af36b9ead7db6959f14a435488101"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d29eac66c8f5adee1a9b01b1ea154b48 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk118",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Under the Libya sanctions regulation, who must consent to a prosecution, and how long is there to prosecute an offence committed outside Hong Kong?",
+      "source": "Cap. 537CF s. 42 — United Nations Sanctions (Libya) Regulation 2019",
+      "answer_identifiers": [
+        "Cap. 537CF s. 42"
+      ],
+      "answer_documents": [
+        "537CF"
+      ],
+      "must_not_rank_first": [
+        "21e1f847066dc94785bf44174bb83d13"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d4f0200e797eed186bf8f91cbbe03597 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk119",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Under the current construction and survey rules, what requirements apply to passenger ships with periodically unattended machinery spaces?",
+      "source": "Cap. 369BD s. 11 — Merchant Shipping (Safety) (Construction and Survey) Regulation",
+      "answer_identifiers": [
+        "Cap. 369BD s. 11"
+      ],
+      "answer_documents": [
+        "369BD"
+      ],
+      "must_not_rank_first": [
+        "4f0aa71edc7db3c6a9a0f2fd6347710c"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 36b8af439bca8e8418017cd725433f08 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk120",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "In the tax information exchange agreement with Greenland, who is the competent authority on the Greenland side?",
+      "source": "Cap. 112CQ Sch. s. 1 — Inland Revenue (Exchange of Information relating to Taxes) (Greenland) Order",
+      "answer_identifiers": [
+        "Cap. 112CQ Sch. s. 1"
+      ],
+      "answer_documents": [
+        "112CQ"
+      ],
+      "must_not_rank_first": [
+        "68077ee562a136010160b3e7887de2b2"
+      ],
+      "label_chunks": 16,
+      "provenance": "drafted 2026-12-08 from chunk ad4724725de29eaf831f3c61e0c4c407 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk121",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Is the council of the Ling Liang Church in Hong Kong a body corporate that can sue and be sued?",
+      "source": "Cap. 1079 s. 3 — The Council of Ling Liang World-Wide Evangelistic Mission Hong Kong Ling Liang Church Incorporation Ordinance",
+      "answer_identifiers": [
+        "Cap. 1079 s. 3"
+      ],
+      "answer_documents": [
+        "1079"
+      ],
+      "must_not_rank_first": [
+        "b76b9da268c647aa67ddd06fc3d84367"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 911e48fa84ffc9e73add0208e91f6d84 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk122",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Who is eligible for a licence to store pyrotechnic special effects materials?",
+      "source": "Cap. 560 s. 24 — Entertainment Special Effects Ordinance",
+      "answer_identifiers": [
+        "Cap. 560 s. 24"
+      ],
+      "answer_documents": [
+        "560"
+      ],
+      "must_not_rank_first": [
+        "6674b598b0469a16683c729cd75714a3"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2f8d2df394ed5a1eb9894947866ba3fd of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk123",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "If the Director suspends a local vessel's licence electronically, do I still have to hand in the paper document?",
+      "source": "Cap. 548 s. 82D — Merchant Shipping (Local Vessels) Ordinance",
+      "answer_identifiers": [
+        "Cap. 548 s. 82D"
+      ],
+      "answer_documents": [
+        "548"
+      ],
+      "must_not_rank_first": [
+        "4431afc34c4ebc6d156b211cd83bff0e"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c5884697c7faee93eb1454a7c68bc505 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk124",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "In District Council elections, must special polling stations be provided for voters with a disability?",
+      "source": "Cap. 541F s. 32 — Electoral Affairs Commission (Electoral Procedure) (District Councils) Regulation",
+      "answer_identifiers": [
+        "Cap. 541F s. 32"
+      ],
+      "answer_documents": [
+        "541F"
+      ],
+      "must_not_rank_first": [
+        "1d6c37488066dbf55c53d041bdaea1e3"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 2,
+      "provenance": "drafted 2026-12-08 from chunk 60e1f491aa6afab5901d27bc396ba867 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk125",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "How are fees worked out for surveys of ships carrying noxious liquid substances in bulk?",
+      "source": "Cap. 413B s. 2B — Merchant Shipping (Control of Pollution by Noxious Liquid Substances in Bulk) Regulations",
+      "answer_identifiers": [
+        "Cap. 413B s. 2B"
+      ],
+      "answer_documents": [
+        "413B"
+      ],
+      "must_not_rank_first": [
+        "88e849bcac5a38ec250fcec7b4b75c4f"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a4d2323f86f72a84cca8fd702e8693a1 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk126",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "How does a person agree to receive court documents electronically, and can that consent be given orally?",
+      "source": "Cap. 638B s. 13 — Court Proceedings (Electronic Technology) (Magistrates’ Court) Rules",
+      "answer_identifiers": [
+        "Cap. 638B s. 13",
+        "Cap. 638C s. 19",
+        "Cap. 638J s. 19",
+        "Cap. 638H s. 14"
+      ],
+      "answer_documents": [
+        "638B",
+        "638C",
+        "638J",
+        "638H"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 664fc732aa93992a1bd594590eeb1b12 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk127",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "How can the person receiving a court document change the designated electronic system for service?",
+      "source": "Cap. 638H s. 16 — Court Proceedings (Electronic Technology) (Small Claims Tribunal) Rules",
+      "answer_identifiers": [
+        "Cap. 638H s. 16",
+        "Cap. 638C s. 21",
+        "Cap. 638B s. 15",
+        "Cap. 638J s. 21"
+      ],
+      "answer_documents": [
+        "638H",
+        "638C",
+        "638B",
+        "638J"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 2a2d2fcfed5957db39fa03baa587af0b of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk128",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Is it an offence to canvass for votes while visiting an elector in custody on official business?",
+      "source": "Cap. 541L s. 79A — Electoral Procedure (Rural Representative Election) Regulation",
+      "answer_identifiers": [
+        "Cap. 541L s. 79A",
+        "Cap. 541F s. 88A",
+        "Cap. 541J s. 67A",
+        "Cap. 541D s. 90A"
+      ],
+      "answer_documents": [
+        "541L",
+        "541F",
+        "541J",
+        "541D"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk dea51362c10b902eb5c478704d6cfab3 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk129",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Is an insolvency officer liable for seizing property that turns out to be under a restraint order?",
+      "source": "Cap. 405 s. 18 — Drug Trafficking (Recovery of Proceeds) Ordinance",
+      "answer_identifiers": [
+        "Cap. 405 s. 18",
+        "Cap. 405A Sch. 2 s. 18",
+        "Cap. 455 s. 23",
+        "Cap. 525 Sch. 2 s. 14"
+      ],
+      "answer_documents": [
+        "405",
+        "405A",
+        "455",
+        "525"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 2132532e60007ba01bd41f81c82876f0 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hk130",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Can the court add a surcharge when someone keeps failing to pay maintenance on time?",
+      "source": "Cap. 179 s. 53B — Matrimonial Causes Ordinance",
+      "answer_identifiers": [
+        "Cap. 179 s. 53B",
+        "Cap. 192 s. 28AB",
+        "Cap. 16 s. 9C",
+        "Cap. 13 s. 20B"
+      ],
+      "answer_documents": [
+        "179",
+        "192",
+        "16",
+        "13"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk eed23a5398be2978f08555e56e6e599f of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hk131",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "What makes an ordinary electronic signature valid on a document filed in court proceedings?",
+      "source": "Cap. 638C s. 33 — Court Proceedings (Electronic Technology) (District Court Civil Proceedings) Rules",
+      "answer_identifiers": [
+        "Cap. 638C s. 33",
+        "Cap. 638J s. 33",
+        "Cap. 638B s. 25",
+        "Cap. 638H s. 26"
+      ],
+      "answer_documents": [
+        "638C",
+        "638J",
+        "638B",
+        "638H"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 1b8dc408295c2efb1ccbd11456d9e4d3 of hk_elegislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hko01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I stop my bicycle chain from squeaking?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What is a good stretching routine before running?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Which planets in the solar system have rings?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I make crispy roast potatoes?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What causes a rainbow to appear after rain?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How can I improve my typing speed?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko07",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What is the difference between a crocodile and an alligator?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko08",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How often should I change the oil in a petrol car?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko09",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How do I apply for a work visa in New Zealand?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko10",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "What is the minimum wage in Australia for adult employees?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko11",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How long does a divorce take in the Philippines?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko12",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Can a landlord in Kenya evict a tenant without a court order?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": true
+    },
+    {
+      "id": "hko13",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "What are the requirements to marry a foreigner in Thailand?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko14",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How many days of paid annual leave do workers get in Brazil?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": true
+    },
+    {
+      "id": "hko15",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "What is the speed limit on motorways in Italy?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "hko16",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How do I register a sole proprietorship in Singapore?",
+      "answer_chunks": [],
+      "source": "not answerable from hk_elegislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    }
+  ]
+}
