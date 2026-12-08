@@ -1,0 +1,1657 @@
+{
+  "_README": [
+    "A citation-labelled set on tw_law (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "tw001",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依公務人員退休資遣撫卹法第57條,公務人員因公死亡辦理撫卹時,一次撫卹金另外加發多少比例?",
+      "source": "公務人員退休資遣撫卹法第57條 — 公務人員退休資遣撫卹法",
+      "answer_identifiers": [
+        "公務人員退休資遣撫卹法第57條"
+      ],
+      "answer_documents": [
+        "S0080034"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a00c51178aea731d4431dad02ed85f1f of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw002",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依行政訴訟法第43條,第三人想參加撤銷訴訟,要向哪個法院遞交什麼書狀、寫明哪些內容?",
+      "source": "行政訴訟法第43條 — 行政訴訟法",
+      "answer_identifiers": [
+        "行政訴訟法第43條"
+      ],
+      "answer_documents": [
+        "A0030154"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c6735eba879689169638772badb27e4a of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw003",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "自來水用戶設備外線補助辦法所說的用戶設備外線是指哪一段水管?低收入戶怎麼認定?",
+      "source": "自來水用戶設備外線補助辦法第3條 — 自來水用戶設備外線補助辦法",
+      "answer_identifiers": [
+        "自來水用戶設備外線補助辦法第3條"
+      ],
+      "answer_documents": [
+        "J0110091"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 37ade7b7a8f4b35955d51e42908884c5 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw004",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依羈押法第17條,看守所什麼時候可以把被告隔離保護?最長可以隔離幾天?",
+      "source": "羈押法第17條 — 羈押法",
+      "answer_identifiers": [
+        "羈押法第17條"
+      ],
+      "answer_documents": [
+        "I0040005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 04646842af8d8268eb41d29b54a30f80 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw005",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依勞資會議實施辦法第19條,勞資會議談不出共識時,決議需要多少代表同意?",
+      "source": "勞資會議實施辦法第19條 — 勞資會議實施辦法",
+      "answer_identifiers": [
+        "勞資會議實施辦法第19條"
+      ],
+      "answer_documents": [
+        "N0020008"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3f1d335377cbec1706175d83c0e49865 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw006",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依核子事故緊急應變法第18條,地方政府為了保護民眾,平時要準備哪些應變工作?",
+      "source": "核子事故緊急應變法第18條 — 核子事故緊急應變法",
+      "answer_identifiers": [
+        "核子事故緊急應變法第18條"
+      ],
+      "answer_documents": [
+        "J0160056"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a14c0f679929c2851a43c4972dc309b4 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw007",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依遙控無人機檢驗及操作人員測驗委託辦法第6條,無人機學科考試的監考人員要具備什麼條件?",
+      "source": "遙控無人機檢驗及操作人員測驗委託辦法第6條 — 遙控無人機檢驗及操作人員測驗委託辦法",
+      "answer_identifiers": [
+        "遙控無人機檢驗及操作人員測驗委託辦法第6條"
+      ],
+      "answer_documents": [
+        "K0090085"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 27e3493a4a9aad52907661adc66b0f14 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw008",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依船員訓練專業機構管理規則第2條,受委託辦理船員訓練的機構必須取得哪些認證?",
+      "source": "船員訓練專業機構管理規則第2條 — 船員訓練專業機構管理規則",
+      "answer_identifiers": [
+        "船員訓練專業機構管理規則第2條"
+      ],
+      "answer_documents": [
+        "K0070068"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c6b3bdb515d55bcd09e5822e52d387c0 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw009",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依國家安全局特種勤務實施辦法第4條,哪些經總統核定的人員可以受到特勤保護?",
+      "source": "國家安全局特種勤務實施辦法第4條 — 國家安全局特種勤務實施辦法",
+      "answer_identifiers": [
+        "國家安全局特種勤務實施辦法第4條"
+      ],
+      "answer_documents": [
+        "A0010025"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 9cf91dfa965a1141ed50012729a948b0 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw010",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依核能發電後端營運基金收支保管及運用辦法第7條,基金管理會的執行秘書和工作人員如何配置?",
+      "source": "核能發電後端營運基金收支保管及運用辦法第7條 — 核能發電後端營運基金收支保管及運用辦法",
+      "answer_identifiers": [
+        "核能發電後端營運基金收支保管及運用辦法第7條"
+      ],
+      "answer_documents": [
+        "J0120049"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4f06ff9326042e190f043e34cd21cc95 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw011",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "依後備軍人召集獎金核發及志願參加召集辦法第6條,後備軍人想自願參加教育召集,要在召集日前多久提出申請?",
+      "source": "後備軍人召集獎金核發及志願參加召集辦法第6條 — 後備軍人召集獎金核發及志願參加召集辦法",
+      "answer_identifiers": [
+        "後備軍人召集獎金核發及志願參加召集辦法第6條"
+      ],
+      "answer_documents": [
+        "F0040035"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0cf08d89f863d7b8ee4042e50e7d3337 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw016",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "哪些公職人員必須申報財產?公立學校校長和法官需要嗎?",
+      "source": "公職人員財產申報法第2條 — 公職人員財產申報法",
+      "answer_identifiers": [
+        "公職人員財產申報法第2條"
+      ],
+      "answer_documents": [
+        "I0070005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk e32f27f8924d6b721a32313da5b31356 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw017",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "老農津貼的申請資格是什麼?年齡、居住天數和農保年資各有什麼要求?",
+      "source": "老年農民福利津貼暫行條例第3條 — 老年農民福利津貼暫行條例",
+      "answer_identifiers": [
+        "老年農民福利津貼暫行條例第3條"
+      ],
+      "answer_documents": [
+        "M0090015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 04db90f9006f7c31a4b7f3cdc065aa89 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw018",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "私立學校符合獎勵條件時,應該由誰提出申報?所謂高於一般標準是跟什麼比較?",
+      "source": "私立學校法施行細則第42條 — 私立學校法施行細則",
+      "answer_identifiers": [
+        "私立學校法施行細則第42條"
+      ],
+      "answer_documents": [
+        "H0020002"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a0ab490744e2117cf06caeb6021d3aa7 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw020",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "財政紀律法裡的稅式支出是什麼意思?非營業特種基金又包括哪些?",
+      "source": "財政紀律法第2條 — 財政紀律法",
+      "answer_identifiers": [
+        "財政紀律法第2條"
+      ],
+      "answer_documents": [
+        "G0320034"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7a7cce2c097ae12231a3556f207881c8 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw022",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "中央警察大學用柔道專長甄試入學,需要什麼段位和比賽成績?最多錄取幾名?",
+      "source": "中央警察大學甄選或甄試新生入學辦法第4條 — 中央警察大學甄選或甄試新生入學辦法",
+      "answer_identifiers": [
+        "中央警察大學甄選或甄試新生入學辦法第4條"
+      ],
+      "answer_documents": [
+        "D0080011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 70f3a2c4919f97e7e61330b4e138e736 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw027",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "移動式起重機的前方安定度至少要多少?要怎麼計算?",
+      "source": "移動式起重機安全檢查構造標準第18條 — 移動式起重機安全檢查構造標準",
+      "answer_identifiers": [
+        "移動式起重機安全檢查構造標準第18條"
+      ],
+      "answer_documents": [
+        "N0070021"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 57020be2b4ef18a16654ad3a775712fc of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw028",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "漁會總幹事候選人的面談由誰辦理?遴選小組由幾個人組成?",
+      "source": "漁會總幹事遴選辦法第8條 — 漁會總幹事遴選辦法",
+      "answer_identifiers": [
+        "漁會總幹事遴選辦法第8條"
+      ],
+      "answer_documents": [
+        "M0050033"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fd27323a9babaf7f36bb59756b7cae75 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw031",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "工會依法罷工造成公司損失,雇主可以向工會要求賠償嗎?",
+      "source": "勞資爭議處理法第55條 — 勞資爭議處理法",
+      "answer_identifiers": [
+        "勞資爭議處理法第55條"
+      ],
+      "answer_documents": [
+        "N0020007"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2d417c839704698d1693b0197a9f60a9 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw032",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "自來水公司可以把水供應到它的供水區域以外嗎?遇到天災時呢?",
+      "source": "自來水法第34條 — 自來水法",
+      "answer_identifiers": [
+        "自來水法第34條"
+      ],
+      "answer_documents": [
+        "J0110055"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 208be5333ad3c5e192c04f1344fd8dc8 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw034",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "鮪延繩釣漁船抓到鯊魚,鯊魚鰭可以割下來分開存放嗎?",
+      "source": "鮪延繩釣或鰹鮪圍網漁船赴太平洋作業管理辦法第58條 — 鮪延繩釣或鰹鮪圍網漁船赴太平洋作業管理辦法",
+      "answer_identifiers": [
+        "鮪延繩釣或鰹鮪圍網漁船赴太平洋作業管理辦法第58條"
+      ],
+      "answer_documents": [
+        "M0050060"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 957fc57f5583843f0185649dcc5cc825 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw036",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "為防止傳染病從國外傳入,主管機關可以對入境旅客和交通工具採取哪些檢疫措施?可以收費嗎?",
+      "source": "傳染病防治法第59條 — 傳染病防治法",
+      "answer_identifiers": [
+        "傳染病防治法第59條"
+      ],
+      "answer_documents": [
+        "L0050001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk e400c603b180d1fd2f34a88996229ba4 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw038",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "公平會委員會議原本保密的資料解密後,民眾可以申請閱覽或影印嗎?",
+      "source": "公平交易委員會委員會議資訊保密及公開辦法第6條 — 公平交易委員會委員會議資訊保密及公開辦法",
+      "answer_identifiers": [
+        "公平交易委員會委員會議資訊保密及公開辦法第6條"
+      ],
+      "answer_documents": [
+        "J0150008"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 8a9383c7973653526a42cb7e0fb263a4 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw039",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "建築師拿到開業證書後,一定要加入當地公會才能執業嗎?可以同時加入兩個縣市的公會嗎?",
+      "source": "建築師法第28條 — 建築師法",
+      "answer_identifiers": [
+        "建築師法第28條"
+      ],
+      "answer_documents": [
+        "D0070112"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk e448e4875dba3d535b8378927079317b of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw040",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "運輸業者違反運輸工具進出口通關規定,海關會罰多少錢?一直不改正會怎樣?",
+      "source": "運輸工具進出口通關管理辦法第80-1條 — 運輸工具進出口通關管理辦法",
+      "answer_identifiers": [
+        "運輸工具進出口通關管理辦法第80-1條"
+      ],
+      "answer_documents": [
+        "G0350010"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 75cce2aacf60d4b72d4cd1eb50c003a8 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw041",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "期貨信託基金開始募集前幾天,要把公開說明書上傳到主管機關指定的網站?",
+      "source": "期貨信託事業募集期貨信託基金公開說明書應行記載事項準則第27條 — 期貨信託事業募集期貨信託基金公開說明書應行記載事項準則",
+      "answer_identifiers": [
+        "期貨信託事業募集期貨信託基金公開說明書應行記載事項準則第27條"
+      ],
+      "answer_documents": [
+        "G0400139"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 324dc49f06e3e6410291cb38316251e8 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw042",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "繼承或贈與私募股票時,如果同一家公司有上市股票,私募股票的價值怎麼估算?",
+      "source": "遺產及贈與稅法施行細則第28-1條 — 遺產及贈與稅法施行細則",
+      "answer_identifiers": [
+        "遺產及贈與稅法施行細則第28-1條"
+      ],
+      "answer_documents": [
+        "G0340073"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 93305ae922df9748060c13330d94506a of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw043",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "農田水利會會務委員被罷免,投票後幾天內要公告結果?被罷免的人什麼時候失去職務?",
+      "source": "農田水利會會務委員選舉罷免辦法第41條 — 農田水利會會務委員選舉罷免辦法",
+      "answer_identifiers": [
+        "農田水利會會務委員選舉罷免辦法第41條"
+      ],
+      "answer_documents": [
+        "M0100010"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 28a8ae47d5112b195980a8af213d88f4 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw044",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "消防設備師執照過期沒換照還繼續執業,會被罰多少錢?",
+      "source": "消防設備人員法第42條 — 消防設備人員法",
+      "answer_identifiers": [
+        "消防設備人員法第42條"
+      ],
+      "answer_documents": [
+        "D0120068"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ecd6aba4f46c4b62f2303e2753520d61 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw045",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "光電材料工廠排放的揮發性有機物,新設製程的處理效率至少要達到多少?",
+      "source": "光電材料及元件製造業空氣污染管制及排放標準第4條 — 光電材料及元件製造業空氣污染管制及排放標準",
+      "answer_identifiers": [
+        "光電材料及元件製造業空氣污染管制及排放標準第4條"
+      ],
+      "answer_documents": [
+        "O0020073"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk e1378de89ed924ceb7a078d50e728190 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw046",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "畜牧場一定要有獸醫嗎?禽畜生病比例到多少時,獸醫要在幾小時內通報?",
+      "source": "畜牧法第9條 — 畜牧法",
+      "answer_identifiers": [
+        "畜牧法第9條"
+      ],
+      "answer_documents": [
+        "M0060023"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 95cfc3c78a28af86277533f22308624d of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw048",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "在重要濕地內引水灌溉,每天的取水量上限是怎麼計算的?",
+      "source": "重要濕地內灌溉排水蓄水放淤給水投入標準第3條 — 重要濕地內灌溉排水蓄水放淤給水投入標準",
+      "answer_identifiers": [
+        "重要濕地內灌溉排水蓄水放淤給水投入標準第3條"
+      ],
+      "answer_documents": [
+        "D0070219"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4cbf44e3ee39c6782629947da2103bd2 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw050",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "農會員工結婚可以請幾天婚假?父母過世可以請幾天喪假?",
+      "source": "農會人事管理辦法第42條 — 農會人事管理辦法",
+      "answer_identifiers": [
+        "農會人事管理辦法第42條"
+      ],
+      "answer_documents": [
+        "M0090003"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 91bcc2d52005b6b4b4ef1445b47518b1 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw052",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "採個人專戶制的退休公務員死亡又沒有遺族,喪葬費用可以由誰先申請?大陸地區的遺族最多能領多少?",
+      "source": "公務人員個人專戶制退休資遣撫卹法第35條 — 公務人員個人專戶制退休資遣撫卹法",
+      "answer_identifiers": [
+        "公務人員個人專戶制退休資遣撫卹法第35條"
+      ],
+      "answer_documents": [
+        "S0080045"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 84763ccf99b5eed71a7f07d3f2daa5a1 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw054",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "要興建儲存公共危險物品的場所,開工前要先把圖說送給誰審查?",
+      "source": "消防法第15-5條 — 消防法",
+      "answer_identifiers": [
+        "消防法第15-5條"
+      ],
+      "answer_documents": [
+        "D0120001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk f43de2f827b37de4c7d4119dac5a3e32 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw056",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "醫院想申請成為職業傷病診治的認可醫療機構,需要準備哪些文件?",
+      "source": "職業傷病診治醫療機構認可管理補助及職業傷病通報辦法第7條 — 職業傷病診治醫療機構認可管理補助及職業傷病通報辦法",
+      "answer_identifiers": [
+        "職業傷病診治醫療機構認可管理補助及職業傷病通報辦法第7條"
+      ],
+      "answer_documents": [
+        "N0060083"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0580beabf3fd30f03eebd99f2eef0eb9 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw057",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "電影上映前一定要經過分級審議嗎?審議會由哪些人組成?",
+      "source": "電影法第9條 — 電影法",
+      "answer_identifiers": [
+        "電影法第9條"
+      ],
+      "answer_documents": [
+        "P0040002"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fa889be87606e7ab40227d82db72b572 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw058",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "國家級網路位址或國碼頂級域名的註冊管理機構,要向主管機關送哪些文件備查?",
+      "source": "網際網路位址及頂級網域名稱註冊管理業務監督辦法第4條 — 網際網路位址及頂級網域名稱註冊管理業務監督辦法",
+      "answer_identifiers": [
+        "網際網路位址及頂級網域名稱註冊管理業務監督辦法第4條"
+      ],
+      "answer_documents": [
+        "K0060142"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk aed84c8b6d7414cd6d2281806ef26a29 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw061",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "外國銀行和本國銀行合併時,外國銀行在國外發生的虧損可以拿來扣除嗎?",
+      "source": "金融機構合併法第14條 — 金融機構合併法",
+      "answer_identifiers": [
+        "金融機構合併法第14條"
+      ],
+      "answer_documents": [
+        "G0380098"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d88623c2af9990df3986217d6c64255a of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw062",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "會計師幫公司做所得稅查核簽證時,應該抱持什麼態度?",
+      "source": "營利事業委託會計師查核簽證申報所得稅辦法第7條 — 營利事業委託會計師查核簽證申報所得稅辦法",
+      "answer_identifiers": [
+        "營利事業委託會計師查核簽證申報所得稅辦法第7條"
+      ],
+      "answer_documents": [
+        "G0340009"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a68faeeaa98ec9cb54f2d8fb989ef16d of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw063",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "保險公司每年營業年度結束後,要把哪些財務報告送給主管機關?期限是多久?",
+      "source": "保險法第148-1條 — 保險法",
+      "answer_identifiers": [
+        "保險法第148-1條"
+      ],
+      "answer_documents": [
+        "G0390002"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 86d59de2ec9bbf51605545854496fb41 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw067",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "殯葬業的信託業者沒有送結算報告,會被罰多少錢?",
+      "source": "殯葬管理條例第93條 — 殯葬管理條例",
+      "answer_identifiers": [
+        "殯葬管理條例第93條"
+      ],
+      "answer_documents": [
+        "D0020040"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 59a96b13ae00f8a570432a472f32e5ef of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw069",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "工廠沒有排放許可證就排放廢水,最高可以罰多少?會被勒令停工嗎?",
+      "source": "水污染防治法第45條 — 水污染防治法",
+      "answer_identifiers": [
+        "水污染防治法第45條"
+      ],
+      "answer_documents": [
+        "O0040001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7fea1e929ac37c8c2dff054994d76f71 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw071",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "對執勤中的哨兵或衛兵施暴或恐嚇,在軍法上會被判多重的刑?",
+      "source": "陸海空軍刑法第67條 — 陸海空軍刑法",
+      "answer_identifiers": [
+        "陸海空軍刑法第67條"
+      ],
+      "answer_documents": [
+        "F0120001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c4f5250fe8ef2858f861724275ff38c8 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw072",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "公司漏報所得被處罰鍰時,漏稅額是怎麼計算的?",
+      "source": "營利事業所得稅查核準則第112條 — 營利事業所得稅查核準則",
+      "answer_identifiers": [
+        "營利事業所得稅查核準則第112條"
+      ],
+      "answer_documents": [
+        "G0340051"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 900a3bc637a7f58fa31040d0587cb69d of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw073",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "汽機車等移動污染源違反空污法,罰鍰金額是用什麼公式算出來的?",
+      "source": "移動污染源違反空氣污染防制法裁罰準則第2條 — 移動污染源違反空氣污染防制法裁罰準則",
+      "answer_identifiers": [
+        "移動污染源違反空氣污染防制法裁罰準則第2條"
+      ],
+      "answer_documents": [
+        "O0020043"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 5621aab185e6d00f622291b433a2accb of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw074",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "政黨持有政治檔案卻拒絕移交為國家檔案,會被罰多少錢?",
+      "source": "促進轉型正義條例第18條 — 促進轉型正義條例",
+      "answer_identifiers": [
+        "促進轉型正義條例第18條"
+      ],
+      "answer_documents": [
+        "A0030296"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 24f6f03706c88c4537a3c517cbb18cae of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw076",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "申請自願休漁獎勵金時,如果還欠油價補貼款或罰鍰沒繳,會怎麼處理?",
+      "source": "自願性休漁獎勵辦法第9條 — 自願性休漁獎勵辦法",
+      "answer_identifiers": [
+        "自願性休漁獎勵辦法第9條"
+      ],
+      "answer_documents": [
+        "M0050065"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 476cc40e6018ac17d12a7c43d3988c02 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw077",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "社會工作師違反執業規定,罰鍰是多少?屢次不改善會被停業嗎?",
+      "source": "社會工作師法第42條 — 社會工作師法",
+      "answer_identifiers": [
+        "社會工作師法第42條"
+      ],
+      "answer_documents": [
+        "D0050125"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 67741b9dbd0ba8eb128aed2d0c948bd9 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw078",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "信用合作社的年報在特別記載事項中,要揭露哪些違法受罰或舞弊案件?",
+      "source": "信用合作社年報應行記載事項準則第17條 — 信用合作社年報應行記載事項準則",
+      "answer_identifiers": [
+        "信用合作社年報應行記載事項準則第17條"
+      ],
+      "answer_documents": [
+        "G0380140"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 21c24e995ea5d67a00387958de1f3c8a of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw080",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "地方衛生機關收到嚴重精神病人的通報後,要做什麼?可以委託民間團體處理嗎?",
+      "source": "精神疾病嚴重病人通報處置及追蹤關懷辦法第5條 — 精神疾病嚴重病人通報處置及追蹤關懷辦法",
+      "answer_identifiers": [
+        "精神疾病嚴重病人通報處置及追蹤關懷辦法第5條"
+      ],
+      "answer_documents": [
+        "L0020241"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 6f55722e6c75c01a64c077971e2cefa5 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw081",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "農田水利會可以把會有財產捐出去嗎?可以捐給誰,捐現金有什麼限制?",
+      "source": "農田水利會監督輔導辦法第7條 — 農田水利會監督輔導辦法",
+      "answer_identifiers": [
+        "農田水利會監督輔導辦法第7條"
+      ],
+      "answer_documents": [
+        "M0100005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0346096b75fd7ebd3ece425bf1911f34 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw083",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "省政府受誰指揮監督?主要負責哪些事務?",
+      "source": "地方制度法第8條 — 地方制度法",
+      "answer_identifiers": [
+        "地方制度法第8條"
+      ],
+      "answer_documents": [
+        "A0040003"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 500719bfe2945cfc71199d9cf5db6746 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw087",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "民事案件要用視訊遠距開庭時,法庭使用要在什麼時間前登記?",
+      "source": "各級法院辦理民事事件遠距審理及文書傳送辦法第6條 — 各級法院辦理民事事件遠距審理及文書傳送辦法",
+      "answer_identifiers": [
+        "各級法院辦理民事事件遠距審理及文書傳送辦法第6條"
+      ],
+      "answer_documents": [
+        "B0010033"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 01be8653069bf1ea40e79cc220cbcea5 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw088",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "外國人可以在台灣參加醫事放射師考試並執業嗎?需要什麼許可?",
+      "source": "醫事放射師法第60-1條 — 醫事放射師法",
+      "answer_identifiers": [
+        "醫事放射師法第60-1條"
+      ],
+      "answer_documents": [
+        "L0020089"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk acfad4845d473a2c9044c29e3f28904f of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw089",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "哪些人不能擔任法官?曾經當過民選公職的人有什麼限制?",
+      "source": "法官法第6條 — 法官法",
+      "answer_identifiers": [
+        "法官法第6條"
+      ],
+      "answer_documents": [
+        "A0030243"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk df065be28311e0b8d14bea3f24f63179 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw090",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "自用遊艇的特別檢查要檢查哪些項目?第一次檢查一定要做傾側試驗嗎?",
+      "source": "遊艇管理規則第8條 — 遊艇管理規則",
+      "answer_identifiers": [
+        "遊艇管理規則第8條"
+      ],
+      "answer_documents": [
+        "K0070069"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 6c1983c4061662f199864722b3f0a0cd of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw091",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "勞工因職業災害提起勞動訴訟,可以申請訴訟救助嗎?低收入戶的勞工呢?",
+      "source": "勞動事件法第14條 — 勞動事件法",
+      "answer_identifiers": [
+        "勞動事件法第14條"
+      ],
+      "answer_documents": [
+        "B0010064"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk edd09f2a5799880dcb145ccba81f531d of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw092",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "海洋庇護區的保育計畫可以採取哪些措施?可以限制捕撈季節嗎?",
+      "source": "海洋生物資源調查及保育措施執行辦法第5條 — 海洋生物資源調查及保育措施執行辦法",
+      "answer_identifiers": [
+        "海洋生物資源調查及保育措施執行辦法第5條"
+      ],
+      "answer_documents": [
+        "D0090084"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b396bfa57cf2250da7ea661e474e3a20 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw093",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "九二一地震災區的歷史建築拿到修復補助後,屋主要遵守哪些義務?",
+      "source": "九二一地震災區歷史建築補助獎勵辦法第10條 — 九二一地震災區歷史建築補助獎勵辦法",
+      "answer_identifiers": [
+        "九二一地震災區歷史建築補助獎勵辦法第10條"
+      ],
+      "answer_documents": [
+        "H0170025"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 040a30147fae7f36c50017dba0883151 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw096",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "電信業者維修線路時,可以砍伐或修剪民眾的樹木嗎?造成損害要補償嗎?",
+      "source": "電信法第37條 — 電信法",
+      "answer_identifiers": [
+        "電信法第37條"
+      ],
+      "answer_documents": [
+        "K0060001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 13d90a1611dff8ed9942e5008ca00932 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw099",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "工廠建築物的陽臺面積可以不算入建築面積嗎?",
+      "source": "建築技術規則建築設計施工編第273條 — 建築技術規則建築設計施工編",
+      "answer_identifiers": [
+        "建築技術規則建築設計施工編第273條"
+      ],
+      "answer_documents": [
+        "D0070115"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 8508d6af7e22b1a19e6d78ab616a6fd8 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw100",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "工廠申請設立登記時,哪些情況可以免繳規費?例如門牌整編造成地址變更?",
+      "source": "申請工廠設立許可及登記事項收費標準第4條 — 申請工廠設立許可及登記事項收費標準",
+      "answer_identifiers": [
+        "申請工廠設立許可及登記事項收費標準第4條"
+      ],
+      "answer_documents": [
+        "J0030044"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 42ae548c38450206d64c518642448b2b of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw104",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "文化部針對疫情影響的藝文事業提供哪些紓困措施?營業額要減少多少才算艱困事業?",
+      "source": "文化部對受嚴重特殊傳染性肺炎影響發生營運困難產業事業紓困振興辦法第3條 — 文化部對受嚴重特殊傳染性肺炎影響發生營運困難產業事業紓困振興辦法",
+      "answer_identifiers": [
+        "文化部對受嚴重特殊傳染性肺炎影響發生營運困難產業事業紓困振興辦法第3條"
+      ],
+      "answer_documents": [
+        "H0170156"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b28cc50034e00c9bc7cc64cf1ee19962 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw105",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "營建業者修正個人資料安全維護計畫後,要在幾天內報主管機關備查?",
+      "source": "內政部指定營建類非公務機關個人資料檔案安全維護管理辦法第21條 — 內政部指定營建類非公務機關個人資料檔案安全維護管理辦法",
+      "answer_identifiers": [
+        "內政部指定營建類非公務機關個人資料檔案安全維護管理辦法第21條"
+      ],
+      "answer_documents": [
+        "D0070299"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk e7f2360b7f62e4a3818847192033edd0 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw106",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "國民法官和職業法官怎麼進行終局評議?審判長要向國民法官說明什麼?",
+      "source": "國民法官法第82條 — 國民法官法",
+      "answer_identifiers": [
+        "國民法官法第82條"
+      ],
+      "answer_documents": [
+        "A0030320"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b1cf384aa14530dcbccea8894af10ca9 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw107",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "雇主讓勞工從事鉛作業時,工作場所要提供哪些清潔設備?",
+      "source": "鉛中毒預防規則第37條 — 鉛中毒預防規則",
+      "answer_identifiers": [
+        "鉛中毒預防規則第37條"
+      ],
+      "answer_documents": [
+        "N0060018"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0b7d6efb8b545b75a3256ae17f10f800 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw108",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "核電廠運轉期間的監查員需要具備多少小時的訓練和多少年經驗?",
+      "source": "核子反應器設施監查工作範圍及監查機構認可辦法第12條 — 核子反應器設施監查工作範圍及監查機構認可辦法",
+      "answer_identifiers": [
+        "核子反應器設施監查工作範圍及監查機構認可辦法第12條"
+      ],
+      "answer_documents": [
+        "J0160048"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a754eebc3b87eb2a7b004d8497118237 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw109",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "動產擔保的債務清償完後,債權人拒絕給清償證明怎麼辦?可以要求賠償嗎?",
+      "source": "動產擔保交易法第10條 — 動產擔保交易法",
+      "answer_identifiers": [
+        "動產擔保交易法第10條"
+      ],
+      "answer_documents": [
+        "G0380024"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3f503c820e2a72f9d6a72cc41852f4ad of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw110",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "第二審法院在什麼情況下,會依聲請宣告第一審判決可以假執行?",
+      "source": "民事訴訟法第456條 — 民事訴訟法",
+      "answer_identifiers": [
+        "民事訴訟法第456條"
+      ],
+      "answer_documents": [
+        "B0010001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 8598fc9fddbdf0b9b0fe929623ec14f9 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw111",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "中央銀行的重貼現率由誰決定?各地分行可以自己訂嗎?",
+      "source": "中央銀行法第21條 — 中央銀行法",
+      "answer_identifiers": [
+        "中央銀行法第21條"
+      ],
+      "answer_documents": [
+        "G0410001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 6c6db5dfcf85339625315c4dd3aa4b3c of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw112",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "國史館修纂處負責哪些工作?",
+      "source": "國史館辦事細則第7條 — 國史館辦事細則",
+      "answer_identifiers": [
+        "國史館辦事細則第7條"
+      ],
+      "answer_documents": [
+        "A0020042"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 1acf720375816a2ff298e76867111242 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw113",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "公用管線及輸電線路防救災教育的表彰審查會由幾位委員組成?開會和決議的門檻是什麼?",
+      "source": "公用氣體與油料管線及輸電線路災害全民防救災教育表彰辦法第3條 — 公用氣體與油料管線及輸電線路災害全民防救災教育表彰辦法",
+      "answer_identifiers": [
+        "公用氣體與油料管線及輸電線路災害全民防救災教育表彰辦法第3條"
+      ],
+      "answer_documents": [
+        "J0120060"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk f672e7ce32491f4fbc9d5d51281ccc23 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw114",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "發生車禍後,強制汽車責任保險的保險公司要在幾天內理賠?拖延給付要付利息嗎?",
+      "source": "強制汽車責任保險法第25條 — 強制汽車責任保險法",
+      "answer_identifiers": [
+        "強制汽車責任保險法第25條"
+      ],
+      "answer_documents": [
+        "G0390060"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ee6964643290013232569e365f348712 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw117",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "役男家屬有工作能力卻沒有工作,公所要怎麼協助他們就業?",
+      "source": "服兵役役男家屬生活扶助實施辦法第7條 — 服兵役役男家屬生活扶助實施辦法",
+      "answer_identifiers": [
+        "服兵役役男家屬生活扶助實施辦法第7條"
+      ],
+      "answer_documents": [
+        "D0040032"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0b445fbc0cee6091139b6f614c85d395 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw118",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "第一次被查到在河川區域丟棄少量廢土,而且已經依限清除,罰鍰是多少?",
+      "source": "水利法第95-2條 — 水利法",
+      "answer_identifiers": [
+        "水利法第95-2條"
+      ],
+      "answer_documents": [
+        "J0110001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7b9f5bd7310cefd02cf6edd7e0da12c5 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw119",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "人工生殖法中的胚胎、捐贈人和精卵互贈分別指什麼?",
+      "source": "人工生殖法第2條 — 人工生殖法",
+      "answer_identifiers": [
+        "人工生殖法第2條"
+      ],
+      "answer_documents": [
+        "L0070024"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk e0cdf50f15382fab68b1b693f7b9cda7 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw120",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "法人會計師事務所是什麼性質的法人?公司法的哪些規定可以準用?",
+      "source": "會計師法第38條 — 會計師法",
+      "answer_identifiers": [
+        "會計師法第38條"
+      ],
+      "answer_documents": [
+        "G0400067"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 666622a73efbd09ad1c2c597d465a685 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw121",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "行政院組織調整時退出公保的人員,損失的公保年資可以領補償金嗎?以後再加保會被扣回嗎?",
+      "source": "行政院功能業務與組織調整條例第17條 — 行政院功能業務與組織調整條例",
+      "answer_identifiers": [
+        "行政院功能業務與組織調整條例第17條"
+      ],
+      "answer_documents": [
+        "A0010091"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 9f9c1a19143df44fcb49a1159c1ff235 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw122",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "租賃住宅代管業者違規時,應由哪個縣市的主管機關處罰?",
+      "source": "租賃住宅市場發展及管理條例施行細則第29條 — 租賃住宅市場發展及管理條例施行細則",
+      "answer_identifiers": [
+        "租賃住宅市場發展及管理條例施行細則第29條"
+      ],
+      "answer_documents": [
+        "D0060126"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 1fc08fbf3be0a78f37eb06c5d0e654d6 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw123",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "智慧財產案件中,法院向智慧局調取的文件,當事人可以閱覽並表示意見嗎?涉及營業秘密時呢?",
+      "source": "智慧財產案件審理細則第61條 — 智慧財產案件審理細則",
+      "answer_identifiers": [
+        "智慧財產案件審理細則第61條"
+      ],
+      "answer_documents": [
+        "A0030222"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 12b0e6b1995acb9c8d37d974a0097f58 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw124",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "環保署環境保護人員訓練所的職員需要具備什麼任用資格?",
+      "source": "行政院環境保護署環境保護人員訓練所組織條例第9條 — 行政院環境保護署環境保護人員訓練所組織條例",
+      "answer_identifiers": [
+        "行政院環境保護署環境保護人員訓練所組織條例第9條"
+      ],
+      "answer_documents": [
+        "O0000005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2c145e59a476dc0339334c84fd881075 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw125",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "海空戰力提升計畫的採購可以用限制性招標委託國內法人辦理嗎?",
+      "source": "海空戰力提升計畫採購特別條例第5條 — 海空戰力提升計畫採購特別條例",
+      "answer_identifiers": [
+        "海空戰力提升計畫採購特別條例第5條"
+      ],
+      "answer_documents": [
+        "F0090035"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c5e8ff7ed40ed68330d4b721ac61d72d of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw126",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "民間公證人兩年內在職研習時數不到十二小時,會有什麼後果?",
+      "source": "民間公證人遴選研習及任免辦法第28條 — 民間公證人遴選研習及任免辦法",
+      "answer_identifiers": [
+        "民間公證人遴選研習及任免辦法第28條"
+      ],
+      "answer_documents": [
+        "A0030181"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 063826500b8f47ab79616dd4bf5a4d89 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw127",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "船舶運送業者發現保有的個人資料不正確時,應該怎麼處理?",
+      "source": "船舶運送業個人資料檔案安全維護管理辦法第14條 — 船舶運送業個人資料檔案安全維護管理辦法",
+      "answer_identifiers": [
+        "船舶運送業個人資料檔案安全維護管理辦法第14條"
+      ],
+      "answer_documents": [
+        "K0070073"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 8d9cca542e48b265f491251a6c0b78fd of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw130",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "依無人載具科技創新實驗條例,實驗期間發生安全事故,申請人要怎麼處理?什麼時候可以繼續實驗?",
+      "source": "無人載具科技創新實驗條例第15條 — 無人載具科技創新實驗條例",
+      "answer_identifiers": [
+        "無人載具科技創新實驗條例第15條"
+      ],
+      "answer_documents": [
+        "J0030147"
+      ],
+      "must_not_rank_first": [
+        "be86bae9157fd1f01960b03f526cf6b7"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4919cf4a2c47524417d2da778b3185aa of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw132",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "申請身心障礙證明和福利服務需求評估,整個作業流程是怎麼進行的?要向哪裡申請?",
+      "source": "身心障礙者福利與服務需求評估及證明核發辦法第2條 — 身心障礙者福利與服務需求評估及證明核發辦法",
+      "answer_identifiers": [
+        "身心障礙者福利與服務需求評估及證明核發辦法第2條"
+      ],
+      "answer_documents": [
+        "D0050050"
+      ],
+      "must_not_rank_first": [
+        "e2f88c9fe8515f3fa2522b3db41827e6"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b0f18b02738a32ffa143d0dc3fecbc7b of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw133",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "在公職人員選舉中,機關首長違法動用公款替候選人宣傳,會被判多久?",
+      "source": "公職人員選舉罷免法第104-1條 — 公職人員選舉罷免法",
+      "answer_identifiers": [
+        "公職人員選舉罷免法第104-1條"
+      ],
+      "answer_documents": [
+        "D0020010"
+      ],
+      "must_not_rank_first": [
+        "a70dd47104502e68412a7f9b0406a3fd"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 6d6c6c9a205c2f1be81691b99628d926 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw134",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "重大鐵道事故調查時,哪些機關的代表可以加入專案調查小組?律師可以參加嗎?",
+      "source": "重大鐵道事故調查作業處理規則第13條 — 重大鐵道事故調查作業處理規則",
+      "answer_identifiers": [
+        "重大鐵道事故調查作業處理規則第13條"
+      ],
+      "answer_documents": [
+        "K0030023"
+      ],
+      "must_not_rank_first": [
+        "904e3b628903ca27a2c26abf49122cd5"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 08f351d7290c3e841315a3cf681cd053 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw137",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "委任公務人員晉升薦任官等訓練的成績,要在幾天內申請複查?可以閱覽試卷嗎?",
+      "source": "委任公務人員晉升薦任官等訓練辦法第16條 — 委任公務人員晉升薦任官等訓練辦法",
+      "answer_identifiers": [
+        "委任公務人員晉升薦任官等訓練辦法第16條"
+      ],
+      "answer_documents": [
+        "S0020037"
+      ],
+      "must_not_rank_first": [
+        "1f761be8adf4f3f07a41e833c0683740"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-08 from chunk 9084aeb544ae4bbb0b0834f8d071a2f3 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw140",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "地政類業者應該多久檢查一次個人資料安全維護計畫的執行情形?檢查紀錄要保存多久?",
+      "source": "內政部指定地政類非公務機關個人資料檔案安全維護管理辦法第18條 — 內政部指定地政類非公務機關個人資料檔案安全維護管理辦法",
+      "answer_identifiers": [
+        "內政部指定地政類非公務機關個人資料檔案安全維護管理辦法第18條",
+        "內政部指定警政類非公務機關個人資料檔案安全維護管理辦法第17條",
+        "內政部指定合作及人民團體類非公務機關個人資料檔案安全維護管理辦法第17條",
+        "內政部指定營建類非公務機關個人資料檔案安全維護管理辦法第19條"
+      ],
+      "answer_documents": [
+        "D0060136",
+        "D0080210",
+        "D0020085",
+        "D0070299"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 7860574291e412a69b75b33f2afe1f2f of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw141",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "資安稽核發現缺失後,受稽核的機構要在多久內提出改善報告?",
+      "source": "環境部所管特定非公務機關資通安全管理作業辦法第11條 — 環境部所管特定非公務機關資通安全管理作業辦法",
+      "answer_identifiers": [
+        "環境部所管特定非公務機關資通安全管理作業辦法第11條",
+        "內政部所管特定非公務機關資通安全管理作業辦法第10條",
+        "衛生福利部所管特定非公務機關資通安全管理作業辦法第11條",
+        "國家科學及技術委員會所管特定非公務機關資通安全管理作業辦法第11條",
+        "經濟部所管特定非公務機關資通安全管理作業辦法第11條",
+        "僑務委員會所管特定非公務機關資通安全管理作業辦法第10條",
+        "金融監督管理委員會所管特定非公務機關資通安全管理作業辦法第11條",
+        "文化部所管特定非公務機關資通安全管理作業辦法第10條",
+        "交通部所管特定非公務機關資通安全管理作業辦法第11條"
+      ],
+      "answer_documents": [
+        "O0010017",
+        "D0010120",
+        "L0010063",
+        "H0160073",
+        "J0010055",
+        "E0040028",
+        "G0380265",
+        "H0170147",
+        "K0010150"
+      ],
+      "label_chunks": 9,
+      "provenance": "drafted 2026-12-08 from chunk 2233a419d5c02d8e9152df00934a2145 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw142",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "主管機關做完資安稽核後,多久內要把稽核結果報告交給受稽核者?報告要寫哪些內容?",
+      "source": "文化部所管特定非公務機關資通安全管理作業辦法第9條 — 文化部所管特定非公務機關資通安全管理作業辦法",
+      "answer_identifiers": [
+        "文化部所管特定非公務機關資通安全管理作業辦法第9條",
+        "內政部所管特定非公務機關資通安全管理作業辦法第9條",
+        "財政部所管特定非公務機關資通安全管理作業辦法第9條",
+        "僑務委員會所管特定非公務機關資通安全管理作業辦法第9條",
+        "大陸委員會所管特定非公務機關資通安全管理作業辦法第9條",
+        "教育部所管特定非公務機關資通安全管理作業辦法第9條"
+      ],
+      "answer_documents": [
+        "H0170147",
+        "D0010120",
+        "G0310083",
+        "E0040028",
+        "Q0010011",
+        "H0020084"
+      ],
+      "label_chunks": 6,
+      "provenance": "drafted 2026-12-08 from chunk caa89a840bf38bbf38cd11afe7e4c0c3 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "tw143",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "資安稽核時,受稽核者如果有正當理由不能提供資料,該怎麼辦?",
+      "source": "國家科學及技術委員會所管特定非公務機關資通安全管理作業辦法第8條 — 國家科學及技術委員會所管特定非公務機關資通安全管理作業辦法",
+      "answer_identifiers": [
+        "國家科學及技術委員會所管特定非公務機關資通安全管理作業辦法第8條",
+        "金融監督管理委員會所管特定非公務機關資通安全管理作業辦法第8條",
+        "衛生福利部所管特定非公務機關資通安全管理作業辦法第8條",
+        "環境部所管特定非公務機關資通安全管理作業辦法第8條",
+        "國防部所管特定非公務機關資通安全管理作業辦法第8條",
+        "交通部所管特定非公務機關資通安全管理作業辦法第8條"
+      ],
+      "answer_documents": [
+        "H0160073",
+        "G0380265",
+        "L0010063",
+        "O0010017",
+        "F0010073",
+        "K0010150"
+      ],
+      "label_chunks": 6,
+      "provenance": "drafted 2026-12-08 from chunk 6c911fe6ac76f47ea94da25063ed2401 of tw_law; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "two03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "跑步時膝蓋痛應該怎麼辦?",
+      "answer_chunks": [],
+      "source": "not answerable from tw_law",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "two05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "為什麼天空是藍色的?",
+      "answer_chunks": [],
+      "source": "not answerable from tw_law",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "two06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "手機電池怎麼保養才能用得更久?",
+      "answer_chunks": [],
+      "source": "not answerable from tw_law",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "two07",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "學日文最有效率的方法是什麼?",
+      "answer_chunks": [],
+      "source": "not answerable from tw_law",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "two10",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "在新加坡開一家獨資公司要怎麼登記?",
+      "answer_chunks": [],
+      "source": "not answerable from tw_law",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "two12",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "馬來西亞的最低工資是多少?",
+      "answer_chunks": [],
+      "source": "not answerable from tw_law",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "two14",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "越南的外國人可以買房子嗎?",
+      "answer_chunks": [],
+      "source": "not answerable from tw_law",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "two16",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "在印度申請專利需要多久?",
+      "answer_chunks": [],
+      "source": "not answerable from tw_law",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    }
+  ]
+}

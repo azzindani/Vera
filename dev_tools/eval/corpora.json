@@ -265,6 +265,26 @@
         "CLUSTERS_PROBED": "12"
       }
     },
+    "std_tw_law": {
+      "bundle": "work/std/bundles/tw_law",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "tw_law"
+      },
+      "domains": "domains.std.json",
+      "queries": "queries_tw_law.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
     "std_all": {
       "bundle": "work/std/bundles/ca_laws",
       "db": {
