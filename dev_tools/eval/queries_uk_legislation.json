@@ -1,0 +1,2055 @@
+{
+  "_README": [
+    "A citation-labelled set on uk_legislation (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "uk001",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Can regulations cut certain social security amounts when the rate of child benefit goes up?",
+      "source": "Social Security Administration Act 1992 s. 154 — Social Security Administration Act 1992",
+      "answer_identifiers": [
+        "Social Security Administration Act 1992 s. 154"
+      ],
+      "answer_documents": [
+        "1992 c. 5"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 20a5e325d71fdb81d78e079e519e0272 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk002",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Can the Home Secretary extend the rules on controlled areas around Parliament to other places by regulations?",
+      "source": "Police, Crime, Sentencing and Courts Act 2022 s. 77 — Police, Crime, Sentencing and Courts Act 2022",
+      "answer_identifiers": [
+        "Police, Crime, Sentencing and Courts Act 2022 s. 77"
+      ],
+      "answer_documents": [
+        "2022 c. 32"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 61fa0b9af419386c86b08903d21a48f6 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk003",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "For employer-provided childcare, what counts as an employee's relevant earnings amount when working out tax relief?",
+      "source": "Finance Act 2011 Sch. 8 para. 5 — Finance Act 2011",
+      "answer_identifiers": [
+        "Finance Act 2011 Sch. 8 para. 5"
+      ],
+      "answer_documents": [
+        "2011 c. 11"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 5984d2ac75cf0f13ebf826518b5d3428 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk004",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "In the law on further and higher education, where do the meanings of employee and further education come from?",
+      "source": "Further and Higher Education Act 1992 s. 90 — Further and Higher Education Act 1992",
+      "answer_identifiers": [
+        "Further and Higher Education Act 1992 s. 90"
+      ],
+      "answer_documents": [
+        "1992 c. 13"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 0505e5062f170a0450aa18832ba3e12b of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk005",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "When can the Pensions Regulator pause a superfund scheme, and when must it lift that pause?",
+      "source": "Pension Schemes Act 2026 s. 91 — Pension Schemes Act 2026",
+      "answer_identifiers": [
+        "Pension Schemes Act 2026 s. 91"
+      ],
+      "answer_documents": [
+        "2026 c. 22"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7e6be6f41bf39f08acb007b185a8cef9 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk006",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Can the Welsh Assembly let a local transport plan cover only part of a transport authority's area?",
+      "source": "Transport (Wales) Act 2006 Sch. para. 6 — Transport (Wales) Act 2006",
+      "answer_identifiers": [
+        "Transport (Wales) Act 2006 Sch. para. 6"
+      ],
+      "answer_documents": [
+        "2006 c. 5"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 9cac6a28093613119e7ffdc9140b9790 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk007",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Can the Secretary of State settle by regulations whether old pollution-control agreements with water undertakers still have effect?",
+      "source": "Water Industry Act 1991 Sch. 8 para. 5 — Water Industry Act 1991",
+      "answer_identifiers": [
+        "Water Industry Act 1991 Sch. 8 para. 5"
+      ],
+      "answer_documents": [
+        "1991 c. 56"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 019b96359113791441541385c0eb339d of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk008",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Is interest charged when the pension fraud compensation levy is paid late, and who pays it?",
+      "source": "Pensions Act 2008 Sch. 10 para. 7 — Pensions Act 2008",
+      "answer_identifiers": [
+        "Pensions Act 2008 Sch. 10 para. 7"
+      ],
+      "answer_documents": [
+        "2008 c. 30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b3c4b0be2bc65feb6ff99025773987b6 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk009",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Which savings institutions count for the qualifying savings conditions under the right to buy scheme?",
+      "source": "Housing Act 1985 s. 448 — Housing Act 1985",
+      "answer_identifiers": [
+        "Housing Act 1985 s. 448"
+      ],
+      "answer_documents": [
+        "1985 c. 68"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk cc9ad8f217f1e8e3a2c1f4fe4dba1c5f of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk010",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What happens to union bargaining arrangements when a new bargaining unit contains a worker covered by a statutory outside unit?",
+      "source": "Trade Union and Labour Relations (Consolidation) Act 1992 Sch. A1 para. 83 — Trade Union and Labour Relations (Consolidation) Act 1992",
+      "answer_identifiers": [
+        "Trade Union and Labour Relations (Consolidation) Act 1992 Sch. A1 para. 83"
+      ],
+      "answer_documents": [
+        "1992 c. 52"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7aff8f6e8adb19d0a14477047a9fb21a of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk011",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Can a law passed at Westminster apply in a Dominion without that Dominion asking for and agreeing to it?",
+      "source": "Statute of Westminster 1931 s. 4 — Statute of Westminster 1931",
+      "answer_identifiers": [
+        "Statute of Westminster 1931 s. 4"
+      ],
+      "answer_documents": [
+        "1931 c. 4"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c9556b3d526851f2c5ebece416f633c4 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk012",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "For tonnage tax, is a company treated as having operated a dredger or tug before July 2005?",
+      "source": "Finance Act 2005 Sch. 7 para. 21 — Finance Act 2005",
+      "answer_identifiers": [
+        "Finance Act 2005 Sch. 7 para. 21"
+      ],
+      "answer_documents": [
+        "2005 c. 7"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fa88d2a243dfd717ee71efe88badfc7c of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk013",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Can a building control authority turn down plans for a building made of short-lived materials even though the plans meet the regulations?",
+      "source": "Building Act 1984 s. 19 — Building Act 1984",
+      "answer_identifiers": [
+        "Building Act 1984 s. 19"
+      ],
+      "answer_documents": [
+        "1984 c. 55"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ecd126f093533055da1c9c5138a7d55b of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk014",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "On what grounds can the Lord Chancellor remove an ordinary member of the Legal Services Board?",
+      "source": "Legal Services Act 2007 Sch. 1 para. 7 — Legal Services Act 2007",
+      "answer_identifiers": [
+        "Legal Services Act 2007 Sch. 1 para. 7"
+      ],
+      "answer_documents": [
+        "2007 c. 29"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 51c5ce1e351a53ad74573fa85d4bd6f0 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk015",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "When a Scottish council does works on a substandard house, does the telecommunications code apply to apparatus it has to alter?",
+      "source": "Telecommunications Act 1984 Sch. 4 para. 61 — Telecommunications Act 1984",
+      "answer_identifiers": [
+        "Telecommunications Act 1984 Sch. 4 para. 61"
+      ],
+      "answer_documents": [
+        "1984 c. 12"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7decf443f4beca0e7cf88a869f962f7c of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk016",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "How is VAT handled when a single purpose voucher is redeemed with a business other than the one that issued it?",
+      "source": "Value Added Tax Act 1994 Sch. 10B para. 5 — Value Added Tax Act 1994",
+      "answer_identifiers": [
+        "Value Added Tax Act 1994 Sch. 10B para. 5"
+      ],
+      "answer_documents": [
+        "1994 c. 23"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b228348ca0dc507433cc6cb4799cd2e0 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk017",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Is it an offence to use a self-driving car on a public road with no driver and no licensed oversight?",
+      "source": "Automated Vehicles Act 2024 s. 53 — Automated Vehicles Act 2024",
+      "answer_identifiers": [
+        "Automated Vehicles Act 2024 s. 53"
+      ],
+      "answer_documents": [
+        "2024 c. 10"
+      ],
+      "label_chunks": 3,
+      "provenance": "drafted 2026-12-08 from chunk 8741bfba01b8f9760e7b1e7cac9998c9 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk018",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "How much vehicle tax is due on a car emitting between 110 and 130 g/km of CO2?",
+      "source": "Finance (No. 2) Act 2023 s. 324 — Finance (No. 2) Act 2023",
+      "answer_identifiers": [
+        "Finance (No. 2) Act 2023 s. 324"
+      ],
+      "answer_documents": [
+        "2023 c. 30"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 13d019d7edebfb4ad40152f60fec1c1c of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk019",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Which stamp duty rates applied to land transfers certified at up to £250,000 or £500,000?",
+      "source": "Finance Act 1999 Sch. 13 para. 4 — Finance Act 1999",
+      "answer_identifiers": [
+        "Finance Act 1999 Sch. 13 para. 4"
+      ],
+      "answer_documents": [
+        "1999 c. 16"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-08 from chunk f9ec0b2a517f3edb4383076270c3985e of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk020",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "For Northern Ireland pensions, when does a contracted-out year count for a pensioner's earnings factor surplus?",
+      "source": "Social Security Contributions and Benefits (Northern Ireland) Act 1992 Sch. 4B para. 6 — Social Security Contributions and Benefits (Northern Ireland) Act 1992",
+      "answer_identifiers": [
+        "Social Security Contributions and Benefits (Northern Ireland) Act 1992 Sch. 4B para. 6"
+      ],
+      "answer_documents": [
+        "1992 c. 7"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 17bde9b4183ffef9ac91f4886aa31168 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk021",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "How soon must an auditor send a report on an NHS foundation trust to its governors and to NHS England?",
+      "source": "National Health Service Act 2006 Sch. 10 para. 5 — National Health Service Act 2006",
+      "answer_identifiers": [
+        "National Health Service Act 2006 Sch. 10 para. 5"
+      ],
+      "answer_documents": [
+        "2006 c. 41"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 472a3a115b72f37102e1b963f3c53837 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk022",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Can an election to set a capital loss on shares against income be withdrawn, and what must the notice to HMRC say?",
+      "source": "Taxation of Chargeable Gains Act 1992 s. 279D — Taxation of Chargeable Gains Act 1992",
+      "answer_identifiers": [
+        "Taxation of Chargeable Gains Act 1992 s. 279D"
+      ],
+      "answer_documents": [
+        "1992 c. 12"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 9bcb18eedc4ffb20c245bb07738e2c78 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk023",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Who counts as a person aggrieved for a complaint to the Scottish health service ombudsman?",
+      "source": "National Health Service (Scotland) Act 1978 s. 97 — National Health Service (Scotland) Act 1978",
+      "answer_identifiers": [
+        "National Health Service (Scotland) Act 1978 s. 97"
+      ],
+      "answer_documents": [
+        "1978 c. 29"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4eaa3f93c192a06b0dac4e4539f4d97e of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk024",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Can a court make a hospital order for someone found unfit to plead or not guilty by reason of insanity?",
+      "source": "Criminal Procedure (Insanity) Act 1964 s. 5A — Criminal Procedure (Insanity) Act 1964",
+      "answer_identifiers": [
+        "Criminal Procedure (Insanity) Act 1964 s. 5A"
+      ],
+      "answer_documents": [
+        "1964 c. 84"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2b32e2fadc7a52fee6c2c3f8c4569900 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk025",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What must a council do after it resolves to change its governance arrangements, for example to a committee system?",
+      "source": "Local Government Act 2000 s. 9KC — Local Government Act 2000",
+      "answer_identifiers": [
+        "Local Government Act 2000 s. 9KC"
+      ],
+      "answer_documents": [
+        "2000 c. 22"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 868ae5f03db956feeb36f5ca2479ffdb of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk026",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Is a prisoner passing through the UK under a transit order in legal custody, and can the police detain them?",
+      "source": "Repatriation of Prisoners Act 1984 s. 6B — Repatriation of Prisoners Act 1984",
+      "answer_identifiers": [
+        "Repatriation of Prisoners Act 1984 s. 6B"
+      ],
+      "answer_documents": [
+        "1984 c. 47"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a19e563d42f7ec415cac45bac63a273e of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk027",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "During the pandemic, were there limits on orders altering National Insurance contribution figures?",
+      "source": "Coronavirus Act 2020 s. 72 — Coronavirus Act 2020",
+      "answer_identifiers": [
+        "Coronavirus Act 2020 s. 72"
+      ],
+      "answer_documents": [
+        "2020 c. 7"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 644d8fa63b88a48332a0b5f727d37d83 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk028",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "What can a highway authority do to drain a road or stop surface water flowing onto it?",
+      "source": "Highways Act 1980 s. 100 — Highways Act 1980",
+      "answer_identifiers": [
+        "Highways Act 1980 s. 100"
+      ],
+      "answer_documents": [
+        "1980 c. 66"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 83227a5cd7a6c601b514da2530bdcfdd of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk029",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "When can an online service provider based outside the UK be prosecuted for ticket touting offences at the Commonwealth Games?",
+      "source": "Birmingham Commonwealth Games Act 2020 Sch. 2 para. 1 — Birmingham Commonwealth Games Act 2020",
+      "answer_identifiers": [
+        "Birmingham Commonwealth Games Act 2020 Sch. 2 para. 1"
+      ],
+      "answer_documents": [
+        "2020 c. 10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 96dc4f4521048b9c1f114596ad3a9717 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk030",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "What must the Pensions Regulator's annual report cover?",
+      "source": "Pensions Act 2004 s. 11 — Pensions Act 2004",
+      "answer_identifiers": [
+        "Pensions Act 2004 s. 11"
+      ],
+      "answer_documents": [
+        "2004 c. 35"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ef83b5de9d058789af7d9bd29815c4b6 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk031",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Could one programme contractor provide both ITV and local radio for the same area?",
+      "source": "Broadcasting Act 1981 s. 20 — Broadcasting Act 1981",
+      "answer_identifiers": [
+        "Broadcasting Act 1981 s. 20"
+      ],
+      "answer_documents": [
+        "1981 c. 68"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a2b46ee6d45d90b802b22a3f1c63272f of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk032",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "For youth justice purposes, what counts as supervision of an offender after release?",
+      "source": "Offender Rehabilitation Act 2014 Sch. 3 para. 8 — Offender Rehabilitation Act 2014",
+      "answer_identifiers": [
+        "Offender Rehabilitation Act 2014 Sch. 3 para. 8"
+      ],
+      "answer_documents": [
+        "2014 c. 11"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk dcebb65785b36b160f0bc9eef5352ffb of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk033",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "When is a cryptoasset service provider treated as UK-connected for freezing and forfeiture of crypto?",
+      "source": "Proceeds of Crime Act 2002 s. 67ZB — Proceeds of Crime Act 2002",
+      "answer_identifiers": [
+        "Proceeds of Crime Act 2002 s. 67ZB"
+      ],
+      "answer_documents": [
+        "2002 c. 29"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7263b8db5d1ece2a390ee589bf9d3a9c of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk034",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "For customs purposes, what is a coasting ship?",
+      "source": "Taxation (Cross-border Trade) Act 2018 Sch. 7 para. 71 — Taxation (Cross-border Trade) Act 2018",
+      "answer_identifiers": [
+        "Taxation (Cross-border Trade) Act 2018 Sch. 7 para. 71"
+      ],
+      "answer_documents": [
+        "2018 c. 22"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 791c65d3be19be2826b255050bfb6141 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk035",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Under the right to rent rules, what is tied accommodation and is a tenancy of it excluded?",
+      "source": "Immigration Act 2014 Sch. 3 para. 10 — Immigration Act 2014",
+      "answer_identifiers": [
+        "Immigration Act 2014 Sch. 3 para. 10"
+      ],
+      "answer_documents": [
+        "2014 c. 22"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4fa4368db65408d5a483cdf73d663106 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk036",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Can entrepreneurs' relief be claimed on goodwill transferred to a related company?",
+      "source": "Finance Act 2015 s. 42 — Finance Act 2015",
+      "answer_identifiers": [
+        "Finance Act 2015 s. 42"
+      ],
+      "answer_documents": [
+        "2015 c. 11"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 31d46ab56c0cd2b2541fe7c7d3ca7f03 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk037",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Do the tobacco advertising bans apply to TV channels regulated outside the UK?",
+      "source": "Tobacco Advertising and Promotion Act 2002 s. 12 — Tobacco Advertising and Promotion Act 2002",
+      "answer_identifiers": [
+        "Tobacco Advertising and Promotion Act 2002 s. 12"
+      ],
+      "answer_documents": [
+        "2002 c. 36"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 73295f4990f94c0ed5923c6f12033e67 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk038",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "For tax credits, where are terms such as couple, joint claim and overpayment defined?",
+      "source": "Tax Credits Act 2002 s. 48 — Tax Credits Act 2002",
+      "answer_identifiers": [
+        "Tax Credits Act 2002 s. 48"
+      ],
+      "answer_documents": [
+        "2002 c. 21"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 34f91de5508be8da04ced6b7313ba995 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk039",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "How can a notice under the housing and regeneration rules be served on a company or a partnership?",
+      "source": "Housing and Regeneration Act 2008 s. 55 — Housing and Regeneration Act 2008",
+      "answer_identifiers": [
+        "Housing and Regeneration Act 2008 s. 55"
+      ],
+      "answer_documents": [
+        "2008 c. 17"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 31431c075923d2bf0d8d818208fbc2a0 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk040",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "When working out tax-EBITDA, are capital expenditure deductions left out?",
+      "source": "Finance Act 2026 s. 62 — Finance Act 2026",
+      "answer_identifiers": [
+        "Finance Act 2026 s. 62"
+      ],
+      "answer_documents": [
+        "2026 c. 11"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 5059a6c3fa8191b4027ce06edded74da of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk041",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "How did the Armed Forces Act 2021 change the Provost Marshal arrangements to cover serious crime?",
+      "source": "Armed Forces Act 2021 s. 12 — Armed Forces Act 2021",
+      "answer_identifiers": [
+        "Armed Forces Act 2021 s. 12"
+      ],
+      "answer_documents": [
+        "2021 c. 35"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 31ec1eec4f4b382d8654a92a971e67cd of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk042",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Does the Paternity Leave (Bereavement) Act 2024 extend to Northern Ireland, and when does it come into force?",
+      "source": "Paternity Leave (Bereavement) Act 2024 s. 2 — Paternity Leave (Bereavement) Act 2024",
+      "answer_identifiers": [
+        "Paternity Leave (Bereavement) Act 2024 s. 2"
+      ],
+      "answer_documents": [
+        "2024 c. 17"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 986e99a9b5b1565c78b4434f5a95e023 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk043",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under the Serious Crime Act 2007 amendments, which bodies became enforcement authorities in England and Wales for confiscation?",
+      "source": "Serious Crime Act 2007 Sch. 8 para. 91 — Serious Crime Act 2007",
+      "answer_identifiers": [
+        "Serious Crime Act 2007 Sch. 8 para. 91"
+      ],
+      "answer_documents": [
+        "2007 c. 27"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a63aaf1a7bd4c9a0ba7e4fdc6eaf1709 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk044",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under the Plant Health Act 1967, what can orders require to stop pests spreading, such as destroying crops?",
+      "source": "Plant Health Act 1967 s. 3 — Plant Health Act 1967",
+      "answer_identifiers": [
+        "Plant Health Act 1967 s. 3"
+      ],
+      "answer_documents": [
+        "1967 c. 8"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk f0098cf0e2c09241417c2d7db8bff745 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk045",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under the Harbours, Piers and Ferries (Scotland) Act 1937, what can a local authority do to improve works connected with a pier or harbour?",
+      "source": "Harbours, Piers and Ferries (Scotland) Act 1937 s. 7 — Harbours, Piers and Ferries (Scotland) Act 1937",
+      "answer_identifiers": [
+        "Harbours, Piers and Ferries (Scotland) Act 1937 s. 7"
+      ],
+      "answer_documents": [
+        "1937 c. 28"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 171134ffeaf73cce23b80a41d1ac88c1 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk046",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under the Competition Act 1998, what must the CMA do before it accepts commitments or a material change to them?",
+      "source": "Competition Act 1998 Sch. 6A para. 1 — Competition Act 1998",
+      "answer_identifiers": [
+        "Competition Act 1998 Sch. 6A para. 1"
+      ],
+      "answer_documents": [
+        "1998 c. 41"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2d16f812a3db73cc6b5e01d52b42cf96 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk047",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "After the Employment Act 2008, can a tribunal order an employer to pay extra to cover a worker's losses from unlawful wage deductions?",
+      "source": "Employment Act 2008 s. 7 — Employment Act 2008",
+      "answer_identifiers": [
+        "Employment Act 2008 s. 7"
+      ],
+      "answer_documents": [
+        "2008 c. 24"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 95926a24d9780148667fde85e7f99a4c of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk048",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Under the Equality Act 2010, is a Minister acting personally exempt from the ban on age discrimination in services?",
+      "source": "Equality Act 2010 Sch. 3 para. 15A — Equality Act 2010",
+      "answer_identifiers": [
+        "Equality Act 2010 Sch. 3 para. 15A"
+      ],
+      "answer_documents": [
+        "2010 c. 15"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2c9aeeb6da40430298f1ad4eb387e476 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk049",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "How did the Matrimonial and Family Proceedings Act 1984 change which courts hear adoption-related transfers under the Children Act 1975?",
+      "source": "Matrimonial and Family Proceedings Act 1984 Sch. 1 para. 19 — Matrimonial and Family Proceedings Act 1984",
+      "answer_identifiers": [
+        "Matrimonial and Family Proceedings Act 1984 Sch. 1 para. 19"
+      ],
+      "answer_documents": [
+        "1984 c. 42"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 64d234067baa98aa9bf37583224fec5f of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk050",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Can the Welsh Ministers dissolve an NHS trust, and do they have to consult first?",
+      "source": "National Health Service (Wales) Act 2006 Sch. 3 para. 28 — National Health Service (Wales) Act 2006",
+      "answer_identifiers": [
+        "National Health Service (Wales) Act 2006 Sch. 3 para. 28"
+      ],
+      "answer_documents": [
+        "2006 c. 42"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 481eb1dab08976a6592a1c2578c0f2b1 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk051",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Where must an overseas company with a UK branch deliver its documents, England and Wales or Scotland?",
+      "source": "Companies Act 1985 s. 695A — Companies Act 1985",
+      "answer_identifiers": [
+        "Companies Act 1985 s. 695A"
+      ],
+      "answer_documents": [
+        "1985 c. 6"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d400b19b4f364cb3e488fdf83c98122a of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk052",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Is a small bus hired out with a driver, not charging separate fares, treated as a private hire vehicle rather than a public service vehicle?",
+      "source": "Public Passenger Vehicles Act 1981 s. 79A — Public Passenger Vehicles Act 1981",
+      "answer_identifiers": [
+        "Public Passenger Vehicles Act 1981 s. 79A"
+      ],
+      "answer_documents": [
+        "1981 c. 14"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c5894c7a024694f4c1ee236cbde64510 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk053",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "In Scotland, is a creditor's heritable security treated as moveable or heritable estate when the creditor dies?",
+      "source": "Titles to Land Consolidation (Scotland) Act 1868 s. 117 — Titles to Land Consolidation (Scotland) Act 1868",
+      "answer_identifiers": [
+        "Titles to Land Consolidation (Scotland) Act 1868 s. 117"
+      ],
+      "answer_documents": [
+        "1868 c. 101"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d0f70537742272938465c735d2bca909 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk054",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "When an integrated transport area's limits are altered, does a combined authority count as one of the authorities affected?",
+      "source": "Local Democracy, Economic Development and Construction Act 2009 Sch. 6 para. 128 — Local Democracy, Economic Development and Construction Act 2009",
+      "answer_identifiers": [
+        "Local Democracy, Economic Development and Construction Act 2009 Sch. 6 para. 128"
+      ],
+      "answer_documents": [
+        "2009 c. 20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 09510377b59636800e8188a88b0d3c9a of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk055",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "In a merger investigation, what ways may the competition and communications regulators or the minister use to deliver formal papers?",
+      "source": "Digital Markets, Competition and Consumers Act 2024 Sch. 13 para. 1 — Digital Markets, Competition and Consumers Act 2024",
+      "answer_identifiers": [
+        "Digital Markets, Competition and Consumers Act 2024 Sch. 13 para. 1"
+      ],
+      "answer_documents": [
+        "2024 c. 13"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 10f2ed73017f8a8e4b4403bbe59c06d7 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk056",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "For gaming premises, does the licence condition also require all gaming licence duty to have been paid?",
+      "source": "Finance Act 1980 Sch. 5 para. 5 — Finance Act 1980",
+      "answer_identifiers": [
+        "Finance Act 1980 Sch. 5 para. 5"
+      ],
+      "answer_documents": [
+        "1980 c. 48"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk db1b73a3b1ba436a90bf2ebd30c109ea of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk057",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "A woman has IVF while she has a wife or female civil partner; does that partner become the child's legal parent?",
+      "source": "Human Fertilisation and Embryology Act 2008 s. 42 — Human Fertilisation and Embryology Act 2008",
+      "answer_identifiers": [
+        "Human Fertilisation and Embryology Act 2008 s. 42"
+      ],
+      "answer_documents": [
+        "2008 c. 22"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3f09c7035bb1c8aea96278ebbfc43f32 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk058",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Can a public authority refuse a freedom of information request because disclosure could endanger someone's health or safety?",
+      "source": "Freedom of Information Act 2000 s. 38 — Freedom of Information Act 2000",
+      "answer_identifiers": [
+        "Freedom of Information Act 2000 s. 38"
+      ],
+      "answer_documents": [
+        "2000 c. 36"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk dc8325716d004fad02693a86089efa32 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk059",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "For a business tenancy renewal, who counts as the landlord when there are several layers of leases?",
+      "source": "Landlord and Tenant Act 1954 s. 21 — Landlord and Tenant Act 1954",
+      "answer_identifiers": [
+        "Landlord and Tenant Act 1954 s. 21"
+      ],
+      "answer_documents": [
+        "1954 c. 56"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2ad89d849c0535d4051c030e5ebfac06 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk060",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Do data controllers still have to notify the Information Commissioner and pay a notification fee under the old data protection rules?",
+      "source": "Digital Economy Act 2017 s. 111 — Digital Economy Act 2017",
+      "answer_identifiers": [
+        "Digital Economy Act 2017 s. 111"
+      ],
+      "answer_documents": [
+        "2017 c. 30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk e8da06842e453dd2d15d58c802a16d3a of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk061",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Is a custody officer's duty to release a charged person on bail subject to the rule against bail for certain serious offences?",
+      "source": "Criminal Justice and Public Order Act 1994 Sch. 10 para. 54 — Criminal Justice and Public Order Act 1994",
+      "answer_identifiers": [
+        "Criminal Justice and Public Order Act 1994 Sch. 10 para. 54"
+      ],
+      "answer_documents": [
+        "1994 c. 33"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk e69dca78637078b9542495c6d6334217 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk062",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Can someone convicted on indictment also appeal a summary offence the Crown Court dealt with at the same time?",
+      "source": "Criminal Justice Act 1988 Sch. 15 para. 21 — Criminal Justice Act 1988",
+      "answer_identifiers": [
+        "Criminal Justice Act 1988 Sch. 15 para. 21"
+      ],
+      "answer_documents": [
+        "1988 c. 33"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d250b7b083c921c426aa809ebe3479a6 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk063",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Can a blood specimen taken from a driver, not just one provided, be used as evidence of the alcohol level?",
+      "source": "Police Reform Act 2002 s. 57 — Police Reform Act 2002",
+      "answer_identifiers": [
+        "Police Reform Act 2002 s. 57"
+      ],
+      "answer_documents": [
+        "2002 c. 30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 58b8f29600278bc5e54592ccb7a4e380 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk064",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "For petroleum revenue tax, how much expenditure on an asset bought from a connected person can be claimed?",
+      "source": "Oil Taxation Act 1975 Sch. 4 para. 2 — Oil Taxation Act 1975",
+      "answer_identifiers": [
+        "Oil Taxation Act 1975 Sch. 4 para. 2"
+      ],
+      "answer_documents": [
+        "1975 c. 22"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 6a76a342267ad11b7bb3dda6fc546cec of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk065",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "How long after the events does someone have to complain to the health ombudsman about a former NHS provider?",
+      "source": "Health Service Commissioners (Amendment) Act 2000 s. 2 — Health Service Commissioners (Amendment) Act 2000",
+      "answer_identifiers": [
+        "Health Service Commissioners (Amendment) Act 2000 s. 2"
+      ],
+      "answer_documents": [
+        "2000 c. 28"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 227e0c2610c906dfe6d8bacc677bc4ef of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk066",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Can the government give bus operators grants towards the cost of running local bus services?",
+      "source": "Transport Act 2000 s. 154 — Transport Act 2000",
+      "answer_identifiers": [
+        "Transport Act 2000 s. 154"
+      ],
+      "answer_documents": [
+        "2000 c. 38"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b7503cce066847e2581fd4d085f51536 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk067",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What was the taxable benefit for a company car worth under £6,000 and less than four years old?",
+      "source": "Finance Act 1991 s. 29 — Finance Act 1991",
+      "answer_identifiers": [
+        "Finance Act 1991 s. 29"
+      ],
+      "answer_documents": [
+        "1991 c. 31"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk ba8e2a12fd9152c253253da987c0d486 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk068",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How much spending was authorised for the year ending March 2015, and how much of it for capital purposes?",
+      "source": "Supply and Appropriation (Main Estimates) Act 2014 s. 1 — Supply and Appropriation (Main Estimates) Act 2014",
+      "answer_identifiers": [
+        "Supply and Appropriation (Main Estimates) Act 2014 s. 1"
+      ],
+      "answer_documents": [
+        "2014 c. 25"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 98470c5c27d318404a76d5dcfe982f64 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk069",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Can creditors approve a company voluntary arrangement with changes, such as appointing a different supervisor?",
+      "source": "Insolvency Act 1986 s. 4 — Insolvency Act 1986",
+      "answer_identifiers": [
+        "Insolvency Act 1986 s. 4"
+      ],
+      "answer_documents": [
+        "1986 c. 45"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 186f0768cd365f38ed86f8d2c909db81 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk070",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "In a trial for possessing a corrosive substance in public, is a substance found in a labelled container presumed to be what the label says?",
+      "source": "Offensive Weapons Act 2019 s. 7 — Offensive Weapons Act 2019",
+      "answer_identifiers": [
+        "Offensive Weapons Act 2019 s. 7"
+      ],
+      "answer_documents": [
+        "2019 c. 17"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a1706808e5eca3f639b40c263a87f9b2 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk071",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What is the maximum penalty for making a false declaration about where a political donation came from?",
+      "source": "Political Parties and Elections Act 2009 Sch. 3 para. 10 — Political Parties and Elections Act 2009",
+      "answer_identifiers": [
+        "Political Parties and Elections Act 2009 Sch. 3 para. 10"
+      ],
+      "answer_documents": [
+        "2009 c. 12"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 57b0eaa55a09f00a0321ae41aa22f63f of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk072",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How is a company's share in the profits of a partnership business worked out for group relief rules?",
+      "source": "Corporation Tax Act 2010 s. 416 — Corporation Tax Act 2010",
+      "answer_identifiers": [
+        "Corporation Tax Act 2010 s. 416"
+      ],
+      "answer_documents": [
+        "2010 c. 4"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d95a2bcf8d7da056453b3cfc2448caf0 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk073",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What happens when someone takes a double taxation case to HMRC under a tax treaty's mutual agreement procedure?",
+      "source": "Taxation (International and Other Provisions) Act 2010 s. 124 — Taxation (International and Other Provisions) Act 2010",
+      "answer_identifiers": [
+        "Taxation (International and Other Provisions) Act 2010 s. 124"
+      ],
+      "answer_documents": [
+        "2010 c. 8"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4368470f87911f064240f761bbdf8684 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk074",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What legal qualification does the Dean of the Arches need?",
+      "source": "Courts and Legal Services Act 1990 Sch. 10 para. 18 — Courts and Legal Services Act 1990",
+      "answer_identifiers": [
+        "Courts and Legal Services Act 1990 Sch. 10 para. 18"
+      ],
+      "answer_documents": [
+        "1990 c. 41"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 36bae246c2a0a6ce37b3eef77f60dba9 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk075",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "When must a magistrates' court transfer a terrorist cash forfeiture application to a higher court because of its value?",
+      "source": "Anti-terrorism, Crime and Security Act 2001 Sch. 1 para. 10J — Anti-terrorism, Crime and Security Act 2001",
+      "answer_identifiers": [
+        "Anti-terrorism, Crime and Security Act 2001 Sch. 1 para. 10J"
+      ],
+      "answer_documents": [
+        "2001 c. 24"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 70770df79e0a8b626568ac793f42321f of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk076",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How many days does a taxpayer get to make written comments to the anti-abuse rule panel after being notified?",
+      "source": "Finance (No. 2) Act 2017 Sch. 16 para. 32 — Finance (No. 2) Act 2017",
+      "answer_identifiers": [
+        "Finance (No. 2) Act 2017 Sch. 16 para. 32"
+      ],
+      "answer_documents": [
+        "2017 c. 32"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 653bb0e7dd39a345fd1d6b610eca963e of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk077",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Can a company deduct the costs of setting up an approved share incentive plan, and when?",
+      "source": "Corporation Tax Act 2009 s. 987 — Corporation Tax Act 2009",
+      "answer_identifiers": [
+        "Corporation Tax Act 2009 s. 987"
+      ],
+      "answer_documents": [
+        "2009 c. 4"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ded18508db636b0a58a1746c7fa4498c of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk078",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Is it a criminal offence not to tell HMRC you are liable to tax on offshore income?",
+      "source": "Finance Act 2016 s. 166 — Finance Act 2016",
+      "answer_identifiers": [
+        "Finance Act 2016 s. 166"
+      ],
+      "answer_documents": [
+        "2016 c. 24"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk cdeda0fbd47ff7ccf4bcf9950f087478 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk079",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Within how many days must a company withdraw a consent to surrender losses when the amount available falls?",
+      "source": "Finance Act 1998 Sch. 18 para. 75 — Finance Act 1998",
+      "answer_identifiers": [
+        "Finance Act 1998 Sch. 18 para. 75"
+      ],
+      "answer_documents": [
+        "1998 c. 36"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 307676391ee259a0b6cc99332e192389 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk080",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "After the 2012 changes, which personal allowance applies to someone born after 5 April 1948?",
+      "source": "Finance Act 2012 s. 4 — Finance Act 2012",
+      "answer_identifiers": [
+        "Finance Act 2012 s. 4"
+      ],
+      "answer_documents": [
+        "2012 c. 14"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a1f77498af64ae5206657ad49fdf2f24 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk081",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "If a master UCITS fund is wound up, what must the FCA tell the operator of a feeder fund that is an authorised contractual scheme to do?",
+      "source": "Financial Services and Markets Act 2000 s. 261Z — Financial Services and Markets Act 2000",
+      "answer_identifiers": [
+        "Financial Services and Markets Act 2000 s. 261Z"
+      ],
+      "answer_documents": [
+        "2000 c. 8"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fb63dcaa95de807426d9a65b383b94f6 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk082",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "When an application for access to an oil and gas pipeline is assigned to someone else, who must be told and what must the notice say?",
+      "source": "Energy Act 2011 s. 89A — Energy Act 2011",
+      "answer_identifiers": [
+        "Energy Act 2011 s. 89A"
+      ],
+      "answer_documents": [
+        "2011 c. 16"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 979d2a766f78225abe8ad7e335b52082 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk083",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Can the Building Safety Regulator direct another public authority to help it carry out its functions?",
+      "source": "Building Safety Act 2022 s. 13 — Building Safety Act 2022",
+      "answer_identifiers": [
+        "Building Safety Act 2022 s. 13"
+      ],
+      "answer_documents": [
+        "2022 c. 30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk bb5b9144634d7f591cfd256d3f68f959 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk084",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "When can the Pensions Regulator issue an escalating penalty notice for failing to provide information about a master trust?",
+      "source": "Pension Schemes Act 2017 s. 18 — Pension Schemes Act 2017",
+      "answer_identifiers": [
+        "Pension Schemes Act 2017 s. 18"
+      ],
+      "answer_documents": [
+        "2017 c. 17"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk df5706fbd7cbbae331b9032b7c5d90dc of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk085",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Can a widowed parent claim widowed parent's allowance if their partner died before the new bereavement support rules came in?",
+      "source": "Social Security Contributions and Benefits Act 1992 s. 39A — Social Security Contributions and Benefits Act 1992",
+      "answer_identifiers": [
+        "Social Security Contributions and Benefits Act 1992 s. 39A"
+      ],
+      "answer_documents": [
+        "1992 c. 4"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3385e326742d8657f8dbff32768f50a3 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk086",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Must the Welsh Government share information on Welsh land transactions with HMRC?",
+      "source": "Wales Act 2014 s. 17 — Wales Act 2014",
+      "answer_identifiers": [
+        "Wales Act 2014 s. 17"
+      ],
+      "answer_documents": [
+        "2014 c. 29"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 81c7ca38a7a171339f8b533f92e2fcd3 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk087",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Who presides at a sitting of magistrates when the bench chairman is absent?",
+      "source": "Courts Act 2003 s. 18 — Courts Act 2003",
+      "answer_identifiers": [
+        "Courts Act 2003 s. 18"
+      ],
+      "answer_documents": [
+        "2003 c. 39"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d1f168d99966519ecf47cd39e383cfdc of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk088",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "How must the Care Standards Tribunal or regulator work with the Older People's Commissioner for Wales on a shared case?",
+      "source": "Commissioner for Older People (Wales) Act 2006 Sch. 4 para. 1 — Commissioner for Older People (Wales) Act 2006",
+      "answer_identifiers": [
+        "Commissioner for Older People (Wales) Act 2006 Sch. 4 para. 1"
+      ],
+      "answer_documents": [
+        "2006 c. 30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk d4c1c3ba733bdb034f2fea7d89a50d09 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk089",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What can regulations say about mediation for special educational needs disputes, for example time limits and who may attend?",
+      "source": "Children and Families Act 2014 s. 56 — Children and Families Act 2014",
+      "answer_identifiers": [
+        "Children and Families Act 2014 s. 56"
+      ],
+      "answer_documents": [
+        "2014 c. 6"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 7e68a646364cbff1f1063ad340395d35 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk090",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "When is a person ineligible to be deprived of liberty under the Mental Capacity Act because they object to mental health treatment?",
+      "source": "Mental Capacity Act 2005 Sch. 1A para. 5 — Mental Capacity Act 2005",
+      "answer_identifiers": [
+        "Mental Capacity Act 2005 Sch. 1A para. 5"
+      ],
+      "answer_documents": [
+        "2005 c. 9"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 4801d246a4f6381d3bf546507e344b50 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk091",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "For the first nuclear decommissioning plans, what period counted as the financial year?",
+      "source": "Energy Act 2004 Sch. 12 para. 4 — Energy Act 2004",
+      "answer_identifiers": [
+        "Energy Act 2004 Sch. 12 para. 4"
+      ],
+      "answer_documents": [
+        "2004 c. 20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 173a06e0b9a36adcb5318f5866fc3747 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk092",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Can a business tenant claim leasehold enfranchisement of a house, and how long must the lease be?",
+      "source": "Commonhold and Leasehold Reform Act 2002 s. 140 — Commonhold and Leasehold Reform Act 2002",
+      "answer_identifiers": [
+        "Commonhold and Leasehold Reform Act 2002 s. 140"
+      ],
+      "answer_documents": [
+        "2002 c. 15"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ef38f8994be9a379d2f6ea19a56420cf of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk093",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "How are people moved from disability living allowance to personal independence payment, and can PIP be awarded without an application?",
+      "source": "Welfare Reform Act 2012 Sch. 10 para. 4 — Welfare Reform Act 2012",
+      "answer_identifiers": [
+        "Welfare Reform Act 2012 Sch. 10 para. 4"
+      ],
+      "answer_documents": [
+        "2012 c. 5"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 9927f60114ccda36c4135c900ead0460 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk094",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "For a claim against a dead person's estate, when is someone treated as having been maintained by the deceased?",
+      "source": "Inheritance and Trustees' Powers Act 2014 Sch. 2 para. 3 — Inheritance and Trustees' Powers Act 2014",
+      "answer_identifiers": [
+        "Inheritance and Trustees' Powers Act 2014 Sch. 2 para. 3"
+      ],
+      "answer_documents": [
+        "2014 c. 16"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ea960be7bea53edfaed4f3cecba004ab of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk095",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "What must the loyalty arrangements between shipping lines in a liner conference and shippers make explicit?",
+      "source": "Merchant Shipping(Liner Conferences) Act 1982 Sch. para. 3 — Merchant Shipping(Liner Conferences) Act 1982",
+      "answer_identifiers": [
+        "Merchant Shipping(Liner Conferences) Act 1982 Sch. para. 3"
+      ],
+      "answer_documents": [
+        "1982 c. 37"
+      ],
+      "label_chunks": 31,
+      "provenance": "drafted 2026-12-08 from chunk b250011d556d1a69ac986493cc00a9cb of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk096",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Can a solicitor appeal against a rebuke or a financial penalty imposed by the Law Society?",
+      "source": "Solicitors Act 1974 s. 44E — Solicitors Act 1974",
+      "answer_identifiers": [
+        "Solicitors Act 1974 s. 44E"
+      ],
+      "answer_documents": [
+        "1974 c. 47"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk c3336c3a9ab95e533c87850faaac21a0 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk097",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "If a civil service pension age is linked to state pension age, can a change also apply to benefits already built up?",
+      "source": "Constitutional Reform and Governance Act 2010 Sch. 6 para. 29A — Constitutional Reform and Governance Act 2010",
+      "answer_identifiers": [
+        "Constitutional Reform and Governance Act 2010 Sch. 6 para. 29A"
+      ],
+      "answer_documents": [
+        "2010 c. 25"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk fa00a61ba0b15e704ad23dddb85eea68 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk098",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Can a company officer be liable for offences under the rules on statutory auditors?",
+      "source": "Companies Act 2006 s. 1207 — Companies Act 2006",
+      "answer_identifiers": [
+        "Companies Act 2006 s. 1207"
+      ],
+      "answer_documents": [
+        "2006 c. 46"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 2fdee511ebd1d05ec51baaec0fff8aa6 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk099",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "If an item is described as 18 carat, is it presumed to be gold of a certain fineness?",
+      "source": "Hallmarking Act 1973 Sch. 1 para. 2 — Hallmarking Act 1973",
+      "answer_identifiers": [
+        "Hallmarking Act 1973 Sch. 1 para. 2"
+      ],
+      "answer_documents": [
+        "1973 c. 43"
+      ],
+      "label_chunks": 4,
+      "provenance": "drafted 2026-12-08 from chunk 3cdcc010359e417cbff1946cdbea05c8 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk100",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Does a farm worker with a statutory tenancy have to pay rent before a rent agreement or notice is in place?",
+      "source": "Rent (Agriculture) Act 1976 s. 10 — Rent (Agriculture) Act 1976",
+      "answer_identifiers": [
+        "Rent (Agriculture) Act 1976 s. 10"
+      ],
+      "answer_documents": [
+        "1976 c. 80"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk eceae5b7e14b3a3ab05a7650883310d5 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk101",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "What must a protection order for a child of a service family name or describe?",
+      "source": "Armed Forces Act 1991 s. 20 — Armed Forces Act 1991",
+      "answer_identifiers": [
+        "Armed Forces Act 1991 s. 20"
+      ],
+      "answer_documents": [
+        "1991 c. 62"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 869f2b4ab5f3b782e69329173bd6883f of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk102",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Can the insolvency moratorium apply to a charitable incorporated organisation that is a registered social landlord?",
+      "source": "Corporate Insolvency and Governance Act 2020 Sch. 3 para. 44 — Corporate Insolvency and Governance Act 2020",
+      "answer_identifiers": [
+        "Corporate Insolvency and Governance Act 2020 Sch. 3 para. 44"
+      ],
+      "answer_documents": [
+        "2020 c. 12"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a955f6419c8694777ae31c84c86f103c of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk103",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Are there special tax rules for gains on qualifying life insurance policies?",
+      "source": "Income Tax (Trading and Other Income) Act 2005 s. 474 — Income Tax (Trading and Other Income) Act 2005",
+      "answer_identifiers": [
+        "Income Tax (Trading and Other Income) Act 2005 s. 474"
+      ],
+      "answer_documents": [
+        "2005 c. 5"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 01afd54ec9f2faf640c115dc5167a9cf of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk104",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Are fines for railway offences higher on the Channel Tunnel Rail Link?",
+      "source": "Channel Tunnel Rail Link Act 1996 Sch. 9 para. 8 — Channel Tunnel Rail Link Act 1996",
+      "answer_identifiers": [
+        "Channel Tunnel Rail Link Act 1996 Sch. 9 para. 8"
+      ],
+      "answer_documents": [
+        "1996 c. 61"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-08 from chunk e9e4b9c4f8db58f71f2e3a4139675ba6 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk105",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Before deciding an application to enter land under the plant varieties rules, must the Minister notify the occupier?",
+      "source": "Plant Varieties and Seeds Act 1964 Sch. 7 para. 2 — Plant Varieties and Seeds Act 1964",
+      "answer_identifiers": [
+        "Plant Varieties and Seeds Act 1964 Sch. 7 para. 2"
+      ],
+      "answer_documents": [
+        "1964 c. 14"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 43e76d1910d6ad0f13f2196e3bb7913f of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk106",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Can the Secretary of State disqualify a parent who owes child support from holding a passport?",
+      "source": "Welfare Reform Act 2009 s. 51 — Welfare Reform Act 2009",
+      "answer_identifiers": [
+        "Welfare Reform Act 2009 s. 51"
+      ],
+      "answer_documents": [
+        "2009 c. 24"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b5e83107a86d5580e05eb09d28eb1d29 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk107",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Can a police inspector tell an investigating officer not to wear uniform during a particular operation?",
+      "source": "Serious Organised Crime and Police Act 2005 s. 122 — Serious Organised Crime and Police Act 2005",
+      "answer_identifiers": [
+        "Serious Organised Crime and Police Act 2005 s. 122"
+      ],
+      "answer_documents": [
+        "2005 c. 15"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 5af186ad8d2d4908f836dafdbf021af0 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk108",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Can newspapers publish details that identify a child involved in youth court proceedings?",
+      "source": "Children and Young Persons Act 1933 s. 49 — Children and Young Persons Act 1933",
+      "answer_identifiers": [
+        "Children and Young Persons Act 1933 s. 49"
+      ],
+      "answer_documents": [
+        "1933 c. 12"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk a99fb9b983d1fa54522229455aa19b70 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk109",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Must the water regulator collect information on compensation paid by sewerage companies and their performance?",
+      "source": "Competition and Service (Utilities) Act 1992 s. 31 — Competition and Service (Utilities) Act 1992",
+      "answer_identifiers": [
+        "Competition and Service (Utilities) Act 1992 s. 31"
+      ],
+      "answer_documents": [
+        "1992 c. 43"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 3b2b018657b822c80d40a1010315a8f2 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk110",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What is the penalty for a ship's master who ignores harbour directions?",
+      "source": "Harbours Act 1964 s. 40C — Harbours Act 1964",
+      "answer_identifiers": [
+        "Harbours Act 1964 s. 40C"
+      ],
+      "answer_documents": [
+        "1964 c. 40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ccbc7c1ac79210d88dc849a7b9c755b8 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk111",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Is it an offence to get yourself onto a professional register by making a false statement?",
+      "source": "Perjury Act 1911 s. 6 — Perjury Act 1911",
+      "answer_identifiers": [
+        "Perjury Act 1911 s. 6"
+      ],
+      "answer_documents": [
+        "1911 c. 6"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk bc754f15d0051b2a253502f83619da20 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk112",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Is it an offence to build or alter premises intending them to be used for producing chemical weapons?",
+      "source": "Chemical Weapons Act 1996 s. 11 — Chemical Weapons Act 1996",
+      "answer_identifiers": [
+        "Chemical Weapons Act 1996 s. 11"
+      ],
+      "answer_documents": [
+        "1996 c. 6"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ba66e9c8b908bdbdf4851c1b2a9762c1 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk113",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Is a driver who got a licence after declaring a disability under the 1930 transitional rules treated as having passed a driving test?",
+      "source": "Road Traffic (Consequential Provisions) Act 1988 Sch. 4 para. 7 — Road Traffic (Consequential Provisions) Act 1988",
+      "answer_identifiers": [
+        "Road Traffic (Consequential Provisions) Act 1988 Sch. 4 para. 7"
+      ],
+      "answer_documents": [
+        "1988 c. 54"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk b2cf17652751906feb9ff86f3000b736 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk114",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What is the penalty for damaging an electricity meter or power line, intentionally or through negligence?",
+      "source": "Electricity Act 1989 Sch. 6 para. 6 — Electricity Act 1989",
+      "answer_identifiers": [
+        "Electricity Act 1989 Sch. 6 para. 6"
+      ],
+      "answer_documents": [
+        "1989 c. 29"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 80d0646ea454c0f875a283d14b28d22c of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk115",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What happens to a carriage owner who lets an unlicensed vehicle ply for hire as a hackney carriage?",
+      "source": "Town Police Clauses Act 1847 s. 45 — Town Police Clauses Act 1847",
+      "answer_identifiers": [
+        "Town Police Clauses Act 1847 s. 45"
+      ],
+      "answer_documents": [
+        "1847 c. 89"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 1051149d4255a8b427e73af7726138c9 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "uk116",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What records must a taxpayer keep to support a claim, and for how long?",
+      "source": "Finance Act 1995 Sch. 20 para. 2 — Finance Act 1995",
+      "answer_identifiers": [
+        "Finance Act 1995 Sch. 20 para. 2"
+      ],
+      "answer_documents": [
+        "1995 c. 4"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk 307d7718ef1fe9fd478974b0f7891dbf of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uk117",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What penalties apply for failing to make an inheritance tax return?",
+      "source": "Inheritance Tax Act 1984 s. 245A — Inheritance Tax Act 1984",
+      "answer_identifiers": [
+        "Inheritance Tax Act 1984 s. 245A"
+      ],
+      "answer_documents": [
+        "1984 c. 51"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-08 from chunk ba02a18706d4f1f0fe5a4b62ae46a555 of uk_legislation; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "uko01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I get rid of moss on a lawn?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What is the best way to store fresh herbs?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How long should I boil an egg for a runny yolk?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": true
+    },
+    {
+      "id": "uko04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Why do cats purr?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I bleed a radiator?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Which muscles does rowing work?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko07",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How far is the Moon from the Earth?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko08",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How can I stop my glasses fogging up when wearing a mask?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko09",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How do I apply for permanent residency in New Zealand?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko10",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "What is the legal blood alcohol limit for drivers in Ireland?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko11",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Can a landlord in South Africa keep the whole deposit for cleaning?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko12",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How long is maternity leave in India?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko13",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "What is the minimum wage in Mexico?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": true
+    },
+    {
+      "id": "uko14",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How do I register a company in Nigeria?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko15",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Is jaywalking illegal in Singapore?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": false
+    },
+    {
+      "id": "uko16",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "How is inheritance divided without a will in Brazil?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_legislation",
+      "provenance": "written 2026-12-08",
+      "holdout": true
+    }
+  ]
+}

@@ -36,6 +36,7 @@ that is not listed.
 | `queries_eu_lex.json` | the EU (EUR-Lex), citation-labelled; 88 + 16, of which 4 hard negatives and 4 underspecified. Training split in `calibration/`; ✗ yet in `std_all` |
 | `queries_hk_elegislation.json` | Hong Kong (e-Legislation), citation-labelled; 131 + 16, of which 10 hard negatives and 6 underspecified. A tax treaty is cited as one schedule section, so its labels span 16-46 chunks. Training split in `calibration/`; ✗ yet in `std_all` |
 | `queries_tw_law.json` | Taiwan (National Laws Database), citation-labelled, drafted in Traditional Chinese; 143 + 16, of which 10 hard negatives and 6 underspecified. Training split in `calibration/`; ✗ yet in `std_all` |
+| `queries_uk_legislation.json` | the UK (legislation.gov.uk Acts), citation-labelled; 117 + 16, no hard negatives or underspecified (none sampled). Training split in `calibration/`; ✗ yet in `std_all` |
 | `issues_fr_legi.json` | France, issue questions (`draft/issues.py sample-fr`): 265 lay questions from Cour de cassation / Conseil d'État abstracts since 2017, labelled with the articles each decision applied; scored with coverage (`EVAL.md` §2) |
 | `issues_at_ris.json` | Austria, issue questions (`draft/issues.py sample-at`): 138 German lay questions from VfGH headnotes, labelled with the norms each decision applied |
 | `issues_uk_legislation.json` | the UK, issue questions (`draft/issues.py sample-uk`): 82 lay questions from GOV.UK detailed guides, labelled with the sections of Acts each guide cites |
