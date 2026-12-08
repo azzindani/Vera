@@ -1,0 +1,22 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on uk_legislation (sample_corpus.py). Markers are English, case-insensitive (Postgres ~*). The corpus is UK Public General Acts only (chunks, std 2026-12-06): 250,244 from 3,470 Acts, so there is one stratum.",
+  "corpus": "uk_legislation",
+  "seed": 20261206,
+  "min_chars": 200,
+  "strata": [
+    {"types": "*", "share": 1.0}
+  ],
+  "types": {
+    "exact_ref":    {"marker": ".", "n": 12},
+    "conceptual":   {"marker": ".", "n": 20},
+    "definitional": {"marker": "\\mmeans\\M|in this (Act|Part|section|Chapter)[^.]{0,40}\\m(means|includes)\\M", "n": 14},
+    "numeric":      {"marker": "\\m[0-9]+ (days?|weeks?|months?|years?|hours?)\\M|per ?cent|£ ?[0-9]", "n": 14},
+    "procedural":   {"marker": "\\m(apply|application|must (give|send|notify|serve)|notice)\\M", "n": 14},
+    "obligation":   {"marker": "\\m(must|shall ensure|is under a duty|has a duty)\\M", "n": 12},
+    "exception":    {"marker": "\\m(does not apply|except|unless|exempt(ed|ion)?|notwithstanding)\\M", "n": 12},
+    "sanction":     {"marker": "\\m(commits an offence|liable on (summary )?conviction|imprisonment|penalty)\\M", "n": 12},
+    "authority":    {"marker": "\\m(Secretary of State may by regulations|may by order|regulations may)\\M", "n": 10},
+    "multi_tier":   {"marker": "\\msection [0-9]+[A-Z]? of the [A-Z][A-Za-z ]+ Act [0-9]{4}", "n": 8}
+  },
+  "pairs": {"hard_negative": 10, "underspecified": 6}
+}

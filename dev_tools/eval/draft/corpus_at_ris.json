@@ -1,0 +1,24 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on at_ris (sample_corpus.py). Markers are German (Austrian usage), case-insensitive (Postgres ~*). Strata follow the corpus (chunks, std 2026-12-06): 39,867 BG (federal acts), 33,979 V (ordinances), ~21K treaties (Vertrag), 63,534 with no stated type (older codes such as the ABGB and StGB, and treaties), K and Art. 15a agreements.",
+  "corpus": "at_ris",
+  "seed": 20261206,
+  "min_chars": 200,
+  "strata": [
+    {"types": ["BG"], "share": 0.40},
+    {"types": ["V"], "share": 0.35},
+    {"types": {"not": ["BG", "V"]}, "share": 0.25}
+  ],
+  "types": {
+    "exact_ref":    {"marker": ".", "n": 12},
+    "conceptual":   {"marker": ".", "n": 20},
+    "definitional": {"marker": "im Sinne (dieses|dieser|des)|\\mbezeichnet\\M|\\mgilt als\\M|\\mist .{0,30}zu verstehen\\M", "n": 14},
+    "numeric":      {"marker": "\\m[0-9]+ (Tage|Tagen|Wochen|Monate|Monaten|Jahre|Jahren|Stunden)\\M|Prozent|vH|[0-9] Euro", "n": 14},
+    "procedural":   {"marker": "anzuzeigen|einzubringen|mitzuteilen|zu beantragen|vorzulegen|zu melden|\\mAntrag\\M", "n": 14},
+    "obligation":   {"marker": "(ist|sind) verpflichtet|\\mhat .{0,40} zu |\\mhaben .{0,40} zu ", "n": 12},
+    "exception":    {"marker": "es sei denn|gilt nicht|abweichend von|ausgenommen|unbeschadet", "n": 12},
+    "sanction":     {"marker": "Verwaltungsübertretung|Geldstrafe|Freiheitsstrafe|zu bestrafen|ist .{0,40}strafbar", "n": 12},
+    "authority":    {"marker": "durch Verordnung|hat .{0,60}mit Verordnung|ist ermächtigt", "n": 10},
+    "multi_tier":   {"marker": "§ [0-9]+[a-z]? (Abs\\. [0-9]+ )?(des|der) [A-ZÄÖÜ][A-Za-zäöüß-]+(gesetz|gesetzes|ordnung|verordnung)( [0-9]{4})?", "n": 8}
+  },
+  "pairs": {"hard_negative": 10, "underspecified": 6}
+}

@@ -1,0 +1,24 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on hk_elegislation (sample_corpus.py). Markers are English, case-insensitive (Postgres ~*). Strata follow the corpus (chunks, std 2026-12-06): 49,858 sub. leg. from 1,570 instruments, 43,073 cap (Ordinances) from 727, 592 instrument from 59.",
+  "corpus": "hk_elegislation",
+  "seed": 20261206,
+  "min_chars": 200,
+  "strata": [
+    {"types": ["cap"], "share": 0.50},
+    {"types": ["sub. leg."], "share": 0.45},
+    {"types": "*", "share": 0.05}
+  ],
+  "types": {
+    "exact_ref":    {"marker": ".", "n": 12},
+    "conceptual":   {"marker": ".", "n": 20},
+    "definitional": {"marker": "\\mmeans\\M|\\mincludes\\M|in this (Ordinance|Part|section|Regulation)", "n": 14},
+    "numeric":      {"marker": "\\m[0-9]+ (clear )?(days?|months?|years?|hours?)\\M|per ?cent|\\$[0-9]", "n": 14},
+    "procedural":   {"marker": "\\m(apply|application|shall (lodge|submit|notify|serve|furnish))\\M", "n": 14},
+    "obligation":   {"marker": "\\m(must|shall ensure|is required to|has a duty)\\M", "n": 12},
+    "exception":    {"marker": "\\m(does not apply|except|unless|exempt(ed|ion)?|notwithstanding)\\M", "n": 12},
+    "sanction":     {"marker": "\\m(commits an offence|liable on conviction|fine at level|imprisonment)\\M", "n": 12},
+    "authority":    {"marker": "\\m(Chief Executive in Council may|may by regulation|may make regulations|Secretary may)\\M", "n": 10},
+    "multi_tier":   {"marker": "\\m(section [0-9]+[A-Z]? of the [A-Z][A-Za-z ]+ Ordinance|Cap\\. [0-9]+[A-Z]*)", "n": 8}
+  },
+  "pairs": {"hard_negative": 10, "underspecified": 6}
+}

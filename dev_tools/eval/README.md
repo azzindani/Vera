@@ -33,6 +33,7 @@ that is not listed.
 | `queries_no_lovdata.json` | Norway (Lovdata), citation-labelled, drafted in Norwegian; 123 + 16, of which 9 hard negatives and 6 underspecified. Gate calibrated in `std` (floor 0.48, `calibration/`) |
 | `queries_es_boe.json` | Spain (BOE consolidated law), citation-labelled, drafted in Spanish; 87 + 16. A citation names no region (`Ley 7/2002, Artículo 12`), so regional laws sharing a number share a label (6-18 chunks). Gate calibrated in `std` (floor 0.51) |
 | `queries_us_fr.json` | the US Federal Register, citation-labelled; 98 + 16. Gate calibrated in `std` (floor 0.47, `calibration/`); ✗ yet in `std_all` |
+| `queries_eu_lex.json` | the EU (EUR-Lex), citation-labelled; 88 + 16, of which 4 hard negatives and 4 underspecified. Training split in `calibration/`; ✗ yet in `std_all` |
 | `issues_fr_legi.json` | France, issue questions (`draft/issues.py sample-fr`): 265 lay questions from Cour de cassation / Conseil d'État abstracts since 2017, labelled with the articles each decision applied; scored with coverage (`EVAL.md` §2) |
 | `issues_at_ris.json` | Austria, issue questions (`draft/issues.py sample-at`): 138 German lay questions from VfGH headnotes, labelled with the norms each decision applied |
 | `issues_uk_legislation.json` | the UK, issue questions (`draft/issues.py sample-uk`): 82 lay questions from GOV.UK detailed guides, labelled with the sections of Acts each guide cites |

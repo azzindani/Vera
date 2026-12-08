@@ -68,6 +68,11 @@ def main() -> None:
     ap.add_argument("--samples", type=Path, required=True)
     ap.add_argument("--drafts", type=Path, nargs="+", required=True)
     ap.add_argument("--out", type=Path, required=True)
+    # A label spread over more chunks than this (an annex table, a whole long act) is
+    # rejected: any of them is a hit, so the question tests almost nothing. 0 keeps all.
+    ap.add_argument("--max-label-chunks", type=int, default=0)
+    # The training split (`holdout: false`), as `ravel db calibrate --queries` reads it.
+    ap.add_argument("--train", type=Path)
     a = ap.parse_args()
     drafts: dict[str, str] = {}
     for p in a.drafts:
@@ -132,6 +137,10 @@ def main() -> None:
                 n_in -= 1
                 rejected.append((key, "label does not resolve to its own chunk"))
                 continue
+            if a.max_label_chunks and len(targets) > a.max_label_chunks:
+                n_in -= 1
+                rejected.append((key, f"label spans {len(targets)} chunks"))
+                continue
             case["label_chunks"] = len(targets)
             if kind != "underspecified":
                 nd = near_twins(conn, clause["id"], {r["doc_id"] for r in labelled})
@@ -141,12 +150,16 @@ def main() -> None:
                                   "machine-checked; NOT reviewed by a domain expert")
             case["holdout"] = held(qid, 36)
             cases.append(case)
-    a.out.write_text(json.dumps(
-        {"_README": [f"A citation-labelled set on {a.corpus} (EVAL_QUERIES), drafted from "
-                     "sample_corpus.py clauses and machine-checked by check_citation.py. "
-                     "Labels are citations read back from the database; NOT reviewed by a "
-                     "domain expert."], "queries": cases},
-        ensure_ascii=False, indent=2), "utf-8", newline="\n")
+    readme = [f"A citation-labelled set on {a.corpus} (EVAL_QUERIES), drafted from "
+              "sample_corpus.py clauses and machine-checked by check_citation.py. "
+              "Labels are citations read back from the database; NOT reviewed by a "
+              "domain expert."]
+    a.out.write_text(json.dumps({"_README": readme, "queries": cases},
+                                ensure_ascii=False, indent=2), "utf-8", newline="\n")
+    if a.train:
+        train = [c for c in cases if not c["holdout"]]
+        a.train.write_text(json.dumps({"_README": readme, "queries": train},
+                                      ensure_ascii=False, indent=2), "utf-8", newline="\n")
     by: dict[str, int] = {}
     for c in cases:
         by[c["type"]] = by.get(c["type"], 0) + 1

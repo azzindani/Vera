@@ -1,0 +1,23 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on tw_law (sample_corpus.py). Markers are Traditional Chinese: no word boundaries, plain phrases (Postgres ~*); the text is NFKC, so punctuation is ASCII (`,` `;` `:`). Strata follow the corpus (chunks, std 2026-12-05): 126,566 命令 from 7,254 texts, 43,532 法律 from 1,022, 231 憲法 from 7.",
+  "corpus": "tw_law",
+  "seed": 20261205,
+  "min_chars": 60,
+  "strata": [
+    {"types": ["法律"], "share": 0.45},
+    {"types": ["命令"], "share": 0.55}
+  ],
+  "types": {
+    "exact_ref":    {"marker": ".", "n": 12},
+    "conceptual":   {"marker": ".", "n": 20},
+    "definitional": {"marker": "本(法|條例|辦法|規則|準則|標準)所稱|指下列|係指|，指|,指", "n": 14},
+    "numeric":      {"marker": "[0-9一二三四五六七八九十百千]+(日|個月|年|小時)(內|以內|以上)|新臺幣[0-9一二三四五六七八九十百千萬]+元|百分之", "n": 14},
+    "procedural":   {"marker": "(申請|申報|檢具|送請|報請)(書|主管機關|核准|許可)|應於.{1,10}(內|前)(提出|申請|申報)", "n": 14},
+    "obligation":   {"marker": "應(即|依|於)|不得", "n": 12},
+    "exception":    {"marker": "但.{1,40}不在此限|不適用|除外", "n": 12},
+    "sanction":     {"marker": "罰鍰|有期徒刑|拘役|罰金|處新臺幣", "n": 12},
+    "authority":    {"marker": "由(中央)?主管機關定之|授權|主管機關.{0,6}(定之|訂定)", "n": 10},
+    "multi_tier":   {"marker": "(法|條例|規則|辦法|細則)第[一二三四五六七八九十百千]+條", "n": 8}
+  },
+  "pairs": {"hard_negative": 10, "underspecified": 6}
+}
