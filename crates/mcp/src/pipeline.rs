@@ -405,6 +405,16 @@ fn foreign_unanswered(
         .cloned()
 }
 
+/// What the domain gate reads: the query, the sparse and dense arms' rows, the exact
+/// matches, and the nearest centroid's similarity.
+type GateEvidence<'a> = (
+    &'a str,
+    &'a [store::Scored],
+    &'a [store::Scored],
+    &'a [ExactMatch],
+    f32,
+);
+
 /// The regions a question may name, when the region arm is weighted (migration 0007).
 async fn load_regions(
     ops: &SearchOps,
@@ -863,7 +873,28 @@ impl Pipeline {
         // real retrieval. A transparency tool that is cheaper than the thing it
         // explains is explaining something else.
         let exempt = !identifiers.is_empty();
-        let mut foreign = None;
+        // ! The nearest chunks in the probed clusters: the dense arm's own top rows under a
+        // `LIMIT` (§7.5). The first compares across corpora where the centroid does not:
+        // both are cosines in the one vector space every domain declares, but a centroid
+        // is an average whose height depends on how its corpus was clustered, and a chunk
+        // is a passage that could answer. Domain selection ranks by it (`domains::gates`).
+        let probed: Vec<i32> = scores.iter().map(|(id, _)| *id).collect();
+        let nearest = self
+            .ops
+            .dense_in_clusters(
+                &probed,
+                &q,
+                i64::try_from(self.cfg.gate_sample.max(1)).unwrap_or(i64::MAX),
+            )
+            .await?;
+        let nearest_chunk = nearest.first().map_or(0.0, |s| s.score);
+        // ! The refusal `domain_gate` makes, here too, so selection across domains
+        // (`domains::gates`) sees it: ✗ only the winner's own search.
+        let foreign = if exempt {
+            None
+        } else {
+            self.foreign_unanswered_in(query, &nearest).await?
+        };
         let lexical = if exempt {
             1.0
         } else {
@@ -883,32 +914,12 @@ impl Pipeline {
                 .into_iter()
                 .map(|r| r.body)
                 .collect();
-            // ! The refusal `domain_gate` makes, here too, so selection across domains
-            // (`domains::gates`) sees it: ✗ only the winner's own search.
-            foreign = foreign_unanswered(
-                query,
-                &bodies,
-                &self.cfg.gate_foreign,
-                &self.cfg.gate_served,
-            );
             self.vectorizer.evidence(query, &bodies)
         };
         let passes = exempt
             || (foreign.is_none()
                 && lexical >= self.cfg.domain_lexical_floor
                 && top_cluster >= self.cfg.domain_floor);
-        // ! The nearest chunk in the probed clusters: the dense arm's own top row, one row
-        // under a `LIMIT` (§7.5). It compares across corpora where the centroid does not:
-        // both are cosines in the one vector space every domain declares, but a centroid
-        // is an average whose height depends on how its corpus was clustered, and a chunk
-        // is a passage that could answer. Domain selection ranks by it (`domains::gates`).
-        let probed: Vec<i32> = scores.iter().map(|(id, _)| *id).collect();
-        let nearest_chunk = self
-            .ops
-            .dense_in_clusters(&probed, &q, 1)
-            .await?
-            .first()
-            .map_or(0.0, |s| s.score);
 
         Ok(RouteExplain {
             // ! `None` when the gate would refuse, matching what
@@ -1041,7 +1052,7 @@ impl Pipeline {
         let exact_matches = self.exact_arm(query, &qvec, &mut progress).await?;
 
         let top_cluster = probed.first().map_or(0.0, |(_, s)| *s);
-        let gate = (query, &sparse[..], &exact_matches[..], top_cluster);
+        let gate = (query, &*sparse, &*dense, &*exact_matches, top_cluster);
         if let Some(refused) = self.gate_unless_named(gated, gate, &mut progress).await? {
             return Ok(refused);
         }
@@ -2040,17 +2051,53 @@ impl Pipeline {
         }
     }
 
+    /// The foreign jurisdiction the query names that none of the `nearest` chunks (the
+    /// first `GATE_SAMPLE`) names, if any (`foreign_unanswered`).
+    ///
+    /// ! The DENSE arm's chunks, ✗ the sparse arm's. A foreign name is the rarest word in
+    /// the question, so BM25 ranks first the few chunks that contain it, whatever they are
+    /// about: "minimum wage in Australia" drew a tariff schedule naming Australia, and was
+    /// answered (2026-12-09, vera-std). The dense arm ranks by what the question asks.
+    /// ! The bodies are read only when the query names a foreign jurisdiction at all.
+    async fn foreign_unanswered_in(
+        &self,
+        query: &str,
+        nearest: &[store::Scored],
+    ) -> Result<Option<String>, PipelineError> {
+        if foreign_unanswered(query, &[], &self.cfg.gate_foreign, &self.cfg.gate_served).is_none() {
+            return Ok(None);
+        }
+        let ids: Vec<String> = nearest
+            .iter()
+            .take(self.cfg.gate_sample.max(1))
+            .map(|s| s.id.clone())
+            .collect();
+        let bodies: Vec<String> = self
+            .ops
+            .chunks_by_id(&ids)
+            .await?
+            .into_iter()
+            .map(|r| r.body)
+            .collect();
+        Ok(foreign_unanswered(
+            query,
+            &bodies,
+            &self.cfg.gate_foreign,
+            &self.cfg.gate_served,
+        ))
+    }
+
     /// [`Self::domain_gate`], or not asked when the query named this corpus
     /// (`gated: false`, `domains::select`).
     async fn gate_unless_named(
         &self,
         gated: bool,
-        (query, sparse, exact_matches, top_cluster): (&str, &[store::Scored], &[ExactMatch], f32),
+        (query, sparse, dense, exact_matches, top_cluster): GateEvidence<'_>,
         progress: &mut Vec<String>,
     ) -> Result<Option<SearchResponse>, PipelineError> {
         if gated {
             return self
-                .domain_gate(query, sparse, exact_matches, top_cluster, progress)
+                .domain_gate(query, (sparse, dense), exact_matches, top_cluster, progress)
                 .await;
         }
         progress.push("domain gate: not asked, the query names this corpus".to_owned());
@@ -2071,7 +2118,7 @@ impl Pipeline {
     async fn domain_gate(
         &self,
         query: &str,
-        sparse: &[store::Scored],
+        (sparse, dense): (&[store::Scored], &[store::Scored]),
         exact_matches: &[ExactMatch],
         top_cluster: f32,
         progress: &mut Vec<String>,
@@ -2091,12 +2138,7 @@ impl Pipeline {
             .into_iter()
             .map(|r| r.body)
             .collect();
-        if let Some(name) = foreign_unanswered(
-            query,
-            &bodies,
-            &self.cfg.gate_foreign,
-            &self.cfg.gate_served,
-        ) {
+        if let Some(name) = self.foreign_unanswered_in(query, dense).await? {
             progress.push(format!(
                 "domain gate: the query names {name}, and no retrieved text does"
             ));

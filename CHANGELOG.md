@@ -10,7 +10,8 @@
   nearest: 6 to 8 of each set's 8 foreign-law questions. The file groups each
   jurisdiction's names in every language asked; a group no domain lists is foreign, and
   each domain's gate, in selection as in search, refuses a query naming one unless the
-  text retrieved for it names it too, or the query also names a served jurisdiction.
+  text retrieved for it (the dense arm's nearest chunks, ✗ BM25's, which rank the foreign
+  name's few mentions first) names it too, or the query also names a served jurisdiction.
   Non-Latin names now match as substrings (`澳洲` in `在澳洲租房子`), as `domains::names`
   already did (`FAILURE_MODES.md` §4). The eval sets it for every multi-domain run.
 

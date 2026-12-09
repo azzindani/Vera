@@ -83,7 +83,7 @@ foreign-law questions of each were answered 7, 6, 8 and 6 times. **Stopped by**
 names each in every language the corpora are asked in. A group none of whose names a served
 domain lists is foreign, and every domain's gate, in `explain` (so selection across domains
 sees it) and in `search`, refuses a query that names one unless the text retrieved for it
-names it too: a treaty with Australia stays answerable. A query that also names a served
+names it too: a treaty with Australia stays answerable. The text read is the dense arm's first `GATE_SAMPLE` chunks, ✗ the sparse arm's: a foreign name is the rarest word in the question, so BM25 puts first whatever few chunks contain it, and "minimum wage in Australia" was answered by a tariff schedule naming Australia. A query that also names a served
 jurisdiction is not refused for it, being half answerable. Names that are also common words
 (Georgia, Jordan, Indian) are left out of the file on purpose.
 
