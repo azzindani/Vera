@@ -57,6 +57,7 @@ fusion measures itself: the first one reported 50.0% for an engine that delivere
 | `queries_hk_elegislation.json` | Hong Kong | 131 | 16 | 51 | ✗ yet in `std_all` |
 | `queries_tw_law.json` | Taiwan | 143 | 16 | 57 | Traditional Chinese; ✗ yet in `std_all` |
 | `queries_uk_legislation.json` | UK | 117 | 16 | 49 | ✗ yet in `std_all` |
+| `queries_at_ris.json` | Austria | 130 | 16 | 52 | German; ✗ yet in `std_all` |
 
 **How a set is made** (`dev_tools/eval/draft/`):
 

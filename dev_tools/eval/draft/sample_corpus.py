@@ -23,6 +23,10 @@ more than one clause:
 * `underspecified`: a clause with at least three near-identical twins (distance < 0.03) in
   other documents, for a generic question every twin answers.
 
+It also writes `_view.txt`, every sampled clause as `## <type>:<i> | <identifier> | <about>`
+and the opening of its text, the key a draft names (`"<type>:<i>": "question"`). `--view`
+writes only that, from the samples already in `--out`, and queries nothing.
+
 ! Nothing here writes a question. The drafter writes them under `EVAL.md` §2, and every
 draft is machine-checked (`check.py`) before it is scored.
 """
@@ -90,12 +94,45 @@ def neighbours(conn, row, k: int = 8) -> list[tuple]:
         return cur.fetchall()
 
 
+#: Characters of a clause shown in `_view.txt`: enough to write a question from.
+VIEW_CHARS = 900
+
+
+def view(out: Path, chars: int = VIEW_CHARS) -> str:
+    """The samples in `out` as one text to draft from, keyed as a draft names them."""
+    lines: list[str] = []
+    for path in sorted(out.glob("*.json")):
+        name = path.stem
+        if name.startswith(("drafts", "queries", "train", "issues")):
+            continue
+        cases = json.loads(path.read_text(encoding="utf-8"))
+        for i, case in enumerate(cases):
+            if not isinstance(case, dict):
+                continue
+            rows = [("", case)] if "body" in case else [
+                (k, v) for k, v in case.items() if isinstance(v, dict)]
+            for role, row in rows:
+                head = f"## {name}:{i}" + (f" ({role})" if role else "")
+                lines.append(f"{head} | {row.get('identifier')} | {row.get('about')}")
+                lines.append(" ".join(str(row.get("body", "")).split())[:chars])
+            for n, twin in enumerate(case.get("twins", [])):
+                lines.append(f"## {name}:{i} (twin {n}) | {twin.get('identifier')}")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dsn", required=True)
-    ap.add_argument("--config", type=Path, required=True)
+    ap.add_argument("--dsn")
+    ap.add_argument("--config", type=Path)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--view", action="store_true",
+                    help="write only _view.txt from the samples already in --out")
     args = ap.parse_args()
+    if args.view:
+        (args.out / "_view.txt").write_text(view(args.out), encoding="utf-8")
+        return
+    if not (args.dsn and args.config):
+        ap.error("--dsn and --config are required to sample")
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     seed, min_chars = cfg["seed"], cfg.get("min_chars", 200)
     rng = random.Random(seed)
@@ -140,6 +177,7 @@ def main() -> None:
             (args.out / f"{name}.json").write_text(
                 json.dumps(cases, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"{name:14} {len(cases)}")
+    (args.out / "_view.txt").write_text(view(args.out), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2326 @@
+{
+  "_README": [
+    "A citation-labelled set on at_ris (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "at001",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Welche Maßnahmen darf der Landeshauptmann bei hoher Luftschadstoffbelastung anordnen, etwa Fahrverbote oder das Untersagen von Großveranstaltungen?",
+      "source": "§ 1 Aktionsplan zum Immissionsschutzgesetz – Luft — Aktionsplan zum Immissionsschutzgesetz – Luft",
+      "answer_identifiers": [
+        "§ 1 Aktionsplan zum Immissionsschutzgesetz – Luft"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 207/2002"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk d74245441d33efa5f28ee4f6cb318be9 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at002",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Durfte der Finanzminister im Budget einer Überschreitung fixer Mittelverwendungen zustimmen, wenn Mehreinzahlungen sie decken?",
+      "source": "Art. 5 Bundesfinanzgesetz 2021 — Bundesfinanzgesetz 2021",
+      "answer_identifiers": [
+        "Art. 5 Bundesfinanzgesetz 2021"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 122/2020"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 8f871372464113ea802c3bd3e671d599 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at003",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Darf die ASFINAG ohne Zustimmung des Finanzministers Baurechte und Dienstbarkeiten an Autobahngrundstücken einräumen?",
+      "source": "§ 12 ASFINAG-Ermächtigungsgesetz 1997 — ASFINAG-Ermächtigungsgesetz 1997",
+      "answer_identifiers": [
+        "§ 12 ASFINAG-Ermächtigungsgesetz 1997"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 113/1997"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 1b26d1ca56b7dd40224d3bf7af855b2a of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at004",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Wer ist gemeinsam datenschutzrechtlich verantwortlich für die EU-Patientenkurzakte, wenn Österreich der Behandlungsstaat ist?",
+      "source": "§ 24u Gesundheitstelematikgesetz 2012 — Gesundheitstelematikgesetz 2012",
+      "answer_identifiers": [
+        "§ 24u Gesundheitstelematikgesetz 2012"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 111/2012"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 139d30d5b67132d55607ab7b900318bf of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at005",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Wurde die Prüfzeichenverordnung nach der EU-Richtlinie über technische Vorschriften bei der Kommission notifiziert?",
+      "source": "§ 5 Prüfzeichenverordnung 2013 — Prüfzeichenverordnung 2013",
+      "answer_identifiers": [
+        "§ 5 Prüfzeichenverordnung 2013"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 444/2013"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 8354a57a8921db4a217ac431b5a26ba3 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at006",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Bis zu welchem Alter darf ein Wachebeamter die Ausbildung für die höhere Verwendungsgruppe W 1 noch anfangen?",
+      "source": "Anl. 1/55 Beamten-Dienstrechtsgesetz 1979 — Beamten-Dienstrechtsgesetz 1979",
+      "answer_identifiers": [
+        "Anl. 1/55 Beamten-Dienstrechtsgesetz 1979"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 333/1979"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk ae95c8d1f40c8be4ea565ba5ffa7ff23 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at007",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Was gilt auf österreichischen Wasserstraßen als Sportgerät, und zählen Luftmatratzen dazu?",
+      "source": "§ 1101 Wasserstraßen-Verkehrsordnung — Wasserstraßen-Verkehrsordnung",
+      "answer_identifiers": [
+        "§ 1101 Wasserstraßen-Verkehrsordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 31/2019"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 0eb4f53ccce2bd0c421312f6f0979d42 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at008",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Innerhalb welcher Frist müssen Versicherer der FMA die Aufstellung ihrer Deckungsstockwerte nach Jahresende übermitteln?",
+      "source": "§ 249 Versicherungsaufsichtsgesetz 2016 — Versicherungsaufsichtsgesetz 2016",
+      "answer_identifiers": [
+        "§ 249 Versicherungsaufsichtsgesetz 2016"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 34/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk e47ca7d3e3fe9ea8dc28da70294cad5a of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at009",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Welche Statistiken muss die Nationalbank über den grenzüberschreitenden Kapitalverkehr erstellen und veröffentlichen?",
+      "source": "§ 1 Meldeverordnung ZABIL 1/2022 der Oesterreichischen Nationalbank betreffend die statistische Erfassung des grenzüberschreitenden Kapitalverkehrs — Meldeverordnung ZABIL 1/2022 der Oesterreichischen Nationalbank betreffend die statistische Erfassung des grenzüberschreitenden Kapitalverkehrs",
+      "answer_identifiers": [
+        "§ 1 Meldeverordnung ZABIL 1/2022 der Oesterreichischen Nationalbank betreffend die statistische Erfassung des grenzüberschreitenden Kapitalverkehrs"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 573/2020"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 6caf21ee8f7732cf0cfb2dc623dc851c of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at010",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Wann erteilt der Wirtschaftsminister Globalgenehmigungen für die Ausfuhr bestimmter Güter?",
+      "source": "§ 17 Außenwirtschaftsgesetz 2011 — Außenwirtschaftsgesetz 2011",
+      "answer_identifiers": [
+        "§ 17 Außenwirtschaftsgesetz 2011"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 26/2011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 861b9ef8a8cf67a589396fa76d54029b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at011",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Wie bewertet ein Versicherungsunternehmen in der Bilanz Forderungen, die auf eine ausländische Währung lauten?",
+      "source": "§ 148 Versicherungsaufsichtsgesetz 2016 — Versicherungsaufsichtsgesetz 2016",
+      "answer_identifiers": [
+        "§ 148 Versicherungsaufsichtsgesetz 2016"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 34/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk a4005f03e4c2a4b3cdcf1b0308925d7e of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at012",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Welche EU-Rechtsakte setzt das Bundesvergabegesetz um, zum Beispiel die Rechtsmittelrichtlinie?",
+      "source": "§ 382 Bundesvergabegesetz 2018 — Bundesvergabegesetz 2018",
+      "answer_identifiers": [
+        "§ 382 Bundesvergabegesetz 2018"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 65/2018"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-09 from chunk 160c1282848c677dac6f8f7d1de82fe6 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at013",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Wer muss bei der gerichtlichen Erfassung bestimmter Vermögenswerte diese dem bestellten Verwalter übergeben?",
+      "source": "§ 8 Erfassung bestimmter Vermögenswerte — Erfassung bestimmter Vermögenswerte",
+      "answer_identifiers": [
+        "§ 8 Erfassung bestimmter Vermögenswerte"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 713/1976"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 10a4bbc5d32f9d4ef8bf237072ba9c20 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at014",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Kann bei einem Versicherungsvertrag die inländische Gerichtsbarkeit auch für künftige Streitigkeiten vereinbart werden?",
+      "source": "§ 15b Versicherungsvertragsgesetz — Versicherungsvertragsgesetz",
+      "answer_identifiers": [
+        "§ 15b Versicherungsvertragsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 2/1959"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 7c95f925b97ad91974dadb5de91b3133 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at015",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Gelten die Bezugsgrößen für die Abgeltung von Haushaltsverpackungen auch nach 2018 weiter?",
+      "source": "§ 3 AbgeltungsV Haushaltsverpackungen — AbgeltungsV Haushaltsverpackungen",
+      "answer_identifiers": [
+        "§ 3 AbgeltungsV Haushaltsverpackungen"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 275/2015"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-09 from chunk 7d2f8ec873b600679861bb31855bb09d of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at016",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Darf die Schweiz Schriftstücke über den Entzug eines Führerausweises in Österreich direkt mit der Post zustellen?",
+      "source": "Art. 2 Amtshilfe in Kraftfahr-(Straßenverkehrs-)angelegenheiten (Schweiz) — Amtshilfe in Kraftfahr-(Straßenverkehrs-)angelegenheiten (Schweiz)",
+      "answer_identifiers": [
+        "Art. 2 Amtshilfe in Kraftfahr-(Straßenverkehrs-)angelegenheiten (Schweiz)"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 380/1980"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk edaaec9e9ed4a7461758577a03696d89 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at017",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Was ist nach dem HBB-Gesetz ein Qualifikationsanbieter?",
+      "source": "§ 2 HBB-Gesetz — HBB-Gesetz",
+      "answer_identifiers": [
+        "§ 2 HBB-Gesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 7/2024"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 7f5e76c754c381c008d1dac6acf714ee of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at018",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Seit wann gilt das Abkommen über Satellitennavigation zwischen der Europäischen Gemeinschaft und Marokko?",
+      "source": "Kooperationsabkommen über ein globales ziviles Satellitennavigationssystem (GNSS) zwischen EG, ihren Mitgliedstaaten und Marokko — Kooperationsabkommen über ein globales ziviles Satellitennavigationssystem (GNSS) zwischen EG, ihren Mitgliedstaaten und Marokko",
+      "answer_identifiers": [
+        "Kooperationsabkommen über ein globales ziviles Satellitennavigationssystem (GNSS) zwischen EG, ihren Mitgliedstaaten und Marokko"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 31/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk d190665db5945580a58ebf7fa8578af7 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at019",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Wann hat Schweden die RID-Vereinbarung über wasserverunreinigende Stoffe unterzeichnet?",
+      "source": "Art. 1 Zuordnung wasserverunreinigender Stoffe - (RID) - Artikel 5 § 2 CIM — Zuordnung wasserverunreinigender Stoffe - (RID) - Artikel 5 § 2 CIM",
+      "answer_identifiers": [
+        "Art. 1 Zuordnung wasserverunreinigender Stoffe - (RID) - Artikel 5 § 2 CIM"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 137/2001"
+      ],
+      "label_chunks": 3,
+      "provenance": "drafted 2026-12-09 from chunk 6a4c854223e8e5a9e7c8731cbabc7396 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at020",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Wie wird die gemeinsame Erdgaslagerstätte Zwerndorf zwischen Österreich und Tschechien abgegrenzt?",
+      "source": "Art. 1 Ausbeutung der gemeinsamen Erdgas- und Erdöllagerstätten (Tschechische R) — Ausbeutung der gemeinsamen Erdgas- und Erdöllagerstätten (Tschechische R)",
+      "answer_identifiers": [
+        "Art. 1 Ausbeutung der gemeinsamen Erdgas- und Erdöllagerstätten (Tschechische R)"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 53/1985"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-09 from chunk f3ab815d37dc2da7ad558f9a6b366be5 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at021",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Wann traten die Änderungen des Gentechnikgesetzes zu klinischen Prüfungen nach der EU-Verordnung in Kraft?",
+      "source": "§ 113f Gentechnikgesetz — Gentechnikgesetz",
+      "answer_identifiers": [
+        "§ 113f Gentechnikgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 510/1994"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 3d0c58183c1591c50a9804b2066ad018 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at022",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Bis wann muss man den Zahlungsantrag für eine geförderte Investition aus dem GAP-Strategieplan einreichen?",
+      "source": "§ 227 GAP-Strategieplan-Anwendungsverordnung — GAP-Strategieplan-Anwendungsverordnung",
+      "answer_identifiers": [
+        "§ 227 GAP-Strategieplan-Anwendungsverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 403/2022"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk c21c1a54dad12ae8e66bd7aee235c180 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at023",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Wer zahlt im Insolvenzverfahren die gerichtliche Pauschalgebühr, wenn ein Masseverwalter bestellt ist?",
+      "source": "Art. 1 § 22 Gerichtsgebührengesetz — Gerichtsgebührengesetz",
+      "answer_identifiers": [
+        "Art. 1 § 22 Gerichtsgebührengesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 501/1984"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 54a30278ee374d63306adf2e79f83683 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at024",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Darf ein Arbeitgeber eine Disziplinarmaßnahme ohne Zustimmung des Betriebsrats verhängen?",
+      "source": "§ 62 Betriebsrats-Geschäftsordnung 1974 — Betriebsrats-Geschäftsordnung 1974",
+      "answer_identifiers": [
+        "§ 62 Betriebsrats-Geschäftsordnung 1974"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 355/1974"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 6d9f70b7e2208652cd7eca1f4a5de96b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at025",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Wie sollen Staaten nach dem UN-Protokoll gegen Schusswaffenhandel die Tätigkeit von Zwischenhändlern regeln?",
+      "source": "Art. 15 Übereinkommen der Vereinten Nationen gegen die grenzüberschreitende organisierte Kriminalität – Protokoll P1 – Schusswaffen — Übereinkommen der Vereinten Nationen gegen die grenzüberschreitende organisierte Kriminalität – Protokoll P1 – Schusswaffen",
+      "answer_identifiers": [
+        "Art. 15 Übereinkommen der Vereinten Nationen gegen die grenzüberschreitende organisierte Kriminalität – Protokoll P1 – Schusswaffen"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 296/2013"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk c21b99f2776df5968326da04925cde7e of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at026",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Welche beruflichen Kompetenzen hat ein Restaurantfachmann nach der Lehrabschlussprüfung?",
+      "source": "§ 2 Restaurantfachmann/Restaurantfachfrau-Ausbildungsordnung — Restaurantfachmann/Restaurantfachfrau-Ausbildungsordnung",
+      "answer_identifiers": [
+        "§ 2 Restaurantfachmann/Restaurantfachfrau-Ausbildungsordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 139/2019"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk a3ab85f90d300d73b059adfc9bbeab40 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at027",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Wie hoch ist die monatliche Vergütung für Universitätsbeamte, die an einer Krankenanstalt ärztlich mitwirken?",
+      "source": "§ 40c Gehaltsgesetz 1956 — Gehaltsgesetz 1956",
+      "answer_identifiers": [
+        "§ 40c Gehaltsgesetz 1956"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 54/1956"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk cf3e6a68c09de7156888b7faa8279caf of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at028",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Welche Erklärungen haben die USA zum Übereinkommen über Computerkriminalität abgegeben, etwa zum rechtswidrigen Zugang?",
+      "source": "§ 0 Übereinkommen über Computerkriminalität — Übereinkommen über Computerkriminalität",
+      "answer_identifiers": [
+        "§ 0 Übereinkommen über Computerkriminalität"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 140/2012"
+      ],
+      "label_chunks": 7,
+      "provenance": "drafted 2026-12-09 from chunk ac6dd7cb08428765f9bc5df9f21e72a2 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at029",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Gilt die bedingte Entlassung einer an Ungarn ausgelieferten Person als endgültige Entlassung?",
+      "source": "Art. 7 Auslieferungsübereinkommen - Ergänzung und Erleichterung (Ungarn) — Auslieferungsübereinkommen - Ergänzung und Erleichterung (Ungarn)",
+      "answer_identifiers": [
+        "Art. 7 Auslieferungsübereinkommen - Ergänzung und Erleichterung (Ungarn)"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 802/1994"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk e46646815feb6826c1d4861b46017ef5 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at030",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Was muss ein Antrag auf Änderung des Familiennamens oder Vornamens enthalten?",
+      "source": "§ 1 Namensänderungsverordnung 1997 — Namensänderungsverordnung 1997",
+      "answer_identifiers": [
+        "§ 1 Namensänderungsverordnung 1997"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 387/1997"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 947ed9988eeb35b3e7fbf6157ec4ac6f of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at031",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Welche Dokumente zieht man heran, um ein Auto für die Abgasplakette einer Abgasklasse zuzuordnen?",
+      "source": "§ 2 IG-L – Abgasklassen-Kennzeichnungsverordnung — IG-L – Abgasklassen-Kennzeichnungsverordnung",
+      "answer_identifiers": [
+        "§ 2 IG-L – Abgasklassen-Kennzeichnungsverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 120/2012"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk a9a14a199d2ab838bbd892206438d697 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at032",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Ab welchem Alter ist ein Hochwald hiebsreif, und sind Kahlhiebe vorher verboten?",
+      "source": "§ 80 Forstgesetz 1975 — Forstgesetz 1975",
+      "answer_identifiers": [
+        "§ 80 Forstgesetz 1975"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 440/1975"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk e67cf7a63a5ef9a1d74115db8c0c834f of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at033",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Wer schuldet die Elektrizitätsabgabe, und haftet der Netzbetreiber für sie?",
+      "source": "§ 3 Elektrizitätsabgabegesetz — Elektrizitätsabgabegesetz",
+      "answer_identifiers": [
+        "§ 3 Elektrizitätsabgabegesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 201/1996"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk bf2093fb78a0d85bac8325509f2ecf73 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at034",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Bis wann muss ein Grundstückskauf dem Finanzamt mit einer Abgabenerklärung angezeigt werden?",
+      "source": "§ 10 Grunderwerbsteuergesetz 1987 — Grunderwerbsteuergesetz 1987",
+      "answer_identifiers": [
+        "§ 10 Grunderwerbsteuergesetz 1987"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 309/1987"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 633f9dd5f09ceab4ffb356a3650a4258 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at035",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Welche Ziele und Grundsätze verfolgt das Gesundheitsqualitätsgesetz?",
+      "source": "§ 1 Gesundheitsqualitätsgesetz — Gesundheitsqualitätsgesetz",
+      "answer_identifiers": [
+        "§ 1 Gesundheitsqualitätsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 179/2004"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 5da14b56117aeb59adee378a9397d92d of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at036",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Gelten frühere Kaufleute nach der Reform des Handelsrechts als Unternehmer?",
+      "source": "§ 907 Unternehmensgesetzbuch — Unternehmensgesetzbuch",
+      "answer_identifiers": [
+        "§ 907 Unternehmensgesetzbuch"
+      ],
+      "answer_documents": [
+        "dRGBl. S 219/1897"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 2f70afd074181bbfa3e4ee141427cd11 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at037",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Wie wird der Verbrauch erneuerbarer Energie für Heizung und Kühlung berechnet?",
+      "source": "§ 7 Berechnung des Anteils von Energie aus erneuerbaren Quellen 2023 — Berechnung des Anteils von Energie aus erneuerbaren Quellen 2023",
+      "answer_identifiers": [
+        "§ 7 Berechnung des Anteils von Energie aus erneuerbaren Quellen 2023"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 431/2023"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk b5e91fb203348dca57a9dd8c5f3a3198 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at038",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Welches Rechnungswesen muss die neue Digitaluniversität in Linz einrichten, und gilt dafür das Unternehmensgesetzbuch?",
+      "source": "§ 20 Institute of Digital Sciences Austria (Interdisciplinary Transformation University) — Institute of Digital Sciences Austria (Interdisciplinary Transformation University)",
+      "answer_identifiers": [
+        "§ 20 Institute of Digital Sciences Austria (Interdisciplinary Transformation University)"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 43/2024"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 34696e582582e83e645cf0201936389b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at039",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Wie viel Fensterfläche muss ein Arbeitsraum mindestens haben, und welche Räume sind davon ausgenommen?",
+      "source": "§ 25 Arbeitsstättenverordnung — Arbeitsstättenverordnung",
+      "answer_identifiers": [
+        "§ 25 Arbeitsstättenverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 368/1998"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-09 from chunk ecfa76b188ce33498e1eae27fe0c96f7 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at040",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Was geschah mit den Beamten der Spanischen Hofreitschule und des Gestüts Piber bei der Ausgliederung 2001?",
+      "source": "§ 8 Spanische Hofreitschule-Gesetz — Spanische Hofreitschule-Gesetz",
+      "answer_identifiers": [
+        "§ 8 Spanische Hofreitschule-Gesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 115/2000"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 19ec3bf1e67c2a19e89fa8f729814bcb of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at041",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Dürfen Milizkommandanten ihren Untergebenen schon vor einer Übung Anordnungen erteilen?",
+      "source": "§ 32 Wehrgesetz 2001 — Wehrgesetz 2001",
+      "answer_identifiers": [
+        "§ 32 Wehrgesetz 2001"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 146/2001"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk b3fcc6b50253d6185d4ca713593063ad of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at042",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Welche Mindestmaße gelten nach § 3.04 Wasserstraßen-Verkehrsordnung für Zylinder, Bälle und Kegel als Schiffszeichen?",
+      "source": "§ 304 Wasserstraßen-Verkehrsordnung — Wasserstraßen-Verkehrsordnung",
+      "answer_identifiers": [
+        "§ 304 Wasserstraßen-Verkehrsordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 31/2019"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk c0061a2e98668a8fc6c06212e50149e0 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at043",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Was regelt § 55 Druckgerätegesetz über Sonderbestimmungen für wiederkehrende Untersuchungen?",
+      "source": "§ 55 Druckgerätegesetz — Druckgerätegesetz",
+      "answer_identifiers": [
+        "§ 55 Druckgerätegesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 161/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 496320d61d3724b6e0d6d64ef162b573 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at044",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Bis wann muss ein Zeuge nach § 176 BAO seine Zeugengebühren bei der Abgabenbehörde geltend machen?",
+      "source": "§ 176 Bundesabgabenordnung — Bundesabgabenordnung",
+      "answer_identifiers": [
+        "§ 176 Bundesabgabenordnung"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 194/1961"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk c427fa09ab3a0ad7c761c0a23a2234cd of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at045",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Was passiert nach dem 11. Staatsvertragsdurchführungsgesetz, wenn ein Entschädigungswerber auf das Anbot des Finanzministeriums nicht antwortet?",
+      "source": "§ 10 11. Staatsvertragsdurchführungsgesetz — 11. Staatsvertragsdurchführungsgesetz",
+      "answer_identifiers": [
+        "§ 10 11. Staatsvertragsdurchführungsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 195/1962"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 4412a1c8ae937227fcaa7446f2dae16d of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at046",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Wer trägt nach dem Rechtshilfevertrag mit den USA die Auslagen einer Person, die im ersuchenden Staat erscheinen soll?",
+      "source": "Art. 10 Rechtshilfe in Strafsachen (USA) — Rechtshilfe in Strafsachen (USA)",
+      "answer_identifiers": [
+        "Art. 10 Rechtshilfe in Strafsachen (USA)"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 107/1998"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 4e6abd62a97801c99f3ef8945cf65791 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at047",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Wem fließen Geldstrafen nach dem Ziviltechnikergesetz 2019 zu, und wofür werden sie verwendet?",
+      "source": "§ 111 Ziviltechnikergesetz 2019 — Ziviltechnikergesetz 2019",
+      "answer_identifiers": [
+        "§ 111 Ziviltechnikergesetz 2019"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 29/2019"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 180bfd6cccf085e278e1e1ba55015679 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at048",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Was wird nach der GAP-Strategieplan-Anwendungsverordnung bei der Intervention für biologische Erzeugung gefördert?",
+      "source": "§ 145 GAP-Strategieplan-Anwendungsverordnung — GAP-Strategieplan-Anwendungsverordnung",
+      "answer_identifiers": [
+        "§ 145 GAP-Strategieplan-Anwendungsverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 403/2022"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 2e96518b7f7c66e3dade0b56eceb3da3 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at049",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Wer muss nach dem SCE-Gesetz prüfen, ob eine Europäische Genossenschaft ihren Sitz in ein anderes EU-Land verlegen darf?",
+      "source": "§ 6 SCE-Gesetz — SCE-Gesetz",
+      "answer_identifiers": [
+        "§ 6 SCE-Gesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 104/2006"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk a220e1af19187407afaff9ce0d2a4892 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at050",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Innerhalb welcher Frist mussten Ansprüche nach dem Verteilungsgesetz Rumänien angemeldet werden, und wo?",
+      "source": "§ 18 Verteilungsgesetz Rumänien — Verteilungsgesetz Rumänien",
+      "answer_identifiers": [
+        "§ 18 Verteilungsgesetz Rumänien"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 71/1965"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk ecda895b673e1436f0b78a775f56ae1c of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at051",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Wer wird zur Führungskräfteausbildung der Sicherheitsakademie zugelassen, und wer hat Vorrang?",
+      "source": "§ 3 Sicherheitsakademie-Bildungsverordnung — Sicherheitsakademie-Bildungsverordnung",
+      "answer_identifiers": [
+        "§ 3 Sicherheitsakademie-Bildungsverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 451/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk c51c181b3362b1f2e4d296aeac554692 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at052",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Wer darf Räume betreten, in denen man auf das Zentrale Melderegister zugreifen kann?",
+      "source": "§ 8 Meldegesetz-Durchführungsverordnung — Meldegesetz-Durchführungsverordnung",
+      "answer_identifiers": [
+        "§ 8 Meldegesetz-Durchführungsverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 66/2002"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk d1d4550df03f9be2d2b7939a2ba5bb79 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at053",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Für welche Lkw gilt das Güterbeförderungsgesetz, und ist der grenzüberschreitende Transport mit leichteren Fahrzeugen erfasst?",
+      "source": "§ 1 Güterbeförderungsgesetz 1995 — Güterbeförderungsgesetz 1995",
+      "answer_identifiers": [
+        "§ 1 Güterbeförderungsgesetz 1995"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 593/1995"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 3a2b1fdc87e030be4306dd4c5754ccd3 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at054",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Darf ein Gericht von den Parteien vorbereitete Ausfertigungsentwürfe verwenden, auch mit einer Begründung?",
+      "source": "§ 144 Geschäftsordnung für die Gerichte I. und II. Instanz — Geschäftsordnung für die Gerichte I. und II. Instanz",
+      "answer_identifiers": [
+        "§ 144 Geschäftsordnung für die Gerichte I. und II. Instanz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 264/1951"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk d203d74f62f831dc2acb826a8b0abfe5 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at055",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Wie müssen schwimmende Tankstellen für entzündbare Flüssigkeiten auf der Donau gebaut sein?",
+      "source": "§ 16 Schifffahrtsanlagenverordnung — Schifffahrtsanlagenverordnung",
+      "answer_identifiers": [
+        "§ 16 Schifffahrtsanlagenverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 298/2008"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 614ca19e3cadff62cf6328bad79547c3 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at056",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Welche Bereiche muss der Bankprüfer bei einer Kreditinstitutsgruppe prüfen, etwa Großkredite und Liquidität?",
+      "source": "§ 30 Bankwesengesetz — Bankwesengesetz",
+      "answer_identifiers": [
+        "§ 30 Bankwesengesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 532/1993"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-09 from chunk 22159345678a69eb393840c1f8904510 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at057",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Wie lange bleibt das GALILEO-GPS-Abkommen zwischen der EU und den USA in Kraft?",
+      "source": "Art. 20 Förderung, Bereitstellung und Nutzung von GALILEO und GPS Satellitennavigationssystemen und verbundenen Anwendungen — Förderung, Bereitstellung und Nutzung von GALILEO und GPS Satellitennavigationssystemen und verbundenen Anwendungen",
+      "answer_identifiers": [
+        "Art. 20 Förderung, Bereitstellung und Nutzung von GALILEO und GPS Satellitennavigationssystemen und verbundenen Anwendungen"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 34/2012"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk a714658f29d6ea8c46201adc5a010b24 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at058",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Was braucht man, um zu einem Erweiterungsstudium für ein weiteres Unterrichtsfach im Lehramt zugelassen zu werden?",
+      "source": "§ 54b Universitätsgesetz 2002 — Universitätsgesetz 2002",
+      "answer_identifiers": [
+        "§ 54b Universitätsgesetz 2002"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 120/2002"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 6c1b4c893c78bf9ec16d0e69359a23fa of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at059",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Wie hoch über der Fahrbahn darf der Unterfahrschutz eines Lkw höchstens sein, und welche Fahrzeuge sind ausgenommen?",
+      "source": "§ 1f Kraftfahrgesetz-Durchführungsverordnung 1967 — Kraftfahrgesetz-Durchführungsverordnung 1967",
+      "answer_identifiers": [
+        "§ 1f Kraftfahrgesetz-Durchführungsverordnung 1967"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 399/1967"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk dbac6b021a527cc9a1a9743c921a380b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at060",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Unter welchen Voraussetzungen bekommt ein Arbeitgeber eine Beschäftigungsbewilligung für einen Ausländer?",
+      "source": "§ 4 Ausländerbeschäftigungsgesetz — Ausländerbeschäftigungsgesetz",
+      "answer_identifiers": [
+        "§ 4 Ausländerbeschäftigungsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 218/1975"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 4021cb096c93000c048f6d870c3dafcc of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at061",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Wer muss den Wohnbauförderungsbeitrag zahlen, und sind Lehrlinge befreit?",
+      "source": "§ 1 Wohnbauförderungsbeitragsgesetz 2018 — Wohnbauförderungsbeitragsgesetz 2018",
+      "answer_identifiers": [
+        "§ 1 Wohnbauförderungsbeitragsgesetz 2018"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 144/2017"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk d4f34a6335ee38dfc315e64fb3de92d7 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at062",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Wo wird das Einkommen eines Freiberuflers nach dem Doppelbesteuerungsabkommen mit Luxemburg besteuert?",
+      "source": "Art. 12 Doppelbesteuerung – Einkommen- und Vermögensteuern (Luxemburg) — Doppelbesteuerung – Einkommen- und Vermögensteuern (Luxemburg)",
+      "answer_identifiers": [
+        "Art. 12 Doppelbesteuerung – Einkommen- und Vermögensteuern (Luxemburg)"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 54/1964"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 0f44a7d67262cff7a93adc9d4165d3b8 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at063",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Was gilt nach der Deponieverordnung als mechanisch-biologische Behandlung von Abfällen?",
+      "source": "§ 3 Deponieverordnung 2008 — Deponieverordnung 2008",
+      "answer_identifiers": [
+        "§ 3 Deponieverordnung 2008"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 39/2008"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-09 from chunk 0baf463124b9f30d09ca0c501d06bbfc of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at064",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Innerhalb welcher Frist müssen nach dem Luftverkehrsabkommen mit den Seychellen Beratungen über eine Änderung beginnen?",
+      "source": "Art. 14 Luftverkehrsabkommen (Seychellen) — Luftverkehrsabkommen (Seychellen)",
+      "answer_identifiers": [
+        "Art. 14 Luftverkehrsabkommen (Seychellen)"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 449/1985"
+      ],
+      "must_not_rank_first": [
+        "22df8f3e88d10218fd84de5f3ca200d7"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 58fc88503bc80c128e40cb2b3b66a19c of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at065",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Erkennt Togo österreichische Pilotenlizenzen und Lufttüchtigkeitszeugnisse nach dem Luftverkehrsabkommen an?",
+      "source": "Art. 9 Luftverkehrsabkommen (Togo) — Luftverkehrsabkommen (Togo)",
+      "answer_identifiers": [
+        "Art. 9 Luftverkehrsabkommen (Togo)"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 40/2025"
+      ],
+      "must_not_rank_first": [
+        "1e934a8b29070a013f6d92f89c7982a8"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk fcab0dfe730353edd600717f0f81c4fb of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at066",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Wie befasst ein österreichisches Gericht einen anderen EU-Staat mit der Vollstreckung einer Geldsanktion?",
+      "source": "§ 53k Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union — Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union",
+      "answer_identifiers": [
+        "§ 53k Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 36/2004"
+      ],
+      "must_not_rank_first": [
+        "2a16d024ca2188a8875e37204bb701c4"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 810bd90b5917f0a8ae82a090948e36ed of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at067",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Wann darf eine frühere Disziplinarstrafe eines Landeslehrers in einem neuen Verfahren nicht mehr berücksichtigt werden?",
+      "source": "§ 90 Landeslehrer-Dienstrechtsgesetz — Landeslehrer-Dienstrechtsgesetz",
+      "answer_identifiers": [
+        "§ 90 Landeslehrer-Dienstrechtsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 302/1984"
+      ],
+      "must_not_rank_first": [
+        "7066429b147de88cc25d75aafaaf159d"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 5478b6de4b196d2ae23cb1e3d3620a1f of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at068",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Welche elektronischen Kennzeichen dürfen bei Schafen und Ziegen verwendet werden, etwa ein Bolus?",
+      "source": "§ 15 Tierkennzeichnungs- und Registrierungsverordnung 2009 — Tierkennzeichnungs- und Registrierungsverordnung 2009",
+      "answer_identifiers": [
+        "§ 15 Tierkennzeichnungs- und Registrierungsverordnung 2009"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 291/2009"
+      ],
+      "must_not_rank_first": [
+        "eb4d06863ade55998dc5678a54a17e67"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 526715a401ecf89bb8d6abffb2f0843b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at069",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Welche Fahrzeit braucht man für das Befähigungszeugnis als Bootsmann?",
+      "source": "§ 13 Schiffsbetriebsverordnung — Schiffsbetriebsverordnung",
+      "answer_identifiers": [
+        "§ 13 Schiffsbetriebsverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 42/2022"
+      ],
+      "must_not_rank_first": [
+        "dc8748f17e44dced85dcb17b78d1e970"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk adec554ba6e865955a55a62744883e54 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at070",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Darf Israel Gewinne aus dem Verkauf von Anteilen an Immobiliengesellschaften besteuern?",
+      "source": "Art. 13 Doppelbesteuerung und Verhinderung der Steuerumgehung – Einkommen- und Vermögensteuern samt Protokoll (Israel) — Doppelbesteuerung und Verhinderung der Steuerumgehung – Einkommen- und Vermögensteuern samt Protokoll (Israel)",
+      "answer_identifiers": [
+        "Art. 13 Doppelbesteuerung und Verhinderung der Steuerumgehung – Einkommen- und Vermögensteuern samt Protokoll (Israel)"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 8/2018"
+      ],
+      "must_not_rank_first": [
+        "b57ef5f7b38ad8fcce776b25ac66a0c6"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk cf6ad9c2a80ed4068d75cd88f45007af of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at071",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Wo werden nach dem Doppelbesteuerungsabkommen mit Island Einkünfte von Künstlern und Sportlern besteuert?",
+      "source": "Art. 16 Doppelbesteuerung und zur Verhinderung der Steuerumgehung – Einkommen- und Vermögensteuern samt Protokoll (Island) — Doppelbesteuerung und zur Verhinderung der Steuerumgehung – Einkommen- und Vermögensteuern samt Protokoll (Island)",
+      "answer_identifiers": [
+        "Art. 16 Doppelbesteuerung und zur Verhinderung der Steuerumgehung – Einkommen- und Vermögensteuern samt Protokoll (Island)"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 25/2017"
+      ],
+      "must_not_rank_first": [
+        "04f0142a8e2ee147be808e35add819f1"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk ada5fd21d0a3ab6ed427fe155e71ddee of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at072",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Wer trägt nach dem Madrider Markenabkommen die Reisekosten der Delegierten zur Versammlung des besonderen Verbandes?",
+      "source": "Art. 10 Madrider Markenabkommen (Stockholmer Fassung) — Madrider Markenabkommen (Stockholmer Fassung)",
+      "answer_identifiers": [
+        "Art. 10 Madrider Markenabkommen (Stockholmer Fassung)"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 400/1973"
+      ],
+      "must_not_rank_first": [
+        "4ed374f9f4ad5056fc1270ff36f5bf7a"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk b2765c47b851fa463a4ca5982abf3dcc of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at073",
+      "type": "hard_negative",
+      "difficulty": "medium",
+      "query": "Kann das Abkommen über die Anwerbung türkischer Arbeitskräfte gekündigt werden, und mit welcher Frist?",
+      "source": "Art. 17 Anwerbung türkischer Arbeitskräfte und deren Beschäftigung in Österreich (Türkei) — Anwerbung türkischer Arbeitskräfte und deren Beschäftigung in Österreich (Türkei)",
+      "answer_identifiers": [
+        "Art. 17 Anwerbung türkischer Arbeitskräfte und deren Beschäftigung in Österreich (Türkei)"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 164/1964"
+      ],
+      "must_not_rank_first": [
+        "e3dc710639a837c902ab0a0e8c26878a"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 73cbbf790ea7b91a3562630a2f0310f5 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at074",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Kann ein Vertragsbediensteter unbezahlten Karenzurlaub nehmen, um ein behindertes Kind oder einen pflegebedürftigen Angehörigen zu pflegen?",
+      "source": "§ 29e Vertragsbedienstetengesetz 1948 — Vertragsbedienstetengesetz 1948",
+      "answer_identifiers": [
+        "§ 29e Vertragsbedienstetengesetz 1948"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 86/1948"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 528e3330e3d91fa87e1c368399d77a8a of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at075",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Welches Gericht ist für Anträge nach dem Verbraucherbehördenkooperationsgesetz zuständig, und darf die Behörde selbst auftreten?",
+      "source": "§ 8 Verbraucherbehördenkooperationsgesetz — Verbraucherbehördenkooperationsgesetz",
+      "answer_identifiers": [
+        "§ 8 Verbraucherbehördenkooperationsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 148/2006"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 70104c2f7d01ab69b831cf2f6553e60b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at076",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Welche Behörde erlässt in Österreich Anordnungen zur Entfernung terroristischer Online-Inhalte?",
+      "source": "§ 2 Terrorinhalte-Bekämpfungs-Gesetz — Terrorinhalte-Bekämpfungs-Gesetz",
+      "answer_identifiers": [
+        "§ 2 Terrorinhalte-Bekämpfungs-Gesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 80/2023"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 01743124a8db12b692d0c007667d7fee of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at077",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Welche Banken und Pensionskassen müssen der Nationalbank grenzüberschreitende Dienstleistungen melden?",
+      "source": "§ 18 Meldeverordnung ZABIL-DL 1/2022 der Oesterreichischen Nationalbank betreffend die statistische Erfassung des grenzüberschreitenden Dienstleistungsverkehrs — Meldeverordnung ZABIL-DL 1/2022 der Oesterreichischen Nationalbank betreffend die statistische Erfassung des grenzüberschreitenden Dienstleistungsverkehrs",
+      "answer_identifiers": [
+        "§ 18 Meldeverordnung ZABIL-DL 1/2022 der Oesterreichischen Nationalbank betreffend die statistische Erfassung des grenzüberschreitenden Dienstleistungsverkehrs"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 510/2021"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 2ef1bfe056f63c5869efa2700ca14468 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at078",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Ist der Bundesanteil am Kunstförderungsbeitrag seit 2025 noch zweckgebunden?",
+      "source": "§ 1 Aufhebung der bundesgesetzlichen Zweckbindung betreffend Erträgnisse aus dem Bundesanteil am Kunstförderungsbeitrag — Aufhebung der bundesgesetzlichen Zweckbindung betreffend Erträgnisse aus dem Bundesanteil am Kunstförderungsbeitrag",
+      "answer_identifiers": [
+        "§ 1 Aufhebung der bundesgesetzlichen Zweckbindung betreffend Erträgnisse aus dem Bundesanteil am Kunstförderungsbeitrag"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 25/2025"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 6bd7d39d05d1af304905707252535acc of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at079",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Was gilt nach den Dienstvorschriften für das Bundesheer als Einsatz und als Befehl?",
+      "source": "§ 2 Allgemeine Dienstvorschriften für das Bundesheer — Allgemeine Dienstvorschriften für das Bundesheer",
+      "answer_identifiers": [
+        "§ 2 Allgemeine Dienstvorschriften für das Bundesheer"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 43/1979"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk df67adedd6f8296411079803c87b3f27 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at080",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Was geschah mit den Vertragsbediensteten des Bundes, als die Bundesimmobiliengesellschaft gegründet wurde?",
+      "source": "§ 25 Bundesimmobiliengesetz — Bundesimmobiliengesetz",
+      "answer_identifiers": [
+        "§ 25 Bundesimmobiliengesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 141/2000"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk be1f59eea90d40d75345811d5ea0234a of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at081",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Dürfen gemeinnützige Bauvereinigungen mehr Verwaltungskosten verrechnen als die Pauschalbeträge?",
+      "source": "§ 5 Gebarungsrichtlinienverordnung — Gebarungsrichtlinienverordnung",
+      "answer_identifiers": [
+        "§ 5 Gebarungsrichtlinienverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 523/1979"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk e73be20dc42031e35fa04e533c696f92 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at082",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Wie viel zahlte der Bund der Versicherungsanstalt jährlich für die Übernahme der Aufgaben des Bundespensionsamts?",
+      "source": "§ 8 Bundespensionsamtübertragungs-Gesetz — Bundespensionsamtübertragungs-Gesetz",
+      "answer_identifiers": [
+        "§ 8 Bundespensionsamtübertragungs-Gesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 89/2006"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 7c97bc5f38a23770d24790646d4cb1ed of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at083",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Werden Versicherungszeiten in Montenegro für eine österreichische Pension zusammengerechnet?",
+      "source": "Art. 19 Soziale Sicherheit (Montenegro) — Soziale Sicherheit (Montenegro)",
+      "answer_identifiers": [
+        "Art. 19 Soziale Sicherheit (Montenegro)"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 51/2011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 4cd30d8befdb71f3a1488af976c38d4a of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at084",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Muss man nach dem Mineralölsteuergesetz eine Sicherheit leisten, wenn sie höchstens 200 Euro betragen würde?",
+      "source": "§ 36 Mineralölsteuergesetz 2022 — Mineralölsteuergesetz 2022",
+      "answer_identifiers": [
+        "§ 36 Mineralölsteuergesetz 2022"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 630/1994"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 7da2354e809b036ca16e659e4dcb8583 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at085",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Wie viel bekommt ein Beschuldigter höchstens als Beitrag zu den Verteidigungskosten, wenn das Ermittlungsverfahren eingestellt wird?",
+      "source": "§ 196a Strafprozeßordnung 1975 — Strafprozeßordnung 1975",
+      "answer_identifiers": [
+        "§ 196a Strafprozeßordnung 1975"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 631/1975"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 6bda5cd48ced98b9b7770e6264c94901 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at086",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Wie viel Erholungsurlaub haben Lehrpersonen, die schon vor September 2013 einer Pädagogischen Hochschule zugeteilt waren?",
+      "source": "§ 48b Vertragsbedienstetengesetz 1948 — Vertragsbedienstetengesetz 1948",
+      "answer_identifiers": [
+        "§ 48b Vertragsbedienstetengesetz 1948"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 86/1948"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk dd25318b5204e9a6b9d50f26ef5c75b3 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at087",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Wann darf die Behörde ein Fahrzeug beschlagnahmen, wenn bei einer Mautkontrolle die Sicherheit nicht bezahlt wird?",
+      "source": "§ 28 Bundesstraßen-Mautgesetz 2002 — Bundesstraßen-Mautgesetz 2002",
+      "answer_identifiers": [
+        "§ 28 Bundesstraßen-Mautgesetz 2002"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 109/2002"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk f52a0dd80e709a7f07eab97cc823f072 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at088",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Wie viel darf ein Gasnetzbetreiber für Mahnungen und für das Abschalten des Netzzugangs verrechnen?",
+      "source": "§ 18 Gas-Systemnutzungsentgelte-Verordnung 2013 — Gas-Systemnutzungsentgelte-Verordnung 2013",
+      "answer_identifiers": [
+        "§ 18 Gas-Systemnutzungsentgelte-Verordnung 2013"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 309/2012"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 18779bab29b4e21110168f6b751cbc91 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at089",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Wie alt muss man sein, um bei einer Straßenbahn als Fahrer zu arbeiten, und wie oft wird die Tauglichkeit ab 40 geprüft?",
+      "source": "§ 10 Straßenbahnverordnung 1999 — Straßenbahnverordnung 1999",
+      "answer_identifiers": [
+        "§ 10 Straßenbahnverordnung 1999"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 76/2000"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk f2802e974ed999bde3714870aeba6c47 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at090",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Bis wann durfte Finnland nach dem EU-Beitritt sein eigenes Programm für Handelssaatgut von Futterpflanzen beibehalten?",
+      "source": "Anl. 15 EU-Beitrittsvertrag - Akte — EU-Beitrittsvertrag - Akte",
+      "answer_identifiers": [
+        "Anl. 15 EU-Beitrittsvertrag - Akte"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 45/1995"
+      ],
+      "label_chunks": 7,
+      "provenance": "drafted 2026-12-09 from chunk 59305d3f638051748d390db505c23cca of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at091",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Innerhalb welcher Frist muss das Gericht nach der Festnahme über die Untersuchungshaft entscheiden?",
+      "source": "§ 174 Strafprozeßordnung 1975 — Strafprozeßordnung 1975",
+      "answer_identifiers": [
+        "§ 174 Strafprozeßordnung 1975"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 631/1975"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk c33520339353e0e6088b9af144de738b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at092",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Wie lange dauert die schriftliche Prüfung zum Geschäftsfall bei der Lehrabschlussprüfung im Einzelhandel?",
+      "source": "§ 7 Einzelhandel-Ausbildungsordnung — Einzelhandel-Ausbildungsordnung",
+      "answer_identifiers": [
+        "§ 7 Einzelhandel-Ausbildungsordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 113/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 81b7f0a81a7223fe182cabeb9c2fd974 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at093",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Welche Behörde überwacht in Österreich Verwalter alternativer Investmentfonds?",
+      "source": "§ 54 Alternative Investmentfonds Manager-Gesetz — Alternative Investmentfonds Manager-Gesetz",
+      "answer_identifiers": [
+        "§ 54 Alternative Investmentfonds Manager-Gesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 135/2013"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk fb6c0b9e867b5177f71e4cb4a8a5b27d of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at094",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Hat ein Landeslehrer Anspruch auf eine Dienstwohnung, und wer regelt das?",
+      "source": "§ 39 Landeslehrer-Dienstrechtsgesetz — Landeslehrer-Dienstrechtsgesetz",
+      "answer_identifiers": [
+        "§ 39 Landeslehrer-Dienstrechtsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 302/1984"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 3cb74fad347ca0b1e5791ab9c00f2fb4 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at095",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Darf Österreich nach dem Luftverkehrsabkommen mit Kuba die Flugfrequenzen kubanischer Fluglinien beschränken?",
+      "source": "Art. 14 Luftverkehrsabkommen (Kuba) — Luftverkehrsabkommen (Kuba)",
+      "answer_identifiers": [
+        "Art. 14 Luftverkehrsabkommen (Kuba)"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 87/2016"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk a9b792a70ee4b85531b32884cd10e3fe of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at096",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Wo sind Anträge nach den EU-Kapazitätsbestimmungen für die Binnenschifffahrt einzubringen, und wer trägt die Kosten der Nachweise?",
+      "source": "Art. 1 § 3 Binnenschifffahrtsfondsgesetz — Binnenschifffahrtsfondsgesetz",
+      "answer_identifiers": [
+        "Art. 1 § 3 Binnenschifffahrtsfondsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 69/2000"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 5e5d8502f6ea4fdfb86da505903cc0d8 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at097",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Welche Dokumentationspflichten haben Tierärzte des Tiergesundheitsdienstes bei der Abgabe von Arzneimitteln?",
+      "source": "Anl. 5 Tiergesundheitsdienst-Verordnung 2009 — Tiergesundheitsdienst-Verordnung 2009",
+      "answer_identifiers": [
+        "Anl. 5 Tiergesundheitsdienst-Verordnung 2009"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 434/2009"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-09 from chunk 7f257ad186f74ebee7ff153ec4bd5162 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at098",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Was müssen Hersteller von Recycling-Baustoffen im Abfallregister über ihre Lager angeben?",
+      "source": "Anl. 5 Recycling-Baustoffverordnung — Recycling-Baustoffverordnung",
+      "answer_identifiers": [
+        "Anl. 5 Recycling-Baustoffverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 181/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 4a0c998c86225c5089d3a79f5c7c968f of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at099",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Muss ein Bergbauberechtigter, der Erdgas speichert, eine ständig besetzte Überwachungsstelle einrichten?",
+      "source": "§ 50 Bohrlochbergbau-Verordnung — Bohrlochbergbau-Verordnung",
+      "answer_identifiers": [
+        "§ 50 Bohrlochbergbau-Verordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 367/2005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 45d46608e3a3e7f74de1759c56e3dc22 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at100",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Wie schnell muss eine Rechtsschutzversicherung den Versicherten über seine Pflichten informieren, nachdem er Deckung verlangt hat?",
+      "source": "§ 158m Versicherungsvertragsgesetz — Versicherungsvertragsgesetz",
+      "answer_identifiers": [
+        "§ 158m Versicherungsvertragsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 2/1959"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 3432609f4aa50b155fc0f6e740017c42 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at101",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Wann muss ein Bauherr eine Vorankündigung an das Arbeitsinspektorat schicken, und wie früh?",
+      "source": "Art. 2 § 6 Bauarbeitenkoordinationsgesetz — Bauarbeitenkoordinationsgesetz",
+      "answer_identifiers": [
+        "Art. 2 § 6 Bauarbeitenkoordinationsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 37/1999"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk db014b685be5dcfa38b87ba32d7359de of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at102",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Wer stellt fest, ob ein Bühnenkünstler der Bundestheater künstlerisch dienstunfähig ist?",
+      "source": "§ 2c Bundestheaterpensionsgesetz — Bundestheaterpensionsgesetz",
+      "answer_identifiers": [
+        "§ 2c Bundestheaterpensionsgesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 159/1958"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk c45c1a3984a66b794021a04849133942 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at103",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Welche Aufgaben bekommt ein Medizinproduktekaufmann in der Prüfung zum Geschäftsfall?",
+      "source": "§ 6 Medizinproduktekaufmann/Medizinproduktekauffrau-Ausbildungsordnung — Medizinproduktekaufmann/Medizinproduktekauffrau-Ausbildungsordnung",
+      "answer_identifiers": [
+        "§ 6 Medizinproduktekaufmann/Medizinproduktekauffrau-Ausbildungsordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 200/2021"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 3cd9309c3b9e53cc373088e0749016bd of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at104",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Welche Daten werden an die Kinderbetreuungsgeld-Datenbank übermittelt?",
+      "source": "§ 2 Übermittlung von Daten an die Kinderbetreuungsgeld-Datenbank — Übermittlung von Daten an die Kinderbetreuungsgeld-Datenbank",
+      "answer_identifiers": [
+        "§ 2 Übermittlung von Daten an die Kinderbetreuungsgeld-Datenbank"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 54/2021"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk bf80999a98588029a487e90a57411f08 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at105",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Wie wurde die Abbaubeteiligungsaktiengesellschaft des Bundes zur ABBAG umgewandelt?",
+      "source": "§ 1 Einrichtung und Betrieb einer Abbaumanagementgesellschaft des Bundes — Einrichtung und Betrieb einer Abbaumanagementgesellschaft des Bundes",
+      "answer_identifiers": [
+        "§ 1 Einrichtung und Betrieb einer Abbaumanagementgesellschaft des Bundes"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 51/2014"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 3a521b9ec63ac599c3b23fc9c7c56dda of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at106",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Wann endet die Zulassung eines Lebensmittelbetriebs, der eingestellt wurde?",
+      "source": "§ 6 Lebensmittelhygiene-Zulassungsverordnung — Lebensmittelhygiene-Zulassungsverordnung",
+      "answer_identifiers": [
+        "§ 6 Lebensmittelhygiene-Zulassungsverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 231/2009"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 492cf9fdb58124736bbc3a0ec9867b0e of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at107",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Für wen gilt das ILO-Übereinkommen über den Lohnschutz, und wer kann ausgenommen werden?",
+      "source": "Art. 2 Übereinkommen (Nr. 95) über den Lohnschutz — Übereinkommen (Nr. 95) über den Lohnschutz",
+      "answer_identifiers": [
+        "Art. 2 Übereinkommen (Nr. 95) über den Lohnschutz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 20/1952"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk b40887becfa610cdf4c53676d83f77ab of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at108",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Wie meldet man ein Kind im Burgenland für Unterricht auf Kroatisch oder Ungarisch an, und kann man die Anmeldung widerrufen?",
+      "source": "§ 9 Minderheiten-Schulgesetz für das Burgenland — Minderheiten-Schulgesetz für das Burgenland",
+      "answer_identifiers": [
+        "§ 9 Minderheiten-Schulgesetz für das Burgenland"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 641/1994"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 8e70285c8af4eb3a4ae0e5bc30d0258b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at109",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Für welchen Zeitraum stellt ein Unternehmen mit abweichendem Wirtschaftsjahr den Antrag auf Entlastung vom CO2-Preis?",
+      "source": "§ 18 NEHG-Durchführungsverordnung — NEHG-Durchführungsverordnung",
+      "answer_identifiers": [
+        "§ 18 NEHG-Durchführungsverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 334/2025"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 8bbf6ac80d5dc8e1cce374db4584e3ac of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at110",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Wie schnell muss der Wahlvorstand eine Betriebsratswahl in der Landwirtschaft durchführen?",
+      "source": "§ 297 Landarbeitsgesetz 2021 — Landarbeitsgesetz 2021",
+      "answer_identifiers": [
+        "§ 297 Landarbeitsgesetz 2021"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 78/2021"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 02c81745f92331d864c2e901957fc6d7 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at111",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Welche Tätigkeiten gelten nach dem Zahlungsdienstegesetz als Zahlungsdienste, zum Beispiel Bareinzahlungen auf ein Konto?",
+      "source": "§ 1 Zahlungsdienstegesetz 2018 — Zahlungsdienstegesetz 2018",
+      "answer_identifiers": [
+        "§ 1 Zahlungsdienstegesetz 2018"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 17/2018"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 40bce28d8ea5f5257dc6c3b5b4adba50 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at112",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Wie wird ein Schiedsgericht bei einem Streit über das Übereinkommen über die biologische Vielfalt zusammengesetzt?",
+      "source": "Anl. 2 Übereinkommen über die biologische Vielfalt — Übereinkommen über die biologische Vielfalt",
+      "answer_identifiers": [
+        "Anl. 2 Übereinkommen über die biologische Vielfalt"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 213/1995"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk bdd6078f2ea4dbb0ede6bfccaf6a013b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at113",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Wem muss der Wahlvorstand das Ergebnis einer Betriebsratswahl in einem land- und forstwirtschaftlichen Betrieb mitteilen?",
+      "source": "§ 34 Land- und forstwirtschaftliche Betriebsrats-Wahlordnung — Land- und forstwirtschaftliche Betriebsrats-Wahlordnung",
+      "answer_identifiers": [
+        "§ 34 Land- und forstwirtschaftliche Betriebsrats-Wahlordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 124/2023"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk e2be653f9903cefbfaedcf65f888fd55 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at114",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Ab wann hat ein Fremder, der in Österreich um internationalen Schutz ansucht, ein Recht auf Verbleib?",
+      "source": "§ 39 Asylgesetz 2005 — Asylgesetz 2005",
+      "answer_identifiers": [
+        "§ 39 Asylgesetz 2005"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 100/2005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 92843033878e3317f4fb86071ba12976 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at115",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Was gilt, wenn ein Eigentümer einer Liegenschaft in Bulgarien auf das Kaufangebot nicht rechtzeitig antwortet?",
+      "source": "§ 35 Verteilungsgesetz Bulgarien — Verteilungsgesetz Bulgarien",
+      "answer_identifiers": [
+        "§ 35 Verteilungsgesetz Bulgarien"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 129/1964"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 036cd40dfd051652f0f6d375b6c3e85c of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at116",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Welche Mehrheiten der Gläubiger braucht man, damit ein Sanierungsplan angenommen wird?",
+      "source": "§ 147 Insolvenzordnung — Insolvenzordnung",
+      "answer_identifiers": [
+        "§ 147 Insolvenzordnung"
+      ],
+      "answer_documents": [
+        "RGBl. Nr. 337/1914"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk db519bf377d06c22ebdd7c274fabeb65 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at117",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Für welche Übertretungen des Tiertransportgesetzes darf eine Organstrafverfügung ausgestellt werden?",
+      "source": "§ 1 Tatbestände des Tiertransportgesetzes, für die durch Organstrafverfügung eine Geldstrafe eingehoben werden darf — Tatbestände des Tiertransportgesetzes, für die durch Organstrafverfügung eine Geldstrafe eingehoben werden darf",
+      "answer_identifiers": [
+        "§ 1 Tatbestände des Tiertransportgesetzes, für die durch Organstrafverfügung eine Geldstrafe eingehoben werden darf"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 69/2024"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk b5e722a2e75caf8fb7606db5f8bc72bb of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at118",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Nach welchen Bestimmungen des ArbeitnehmerInnenschutzgesetzes werden Verstöße gegen die Gesundheitsüberwachung am Arbeitsplatz bestraft?",
+      "source": "§ 9 Verordnung über die Gesundheitsüberwachung am Arbeitsplatz 2025 — Verordnung über die Gesundheitsüberwachung am Arbeitsplatz 2025",
+      "answer_identifiers": [
+        "§ 9 Verordnung über die Gesundheitsüberwachung am Arbeitsplatz 2025"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 27/1997"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 087f91c1b119e5a2fc350e946e3c96be of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at119",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Darf jemand an Jugoslawien ausgeliefert werden, wenn ihm dort die Todesstrafe droht?",
+      "source": "Art. 10 Auslieferung (BR Jugoslawien) — Auslieferung (BR Jugoslawien)",
+      "answer_identifiers": [
+        "Art. 10 Auslieferung (BR Jugoslawien)"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 546/1983"
+      ],
+      "label_chunks": 1,
+      "near_duplicates": 1,
+      "provenance": "drafted 2026-12-09 from chunk ddfdabba46299edb2dfeda264effb31b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at120",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Kann ein Lieferant sich bei einer Behörde über unlautere Handelspraktiken eines Käufers beschweren?",
+      "source": "§ 5g Faire-Wettbewerbsbedingungen-Gesetz — Faire-Wettbewerbsbedingungen-Gesetz",
+      "answer_identifiers": [
+        "§ 5g Faire-Wettbewerbsbedingungen-Gesetz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 392/1977"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 936701e1c2d853bab8eb3cf2a0146b66 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at121",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Seit wann gilt das Abkommen mit dem Internationalen Strafgerichtshof über die Vollstreckung von Freiheitsstrafen in Österreich?",
+      "source": "Vollstreckung von Strafen des Internationalen Strafgerichtshofs — Vollstreckung von Strafen des Internationalen Strafgerichtshofs",
+      "answer_identifiers": [
+        "Vollstreckung von Strafen des Internationalen Strafgerichtshofs"
+      ],
+      "answer_documents": [
+        "BGBl. III Nr. 201/2005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk a3a348c61f8c9448d7087d57d37a589b of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at122",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Welche Strafe droht für Menschenhandel mit Erwachsenen, und was zählt als Ausbeutung?",
+      "source": "§ 104a Strafgesetzbuch — Strafgesetzbuch",
+      "answer_identifiers": [
+        "§ 104a Strafgesetzbuch"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 60/1974"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 3af5dc1b95c0c25d962b9fbde7a0c4bf of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "at123",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Wie hoch ist die Geldstrafe, wenn jemand ein Gewerbe ohne den nötigen Geschäftsführer ausübt?",
+      "source": "§ 367 Gewerbeordnung 1994 — Gewerbeordnung 1994",
+      "answer_identifiers": [
+        "§ 367 Gewerbeordnung 1994"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 194/1994"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-09 from chunk 55cba69cc720292373f4b5cbd3ba760f of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at124",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Welche Strafe droht für grenzüberschreitenden Prostitutionshandel, und mehr bei Gewerbsmäßigkeit?",
+      "source": "§ 217 Strafgesetzbuch — Strafgesetzbuch",
+      "answer_identifiers": [
+        "§ 217 Strafgesetzbuch"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 60/1974"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 35a67a7c08f98d4bd966a52d001dbaf0 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at125",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Welche Höflichkeitsformeln sollen Gerichte im Schriftverkehr mit anderen Behörden weglassen?",
+      "source": "§ 51 Geschäftsordnung für die Gerichte I. und II. Instanz — Geschäftsordnung für die Gerichte I. und II. Instanz",
+      "answer_identifiers": [
+        "§ 51 Geschäftsordnung für die Gerichte I. und II. Instanz"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 264/1951"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 0fc1dfe14f2e49d2b02d7f04a185a78d of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at126",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Wann muss ein Gericht die Übergabe einer Person nach einem Europäischen Haftbefehl aufschieben?",
+      "source": "§ 25 Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union — Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union",
+      "answer_identifiers": [
+        "§ 25 Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 36/2004"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 27fb392e6886ee975041a4c9d62d159f of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at127",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Welches Mindestkapital und welche Haftpflichtversicherung braucht ein elektronischer Zustelldienst für die Zulassung?",
+      "source": "§ 3 Zustelldiensteverordnung — Zustelldiensteverordnung",
+      "answer_identifiers": [
+        "§ 3 Zustelldiensteverordnung"
+      ],
+      "answer_documents": [
+        "BGBl. II Nr. 233/2005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 2ef16e0acf5ca0d1fb363df1f2253bdf of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at128",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Welche Regeln gelten, wenn ein psychisch kranker Beschuldigter vorläufig in einer forensischen Einrichtung untergebracht wird?",
+      "source": "§ 433 Strafprozeßordnung 1975 — Strafprozeßordnung 1975",
+      "answer_identifiers": [
+        "§ 433 Strafprozeßordnung 1975"
+      ],
+      "answer_documents": [
+        "BGBl. Nr. 631/1975"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-09 from chunk 589782a6920001424ddedca1a2c7ac92 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at129",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Darf ein Elternteil mit seinem kleinen Kind im Spital aufgenommen werden?",
+      "source": "Art. 25 Patientencharta (Bund – OÖ) — Patientencharta (Bund – OÖ)",
+      "answer_identifiers": [
+        "Art. 25 Patientencharta (Bund – OÖ)",
+        "Art. 25 Patientencharta (Bund – NÖ)",
+        "Art. 25 Patientencharta (Bund – Kärnten)",
+        "Art. 25 Patientencharta (Bund – Burgenland)",
+        "Art. 25 Patientencharta (Bund – Wien)",
+        "Art. 25 Patientencharta (Bund – Steiermark)",
+        "Art. 25 Patientencharta (Bund – Vorarlberg)",
+        "Art. 25 Patientencharta (Bund – Salzburg)"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 116/2001",
+        "BGBl. I Nr. 36/2002",
+        "BGBl. I Nr. 195/1999",
+        "BGBl. I Nr. 89/2001",
+        "BGBl. I Nr. 42/2006",
+        "BGBl. I Nr. 153/2002",
+        "BGBl. I Nr. 127/2003",
+        "BGBl. I Nr. 140/2006"
+      ],
+      "label_chunks": 8,
+      "provenance": "drafted 2026-12-09 from chunk b05313f85c983caf5f9002a90cd43fc4 of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "at130",
+      "type": "underspecified",
+      "difficulty": "medium",
+      "query": "Darf ein Arzt ein Kind gegen den Willen der Eltern behandeln, wenn Lebensgefahr besteht?",
+      "source": "Art. 24 Patientencharta (Bund – Wien) — Patientencharta (Bund – Wien)",
+      "answer_identifiers": [
+        "Art. 24 Patientencharta (Bund – Wien)",
+        "Art. 24 Patientencharta (Bund – OÖ)",
+        "Art. 24 Patientencharta (Bund – Kärnten)",
+        "Art. 24 Patientencharta (Bund – Burgenland)",
+        "Art. 24 Patientencharta (Bund – NÖ)",
+        "Art. 24 Patientencharta (Bund – Vorarlberg)",
+        "Art. 24 Patientencharta (Bund – Steiermark)",
+        "Art. 24 Patientencharta (Bund – Salzburg)",
+        "Art. 24 Patientencharta (Bund – Tirol)"
+      ],
+      "answer_documents": [
+        "BGBl. I Nr. 42/2006",
+        "BGBl. I Nr. 116/2001",
+        "BGBl. I Nr. 195/1999",
+        "BGBl. I Nr. 89/2001",
+        "BGBl. I Nr. 36/2002",
+        "BGBl. I Nr. 127/2003",
+        "BGBl. I Nr. 153/2002",
+        "BGBl. I Nr. 140/2006",
+        "BGBl. I Nr. 88/2003"
+      ],
+      "label_chunks": 9,
+      "provenance": "drafted 2026-12-09 from chunk ac7d8f9841f1dfe68e65c50a3527ab5a of at_ris; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "ato01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Wie bekomme ich Moos aus meinem Rasen?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Wie lange muss man ein Ei kochen, damit das Eigelb weich bleibt?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Warum schnurren Katzen?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Wie entlüftet man einen Heizkörper?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Welche Muskeln trainiert man beim Rudern?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Wie weit ist der Mond von der Erde entfernt?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato07",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Wie lagert man frische Kräuter am besten?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato08",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Wie verhindere ich, dass meine Brille beim Kochen beschlägt?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato09",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Wie beantrage ich eine dauerhafte Aufenthaltserlaubnis in Neuseeland?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato10",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Welche Promillegrenze gilt für Autofahrer in Irland?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato11",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Darf ein Vermieter in Südafrika die ganze Kaution für die Reinigung behalten?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato12",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Wie lange dauert der Mutterschaftsurlaub in Indien?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato13",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Wie hoch ist der Mindestlohn in Mexiko?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato14",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Wie gründe ich eine Firma in Nigeria?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato15",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Ist das Überqueren der Straße bei Rot in Singapur strafbar?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    },
+    {
+      "id": "ato16",
+      "type": "out_of_domain",
+      "subtype": "foreign_law",
+      "difficulty": "hard",
+      "query": "Wie wird in Brasilien ohne Testament geerbt?",
+      "answer_chunks": [],
+      "source": "not answerable from at_ris",
+      "provenance": "written 2026-12-09",
+      "holdout": false
+    }
+  ]
+}
