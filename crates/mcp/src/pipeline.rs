@@ -106,8 +106,13 @@ pub struct Config {
     pub gate_sample: usize,
     /// Jurisdictions this corpus does not cover, as the corpus declares them
     /// (`corpus_meta.gate.foreign`), lowercased. A query naming one is refused unless
-    /// the retrieved text names it too (`ROADMAP.md` Stage 1).
+    /// the retrieved text names it too (`ROADMAP.md` Stage 1). Beside them, the names no
+    /// served domain covers (`JURISDICTIONS_FILE`, `FAILURE_MODES.md` §4).
     pub gate_foreign: Vec<String>,
+    /// The names of every jurisdiction the engine serves, lowercased (`DOMAINS_FILE`). A
+    /// query naming one is not refused for naming a foreign one too: a comparison of the
+    /// United Kingdom and Australia is half answerable, and half is the caller's to judge.
+    pub gate_served: Vec<String>,
     /// How many top-ranked candidates sibling expansion walks from.
     ///
     /// ! Seeds, ✗ the whole pool. Expanding 60 candidates at up to 1,313
@@ -227,6 +232,7 @@ impl Default for Config {
             domain_lexical_floor: 0.0,
             gate_sample: 5,
             gate_foreign: Vec::new(),
+            gate_served: Vec::new(),
             // ! p50 is 22 chunks per regulation and p95 is 210, so 5 seeds x 40
             // is the common case whole and the tail bounded. Measured cost of
             // the widest possible walk — siblings of 10 seeds drawn from the 10
@@ -322,8 +328,13 @@ fn apply_corpus_gate(
     let parsed = declared.map(Gate::parse);
     // ! The jurisdiction list is a fact about the corpus, ✗ a floor measured on its
     // clusters, so a stale calibration still supplies it.
+    // ! Added to, ✗ replacing, the names no served domain covers (`JURISDICTIONS_FILE`).
     if let Some(Ok(g)) = &parsed {
-        cfg.gate_foreign = g.foreign.iter().map(|f| f.to_lowercase()).collect();
+        for f in g.foreign.iter().map(|f| f.to_lowercase()) {
+            if !cfg.gate_foreign.contains(&f) {
+                cfg.gate_foreign.push(f);
+            }
+        }
     }
     let source = match parsed {
         Some(Ok(g)) if g.clusters == clusters => {
@@ -355,38 +366,42 @@ fn apply_corpus_gate(
     Ok(())
 }
 
-/// Words of `text`, lowercased and space-delimited at both ends, for whole-word search.
-fn padded_words(text: &str) -> String {
-    let words: Vec<String> = text
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|w| !w.is_empty())
-        .map(str::to_lowercase)
-        .collect();
-    format!(" {} ", words.join(" "))
-}
-
-/// The first declared foreign jurisdiction the query names that no retrieved body names.
+/// The first foreign jurisdiction the query names that no retrieved body names.
 ///
 /// ! The bodies are the check that keeps this from refusing real questions: the corpus
 /// holds Indonesia's treaties, so "perjanjian ekstradisi Indonesia dengan Australia" names
 /// Australia and so does the treaty text retrieved for it. A question about Malaysian
 /// marriage law names Malaysia and retrieves Indonesian marriage law, which does not.
-fn foreign_unanswered(query: &str, bodies: &[String], foreign: &[String]) -> Option<String> {
+///
+/// ! A query that also names a served jurisdiction (`served`) is not refused here: it is
+/// at least half a question this engine answers.
+///
+/// ! Matched as `domains::names` matches: a Latin name is a whole word or phrase, any
+/// other script a substring (`澳洲` inside `在澳洲租房子`, which has no word breaks).
+fn foreign_unanswered(
+    query: &str,
+    bodies: &[String],
+    foreign: &[String],
+    served: &[String],
+) -> Option<String> {
     if foreign.is_empty() {
         return None;
     }
-    let q = padded_words(query);
+    let q = query.to_lowercase();
+    if served.iter().any(|n| crate::domains::names(&q, n)) {
+        return None;
+    }
     let named: Vec<&String> = foreign
         .iter()
-        .filter(|f| q.contains(&format!(" {f} ")))
+        .filter(|f| crate::domains::names(&q, f))
         .collect();
     if named.is_empty() {
         return None;
     }
-    let text = padded_words(&bodies.join(" "));
+    let text = bodies.join(" ").to_lowercase();
     named
         .into_iter()
-        .find(|f| !text.contains(&format!(" {f} ")))
+        .find(|f| !crate::domains::names(&text, f))
         .cloned()
 }
 
@@ -848,6 +863,7 @@ impl Pipeline {
         // real retrieval. A transparency tool that is cheaper than the thing it
         // explains is explaining something else.
         let exempt = !identifiers.is_empty();
+        let mut foreign = None;
         let lexical = if exempt {
             1.0
         } else {
@@ -867,10 +883,20 @@ impl Pipeline {
                 .into_iter()
                 .map(|r| r.body)
                 .collect();
+            // ! The refusal `domain_gate` makes, here too, so selection across domains
+            // (`domains::gates`) sees it: ✗ only the winner's own search.
+            foreign = foreign_unanswered(
+                query,
+                &bodies,
+                &self.cfg.gate_foreign,
+                &self.cfg.gate_served,
+            );
             self.vectorizer.evidence(query, &bodies)
         };
         let passes = exempt
-            || (lexical >= self.cfg.domain_lexical_floor && top_cluster >= self.cfg.domain_floor);
+            || (foreign.is_none()
+                && lexical >= self.cfg.domain_lexical_floor
+                && top_cluster >= self.cfg.domain_floor);
         // ! The nearest chunk in the probed clusters: the dense arm's own top row, one row
         // under a `LIMIT` (§7.5). It compares across corpora where the centroid does not:
         // both are cosines in the one vector space every domain declares, but a centroid
@@ -2065,7 +2091,12 @@ impl Pipeline {
             .into_iter()
             .map(|r| r.body)
             .collect();
-        if let Some(name) = foreign_unanswered(query, &bodies, &self.cfg.gate_foreign) {
+        if let Some(name) = foreign_unanswered(
+            query,
+            &bodies,
+            &self.cfg.gate_foreign,
+            &self.cfg.gate_served,
+        ) {
             progress.push(format!(
                 "domain gate: the query names {name}, and no retrieved text does"
             ));
@@ -2648,22 +2679,62 @@ mod tests {
         let marriage =
             vec!["Perkawinan hanya diizinkan bila pria dan wanita berumur 19 tahun.".to_owned()];
         assert_eq!(
-            foreign_unanswered("batas usia menikah di Malaysia", &marriage, &foreign).as_deref(),
+            foreign_unanswered("batas usia menikah di Malaysia", &marriage, &foreign, &[])
+                .as_deref(),
             Some("malaysia")
         );
         // A treaty question: the corpus holds the treaty, and the treaty names the country.
         let treaty =
             vec!["Persetujuan Ekstradisi antara Republik Indonesia dan Australia".to_owned()];
         assert_eq!(
-            foreign_unanswered("ekstradisi Indonesia dengan Australia", &treaty, &foreign),
+            foreign_unanswered(
+                "ekstradisi Indonesia dengan Australia",
+                &treaty,
+                &foreign,
+                &[]
+            ),
             None
         );
         // Whole words only: "malaysian" is not "malaysia", and no list means no rule.
         assert_eq!(
-            foreign_unanswered("hukum malaysian", &marriage, &foreign),
+            foreign_unanswered("hukum malaysian", &marriage, &foreign, &[]),
             None
         );
-        assert_eq!(foreign_unanswered("hukum Malaysia", &marriage, &[]), None);
+        assert_eq!(
+            foreign_unanswered("hukum Malaysia", &marriage, &[], &[]),
+            None
+        );
+    }
+
+    #[test]
+    fn a_name_without_word_breaks_is_found_and_a_served_one_lets_the_question_through() {
+        let foreign = vec![
+            "澳洲".to_owned(),
+            "australia".to_owned(),
+            "new zealand".to_owned(),
+        ];
+        let rent = vec!["出租人應於租賃關係存續中保持租賃物合於約定使用之狀態".to_owned()];
+        assert_eq!(
+            foreign_unanswered("在澳洲租房子,房東可以隨時漲房租嗎?", &rent, &foreign, &[])
+                .as_deref(),
+            Some("澳洲")
+        );
+        // A phrase is matched whole.
+        assert_eq!(
+            foreign_unanswered("work visa in New Zealand", &rent, &foreign, &[]).as_deref(),
+            Some("new zealand")
+        );
+        // A comparison with a served jurisdiction is half answerable: not refused here.
+        let served = vec!["united kingdom".to_owned(), "uk".to_owned()];
+        assert_eq!(
+            foreign_unanswered(
+                "minimum wage in the UK and Australia",
+                &rent,
+                &foreign,
+                &served
+            ),
+            None
+        );
     }
 
     #[test]

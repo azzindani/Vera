@@ -79,6 +79,62 @@ pub(crate) fn parse(body: &str) -> Result<Vec<Entry>, String> {
     Ok(file.domains)
 }
 
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Jurisdictions {
+    /// The file's own notes, ignored.
+    #[serde(default, rename = "_doc")]
+    _doc: Option<serde_json::Value>,
+    /// One group per jurisdiction: every name a query may give it, in any language.
+    jurisdictions: Vec<Vec<String>>,
+}
+
+/// What a `JURISDICTIONS_FILE` says against the names the domains serve.
+#[derive(Debug, Default, PartialEq)]
+pub(crate) struct World {
+    /// The names of the groups none of whose names is served, lowercased.
+    pub(crate) foreign: Vec<String>,
+    /// How many groups those are.
+    pub(crate) groups: usize,
+    /// Every name of the groups that ARE served, lowercased: `印度尼西亚` is Indonesia
+    /// though `DOMAINS_FILE` lists it only as `Indonesia`.
+    pub(crate) served: Vec<String>,
+}
+
+/// Parse a `JURISDICTIONS_FILE` and split its groups by whether a domain serves them.
+///
+/// ! A group is foreign as a whole or not at all: `Australia` and `澳洲` are one
+/// jurisdiction, and serving it under one name serves it under all of them. A served name
+/// is matched exactly, ✗ contained, so a served `United Kingdom` does not serve a group
+/// that merely mentions it.
+/// ! A served group's names are served names: without them `印度尼西亚` (Indonesia)
+/// would be refused for containing `印度` (India).
+///
+/// # Errors
+/// Malformed JSON, an unknown key, or an empty group or name.
+pub(crate) fn foreign(body: &str, served: &[String]) -> Result<World, String> {
+    let file: Jurisdictions = serde_json::from_str(body).map_err(|e| e.to_string())?;
+    let mut world = World::default();
+    for group in &file.jurisdictions {
+        let lower: Vec<String> = group.iter().map(|n| n.trim().to_lowercase()).collect();
+        if lower.is_empty() || lower.iter().any(String::is_empty) {
+            return Err(format!("an empty group or name: {group:?}"));
+        }
+        let into = if lower.iter().any(|n| served.contains(n)) {
+            &mut world.served
+        } else {
+            world.groups += 1;
+            &mut world.foreign
+        };
+        for n in lower {
+            if !into.contains(&n) {
+                into.push(n);
+            }
+        }
+    }
+    Ok(world)
+}
+
 /// A domain being served: its name and the pipeline over its corpus.
 pub(crate) struct Domain {
     pub(crate) name: String,
@@ -448,6 +504,54 @@ mod tests {
             ),
             vec![0]
         );
+    }
+
+    #[test]
+    fn a_jurisdiction_served_under_any_name_is_not_foreign() {
+        let body = r#"{"_doc": "x", "jurisdictions": [
+            ["Australia", "Australian", "澳洲"],
+            ["United Kingdom", "Britain"],
+            ["New Zealand"]
+        ]}"#;
+        let served = vec!["united kingdom".to_owned(), "uk".to_owned()];
+        let world = foreign(body, &served).expect("valid");
+        assert_eq!(world.groups, 2);
+        assert_eq!(
+            world.foreign,
+            vec!["australia", "australian", "澳洲", "new zealand"]
+        );
+        assert_eq!(world.served, vec!["united kingdom", "britain"]);
+        assert!(foreign(r#"{"jurisdictions": [[]]}"#, &served).is_err());
+        assert!(foreign(r#"{"jurisdictions": [[" "]]}"#, &served).is_err());
+        assert!(foreign(r#"{"countries": []}"#, &served).is_err());
+    }
+
+    #[test]
+    fn the_shipped_jurisdictions_file_parses_and_serves_what_the_std_domains_name() {
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../config/");
+        let world = std::fs::read_to_string(format!("{root}jurisdictions.json")).expect("file");
+        let std = std::fs::read_to_string(format!("{root}domains.std.json")).expect("file");
+        let served: Vec<String> = parse(&std)
+            .expect("domains")
+            .iter()
+            .flat_map(|e| e.jurisdiction.iter().map(|n| n.to_lowercase()))
+            .collect();
+        let w = foreign(&world, &served).expect("valid");
+        for kept in [
+            "japan",
+            "canada",
+            "austria",
+            "hong kong",
+            "臺灣",
+            "日本",
+            "印度尼西亚",
+        ] {
+            assert!(!w.foreign.iter().any(|n| n == kept), "{kept} is served");
+        }
+        assert!(w.served.iter().any(|n| n == "印度尼西亚"));
+        for gone in ["australia", "new zealand", "澳洲", "singapore", "印度"] {
+            assert!(w.foreign.iter().any(|n| n == gone), "{gone} is foreign");
+        }
     }
 
     #[test]

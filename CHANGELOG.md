@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- **A question about a country no domain serves is refused** (`JURISDICTIONS_FILE`,
+  `config/jurisdictions.json`). Every std corpus declared no foreign jurisdictions, so
+  "What is the minimum wage in Australia?" was answered by whichever labour code lay
+  nearest: 6 to 8 of each set's 8 foreign-law questions. The file groups each
+  jurisdiction's names in every language asked; a group no domain lists is foreign, and
+  each domain's gate, in selection as in search, refuses a query naming one unless the
+  text retrieved for it names it too, or the query also names a served jurisdiction.
+  Non-Latin names now match as substrings (`澳洲` in `在澳洲租房子`), as `domains::names`
+  already did (`FAILURE_MODES.md` §4). The eval sets it for every multi-domain run.
+
 ### Fixed
 
 - **One connection pool per database, ✗ per domain.** Each domain kept the connections its

@@ -220,7 +220,17 @@ def main() -> None:
         VOCAB_DIR=str(bundle),
         BM25_VOCAB="/vocab/corpus.bm25.json",
         ALGORITHMS_PATH=f"/cfg/{corpus['algorithms']}",
-        **({"DOMAINS_FILE": f"/cfg/{domains}", "BUNDLES_DIR": str(ravel / "work")} if domains else {}),
+        **(
+            {
+                "DOMAINS_FILE": f"/cfg/{domains}",
+                "BUNDLES_DIR": str(ravel / "work"),
+                # ! The engine as served: a question about a country no domain covers is
+                # refused (`FAILURE_MODES.md` §4). Set JURISDICTIONS_FILE= to measure without.
+                "JURISDICTIONS_FILE": "/cfg/jurisdictions.json",
+            }
+            if domains
+            else {}
+        ),
         **corpus.get("engine", {}),
         **dict(s.split("=", 1) for s in args.set),
     )

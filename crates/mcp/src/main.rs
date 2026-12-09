@@ -230,6 +230,11 @@ struct Settings {
     /// `DOMAINS_FILE`: the domains to serve, when more than the one `DATABASE_URL` names
     /// (`docs/operations/SCALING.md` §4). `None` serves exactly that one, as before.
     domains_file: Option<std::path::PathBuf>,
+    /// `JURISDICTIONS_FILE`: the world's jurisdictions, one group of names each. A group
+    /// no served domain names is foreign, and a query naming it is refused unless the text
+    /// retrieved for it names it too (`docs/design/FAILURE_MODES.md` §4). `None`: no rule
+    /// beyond what each corpus declares.
+    jurisdictions_file: Option<std::path::PathBuf>,
     max_concurrency: usize,
     transport: Transport,
     http_addr: String,
@@ -265,6 +270,10 @@ impl Settings {
             embed_endpoint: required("EMBED_ENDPOINT")?,
             bm25_vocab: required("BM25_VOCAB")?.into(),
             domains_file: std::env::var("DOMAINS_FILE")
+                .ok()
+                .filter(|v| !v.trim().is_empty())
+                .map(|v| v.trim().into()),
+            jurisdictions_file: std::env::var("JURISDICTIONS_FILE")
                 .ok()
                 .filter(|v| !v.trim().is_empty())
                 .map(|v| v.trim().into()),
@@ -352,6 +361,8 @@ impl Settings {
                 gate_sample: parsed("GATE_SAMPLE", "positive integer", d.gate_sample)?,
                 // ! Declared by the corpus (`corpus_meta.gate.foreign`), ✗ configured.
                 gate_foreign: d.gate_foreign,
+                // ! Read from DOMAINS_FILE and JURISDICTIONS_FILE (`foreign_gate`).
+                gate_served: d.gate_served,
                 // ! Fitted against the eval set, never chosen by hand
                 // (`docs/design/SCORING.md` §4) -- and env-driven for the same reason
                 // the arm weights are: they are properties of the CORPUS, and
@@ -640,11 +651,45 @@ async fn open_domains(
     let mut opened: Vec<domains::Domain> = Vec::with_capacity(entries.len());
     let mut provider: Option<(Arc<embed::HttpProvider>, String, i32)> = None;
     let mut pools = Pools::new(s, &entries)?;
+    let gate = foreign_gate(s, &entries)?;
     for entry in &entries {
-        opened.push(open_domain(s, entry, &mut provider, &mut pools).await?);
+        opened.push(open_domain(s, entry, &mut provider, &mut pools, &gate).await?);
     }
     let registry = domains::merged_registry(&opened);
     Ok((opened, registry))
+}
+
+/// `(foreign, served)`: the names of the jurisdictions no domain serves
+/// (`JURISDICTIONS_FILE`) and of those the domains do (`DOMAINS_FILE`), lowercased, for
+/// every domain's gate (`pipeline::Config::gate_foreign`, `gate_served`).
+fn foreign_gate(
+    s: &Settings,
+    entries: &[domains::Entry],
+) -> Result<(Vec<String>, Vec<String>), String> {
+    let mut served: Vec<String> = entries
+        .iter()
+        .flat_map(|e| e.jurisdiction.iter().map(|n| n.trim().to_lowercase()))
+        .filter(|n| !n.is_empty())
+        .collect();
+    let Some(path) = &s.jurisdictions_file else {
+        return Ok((Vec::new(), served));
+    };
+    let body = std::fs::read_to_string(path)
+        .map_err(|e| format!("JURISDICTIONS_FILE={} \u{b7} {e}", path.display()))?;
+    let world = domains::foreign(&body, &served)
+        .map_err(|e| format!("JURISDICTIONS_FILE={} \u{b7} {e}", path.display()))?;
+    log!(
+        "jurisdictions \u{b7} {} not served \u{b7} {} names a query is refused for \
+         unless the retrieved text names them too",
+        world.groups,
+        world.foreign.len()
+    );
+    for n in world.served {
+        if !served.contains(&n) {
+            served.push(n);
+        }
+    }
+    Ok((world.foreign, served))
 }
 
 /// The connection string a domain reads, from the variable `DOMAINS_FILE` names for it.
@@ -760,6 +805,7 @@ async fn open_domain(
     entry: &domains::Entry,
     provider: &mut Option<(Arc<embed::HttpProvider>, String, i32)>,
     pools: &mut Pools,
+    (foreign, served): &(Vec<String>, Vec<String>),
 ) -> Result<domains::Domain, Box<dyn std::error::Error>> {
     let ops = pools.ops(s, entry).await?;
 
@@ -808,6 +854,8 @@ async fn open_domain(
     };
     let vectorizer = bm25::QueryVectorizer::load(&entry.vocab)?;
     let mut cfg = s.pipeline.clone();
+    cfg.gate_foreign.clone_from(foreign);
+    cfg.gate_served.clone_from(served);
     if entry.algorithms.is_some() {
         cfg.algorithms = load_algorithms_from(entry.algorithms.as_deref(), &cfg.factor_weights)?;
     }
@@ -1513,6 +1561,7 @@ mod tests {
             embed_endpoint: "http://embed:80".into(),
             bm25_vocab: "/vocab/corpus.bm25.json".into(),
             domains_file: None,
+            jurisdictions_file: None,
             max_concurrency: 4,
             transport: Transport::Http,
             http_addr: "0.0.0.0:8081".into(),

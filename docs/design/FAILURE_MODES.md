@@ -75,6 +75,18 @@ because it tracks language, not subject. Lexical evidence alone cannot reject an
 general-knowledge question (0.789), because English function words do occur in this
 corpus.
 
+**A question about a country no domain serves** passes both halves: "What is the minimum
+wage in Australia?" is a legal question, and every labour code holds its words. Measured
+on four std sets (2026-12-09, `eval_corpus.py std_<c> --label sets_2612`), the eight
+foreign-law questions of each were answered 7, 6, 8 and 6 times. **Stopped by**
+`JURISDICTIONS_FILE` (`config/jurisdictions.json`): the world's jurisdictions, one group of
+names each in every language the corpora are asked in. A group none of whose names a served
+domain lists is foreign, and every domain's gate, in `explain` (so selection across domains
+sees it) and in `search`, refuses a query that names one unless the text retrieved for it
+names it too: a treaty with Australia stays answerable. A query that also names a served
+jurisdiction is not refused for it, being half answerable. Names that are also common words
+(Georgia, Jordan, Indian) are left out of the file on purpose.
+
 ---
 
 ## 5. Unbounded queue, OOM via waiters
