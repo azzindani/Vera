@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **One connection pool per database, ✗ per domain.** Each domain kept the connections its
+  busiest moment opened, so an engine serving 16 domains of one database held 119 of the
+  server's 120 and a second engine could not start. The domains of a database now share a
+  pool sized for the engine's concurrency (`DB_POOL_SIZE`), each checkout setting its
+  schema; a pool the database cannot accept is refused at startup, and a request that
+  finds every connection busy fails after `STATEMENT_TIMEOUT_MS` instead of waiting
+  forever (`FAILURE_MODES.md` §5b). A search counts four arms, ✗ three.
+
 ## v0.1.1 · 2026-11-18 · ranking inside the regulation, a faster embedder
 
 A point release. The v0.2.0 accuracy targets (`docs/project/ROADMAP.md` Stage 3) are **not**

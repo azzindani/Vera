@@ -3022,6 +3022,38 @@ mod live {
 
     #[tokio::test]
     #[ignore = "needs the fixture corpus · VERA_FX_DSN"]
+    async fn domains_sharing_one_connection_each_read_their_own_schema() {
+        // ! One connection, two schemas, read in turn: a checkout that did not set its
+        // path would answer from the schema the connection last served. The second
+        // schema holds an empty `corpus_meta`, so reading the wrong one is visible.
+        let admin = store::connect(&dsn(), 1, 0).expect("pool");
+        admin
+            .get()
+            .await
+            .expect("connection")
+            .batch_execute(
+                "CREATE SCHEMA IF NOT EXISTS fx_other;
+                 CREATE TABLE IF NOT EXISTS fx_other.corpus_meta (LIKE public.corpus_meta)",
+            )
+            .await
+            .expect("second schema");
+        let pool = store::connect(&dsn(), 1, 15_000).expect("pool");
+        let home = SearchOps::in_schema(pool.clone(), None).expect("home");
+        let other = SearchOps::in_schema(pool, Some("fx_other")).expect("other");
+        for _ in 0..2 {
+            assert!(home.corpus_meta().await.is_ok(), "the fixture's own schema");
+            assert!(
+                matches!(other.corpus_meta().await, Err(store::StoreError::NoCorpus)),
+                "the empty schema, ✗ the one the connection served before"
+            );
+        }
+        assert!(
+            SearchOps::in_schema(store::connect(&dsn(), 1, 0).expect("pool"), Some("a b")).is_err()
+        );
+    }
+
+    #[tokio::test]
+    #[ignore = "needs the fixture corpus · VERA_FX_DSN"]
     async fn the_provider_reproduces_the_stored_vectors() {
         // ! The canary in miniature, and the reason every test below can run
         // without a GPU. If seed.py's formula and FixtureProvider's ever

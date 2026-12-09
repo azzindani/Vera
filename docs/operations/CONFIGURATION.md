@@ -69,7 +69,8 @@ The engine never materialises the corpus — arms return `(id, score)` under a `
 | `MAX_CONCURRENCY` | `4` | the hard ceiling on in-flight requests |
 | `CLUSTER_BATCH` | `1` | clusters per statement. A **latency** dial (−182 ms at 5), ✗ a memory one — see §4 and the note below |
 | `QUEUE_WAIT_MS` | `2000` | how long a call may wait for a slot before being refused |
-| `STATEMENT_TIMEOUT_MS` | `15000` | how long a query may **run** before Postgres cancels it; `0` disables |
+| `STATEMENT_TIMEOUT_MS` | `15000` | how long a query may **run** before Postgres cancels it; `0` disables. Also how long a request waits for a free connection before it fails |
+| `DB_POOL_SIZE` | `0` | connections the engine may hold to one database, shared by every domain (schema) it serves there. `0` sizes it as `MAX_CONCURRENCY × min(DOMAIN_CONCURRENCY, domains) × 4 + 2`; a pool larger than the database accepts is refused at startup (`FAILURE_MODES.md` §5b) |
 
 ! **Neither `MAX_CONCURRENCY` nor `CLUSTER_BATCH` measurably moves engine RAM.** An
 earlier version of this file said they multiplied into a 102 MB budget; that was
@@ -347,7 +348,7 @@ Read by `docker-compose.yml`, not by the engine.
 | `PG_EFFECTIVE_CACHE_SIZE` | `4GB` | |
 | `PG_MAINTENANCE_WORK_MEM` | `512MB` | |
 | `PG_WORK_MEM` | `32MB` | |
-| `PG_MAX_CONNECTIONS` | `120` | ≥ `MAX_CONCURRENCY × DOMAIN_CONCURRENCY × 4`, plus the gates' reads (`FAILURE_MODES.md` §5b) |
+| `PG_MAX_CONNECTIONS` | `120` | ≥ the pool of every engine on the database (`DB_POOL_SIZE`, 18 at the defaults however many domains it serves), plus Ravel's loads (`FAILURE_MODES.md` §5b) |
 | `MODEL_DIR` | — | required; model weights, mounted read-only |
 | `VOCAB_DIR` | — | required; directory holding `BM25_VOCAB` |
 | `EMBED_DTYPE` | `float32` | the embedder's dtype; narrower is 22× slower on CPU, and quantized moves the space (`HARDWARE.md` §3) |

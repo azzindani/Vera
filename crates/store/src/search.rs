@@ -154,6 +154,10 @@ pub struct SearchOps {
     /// Whether this corpus carries `chunk_vectors`, the dense column stored again
     /// in cluster order. Same contract: probed once, cached, absence costs latency.
     vectors: std::sync::OnceLock<bool>,
+    /// Run on every checkout, when the pool is shared by several schemas: the
+    /// `SET search_path` that makes this corpus's tables the ones every unqualified query
+    /// reads. `None` for a pool of this corpus alone, whose connections carry the path.
+    path: Option<String>,
 }
 
 impl SearchOps {
@@ -165,7 +169,37 @@ impl SearchOps {
             bm25: std::sync::OnceLock::new(),
             currency: std::sync::OnceLock::new(),
             vectors: std::sync::OnceLock::new(),
+            path: None,
         }
+    }
+
+    /// Operations on `schema` over a pool other schemas share: each checkout sets the
+    /// connection's `search_path` first. `None` is the database's own default path.
+    ///
+    /// ! One pool per database, ✗ one per schema. Each schema's pool kept the connections
+    /// its busiest moment opened, so an engine serving 16 domains of one database could
+    /// hold 16 × (`MAX_CONCURRENCY` × 3 + 2) = 320; measured 119 idle of a server's 120,
+    /// and a second engine on the same database could not start (2026-12-09). Shared, the
+    /// engine holds what one request at a time across all of them needs.
+    ///
+    /// ! Safe because no statement here is prepared once and reused: each query is
+    /// planned on the connection's path at the time it runs, so a connection that last
+    /// served another schema cannot answer from that schema's tables.
+    ///
+    /// # Errors
+    /// [`StoreError::Pool`] for a schema that is not a plain name (`crate::plain_schema`).
+    pub fn in_schema(pool: Pool, schema: Option<&str>) -> Result<Self, StoreError> {
+        let path = match schema {
+            Some(name) => {
+                crate::plain_schema(name)?;
+                format!("SET search_path TO {name}, public")
+            }
+            None => "RESET search_path".to_owned(),
+        };
+        Ok(Self {
+            path: Some(path),
+            ..Self::new(pool)
+        })
     }
 
     /// Whether the dense arm can read `chunk_vectors` here.
@@ -271,10 +305,38 @@ impl SearchOps {
     }
 
     async fn client(&self) -> Result<deadpool_postgres::Object, StoreError> {
-        self.pool
+        let c = self
+            .pool
             .get()
             .await
-            .map_err(|e| StoreError::Pool(e.to_string()))
+            .map_err(|e| StoreError::Pool(e.to_string()))?;
+        if let Some(path) = &self.path {
+            // ! One round trip per checkout, ✗ per query: a checkout serves one arm's query.
+            c.batch_execute(path).await?;
+        }
+        Ok(c)
+    }
+
+    /// Connections the server accepts from ordinary users (`max_connections` less the
+    /// superuser reserve), and how many are open now. Read once, at startup.
+    ///
+    /// # Errors
+    /// The database could not be asked.
+    pub async fn connection_capacity(&self) -> Result<(usize, usize), StoreError> {
+        let c = self.client().await?;
+        let row = c
+            .query_one(
+                "SELECT current_setting('max_connections')::int
+                        - current_setting('superuser_reserved_connections')::int,
+                        (SELECT count(*)::int FROM pg_stat_activity)",
+                &[],
+            )
+            .await?;
+        let (accepts, open): (i32, i32) = (row.get(0), row.get(1));
+        Ok((
+            usize::try_from(accepts).unwrap_or(0),
+            usize::try_from(open).unwrap_or(0),
+        ))
     }
 
     /// Load the corpus recipe. Startup calls this before serving anything.

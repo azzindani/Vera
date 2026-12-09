@@ -222,19 +222,7 @@ pub fn connect_in(
     let mut pg_cfg: tokio_postgres::Config = conn_str.parse()?;
     let mut mine = Vec::new();
     if let Some(name) = schema {
-        // ! Checked, ✗ quoted: the name goes into a connection option, where a space or a
-        // comma would silently become a second option or a second schema.
-        let plain = !name.is_empty()
-            && name.len() < 64
-            && name.starts_with(|c: char| c.is_ascii_lowercase() || c == '_')
-            && name
-                .chars()
-                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
-        if !plain {
-            return Err(StoreError::Pool(format!(
-                "schema {name:?}: lower-case letters, digits and _ only"
-            )));
-        }
+        plain_schema(name)?;
         mine.push(format!("-c search_path={name},public"));
     }
     if statement_timeout_ms > 0 {
@@ -259,10 +247,41 @@ pub fn connect_in(
             recycling_method: deadpool_postgres::RecyclingMethod::Fast,
         },
     );
+    // ! A checkout waits at most as long as one statement may run: a connection is held
+    // for one statement at a time, so a longer wait means the pool is not coming back,
+    // and the request fails instead of hanging (`CLAUDE.md` §7.6). `0` waits unbounded,
+    // as the statement timeout it mirrors does.
+    let wait =
+        (statement_timeout_ms > 0).then(|| std::time::Duration::from_millis(statement_timeout_ms));
     Pool::builder(mgr)
         .max_size(max_size)
+        .wait_timeout(wait)
+        .runtime(deadpool_postgres::Runtime::Tokio1)
         .build()
         .map_err(|e| StoreError::Pool(e.to_string()))
+}
+
+/// A schema name the engine will put on a connection: lower-case letters, digits and `_`.
+///
+/// ! Checked, ✗ quoted: the name goes into a connection option or a `SET search_path`,
+/// where a space or a comma would silently become a second option or a second schema.
+///
+/// # Errors
+/// [`StoreError::Pool`] naming the schema, for anything else.
+pub fn plain_schema(name: &str) -> Result<(), StoreError> {
+    let plain = !name.is_empty()
+        && name.len() < 64
+        && name.starts_with(|c: char| c.is_ascii_lowercase() || c == '_')
+        && name
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
+    if plain {
+        Ok(())
+    } else {
+        Err(StoreError::Pool(format!(
+            "schema {name:?}: lower-case letters, digits and _ only"
+        )))
+    }
 }
 
 /// Render a dense vector as a pgvector literal: `[0.1,0.2,…]`.

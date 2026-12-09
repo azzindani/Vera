@@ -204,6 +204,7 @@ services:
       READ_CHUNK_CHARS: ${READ_CHUNK_CHARS:-4000}
       MAX_PROVENANCE_IDS: ${MAX_PROVENANCE_IDS:-50}
       STATEMENT_TIMEOUT_MS: ${STATEMENT_TIMEOUT_MS:-15000}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-0}
       # ! Both optional, both validated at startup, both FATAL when they cannot
       # work. Unset is a supported deployment: the engine loads one algorithm
       # (`balanced`, from the FACTOR_* values above) and the scoring vocabulary

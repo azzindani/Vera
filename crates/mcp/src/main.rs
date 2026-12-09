@@ -35,8 +35,10 @@ macro_rules! log {
     ($($arg:tt)*) => { eprintln!($($arg)*) };
 }
 
-/// Connections one permitted search may hold: the three arms run concurrently.
-const ARM_FANOUT: usize = 3;
+/// Connections one permitted search may hold: its four arms (dense, sparse, text, region)
+/// run concurrently (`pipeline.rs::arms`). ! 4, ✗ the 3 this said before the region arm
+/// joined them: `FAILURE_MODES.md` §5b already counted four.
+const ARM_FANOUT: usize = 4;
 
 /// A required variable is missing, or one that is set cannot be parsed.
 ///
@@ -245,6 +247,9 @@ struct Settings {
     /// `DOMAIN_CONCURRENCY`: how many of a query's domains are searched at once.
     domain_concurrency: usize,
     statement_timeout: u64,
+    /// `DB_POOL_SIZE`: connections the engine may hold to one database, across every
+    /// domain it serves there. `0` sizes it from the concurrency (`pool_size`).
+    db_pool_size: usize,
     pipeline: Config,
 }
 
@@ -287,6 +292,7 @@ impl Settings {
                 "duration in milliseconds",
                 15_000u64,
             )?,
+            db_pool_size: parsed("DB_POOL_SIZE", "integer", 0usize)?,
 
             pipeline: Config {
                 clusters_probed: parsed("CLUSTERS_PROBED", "positive integer", d.clusters_probed)?,
@@ -633,36 +639,129 @@ async fn open_domains(
     };
     let mut opened: Vec<domains::Domain> = Vec::with_capacity(entries.len());
     let mut provider: Option<(Arc<embed::HttpProvider>, String, i32)> = None;
+    let mut pools = Pools::new(s, &entries)?;
     for entry in &entries {
-        opened.push(open_domain(s, entry, &mut provider).await?);
+        opened.push(open_domain(s, entry, &mut provider, &mut pools).await?);
     }
     let registry = domains::merged_registry(&opened);
     Ok((opened, registry))
 }
 
-/// One domain: its pool, pinned to its schema; its corpus's declaration; its canary.
+/// The connection string a domain reads, from the variable `DOMAINS_FILE` names for it.
+fn dsn_of(s: &Settings, entry: &domains::Entry) -> Result<String, String> {
+    if entry.dsn_env == "DATABASE_URL" {
+        Ok(s.database_url.clone())
+    } else {
+        std::env::var(&entry.dsn_env)
+            .map_err(|_| format!("{} is not set \u{b7} DOMAINS_FILE names it", entry.dsn_env))
+    }
+}
+
+/// Connections the engine may hold to one database serving `domains` of its domains.
+///
+/// ! `MAX_CONCURRENCY` requests, each searching `DOMAIN_CONCURRENCY` domains at once, each
+/// search holding its `ARM_FANOUT` arms; +2 for the startup canary and health probes, which
+/// must not wait behind a full queue. ✗ times the domains: a request gates its domains one
+/// after another (`domains::gates`), so a database's domains share what its requests hold.
+/// `DB_POOL_SIZE` overrides it.
+fn pool_size(s: &Settings, domains: usize) -> usize {
+    if s.db_pool_size > 0 {
+        return s.db_pool_size;
+    }
+    let searches = if domains > 1 {
+        s.max_concurrency * s.domain_concurrency.min(domains)
+    } else {
+        s.max_concurrency
+    };
+    searches * ARM_FANOUT + 2
+}
+
+/// One pool per database, shared by the domains (schemas) it holds.
+///
+/// ! ✗ one pool per domain. Each kept the connections its busiest moment opened, so 16
+/// domains of one database could hold 16 × (`MAX_CONCURRENCY` × 3 + 2) = 320: measured
+/// 119 open, idle, of the server's 120, and a second engine on the database could not
+/// connect (2026-12-09, `FAILURE_MODES.md` §5b).
+struct Pools {
+    /// Connection string -> its pool, and how many domains read it.
+    by_dsn: std::collections::HashMap<String, (Option<store::Pool>, usize)>,
+}
+
+impl Pools {
+    fn new(s: &Settings, entries: &[domains::Entry]) -> Result<Self, String> {
+        let mut by_dsn = std::collections::HashMap::new();
+        for entry in entries {
+            by_dsn.entry(dsn_of(s, entry)?).or_insert((None, 0)).1 += 1;
+        }
+        Ok(Self { by_dsn })
+    }
+
+    /// The operations for `entry`: on a pool of its own when it is its database's only
+    /// domain, its schema pinned on the connections as before; else on the database's
+    /// shared pool, its schema set on each checkout (`SearchOps::in_schema`).
+    async fn ops(
+        &mut self,
+        s: &Settings,
+        entry: &domains::Entry,
+    ) -> Result<store::SearchOps, Box<dyn std::error::Error>> {
+        let dsn = dsn_of(s, entry)?;
+        let (slot, domains) = self.by_dsn.get_mut(&dsn).ok_or("domain not counted")?;
+        let size = pool_size(s, *domains);
+        if *domains == 1 {
+            let pool = store::connect_in(&dsn, entry.schema.as_deref(), size, s.statement_timeout)?;
+            let ops = store::SearchOps::new(pool);
+            check_capacity(&ops, size, 1).await?;
+            return Ok(ops);
+        }
+        let first = slot.is_none();
+        let pool = match slot {
+            Some(p) => p.clone(),
+            None => slot
+                .insert(store::connect_in(&dsn, None, size, s.statement_timeout)?)
+                .clone(),
+        };
+        let ops = store::SearchOps::in_schema(pool, entry.schema.as_deref())?;
+        if first {
+            check_capacity(&ops, size, *domains).await?;
+        }
+        Ok(ops)
+    }
+}
+
+/// Refuse a pool the database cannot open: more connections than it accepts from
+/// ordinary users (`max_connections` less the superuser reserve).
+///
+/// ! At startup, ✗ at the first busy minute, where it was a request failing at its pool
+/// timeout with nothing to say why (`FAILURE_MODES.md` §5b). Other clients share the
+/// server too; what they hold is logged, ✗ refused, since it changes as they come and go.
+async fn check_capacity(
+    ops: &store::SearchOps,
+    size: usize,
+    domains: usize,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let (accepts, open) = ops.connection_capacity().await?;
+    log!(
+        "pool \u{b7} {size} connections for {domains} domain(s) \u{b7} the database accepts \
+         {accepts}, {open} open now"
+    );
+    if size > accepts {
+        return Err(format!(
+            "pool of {size} connections exceeds the {accepts} the database accepts \u{b7} \
+             lower DB_POOL_SIZE or MAX_CONCURRENCY, or raise max_connections"
+        )
+        .into());
+    }
+    Ok(())
+}
+
+/// One domain: its operations (`Pools::ops`); its corpus's declaration; its canary.
 async fn open_domain(
     s: &Settings,
     entry: &domains::Entry,
     provider: &mut Option<(Arc<embed::HttpProvider>, String, i32)>,
+    pools: &mut Pools,
 ) -> Result<domains::Domain, Box<dyn std::error::Error>> {
-    let dsn = if entry.dsn_env == "DATABASE_URL" {
-        s.database_url.clone()
-    } else {
-        std::env::var(&entry.dsn_env)
-            .map_err(|_| format!("{} is not set \u{b7} DOMAINS_FILE names it", entry.dsn_env))?
-    };
-    // ! `ARM_FANOUT` connections per permitted search: the dense, sparse and text
-    // arms run concurrently (`pipeline.rs::arms`), so one search can hold three.
-    // +2: plus the startup canary and health probes, which must not have to wait
-    // behind a full queue.
-    let pool = store::connect_in(
-        &dsn,
-        entry.schema.as_deref(),
-        s.max_concurrency * ARM_FANOUT + 2,
-        s.statement_timeout,
-    )?;
-    let ops = store::SearchOps::new(pool);
+    let ops = pools.ops(s, entry).await?;
 
     // The corpus decides the vector space; the provider is built to match it.
     let meta = ops.corpus_meta().await?;
@@ -1428,8 +1527,32 @@ mod tests {
             domain_merge: domains::Merge::Dense,
             domain_concurrency: 1,
             statement_timeout: 15_000,
+            db_pool_size: 0,
             pipeline: Config::default(),
         }
+    }
+
+    #[test]
+    fn a_database_of_many_domains_is_one_pool_of_one_requests_worth() {
+        // ! ✗ times the domains: 16 domains of one database sized as 16 pools held 119 of
+        // a server's 120 connections, and a second engine could not start (2026-12-09).
+        let s = settings();
+        let one = pool_size(&s, 1);
+        assert_eq!(one, 4 * ARM_FANOUT + 2);
+        assert_eq!(pool_size(&s, 16), one);
+        let mut wide = settings();
+        wide.domain_concurrency = 3;
+        assert_eq!(pool_size(&wide, 16), 4 * 3 * ARM_FANOUT + 2);
+        // A database of two domains cannot use more than two at once.
+        assert_eq!(pool_size(&wide, 2), 4 * 2 * ARM_FANOUT + 2);
+    }
+
+    #[test]
+    fn db_pool_size_overrides_the_sizing() {
+        let mut s = settings();
+        s.db_pool_size = 7;
+        assert_eq!(pool_size(&s, 1), 7);
+        assert_eq!(pool_size(&s, 16), 7);
     }
 
     #[test]

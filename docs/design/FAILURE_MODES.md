@@ -105,8 +105,20 @@ Met on 2026-12-05: the blind search over 13 domains needed more than the 32 conn
 database was started with. `vera-db` runs with `max_connections=120`, and the eval harness
 starts it the same way (`eval_corpus.py`).
 
-**Stopped by** sizing them together: `MAX_CONCURRENCY × DOMAIN_CONCURRENCY × 4` plus the
-gates' reads must stay under `max_connections`. ✗ checked at startup yet.
+Met again on 2026-12-09, from the other side: the engine opened one pool per domain, each
+keeping the connections its busiest moment needed, so 16 domains of one database could hold
+16 × (`MAX_CONCURRENCY` × 3 + 2) = 320. Measured 119 open, all idle, of the server's 120,
+and a second engine on the same database refused to serve (`pool: db error`).
+
+**Stopped by** one pool per database, shared by its domains (`main.rs::Pools`), each
+checkout setting its domain's `search_path` (`SearchOps::in_schema`; safe because no
+statement is prepared once and reused). It holds what the engine's requests can use at
+once, `MAX_CONCURRENCY × min(DOMAIN_CONCURRENCY, domains) × 4 + 2` (`DB_POOL_SIZE`
+overrides it): a request gates its domains one after another, so its domains share it. A
+pool larger than the database accepts is **refused at startup**, with what is open now
+logged; a request that finds every connection busy fails after `STATEMENT_TIMEOUT_MS`
+rather than waiting forever. A database holding one domain keeps a pool of its own, its
+schema pinned on the connection as before, at no cost per checkout.
 
 ---
 
