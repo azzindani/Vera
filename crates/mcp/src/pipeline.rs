@@ -2160,9 +2160,22 @@ impl Pipeline {
         let mut empty = SearchResponse::no_matching_domain(query, std::mem::take(progress));
         // One literal · a `\` + newline only folds cleanly with LF endings,
         // and this message is read by a person.
+        // ! The half that failed, ✗ always the lexical one: a question whose terms the
+        // documents held at 68% was refused for its centroid (0.519 under 0.52), and the
+        // hint said "only 68%" (hk014, 2026-12-09).
+        let why = if lexical < self.cfg.domain_lexical_floor {
+            format!(
+                "the best matching documents account for only {:.0}% of its distinctive terms",
+                lexical * 100.0
+            )
+        } else {
+            format!(
+                "its nearest topic cluster lies at {top_cluster:.3}, under this corpus's floor of {:.2}",
+                self.cfg.domain_floor
+            )
+        };
         empty.hint = Some(format!(
-            "this corpus does not appear to cover the question · the best matching documents account for only {pct:.0}% of its distinctive terms · check list_domains for what this engine covers",
-            pct = lexical * 100.0
+            "this corpus does not appear to cover the question · {why} · check list_domains for what this engine covers"
         ));
         empty.token_estimate = empty.estimate_tokens();
         Ok(Some(empty))
