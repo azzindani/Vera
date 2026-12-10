@@ -147,6 +147,28 @@ Per set and per question: `SCALING.md` §4 (routed) and §5 (blind). In short: G
 Norway reach 94-95% at @25 routed, France is weakest (72.0), US CFR loses 21 questions to US
 FR's gate, and the blind search's 5.9-point loss is the cross-domain merge, ✗ retrieval.
 
+**The five sets added since, 2026-12-09** (`eval_corpus.py std_<c> --label sets_2612_juris`;
+16 domains, routed, `JURISDICTIONS_FILE` on). The foreign-jurisdiction rule
+(`FAILURE_MODES.md` §4) moved no recall figure; it took the off-topic refusals from the
+"before" column (the same run without it, label `sets_2612`) to the "after" one:
+
+| set | n | @5 | @10 | @15 | @20 | @25 | real refused | off-topic refused, before → after |
+|---|---|---|---|---|---|---|---|---|
+| EU (`std_eu_lex`) | 88 | 53.4 | 67.0 | 75.0 | 77.3 | 80.7 | 0 | 9 → 16 of 16 |
+| Hong Kong (`std_hk_elegislation`) | 131 | 64.1 | 74.0 | 74.8 | 74.8 | 76.3 | 1 (hk014, centroid 0.519 < 0.52) | 10 → 15 of 16 |
+| Taiwan (`std_tw_law`) | 143 | 92.3 | 96.5 | 97.2 | 98.6 | 99.3 | 0 | 8 → 14 of 16 |
+| UK (`std_uk_legislation`) | 117 | 65.8 | 76.9 | 82.9 | 82.9 | 82.9 | 0 | 10 → 15 of 16 |
+| Austria (`std_at_ris`) | 130 | 78.5 | 82.3 | 83.1 | 83.8 | 85.4 | 0 | 8 → 13 of 16 |
+
+The foreign-law questions still answered name a country the corpus's own nearest text
+names: Taiwan's rules for Thai workers, Canada's social-security agreement with New Zealand.
+That is the exception the rule keeps for treaties, ✗ a leak.
+
+**Latency, the same day** (`load_test.py std16-2612 4 48`, `VERA_HTTP` at `vera-std`, 16
+domains, a Ravel embed and fetches sharing the machine): 48 served of 48, p50 6.6 s, p90
+9.4 s, 0.57 queries/s. The CPU embedder was the busy container (494% CPU); the engine held
+8% and 85 MiB.
+
 **The target is 95% at @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 ---
