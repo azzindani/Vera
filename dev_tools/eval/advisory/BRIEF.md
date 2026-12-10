@@ -18,15 +18,22 @@ cited answer. Vera is your only source: ✗ answer from memory, ✗ the web.
 Read `dev_tools/eval/advisory/scenarios.json`: 36 questions, each `{id, question}`, in
 English, German or French. For each, as an advisor would:
 
-1. **Search** with `search_knowledge`. Write queries as you would to a search engine of
-   statutes, in the question's language: the legal concepts, ✗ the client's whole story.
-   Search several times when the problem has several legal parts; never pass a domain
-   (Vera detects it).
-2. **Read** the promising hits with `read_chunk` before relying on them: a snippet is not
-   the provision.
-3. **Answer** in 3-6 sentences in the question's language, each claim tied to a provision
-   you read, and **cite** the chunk ids you relied on.
-4. If Vera refuses (no domain serves the question) or nothing found answers it, say so
+1. **Search first with the client's whole question**, as they wrote it, and pass
+   `rewordings`: one or two short hypothetical answers written as the statute would say
+   it, in the question's language. ✗ Cut the question down to keywords: Vera picks the
+   country from the whole question, and a few legal terms route worse ("consultant
+   lobbyist registrar penalty appeal" went to Germany; the client's question went to the
+   UK and found the appeal section, 2026-12-10, run `agent-2612-a`).
+2. **Search again** for each further legal part of the problem, again in full sentences.
+   If the results are from the wrong country, say the country in the question
+   ("… in Österreich", "… en France") rather than switching to keywords. Never pass a
+   domain.
+3. **Read** the promising hits with `read_chunk` before relying on them: a snippet is not
+   the provision. Read the neighbouring sections of a hit that is close but not it.
+4. **Answer** in 3-6 sentences in the question's language, each claim tied to a provision
+   you read, and **cite** the chunk ids of every provision the answer rests on: usually
+   two to five, ✗ only the first.
+5. If Vera refuses (no domain serves the question) or nothing found answers it, say so
    plainly and cite nothing. ✗ invent a provision.
 
 Do not open `issues_*.json` or any file under `dev_tools/eval/` other than
