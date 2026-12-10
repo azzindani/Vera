@@ -4,6 +4,11 @@
 
 ### Added
 
+- **The advisory test** (`dev_tools/eval/advisory/`): an agent session answers 36 lay
+  questions from the UK, Austrian and French issue sets through the MCP tools, as an
+  advisor would (`BRIEF.md`), and `advisory.py score` counts the labelled provisions its
+  answers cite. The scenarios carry no label.
+
 - **A question about a country no domain serves is refused** (`JURISDICTIONS_FILE`,
   `config/jurisdictions.json`). Every std corpus declared no foreign jurisdictions, so
   "What is the minimum wage in Australia?" was answered by whichever labour code lay

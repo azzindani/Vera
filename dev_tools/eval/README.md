@@ -18,6 +18,7 @@ that is not listed.
 | `recall_at_k.py` | recall at the width a caller is handed, not just k=5 |
 | `depth_recall.py` | recall at every cut-off, 5 through the whole pool |
 | `algorithm_scenarios.py` | scenario tests for algorithm selection and the scoring vocabulary |
+| `advisory/` | the advisory test: an agent session answers 36 lay questions through the MCP tools (`BRIEF.md`), and `advisory.py score` counts the labelled provisions it cited |
 
 ## Question sets
 

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "uki012",
+  "question": "As a director, can I be made personally liable if my company keeps trading while it is insolvent?"
+ },
+ {
+  "id": "uki037",
+  "question": "What information does a state school have to publish on its website?"
+ },
+ {
+  "id": "uki054",
+  "question": "How do I appeal to the minister about whether my building counts as a higher-risk building?"
+ },
+ {
+  "id": "uki081",
+  "question": "Can I get my rent back if my landlord illegally evicts or harasses me?"
+ },
+ {
+  "id": "uki007",
+  "question": "How can a lobbying firm appeal a fine for failing to register as a consultant lobbyist?"
+ },
+ {
+  "id": "uki015",
+  "question": "How can two trade unions merge, and does the membership have to vote on it?"
+ },
+ {
+  "id": "uki025",
+  "question": "How do I appeal if the council refuses my planning application?"
+ },
+ {
+  "id": "uki033",
+  "question": "Do I need permission to cut down or prune a tree that has a preservation order or stands in a conservation area?"
+ },
+ {
+  "id": "uki041",
+  "question": "What duties do schools and inspectors have to avoid discrimination and harassment of pupils?"
+ },
+ {
+  "id": "uki055",
+  "question": "Does a large tech company owe the UK's tax on digital platform revenues, and when must it sign up?"
+ },
+ {
+  "id": "uki063",
+  "question": "Who has to pay gaming duty on casino profits, and how is it calculated?"
+ },
+ {
+  "id": "uki071",
+  "question": "Can a council sell off council housing land, and does it need the minister's consent?"
+ },
+ {
+  "id": "ati004",
+  "question": "Wenn mir die Gemeinde eine Information verweigert, die ich nach der Informationsfreiheit verlangt habe – an wen kann ich mich dann wenden?"
+ },
+ {
+  "id": "ati027",
+  "question": "Dürfen Patentanwälte ihre Mandanten auch vor dem Höchstgericht vertreten oder nur ein Rechtsanwalt?"
+ },
+ {
+  "id": "ati054",
+  "question": "Muss ein gemeinnütziges Privatspital eine Kammerumlage zahlen?"
+ },
+ {
+  "id": "ati107",
+  "question": "Kann ich eine versäumte Frist noch nachholen, wenn ich ohne mein Verschulden zu spät reagiert habe?"
+ },
+ {
+  "id": "ati001",
+  "question": "Ich wurde als Auskunftsperson vor einen parlamentarischen Untersuchungsausschuss geladen und dort öffentlich in meiner Ehre und meinem wirtschaftlichen Ruf herabgesetzt – welche Rechte habe ich dagegen?"
+ },
+ {
+  "id": "ati023",
+  "question": "Steht einem Häftling für die Arbeit, die er im Gefängnis leistet, eine Bezahlung zu?"
+ },
+ {
+  "id": "ati040",
+  "question": "Wie bekomme ich Geld zurück, das der Zoll bei einem Finanzstrafverfahren bei mir beschlagnahmt hat?"
+ },
+ {
+  "id": "ati061",
+  "question": "Müssen Pumpspeicherkraftwerke Netzentgelte für den Strom zahlen, den sie zum Hochpumpen verbrauchen?"
+ },
+ {
+  "id": "ati074",
+  "question": "Wird eine überlange Dauer eines Disziplinarverfahrens gegen eine Lehrerin bei der Strafe berücksichtigt?"
+ },
+ {
+  "id": "ati089",
+  "question": "Wie wird berechnet, wie viel ich als Arzt an die Kammer zahlen muss?"
+ },
+ {
+  "id": "ati104",
+  "question": "Darf eine Behörde einen rechtskräftigen Bescheid über meine Abfertigung nachträglich von sich aus ändern?"
+ },
+ {
+  "id": "ati120",
+  "question": "Wann verletzt ein Fernsehsender mit einer Sendung die Menschenwürde, und was kann die Medienbehörde dann tun?"
+ },
+ {
+  "id": "fri003",
+  "question": "Un syndicat peut-il se constituer partie civile dans une affaire pénale qui touche les intérêts de la profession ?"
+ },
+ {
+  "id": "fri074",
+  "question": "Un enfant né d'une mère porteuse à l'étranger peut-il avoir une filiation reconnue en France avec la mère d'intention ?"
+ },
+ {
+  "id": "fri127",
+  "question": "Les marins exposés à l'amiante peuvent-ils obtenir réparation de leur préjudice d'anxiété ?"
+ },
+ {
+  "id": "fri178",
+  "question": "Dans quel délai puis-je agir contre mon avocat pour une erreur de conseil ?"
+ },
+ {
+  "id": "fri243",
+  "question": "Une servitude créée par l'ancien propriétaire unique de deux terrains subsiste-t-elle après leur division ?"
+ },
+ {
+  "id": "fri023",
+  "question": "Un locataire en situation de handicap est-il protégé contre le congé donné par son bailleur ?"
+ },
+ {
+  "id": "fri055",
+  "question": "Après le divorce, la vente d'un bien du couple autorisée par le juge reste-t-elle valable ?"
+ },
+ {
+  "id": "fri088",
+  "question": "Un mandat rédigé en termes généraux permet-il de vendre un bien ou de céder des droits ?"
+ },
+ {
+  "id": "fri128",
+  "question": "Dans quel délai la caisse peut-elle réclamer une pension de retraite versée après le décès du retraité ?"
+ },
+ {
+  "id": "fri167",
+  "question": "Une fédération de chasseurs peut-elle poursuivre quelqu'un qui chasse chez un propriétaire sans son accord ?"
+ },
+ {
+  "id": "fri203",
+  "question": "Comment le juge calcule-t-il la prestation compensatoire après un divorce ?"
+ },
+ {
+  "id": "fri236",
+  "question": "Le juge du surendettement peut-il suspendre mon expulsion pour une durée de son choix ?"
+ }
+]
