@@ -14,6 +14,7 @@ that is not listed.
 | `eval.env` | the engine settings an eval runs with, ✗ the operator's `.env` |
 | `e2e.py` | the gate: score a question set through the real MCP server, stdio or HTTP |
 | `test_e2e.py` | tests that questions sent several at once (`EVAL_CLIENTS`) score what one at a time scores, in order, with refusals retried |
+| `test_domain_verdicts.py` | tests that `domain_verdicts.py` resumes a cut-off run without asking again and that `simulate` counts a rule right |
 | `e2e_sweep.py` | several factor configurations through one server process |
 | `recall_at_k.py` | recall at the width a caller is handed, not just k=5 |
 | `depth_recall.py` | recall at every cut-off, 5 through the whole pool |
