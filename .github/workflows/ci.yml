@@ -150,6 +150,10 @@ jobs:
       - name: Advisory test tests
         run: python -X utf8 dev_tools/eval/advisory/test_advisory.py
 
+      # The domain-verdict collector resumes a cut-off run and replays a selection rule.
+      - name: Domain verdict tests
+        run: python -X utf8 dev_tools/eval/test_domain_verdicts.py
+
       # Every docs/<dir>/X.md path, relative link and index entry resolves.
       - name: Docs references
         run: python dev_tools/check_docs.py

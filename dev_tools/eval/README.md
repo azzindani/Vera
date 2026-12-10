@@ -76,6 +76,7 @@ drafts), `rewrites_holdout.json` (rewordings). Each states its own provenance in
 | `pool_loss.py` | where a labelled answer is lost before ranking |
 | `scoped_oracle.py` | oracle: would searching only the named region find it |
 | `gate_signals.py` | every signal the domain gate could use, per query |
+| `domain_verdicts.py` | every domain's `explain_routing` verdict per question, through a running multi-domain engine; `simulate` replays a domain-selection rule over them; resumes a cut-off run |
 | `arm_overlap.py` | the sparse arm's overlap and marginal recall |
 | `routing_levels.py` | two-level routing against one level, in routing recall |
 

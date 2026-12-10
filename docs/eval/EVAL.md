@@ -169,6 +169,28 @@ domains, a Ravel embed and fetches sharing the machine): 48 served of 48, p50 6.
 9.4 s, 0.57 queries/s. The CPU embedder was the busy container (494% CPU); the engine held
 8% and 85 MiB.
 
+**Searching the near ties, 2026-12-10** (`eval_corpus.py <set> --label tie_m3 --set
+DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05`, against `--label tie_base`; 16 domains). Of
+the Austrian issues, 66 of 138 had been answered from the wrong domain (48 `de_gii`, 10
+`es_boe`), and none of them recovered. Searching the domains whose nearest chunk is within 0.05
+of the winner's, up to 3, merged by dense cosine:
+
+| set | | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|---|
+| `at_ris` issues (138) | routed | 21.7 | 25.4 | 25.4 | 27.5 | 29.0 |
+| | near ties | 23.9 | 28.3 | 29.7 | 33.3 | 36.2 |
+| `uk_legislation` issues (82) | routed | 22.0 | 34.1 | 39.0 | 43.9 | 43.9 |
+| | near ties | 24.4 | 35.4 | 41.5 | 46.3 | 48.8 |
+| `de_gii` (121) | routed | 75.2 | 84.3 | 86.0 | 87.6 | 88.4 |
+| | near ties | 80.2 | 88.4 | 90.1 | 91.7 | 92.6 |
+
+No set lost recall, and no real question was refused. Latency (`load_test.py <label> 4 48`):
+routed p50 20.4 s / p90 24.9 s; near ties p50 21.3 s / p90 28.7 s; near ties with
+`DOMAIN_CONCURRENCY=3` p50 20.0 s / p90 22.1 s. All three ran on the same afternoon, with a
+Ravel embed (vLLM at 150-180% CPU) and two fetches sharing the machine, which is why the
+routed p50 is three times the 6.6 s above. The 16 gate probes, not the extra searches, are
+what each query pays. `vera-std` serves with these three settings.
+
 **The target is 95% at @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 ---
