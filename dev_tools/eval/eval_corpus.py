@@ -107,6 +107,14 @@ def _engine(env: dict[str, str]) -> None:
         status = _docker("ps", "--filter", "name=^vera-mcp$", "--format", "{{.Status}}")
         if "(healthy)" in status:
             break
+        # ! An engine that refused to serve restarts forever: stop at the first refusal,
+        # ✗ wait out the timeout (a wrong password cost 4 minutes a set).
+        if "Restarting" in status:
+            logs = subprocess.run(["docker", "logs", "--tail", "20", "vera-mcp"],
+                                  capture_output=True, text=True, check=False)
+            refusal = [line for line in (logs.stdout + logs.stderr).splitlines()
+                       if "refusing to serve" in line]
+            sys.exit(f"the engine refused to serve: {refusal[-1] if refusal else status}")
         time.sleep(2)
     else:
         sys.exit("the engine did not become healthy in 240 s: docker logs vera-mcp")

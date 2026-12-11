@@ -183,8 +183,15 @@ of the winner's, up to 3, merged by dense cosine:
 | | near ties | 24.4 | 35.4 | 41.5 | 46.3 | 48.8 |
 | `de_gii` (121) | routed | 75.2 | 84.3 | 86.0 | 87.6 | 88.4 |
 | | near ties | 80.2 | 88.4 | 90.1 | 91.7 | 92.6 |
+| `uk_legislation` (117) | routed | 65.8 | 76.9 | 82.9 | 82.9 | 82.9 |
+| | near ties | 66.7 | 80.3 | 86.3 | 88.0 | 88.0 |
+| `at_ris` (130) | routed | 78.5 | 82.3 | 83.1 | 83.8 | 85.4 |
+| | near ties | 77.7 | 80.8 | 82.3 | 83.8 | 86.2 |
 
-No set lost recall, and no real question was refused. Latency (`load_test.py <label> 4 48`):
+No set lost recall at @25. The UK and Austrian rows were measured 2026-12-11 (`--label dense_m3`, routed
+rows from `sets_2612_juris` above) while the disk was saturated: 59 statements hit the
+15 s timeout, and the Austrian run refused 6 real questions whose gates timed out, so its
+near-tie row is a floor. Latency (`load_test.py <label> 4 48`):
 routed p50 20.4 s / p90 24.9 s; near ties p50 21.3 s / p90 28.7 s; near ties with
 `DOMAIN_CONCURRENCY=3` p50 20.0 s / p90 22.1 s. All three ran on the same afternoon, with a
 Ravel embed (vLLM at 150-180% CPU) and two fetches sharing the machine, which is why the
@@ -249,6 +256,7 @@ Rejected, each measured:
 | selecting a domain by nearest centroid | 1,259 of 1,297 right against 1,291 by nearest chunk (`SCALING.md` §4) |
 | `expand: siblings` with blind rewordings | +0.6 at @5, −0.4 at @25: siblings crowd the pool |
 | widening the probe 5 → 20 for one corpus | +5.1 points @20 for 6.5× the latency (`HARDWARE.md` §5) |
+| merging near-tie domains by turn (`rank`), ✗ by dense cosine | 2026-12-11, 3 domains, margin 0.05, @25: Austrian issues 36.2 → 38.4, UK issues 48.8 → 43.9, `de_gii` 92.6 → 91.7, UK 88.0 → 85.5: a near tie's own first results crowd out the winner's |
 
 ---
 
