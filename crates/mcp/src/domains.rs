@@ -190,7 +190,7 @@ pub(crate) fn select<'a, 'v>(
         .map(|v| Seen {
             serves: v.serves,
             failed: v.failed,
-            nearest_chunk: v.nearest_chunk,
+            standing: v.standing,
             named: v.domain.names.iter().any(|n| names(&lower, n)),
         })
         .collect();
@@ -202,7 +202,7 @@ pub(crate) fn select<'a, 'v>(
 struct Seen {
     serves: bool,
     failed: bool,
-    nearest_chunk: f32,
+    standing: f32,
     named: bool,
 }
 
@@ -215,7 +215,7 @@ fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
     if !first.serves || sel.max <= 1 {
         return out;
     }
-    let near = |v: &Seen| v.serves && v.nearest_chunk >= first.nearest_chunk - sel.margin;
+    let near = |v: &Seen| v.serves && v.standing >= first.standing - sel.margin;
     let named: Vec<usize> = (1..seen.len())
         .filter(|&i| !seen[i].failed && seen[i].named)
         .collect();
@@ -240,6 +240,10 @@ pub(crate) struct Verdict<'a> {
     pub(crate) holds: bool,
     /// The gate could not be asked (the embedder or the database failed).
     pub(crate) failed: bool,
+    /// What ranks domains that serve and hold the query alike, and what `DOMAIN_MARGIN` is
+    /// measured on: `nearest_chunk + DOMAIN_LEXICAL_WEIGHT × lexical`. At weight 0 it is the
+    /// nearest chunk, as every number before 2026-12-12 was measured.
+    pub(crate) standing: f32,
 }
 
 /// Every domain's gate on `query`, best first: the domains that would serve; of those, the
@@ -276,6 +280,7 @@ pub(crate) async fn gates<'a>(
     domains: &'a [Domain],
     query: &str,
     min_lexical: f32,
+    lexical_weight: f32,
     concurrency: usize,
 ) -> Vec<Verdict<'a>> {
     let mut replies: Vec<Option<Result<_, _>>> = Vec::with_capacity(domains.len());
@@ -309,6 +314,7 @@ pub(crate) async fn gates<'a>(
                 lexical: r.lexical_evidence,
                 holds: r.lexical_evidence >= min_lexical,
                 failed: false,
+                standing: standing(r.nearest_chunk, r.lexical_evidence, lexical_weight),
             },
             Some(Err(_)) | None => Verdict {
                 domain,
@@ -318,6 +324,7 @@ pub(crate) async fn gates<'a>(
                 lexical: 0.0,
                 holds: false,
                 failed: true,
+                standing: f32::NEG_INFINITY,
             },
         })
         .collect();
@@ -325,16 +332,21 @@ pub(crate) async fn gates<'a>(
     out
 }
 
+/// `nearest_chunk + weight × lexical` (`Verdict::standing`).
+fn standing(nearest_chunk: f32, lexical: f32, weight: f32) -> f32 {
+    nearest_chunk + weight * lexical
+}
+
 fn rank(verdicts: &mut [Verdict<'_>]) {
     verdicts.sort_by(|a, b| {
         order(
-            (a.serves, a.holds, a.nearest_chunk),
-            (b.serves, b.holds, b.nearest_chunk),
+            (a.serves, a.holds, a.standing),
+            (b.serves, b.holds, b.standing),
         )
     });
 }
 
-/// `(serves, holds, nearest_chunk)`, best first.
+/// `(serves, holds, standing)`, best first.
 fn order(a: (bool, bool, f32), b: (bool, bool, f32)) -> std::cmp::Ordering {
     b.0.cmp(&a.0).then(b.1.cmp(&a.1)).then(b.2.total_cmp(&a.2))
 }
@@ -504,11 +516,21 @@ mod tests {
         assert_eq!(order((false, true, 0.9), (true, false, 0.5)), Greater);
     }
 
-    fn seen(serves: bool, nearest_chunk: f32, named: bool) -> Seen {
+    #[test]
+    fn lexical_weight_breaks_a_near_tie_for_the_corpus_that_holds_the_question() {
+        // At 0 the nearer chunk wins, as before the weight existed.
+        assert!(standing(0.62, 0.10, 0.0) > standing(0.61, 0.60, 0.0));
+        // At 0.05, a corpus holding 60% of the question beats one 0.01 nearer holding 10%.
+        assert!(standing(0.62, 0.10, 0.05) < standing(0.61, 0.60, 0.05));
+        // It never lifts a corpus past one clearly nearer: 0.05 × 1.0 is the most it adds.
+        assert!(standing(0.70, 0.0, 0.05) > standing(0.64, 1.0, 0.05));
+    }
+
+    fn seen(serves: bool, standing: f32, named: bool) -> Seen {
         Seen {
             serves,
             failed: false,
-            nearest_chunk,
+            standing,
             named,
         }
     }

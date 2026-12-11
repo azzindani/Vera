@@ -4,6 +4,11 @@
 
 ### Added
 
+- **`DOMAIN_LEXICAL_WEIGHT`**: domains that serve and hold a question are ranked, and the
+  near-tie margin measured, on `nearest chunk + weight × lexical evidence`. 0 by default.
+  At 0.05 with near ties searched, @25 rose on five of six sets (Austrian issues 36.2 →
+  38.4, `de_gii` 92.6 → 93.4) and fell one question on the UK issues (`EVAL.md` §3).
+
 - **The domain gates run `DOMAIN_CONCURRENCY` at once** after the first, which warms the
   embedder's query cache. At 1 they run one after another as before. On 16 domains with 3:
   one client p50 2.7 → 1.9 s, four clients p50 6.5 → 5.6 s and p90 21.2 → 6.9 s

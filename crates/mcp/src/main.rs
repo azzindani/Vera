@@ -244,6 +244,9 @@ struct Settings {
     /// `DOMAIN_SELECT_LEXICAL`: with several domains, the lexical evidence below which a
     /// domain answers only if no other serves (`domains::gates`).
     domain_select_lexical: f32,
+    /// `DOMAIN_LEXICAL_WEIGHT`: how much a domain's lexical evidence adds to its nearest
+    /// chunk when domains are ranked and the margin is measured (`domains::gates`).
+    domain_lexical_weight: f32,
     /// `DOMAINS_PER_QUERY`, `DOMAIN_MARGIN`: how many domains one query searches
     /// (`domains::select`). 1 is the winner alone, the engine before multi-domain search.
     selection: domains::Selection,
@@ -289,6 +292,7 @@ impl Settings {
             read_chunk_chars: parsed("READ_CHUNK_CHARS", "positive integer", 4000usize)?,
             max_provenance_ids: parsed("MAX_PROVENANCE_IDS", "positive integer", 50usize)?,
             domain_select_lexical: parsed("DOMAIN_SELECT_LEXICAL", "number", 0.2f32)?,
+            domain_lexical_weight: parsed("DOMAIN_LEXICAL_WEIGHT", "number", 0.0f32)?,
             selection: domain_selection()?,
             domain_merge: domain_merge()?,
             domain_concurrency: parsed("DOMAIN_CONCURRENCY", "positive integer", 1usize)?,
@@ -509,6 +513,14 @@ impl Settings {
                 kind: "number from 0 to 1",
             });
         }
+        // ! A cosine plus a weighted share: past 1 the share outweighs every cosine.
+        if !(0.0..=1.0).contains(&self.domain_lexical_weight) {
+            return Err(ConfigError::Invalid {
+                key: "DOMAIN_LEXICAL_WEIGHT",
+                value: self.domain_lexical_weight.to_string(),
+                kind: "number from 0 to 1",
+            });
+        }
         // ! `k` ≤ 0 divides by zero at rank 1 or inverts the fusion; NaN ranks nothing.
         if !(self.pipeline.rrf_k.is_finite() && self.pipeline.rrf_k > 0.0) {
             return Err(ConfigError::Invalid {
@@ -582,6 +594,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         read_chunk_chars: s.read_chunk_chars,
         max_provenance_ids: s.max_provenance_ids,
         domain_select_lexical: s.domain_select_lexical,
+        domain_lexical_weight: s.domain_lexical_weight,
         selection: s.selection,
         domain_merge: s.domain_merge,
         domain_concurrency: s.domain_concurrency,
@@ -932,6 +945,8 @@ pub(crate) struct Limits {
     pub(crate) max_provenance_ids: usize,
     /// `DOMAIN_SELECT_LEXICAL` (`domains::gates`).
     pub(crate) domain_select_lexical: f32,
+    /// `DOMAIN_LEXICAL_WEIGHT` (`domains::gates`).
+    pub(crate) domain_lexical_weight: f32,
     /// `DOMAINS_PER_QUERY`, `DOMAIN_MARGIN` (`domains::select`).
     pub(crate) selection: domains::Selection,
     /// `DOMAIN_MERGE` (`domains::merge`).
@@ -1029,6 +1044,7 @@ async fn dispatch(
                 domains,
                 q,
                 limits.domain_select_lexical,
+                limits.domain_lexical_weight,
                 limits.domain_concurrency,
             )
             .await;
@@ -1055,6 +1071,7 @@ async fn dispatch(
                 domains,
                 q,
                 limits.domain_select_lexical,
+                limits.domain_lexical_weight,
                 limits.domain_concurrency,
             )
             .await;
@@ -1581,6 +1598,7 @@ mod tests {
             read_chunk_chars: 4000,
             max_provenance_ids: 50,
             domain_select_lexical: 0.2,
+            domain_lexical_weight: 0.0,
             selection: domains::Selection {
                 max: 1,
                 margin: 0.0,

@@ -198,6 +198,31 @@ Ravel embed (vLLM at 150-180% CPU) and two fetches sharing the machine, which is
 routed p50 is three times the 6.6 s above. The 16 gate probes, not the extra searches, are
 what each query pays. `vera-std` serves with these three settings.
 
+**The lexical evidence in the ranking, 2026-12-12.** Every domain's gate verdict on 2,305
+questions of 17 sets (`domain_verdicts.py`), replayed: ranking domains on `nearest chunk +
+0.05 × lexical evidence` put the right domain first for 90.0% against 89.4%, and, with near
+ties searched (3, margin 0.05), among those searched for 96.1% against 95.8%, searching 1.28
+domains a query against 1.33; only US CFR lost one. Then measured end to end
+(`eval_corpus.py <set> --label lexw05 --set DOMAIN_LEXICAL_WEIGHT=0.05`, near ties on, against
+`dense_m3`):
+
+| set | weight | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|---|
+| `at_ris` issues (138) | 0 | 23.9 | 28.3 | 29.7 | 33.3 | 36.2 |
+| | 0.05 | 24.6 | 28.3 | 31.9 | 36.2 | 38.4 |
+| `uk_legislation` issues (82) | 0 | 24.4 | 35.4 | 41.5 | 46.3 | 48.8 |
+| | 0.05 | 23.2 | 34.1 | 41.5 | 46.3 | 47.6 |
+| `de_gii` (121) | 0 | 80.2 | 88.4 | 90.1 | 91.7 | 92.6 |
+| | 0.05 | 79.3 | 87.6 | 90.1 | 91.7 | 93.4 |
+| `uk_legislation` (117) | 0 | 66.7 | 80.3 | 86.3 | 88.0 | 88.0 |
+| | 0.05 | 65.8 | 81.2 | 88.0 | 88.9 | 88.9 |
+| `fr_legi` (125) | 0 | 52.0 | 60.0 | 61.6 | 63.2 | 68.8 |
+| | 0.05 | 52.8 | 61.6 | 62.4 | 64.0 | 69.6 |
+| `at_ris` (130) | 0.05 | 82.3 | 86.2 | 86.9 | 87.7 | 90.8 |
+
+The `at_ris` run at 0 refused 6 real questions to statement timeouts (above), so it has no
+row to compare. `vera-std` serves at 0.05.
+
 **The gates at once, 2026-12-11** (`load_test.py <label> <clients> <requests>`, same 16
 domains and near-tie settings, the embedder's query cache warm in both, a Ravel embed sharing
 the machine). The first gate runs alone and the other 15 `DOMAIN_CONCURRENCY` at a time:
