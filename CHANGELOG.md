@@ -4,6 +4,11 @@
 
 ### Added
 
+- **The domain gates run `DOMAIN_CONCURRENCY` at once** after the first, which warms the
+  embedder's query cache. At 1 they run one after another as before. On 16 domains with 3:
+  one client p50 2.7 → 1.9 s, four clients p50 6.5 → 5.6 s and p90 21.2 → 6.9 s
+  (`EVAL.md` §3).
+
 - **The advisory test** (`dev_tools/eval/advisory/`): an agent session answers 36 lay
   questions from the UK, Austrian and French issue sets through the MCP tools, as an
   advisor would (`BRIEF.md`), and `advisory.py score` counts the labelled provisions its

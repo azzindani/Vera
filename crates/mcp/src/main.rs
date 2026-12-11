@@ -1025,7 +1025,13 @@ async fn dispatch(
             let Some(q) = args.get("query").and_then(Value::as_str) else {
                 return search_knowledge(&domains[0].pipe, &args).await;
             };
-            let verdicts = domains::gates(domains, q, limits.domain_select_lexical).await;
+            let verdicts = domains::gates(
+                domains,
+                q,
+                limits.domain_select_lexical,
+                limits.domain_concurrency,
+            )
+            .await;
             let chosen = domains::select(&verdicts, q, limits.selection);
             let mut out = if let [only] = chosen.as_slice() {
                 search_knowledge(&only.domain.pipe, &args).await
@@ -1045,7 +1051,13 @@ async fn dispatch(
             let Some(q) = args.get("query").and_then(Value::as_str) else {
                 return explain_routing(&domains[0].pipe, &args).await;
             };
-            let verdicts = domains::gates(domains, q, limits.domain_select_lexical).await;
+            let verdicts = domains::gates(
+                domains,
+                q,
+                limits.domain_select_lexical,
+                limits.domain_concurrency,
+            )
+            .await;
             let mut out = explain_routing(&verdicts[0].domain.pipe, &args).await;
             note(&mut out, &verdicts);
             if let Some(obj) = out.as_object_mut() {

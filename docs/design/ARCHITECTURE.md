@@ -13,7 +13,8 @@ the response schema in `OUTPUT_CONTRACT.md`, ranking in `SCORING.md`, the measur
                                   │
                      embed once   (the space every domain declares)
                                   │
-DOMAINS      every domain's gate: nearest chunk in its probed clusters + lexical
+DOMAINS      every domain's gate (the first alone, then DOMAIN_CONCURRENCY at once):
+             nearest chunk in its probed clusters + lexical
              evidence, against its own calibrated floor → serve or refuse
              select: the winner, + domains the query names, + domains within
              DOMAIN_MARGIN, at most DOMAINS_PER_QUERY (default 1)       [built]

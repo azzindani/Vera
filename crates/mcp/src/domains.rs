@@ -266,19 +266,42 @@ pub(crate) struct Verdict<'a> {
 /// chosen on the training questions (`queries.json`, Canada's calibration set): 0.20-0.30
 /// all selected every one of 670 correctly, and the lowest a right domain scored was 0.24.
 ///
-/// ! One after another, ✗ concurrently: each asks the embedder for the same text, and
-/// after the first the embedder's query cache answers (`ROADMAP.md` Stage 4,
-/// `QUERY_CACHE`), so what is left per domain is its centroids, one lexical probe and one
-/// dense probe of the probed clusters, `LIMIT 1`.
+/// ! The first domain alone, then the rest `concurrency` at a time (`DOMAIN_CONCURRENCY`):
+/// each asks the embedder for the same text, and after the first the embedder's query
+/// cache answers (`EMBEDDING.md`, `QUERY_CACHE`), so what is left per domain is its
+/// centroids, one lexical probe and one dense probe of the probed clusters, `LIMIT 1`.
+/// At 1 they run one after another, as every number before 2026-12-11 was measured; the
+/// verdicts and their order are the same at any number.
 pub(crate) async fn gates<'a>(
     domains: &'a [Domain],
     query: &str,
     min_lexical: f32,
+    concurrency: usize,
 ) -> Vec<Verdict<'a>> {
-    let mut out = Vec::with_capacity(domains.len());
-    for domain in domains {
-        let verdict = match domain.pipe.explain(query).await {
-            Ok(r) => Verdict {
+    let mut replies: Vec<Option<Result<_, _>>> = Vec::with_capacity(domains.len());
+    replies.resize_with(domains.len(), || None);
+    if let Some(first) = domains.first() {
+        replies[0] = Some(first.pipe.explain(query).await);
+    }
+    let permits = Arc::new(tokio::sync::Semaphore::new(concurrency.max(1)));
+    let mut tasks = tokio::task::JoinSet::new();
+    for (i, domain) in domains.iter().enumerate().skip(1) {
+        let (permits, pipe, query) = (permits.clone(), domain.pipe.clone(), query.to_owned());
+        tasks.spawn(async move {
+            let _permit = permits.acquire_owned().await;
+            (i, pipe.explain(&query).await)
+        });
+    }
+    while let Some(joined) = tasks.join_next().await {
+        if let Ok((i, reply)) = joined {
+            replies[i] = Some(reply);
+        }
+    }
+    let mut out: Vec<Verdict<'a>> = domains
+        .iter()
+        .zip(replies)
+        .map(|(domain, reply)| match reply {
+            Some(Ok(r)) => Verdict {
                 domain,
                 serves: !r.would_refuse,
                 similarity: r.centroid_similarity,
@@ -287,7 +310,7 @@ pub(crate) async fn gates<'a>(
                 holds: r.lexical_evidence >= min_lexical,
                 failed: false,
             },
-            Err(_) => Verdict {
+            Some(Err(_)) | None => Verdict {
                 domain,
                 serves: false,
                 similarity: f32::NEG_INFINITY,
@@ -296,9 +319,8 @@ pub(crate) async fn gates<'a>(
                 holds: false,
                 failed: true,
             },
-        };
-        out.push(verdict);
-    }
+        })
+        .collect();
     rank(&mut out);
     out
 }

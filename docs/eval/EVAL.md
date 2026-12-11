@@ -191,6 +191,17 @@ Ravel embed (vLLM at 150-180% CPU) and two fetches sharing the machine, which is
 routed p50 is three times the 6.6 s above. The 16 gate probes, not the extra searches, are
 what each query pays. `vera-std` serves with these three settings.
 
+**The gates at once, 2026-12-11** (`load_test.py <label> <clients> <requests>`, same 16
+domains and near-tie settings, the embedder's query cache warm in both, a Ravel embed sharing
+the machine). The first gate runs alone and the other 15 `DOMAIN_CONCURRENCY` at a time:
+
+| `DOMAIN_CONCURRENCY` | 1 client p50 / p90 | 4 clients p50 / p90 |
+|---|---|---|
+| 1 (gates one after another) | 2.7 s / 3.3 s | 6.5 s / 21.2 s |
+| 3 | 1.9 s / 2.1 s | 5.6 s / 6.9 s |
+
+Recall cannot move: the verdicts and their order are the same at any number.
+
 **The target is 95% at @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 ---
