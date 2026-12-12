@@ -239,8 +239,9 @@ def main() -> None:
             if domains
             else {}
         ),
-        **corpus.get("engine", {}),
-        **dict(s.split("=", 1) for s in args.set),
+        # ! One merged dict, `--set` last: as two `**` expansions a knob the set already
+        # names (`CLUSTERS_PROBED`) was a TypeError, ✗ an override (2026-12-12).
+        **{**corpus.get("engine", {}), **dict(s.split("=", 1) for s in args.set)},
     )
     _engine(engine_env)
     # ! As many questions in flight as the engine serves at once: Recall is the same at any
