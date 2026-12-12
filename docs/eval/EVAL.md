@@ -244,6 +244,7 @@ Recall cannot move: the verdicts and their order are the same at any number.
 |---|---|
 | **Recall@5 / @10 / @15 / @20 / @25** | is the right article in the top k? All five are reported, every run |
 | **coverage @5 … @25** | for a question several provisions answer (`issue`): the share of them with a chunk in the top k |
+| **same text in any corpus @5 … @25** | Recall, counting a returned chunk that carries a labelled chunk's text in any corpus (`e2e.same_text`). A person searching French law finds each law twice, as published (fr_jorf) and as in force (fr_legi), and either copy answers when the article was never amended; the labels name one corpus's chunks, so strict Recall counts the other copy a miss. An amended article's two texts differ, and the outdated copy stays a miss |
 | MRR | ranking among what was retrieved |
 | right domain | did the gate pick the corpus the question is about? |
 | off-topic refused | the gate refuses what no corpus holds, without refusing real questions |

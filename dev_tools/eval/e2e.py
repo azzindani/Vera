@@ -27,9 +27,11 @@ from __future__ import annotations
 import itertools
 import json
 import os
+import re
 import subprocess
 import sys
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -88,6 +90,78 @@ def same_regulation(row, ref) -> bool:
         return True     # `answer_regulation` names type, number and year only
     a, b = (about or "").strip().upper(), ref["about"].strip().upper()
     return bool(a) and (a.startswith(b) or b.startswith(a))
+
+
+_WORDS = re.compile(r"[^\w]+")
+#: A text shorter than this many words counts as the same only when it is equal.
+SAME_TEXT_MIN_WORDS = 8
+#: Inside a longer chunk, a text counts when it is this many words, or this share of the
+#: longer one: a formula (`Le présent arrêté sera publié au Journal officiel…`, 12 words)
+#: is inside 69,447 fr_jorf chunks and is none of their provisions.
+SAME_TEXT_INSIDE_WORDS = 40
+SAME_TEXT_INSIDE_SHARE = 0.25
+
+
+def normalized(text: str | None) -> str:
+    """Words only, lower case: what two copies of one provision share whatever the corpus's
+    typography (`n°`/`n° `, NBSP, curly quotes, line breaks)."""
+    return " ".join(_WORDS.sub(" ", unicodedata.normalize("NFKC", text or "").lower()).split())
+
+
+def same_text(a: str | None, b: str | None) -> bool:
+    """Whether two chunks carry the same provision: equal once normalized, or the shorter
+    wholly inside the longer when it is long enough to be a provision rather than a formula
+    (a gazette chunk holds a whole short text; the consolidated corpus cuts it per article)."""
+    na, nb = normalized(a), normalized(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    short, long_ = (na, nb) if len(na) <= len(nb) else (nb, na)
+    words, of = len(short.split()), len(long_.split())
+    big_enough = words >= SAME_TEXT_INSIDE_WORDS or words >= SAME_TEXT_INSIDE_SHARE * of
+    return words >= SAME_TEXT_MIN_WORDS and big_enough and f" {short} " in f" {long_} "
+
+
+_SCHEMAS: list[str] | None = None
+
+
+def bodies_anywhere(cur, ids) -> dict[str, str]:
+    """`id -> body` for ids in any schema of the database that holds a `chunks` table: a
+    unified engine returns chunks of every domain it serves."""
+    global _SCHEMAS
+    if not ids:
+        return {}
+    if _SCHEMAS is None:
+        cur.execute(
+            "SELECT table_schema FROM information_schema.tables WHERE table_name = 'chunks'"
+            " AND table_schema NOT IN ('pg_catalog', 'information_schema')"
+        )
+        _SCHEMAS = sorted(r[0] for r in cur.fetchall())
+    out: dict[str, str] = {}
+    for schema in _SCHEMAS:
+        cur.execute(
+            f'SELECT id, body FROM "{schema}".chunks WHERE id = ANY(%s)', (list(ids),)
+        )
+        out.update({i: b for i, b in cur.fetchall() if i not in out})
+    return out
+
+
+def same_text_hits(cur, targets, ids) -> set[str]:
+    """The returned ids, in any corpus, that carry a labelled chunk's text.
+
+    ! A person searching French law finds the law twice, as published (fr_jorf) and as in
+    force (fr_legi), and either copy answers when the article was never amended. Labels
+    name one corpus's chunks, so a strict score counts the other copy a miss: adding
+    fr_jorf to `std` took fr_legi's set from 52.8% to 39.2% Recall@5 (2026-12-12), with 69
+    of its 125 questions answered by fr_jorf. An amended article's two texts differ, and
+    the outdated one stays a miss."""
+    rest = [i for i in ids if i not in targets]
+    if not rest or not targets:
+        return set()
+    bodies = bodies_anywhere(cur, set(rest) | set(targets))
+    wanted = [bodies[t] for t in targets if t in bodies]
+    return {i for i in rest if i in bodies and any(same_text(bodies[i], w) for w in wanted)}
 
 
 def regulation_hits(cur, q, ids) -> list[bool]:
@@ -281,6 +355,8 @@ def main():
 
     n = hit5 = hit10 = hitall = refused_real = reg5 = 0
     deep = {15: 0, 20: 0, 25: 0}   # Recall@k past 10, read only when the reply is that deep
+    # The same, counting a returned chunk that carries a labelled chunk's text in any corpus.
+    anyhit = {5: 0, 10: 0, 15: 0, 20: 0, 25: 0}
     depth = 0   # the deepest reply seen: TOP_K on the server, ✗ known here
     named = [0, 0, 0]   # exact_ref cases: n, article at rank 1, regulation at rank 1
     ood_n = ood_refused = 0
@@ -337,6 +413,10 @@ def main():
             misses.append(f"  ! {q['id']} refused a real question")
         h5 = any(x in targets for x in ids[:5])
         hit5 += 1 if h5 else 0
+        same = same_text_hits(cur, targets, ids)
+        either = targets | same
+        for k in anyhit:
+            anyhit[k] += 1 if any(x in either for x in ids[:k]) else 0
         hit10 += 1 if any(x in targets for x in ids[:10]) else 0
         for k in deep:
             deep[k] += 1 if any(x in targets for x in ids[:k]) else 0
@@ -371,6 +451,8 @@ def main():
         per_case.append({"id": q["id"], "type": q["type"], "hit5": h5, "reg5": r5,
                          "rr": rr[-1], "pool": hall, "holdout": held,
                          "rank": next((i + 1 for i, x in enumerate(ids) if x in targets), None),
+                         "rank_same_text": next(
+                             (i + 1 for i, x in enumerate(ids) if x in either), None),
                          "near_duplicates": q.get("near_duplicates", 0),
                          "coverage": covered,
                          "domain": answered_by, "own": own})
@@ -408,6 +490,9 @@ def main():
         cuts = [k for k in deep if k <= depth]
         if cuts:
             print("  " + "   ".join(f"Recall@{k} {100 * deep[k] / n:.1f}%" for k in cuts))
+    cuts = [k for k in anyhit if k <= max(depth, 5)]
+    print("  same text in any corpus: " + "   ".join(
+        f"Recall@{k} {100 * anyhit[k] / n:.1f}%" for k in cuts))
     print(f"  ±{196 * (0.24 / n) ** 0.5:.1f} points (95%, binomial) on Recall@5")
     if cover[5]:
         cuts = [k for k in cover if k <= max(depth, 5)]

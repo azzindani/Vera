@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 # `run.py`, which e2e imports for its label resolution, refuses to load without a
 # vocabulary; nothing here reads one, the engine stand-in answers over HTTP.
 os.environ.setdefault("BM25_VOCAB", "unused-by-this-test")
-from e2e import HttpServer, replies  # noqa: E402
+from e2e import HttpServer, replies, same_text  # noqa: E402
 
 FAILED: list[str] = []
 
@@ -73,7 +73,35 @@ class Engine(BaseHTTPRequestHandler):
                 Engine.in_flight -= 1
 
 
+def same_text_cases() -> None:
+    """Two copies of one provision count as one answer; a formula or an amended text does not."""
+    legi = "Le montant de l'astreinte est fixé à 150 euros par semaine pour les agents."
+    jorf = "Le montant de l\u2019astreinte est  fixé à 150 euros par semaine\npour les agents."
+    check("the gazette's copy of an article counts as its consolidated text",
+          same_text(legi, jorf))
+    check("typography does not matter",
+          same_text("n° 93-1337, art. 24", "N°\u00a093-1337 , art.\n24"))
+    amended = legi.replace("150 euros", "200 euros")
+    check("an amended article's old text is not the same text", not same_text(legi, amended))
+    article = ("L'astreinte est due pour chaque semaine complète pendant laquelle l'agent est "
+               "tenu de demeurer à la disposition de l'administration, à son domicile ou à "
+               "proximité, afin d'être en mesure d'intervenir dans les délais fixés par le chef "
+               "de service, y compris les dimanches et les jours fériés, sans préjudice des "
+               "dispositions relatives au temps de travail.")
+    whole = ("Article 1\n\nLe présent arrêté fixe le régime de l'astreinte.\n\nArticle 2\n\n"
+             + article + "\n\nArticle 3\n\n" + legi + "\n\nArticle 4\n\n"
+             "Le présent arrêté sera publié au Journal officiel de la République française.")
+    check("an article is found inside a gazette chunk that holds the whole short text",
+          same_text(article, whole))
+    formula = "Le présent arrêté sera publié au Journal officiel de la République française."
+    check("a formula is not found inside every text that ends with it",
+          not same_text(formula, whole))
+    check("a short text still matches its exact copy", same_text(formula, formula + " "))
+    check("an empty body matches nothing", not same_text("", whole) and not same_text(None, None))
+
+
 def main() -> int:
+    same_text_cases()
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), Engine)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     srv = HttpServer(f"http://127.0.0.1:{httpd.server_address[1]}")
