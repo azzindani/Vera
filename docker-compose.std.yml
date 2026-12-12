@@ -1,0 +1,66 @@
+# The `std` database on the workstation: every domain, ~8M chunks, loaded and served here.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.std.yml up -d db
+#
+# ! Not the VPS profile. `docker-compose.vps.yml` pins the database to two cores and 4 GB
+# because every latency number is a claim about 2 vCPU / 8 GB. `std` ran under it from a
+# file kept outside git, and its loads paid for that: fr_jorf (2.58M chunks) took 5.6 h on
+# 2026-12-12, 2.7 h of it in the merge. A merge writes ~7 KB of WAL per chunk (902 MB for
+# de_gii's 126K), and `max_wal_size = 1GB` forced a checkpoint for every gigabyte of it:
+# 350 of the 741 checkpoints since start were forced. Measure latency for the VPS under the
+# VPS overlay, not here.
+#
+# Every value is a knob, read from the environment with the workstation default beside it.
+services:
+  db:
+    environment:
+      POSTGRES_DB: ${STD_POSTGRES_DB:-vera}
+    command: !override
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_search
+      - -c
+      - shared_buffers=${STD_SHARED_BUFFERS:-4GB}
+      - -c
+      - effective_cache_size=${STD_EFFECTIVE_CACHE_SIZE:-12GB}
+      - -c
+      # The index builds after a load (RUM, BM25, GIN) sort in this.
+      - maintenance_work_mem=${STD_MAINTENANCE_WORK_MEM:-2GB}
+      - -c
+      - work_mem=${STD_WORK_MEM:-32MB}
+      - -c
+      # ! A load's WAL must not force checkpoints: each one flushes every dirty buffer and
+      # makes the next write of each page a full-page image.
+      - max_wal_size=${STD_MAX_WAL_SIZE:-16GB}
+      - -c
+      - min_wal_size=${STD_MIN_WAL_SIZE:-1GB}
+      - -c
+      - checkpoint_timeout=${STD_CHECKPOINT_TIMEOUT:-30min}
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - wal_compression=${STD_WAL_COMPRESSION:-lz4}
+      - -c
+      - max_worker_processes=${STD_MAX_WORKER_PROCESSES:-16}
+      - -c
+      - max_parallel_workers=${STD_MAX_PARALLEL_WORKERS:-8}
+      - -c
+      - max_parallel_workers_per_gather=${STD_MAX_PARALLEL_PER_GATHER:-2}
+      - -c
+      - max_parallel_maintenance_workers=${STD_MAX_PARALLEL_MAINTENANCE:-4}
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - max_connections=${STD_MAX_CONNECTIONS:-120}
+      - -c
+      - log_min_duration_statement=1000
+    # Parallel workers share memory through /dev/shm; the base file's 1 GB is too small
+    # for a 4 GB buffer pool with workers.
+    shm_size: ${STD_SHM_SIZE:-4gb}
+    ports: !override
+      - "127.0.0.1:${STD_POSTGRES_PORT:-25432}:5432"
+    volumes: !override
+      - ${STD_VOLUME:-vera-v6}:/var/lib/postgresql/data
+volumes:
+  vera-v6:
+    external: true

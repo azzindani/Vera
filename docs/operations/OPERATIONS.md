@@ -22,6 +22,17 @@ docker compose -f docker-compose.yml -f docker-compose.vps.yml up -d
 box: the OOM guarantee and every latency number are claims about 2 vCPU / 8 GB, and
 they are only under test with it on.
 
+The `std` database on the workstation, which every domain is loaded into, runs under its own
+overlay instead (`docker-compose.std.yml`): all cores, a 4 GB buffer pool, and a 16 GB
+`max_wal_size` so that a load's WAL never forces a checkpoint. Under the VPS overlay a
+2.58M-chunk load took 5.6 h, 350 of 741 checkpoints were forced by the 1 GB default, and the
+database ran from a compose file kept outside git. Measure latency under the VPS overlay,
+not this one.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.std.yml up -d db
+```
+
 Startup order is enforced by healthchecks, not by hope. The embedding container accepts
 connections roughly 40 seconds before it can embed anything; `depends_on:
 service_healthy` is what stops the engine's canary from hitting a live socket that
