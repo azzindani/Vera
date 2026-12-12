@@ -41,6 +41,13 @@ services:
       - -c
       - wal_compression=${STD_WAL_COMPRESSION:-lz4}
       - -c
+      # ! minimal: rows written into a table created in the same transaction are flushed at
+      # commit, never logged, and every fresh load creates its tables in its transaction.
+      # Nothing replicates or archives this database, so the extra log buys nothing.
+      - wal_level=${STD_WAL_LEVEL:-minimal}
+      - -c
+      - max_wal_senders=${STD_MAX_WAL_SENDERS:-0}
+      - -c
       - max_worker_processes=${STD_MAX_WORKER_PROCESSES:-16}
       - -c
       - max_parallel_workers=${STD_MAX_PARALLEL_WORKERS:-8}
