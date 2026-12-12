@@ -239,10 +239,12 @@ def main() -> None:
             if domains
             else {}
         ),
-        # ! One merged dict, `--set` last: as two `**` expansions a knob the set already
-        # names (`CLUSTERS_PROBED`) was a TypeError, ✗ an override (2026-12-12).
-        **{**corpus.get("engine", {}), **dict(s.split("=", 1) for s in args.set)},
+        **corpus.get("engine", {}),
     )
+    # ! `--set` last, as an update: as `**` expansions into one `dict()`, a knob the set or
+    # the harness already names (`CLUSTERS_PROBED`, `DOMAINS_FILE`) was a TypeError, ✗ an
+    # override (2026-12-12).
+    engine_env.update(s.split("=", 1) for s in args.set)
     _engine(engine_env)
     # ! As many questions in flight as the engine serves at once: Recall is the same at any
     # number (`e2e.replies`), and a run of 1,444 questions one at a time took 95 min.
