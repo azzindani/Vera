@@ -210,6 +210,22 @@
         "convention collective",
         "conventions collectives"
       ]
+    },
+    {
+      "name": "fr_jorf",
+      "schema": "fr_jorf",
+      "vocab": "/bundles/std/bundles/fr_jorf/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "France",
+        "French",
+        "français",
+        "française",
+        "francais",
+        "francaise",
+        "Journal officiel",
+        "JORF"
+      ]
     }
   ]
 }
