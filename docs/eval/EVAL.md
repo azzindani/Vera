@@ -206,9 +206,10 @@ one real question was refused (uki049), which the harness flags.
 
 **Searching more domains does not recover them** (`--label wide5m10`: `DOMAINS_PER_QUERY=5
 DOMAIN_MARGIN=0.10`, the rest as above): thirteen sets pooled 68.8 / 77.7 / 81.2 / 83.3 /
-86.0, against 69.4 / 78.5 / 82.0 / 83.7 / 86.6 on the baseline. Five sets lose at @25
-(Germany 90.1 → 87.6, Spain 86.2 → 82.8, EU 83.0 → 80.7, Hong Kong 82.4 → 80.2, Austria
-90.8 → 89.2); France gains 1.6, the UK 0.8. More domains admit more chunks that outrank the
+86.0, against 69.4 / 78.5 / 82.0 / 83.7 / 86.6 on the baseline. Eight sets lose at @25
+(Spain 86.2 → 82.8, Germany 90.1 → 87.6, EU 83.0 → 80.7, Hong Kong 82.4 → 80.2, Austria
+90.8 → 89.2, Canada 83.3 → 82.5, Taiwan 100 → 99.3, Indonesia 88.5 → 88.0); the US gains
+1.7, France 1.6, the UK 0.8; Japan and Norway are unchanged. More domains admit more chunks that outrank the
 answer, so the right corpus reached is not the answer found. `vera-std` keeps 3 and 0.05.
 
 ### 2026-12-05 · 13 domains, eight sets
