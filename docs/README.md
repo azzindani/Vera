@@ -42,6 +42,7 @@ name alone (`SCORING.md` §3) is unambiguous; this page says where it lives.
 |---|---|
 | [`EVAL.md`](eval/EVAL.md) | the question sets, how they are made, the current results |
 | [`BEIR.md`](eval/BEIR.md) | public benchmarks, against pgvector and Qdrant |
+| [`HUMAN.md`](eval/HUMAN.md) | questions as people ask them: citizen to enterprise, every language (designed) |
 
 The per-corpus serving, the question sets and every eval script are in `dev_tools/eval/`,
 indexed by [`../dev_tools/eval/README.md`](../dev_tools/eval/README.md).
