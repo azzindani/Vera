@@ -367,6 +367,21 @@
         },
         {
           "corpus": "std_es_boe"
+        },
+        {
+          "corpus": "std_eu_lex"
+        },
+        {
+          "corpus": "std_hk_elegislation"
+        },
+        {
+          "corpus": "std_tw_law"
+        },
+        {
+          "corpus": "std_uk_legislation"
+        },
+        {
+          "corpus": "std_at_ris"
         }
       ],
       "measured": "2026-11-29, four sets (ca, us_cfr, jp, de), 485: plain 74.2/84.9/87.4/88.9/92.2 (MRR 0.599); blind 79.6/88.5/90.5/91.8/93.6 (MRR 0.663); right domain 474/482, off-topic refused 39/59. Six sets from 2026-12-05 (Indonesia fresh, France added): see SCALING.md §4",

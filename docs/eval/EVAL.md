@@ -132,7 +132,60 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ---
 
-## 3. Current results · `std`, 2026-12-05
+## 3. Current results · `std`
+
+### 2026-12-13 · 17 domains, twelve sets
+
+Database `std`, 17 domains, 8,144,135 chunks (`fr_jorf`, `fr_kali`, `fi_finlex`, `us_fr`
+and the rest since 2026-12-05); twelve sets, 1,429 in-domain questions, on the settings
+`vera-std` serves:
+
+```bash
+EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_all --label base1213 \
+  --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3 \
+  --set DOMAIN_LEXICAL_WEIGHT=0.05
+```
+
+`std_all` now names all thirteen sets. Indonesia's (fresh split) did not finish: one
+question passed the harness's 120 s timeout at the start of the run, cold and with the
+machine's RAM full, and the set aborted; it is rerun on its own.
+
+| set | n | @5 | @10 | @15 | @20 | @25 | same text @25 |
+|---|---|---|---|---|---|---|---|
+| Taiwan | 143 | 93.0 | 97.2 | 97.9 | 99.3 | 100.0 | 100.0 |
+| Norway | 123 | 74.8 | 87.0 | 88.6 | 88.6 | 91.9 | 91.9 |
+| Austria | 130 | 82.3 | 86.2 | 86.9 | 87.7 | 90.8 | 90.8 |
+| Germany | 121 | 76.0 | 84.3 | 87.6 | 89.3 | 90.1 | 90.1 |
+| Japan | 135 | 65.9 | 79.3 | 83.0 | 85.2 | 89.6 | 90.4 |
+| UK | 117 | 65.0 | 80.3 | 87.2 | 88.0 | 88.9 | 88.9 |
+| Spain | 87 | 59.8 | 73.6 | 81.6 | 81.6 | 86.2 | 86.2 |
+| US CFR | 115 | 71.3 | 80.0 | 82.6 | 83.5 | 86.1 | 87.8 |
+| Canada | 114 | 69.3 | 76.3 | 81.6 | 82.5 | 83.3 | 83.3 |
+| EU | 88 | 56.8 | 73.9 | 77.3 | 81.8 | 83.0 | 84.1 |
+| Hong Kong | 131 | 68.7 | 78.6 | 79.4 | 80.9 | 82.4 | 83.2 |
+| France (`fr_legi`) | 125 | 39.2 | 44.8 | 47.2 | 50.4 | 56.8 | 63.2 |
+| **twelve sets, pooled** | **1,429** | **69.3** | **78.9** | **82.0** | **83.5** | **86.0** | **86.9** |
+
+Same text, pooled: 70.5 / 80.1 / 83.1 / 84.5 / 86.9 (§4; `CITATIONS.md` §2).
+
+**Why the 187 misses at @25 miss** (read from `.test/eval/std_all_base1213.*.cases.json`;
+a miss counts when neither the labelled chunk nor a same-text copy is in the top 25):
+
+| cause | misses | of them |
+|---|---|---|
+| another domain answered | 95 (51%) | in 85 the answer never entered the candidate pool: its corpus was not reached |
+| right domain, not retrieved | 57 | |
+| retrieved, ranked 26 or lower | 27 | |
+| refused by the gate | 8 | |
+
+The domains that took them: `fr_legi` → `fr_jorf` 31; `us_fr` (the US gazette) → 16 English
+questions (Canada 6, US CFR 5, Hong Kong 3, UK 2); Hong Kong → UK 6; Canada → US CFR 4,
+→ Hong Kong 3; Austria → Germany 3. Two gazettes, `fr_jorf` and `us_fr`, are the largest
+single cause: a gazette holds text on every subject, so its nearest chunk is near for any
+question in its language. Domain selection, ✗ ranking, is where the 9 points to 95% lie
+first.
+
+### 2026-12-05 · 13 domains, eight sets
 
 Database `std`, 13 domains, 5,127,705 chunks; eight sets, 1,288 in-domain questions and 156
 off-topic; Indonesia on its fresh split; every gate calibrated on its training split. Recall
