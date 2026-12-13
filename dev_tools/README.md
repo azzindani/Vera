@@ -36,7 +36,7 @@ in the serving database, beside the live ones.
 
 ```bash
 ravel db prepare <bundle dir> --dsn "host=... dbname=std user=vera options=-csearch_path=<corpus>,public"
-ravel db calibrate <corpus> --queries dev_tools/eval/calibration/<corpus>.train.json --dsn "..."
+ravel db calibrate <corpus> --queries dev_tools/eval/sets/calibration/<corpus>.train.json --dsn "..."
 ```
 
 `db prepare` fits the clusters (and their parents past 256), loads each row with its cluster,

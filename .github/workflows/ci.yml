@@ -144,7 +144,7 @@ jobs:
 
       # Questions sent several at once must score what one at a time scores.
       - name: Eval harness concurrency tests
-        run: python -X utf8 dev_tools/eval/test_e2e.py
+        run: python -X utf8 dev_tools/eval/harness/test_e2e.py
 
       # The advisory test's scenarios carry no label, and its scorer counts cited provisions.
       - name: Advisory test tests
@@ -152,7 +152,7 @@ jobs:
 
       # The domain-verdict collector resumes a cut-off run and replays a selection rule.
       - name: Domain verdict tests
-        run: python -X utf8 dev_tools/eval/test_domain_verdicts.py
+        run: python -X utf8 dev_tools/eval/harness/test_domain_verdicts.py
 
       # Every docs/<dir>/X.md path, relative link and index entry resolves.
       - name: Docs references

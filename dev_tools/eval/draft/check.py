@@ -36,13 +36,13 @@ from pathlib import Path
 
 import psycopg
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
 from run import resolve_targets  # noqa: E402
 
-QUERIES = Path(__file__).resolve().parents[1] / "queries.json"
+QUERIES = Path(__file__).resolve().parents[1] / "sets" / "articles" / "queries.json"
 # ! The fresh test set lives in its own file: every sim, fit and sweep reads
 # `queries.json`, so a set kept out of it cannot be tuned on by accident.
-FRESH = Path(__file__).resolve().parents[1] / "queries_fresh.json"
+FRESH = Path(__file__).resolve().parents[1] / "sets" / "articles" / "queries_fresh.json"
 WORD = re.compile(r"\w+")
 META = ("SELECT id, doc_id, regulation_type, regulation_number, year, about, article, body, "
         "enacting_body, cluster_id FROM chunks WHERE id = ANY(%s)")

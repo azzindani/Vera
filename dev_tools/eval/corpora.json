@@ -12,7 +12,7 @@
         "schema": "ca_laws"
       },
       "domains": "domains.std.json",
-      "queries": "queries_ca_laws.json",
+      "queries": "sets/articles/queries_ca_laws.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -32,7 +32,7 @@
         "schema": "us_cfr"
       },
       "domains": "domains.std.json",
-      "queries": "queries_us_cfr.json",
+      "queries": "sets/articles/queries_us_cfr.json",
       "engine": {
         "TOP_K": "60",
         "CANDIDATE_POOL": "200",
@@ -52,7 +52,7 @@
         "schema": "jp_egov"
       },
       "domains": "domains.std.json",
-      "queries": "queries_jp_egov.json",
+      "queries": "sets/articles/queries_jp_egov.json",
       "engine": {
         "TOP_K": "60",
         "CANDIDATE_POOL": "200",
@@ -72,7 +72,7 @@
         "schema": "de_gii"
       },
       "domains": "domains.std.json",
-      "queries": "queries_de_gii.json",
+      "queries": "sets/articles/queries_de_gii.json",
       "engine": {
         "TOP_K": "60",
         "CANDIDATE_POOL": "200",
@@ -92,8 +92,8 @@
         "schema": "id_reg_markdown"
       },
       "domains": "domains.std.json",
-      "queries": "queries.json",
-      "fresh_queries": "queries_fresh.json",
+      "queries": "sets/articles/queries.json",
+      "fresh_queries": "sets/articles/queries_fresh.json",
       "algorithms": "algorithms.json",
       "engine": {
         "TOP_K": "60",
@@ -113,7 +113,7 @@
         "schema": "fr_legi"
       },
       "domains": "domains.std.json",
-      "queries": "queries_fr_legi.json",
+      "queries": "sets/articles/queries_fr_legi.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -133,7 +133,7 @@
         "schema": "fr_legi"
       },
       "domains": "domains.std.json",
-      "queries": "issues_fr_legi.json",
+      "queries": "sets/issues/issues_fr_legi.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -154,7 +154,7 @@
         "schema": "at_ris"
       },
       "domains": "domains.std.json",
-      "queries": "issues_at_ris.json",
+      "queries": "sets/issues/issues_at_ris.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -175,7 +175,7 @@
         "schema": "uk_legislation"
       },
       "domains": "domains.std.json",
-      "queries": "issues_uk_legislation.json",
+      "queries": "sets/issues/issues_uk_legislation.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -196,7 +196,7 @@
         "schema": "no_lovdata"
       },
       "domains": "domains.std.json",
-      "queries": "queries_no_lovdata.json",
+      "queries": "sets/articles/queries_no_lovdata.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -216,7 +216,7 @@
         "schema": "es_boe"
       },
       "domains": "domains.std.json",
-      "queries": "queries_es_boe.json",
+      "queries": "sets/articles/queries_es_boe.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -236,7 +236,7 @@
         "schema": "eu_lex"
       },
       "domains": "domains.std.json",
-      "queries": "queries_eu_lex.json",
+      "queries": "sets/articles/queries_eu_lex.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -256,7 +256,7 @@
         "schema": "hk_elegislation"
       },
       "domains": "domains.std.json",
-      "queries": "queries_hk_elegislation.json",
+      "queries": "sets/articles/queries_hk_elegislation.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -276,7 +276,7 @@
         "schema": "tw_law"
       },
       "domains": "domains.std.json",
-      "queries": "queries_tw_law.json",
+      "queries": "sets/articles/queries_tw_law.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -296,7 +296,7 @@
         "schema": "uk_legislation"
       },
       "domains": "domains.std.json",
-      "queries": "queries_uk_legislation.json",
+      "queries": "sets/articles/queries_uk_legislation.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -316,7 +316,7 @@
         "schema": "at_ris"
       },
       "domains": "domains.std.json",
-      "queries": "queries_at_ris.json",
+      "queries": "sets/articles/queries_at_ris.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -398,7 +398,7 @@
         "schema": "de_gii"
       },
       "domains": "domains.std.json",
-      "queries": "human_de_gii.json",
+      "queries": "sets/human/human_de_gii.json",
       "engine": {
         "TOP_K": "60",
         "CANDIDATE_POOL": "200",
@@ -419,7 +419,7 @@
         "schema": "fr_legi"
       },
       "domains": "domains.std.json",
-      "queries": "human_fr_legi.json",
+      "queries": "sets/human/human_fr_legi.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -440,7 +440,7 @@
         "schema": "es_boe"
       },
       "domains": "domains.std.json",
-      "queries": "human_es_boe.json",
+      "queries": "sets/human/human_es_boe.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -461,7 +461,7 @@
         "schema": "uk_legislation"
       },
       "domains": "domains.std.json",
-      "queries": "human_uk_legislation.json",
+      "queries": "sets/human/human_uk_legislation.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -482,7 +482,7 @@
         "schema": "jp_egov"
       },
       "domains": "domains.std.json",
-      "queries": "human_jp_egov.json",
+      "queries": "sets/human/human_jp_egov.json",
       "engine": {
         "TOP_K": "60",
         "CANDIDATE_POOL": "200",
@@ -503,7 +503,7 @@
         "schema": "id_reg_markdown"
       },
       "domains": "domains.std.json",
-      "queries": "human_id_reg_markdown.json",
+      "queries": "sets/human/human_id_reg_markdown.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -584,7 +584,7 @@
         "schema": "no_lovdata"
       },
       "domains": "domains.std.json",
-      "queries": "human_no_lovdata.json",
+      "queries": "sets/human/human_no_lovdata.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -605,7 +605,7 @@
         "schema": "tw_law"
       },
       "domains": "domains.std.json",
-      "queries": "human_tw_law.json",
+      "queries": "sets/human/human_tw_law.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -626,7 +626,7 @@
         "schema": "hk_elegislation"
       },
       "domains": "domains.std.json",
-      "queries": "human_hk_elegislation.json",
+      "queries": "sets/human/human_hk_elegislation.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -647,7 +647,7 @@
         "schema": "ca_laws"
       },
       "domains": "domains.std.json",
-      "queries": "human_ca_laws.json",
+      "queries": "sets/human/human_ca_laws.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -668,7 +668,7 @@
         "schema": "us_cfr"
       },
       "domains": "domains.std.json",
-      "queries": "human_us_cfr.json",
+      "queries": "sets/human/human_us_cfr.json",
       "engine": {
         "TOP_K": "60",
         "CANDIDATE_POOL": "200",
@@ -689,7 +689,7 @@
         "schema": "eu_lex"
       },
       "domains": "domains.std.json",
-      "queries": "human_eu_lex.json",
+      "queries": "sets/human/human_eu_lex.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",
@@ -710,7 +710,7 @@
         "schema": "at_ris"
       },
       "domains": "domains.std.json",
-      "queries": "human_at_ris.json",
+      "queries": "sets/human/human_at_ris.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",

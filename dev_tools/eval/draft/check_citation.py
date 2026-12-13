@@ -3,7 +3,7 @@
     PGPASSWORD=... python -I dev_tools/eval/draft/check_citation.py \
         --dsn "host=... dbname=vera user=vera" --corpus ca_laws --prefix ca \
         --samples <sample dir> --drafts <drafts.json> [<drafts.json> ...] \
-        --out dev_tools/eval/queries_ca_laws.json
+        --out dev_tools/eval/sets/articles/queries_ca_laws.json
 
 `check.py` labels Indonesian articles by their fields. A corpus whose profile states a
 citation per chunk is labelled by that citation instead (`answer_identifiers`, the
@@ -39,7 +39,7 @@ from pathlib import Path
 
 import psycopg
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import held, longest_run  # noqa: E402
 from run import resolve_targets  # noqa: E402

@@ -21,7 +21,7 @@ Swapping invalidates the layer-2 centroids (they are means of the OLD vectors)
 and the fusion weights. Both must be redone before the numbers mean anything:
 
     python dev_tools/cluster_maint/kmeans.py
-    VERA_HTTP=... python dev_tools/eval/e2e.py     # refit DENSE_WEIGHT
+    VERA_HTTP=... python dev_tools/eval/harness/e2e.py     # refit DENSE_WEIGHT
 """
 
 from __future__ import annotations

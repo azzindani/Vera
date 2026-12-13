@@ -30,8 +30,8 @@ extraction running on the same box. Engine settings: `TOP_K` 60, `CANDIDATE_POOL
 `CLUSTERS_PROBED` 12, `MAX_CONCURRENCY` 6, one domain per query.
 
 ```
-VERA_HTTP=http://127.0.0.1:8082 python -X utf8 dev_tools/eval/load_test.py std-5.1M-1c 1 30
-VERA_HTTP=http://127.0.0.1:8082 python -X utf8 dev_tools/eval/load_test.py std-5.1M-4c 4 40
+VERA_HTTP=http://127.0.0.1:8082 python -X utf8 dev_tools/eval/harness/load_test.py std-5.1M-1c 1 30
+VERA_HTTP=http://127.0.0.1:8082 python -X utf8 dev_tools/eval/harness/load_test.py std-5.1M-4c 4 40
 ```
 
 | | 1 client, 30 requests | 4 clients, 40 requests |
@@ -85,7 +85,7 @@ the space. float32 is the only setting that is both correct and fast.
 ## 4. One corpus at scale · 1.7M real, 5M / 10M / 20M replicas · 2026-11-14
 
 `id_reg_markdown` (1,716,628 chunks, 846 clusters), prepared by `ravel db prepare`. The
-replicas are `dev_tools/eval/scale_clone.py --in-place` on a copy of it, `k` scaled with the
+replicas are `dev_tools/eval/studies/scale_clone.py --in-place` on a copy of it, `k` scaled with the
 rows. **Pinned**, 2 vCPU / 8 GB, `TEXT_WEIGHT=0`, `CLUSTERS_PROBED=5`, `MAX_CONCURRENCY=4`,
 through the HTTP server with `load_test.py`; cold rows drop the page cache and restart
 Postgres first.
@@ -178,13 +178,13 @@ Corpora are prepared fresh by Ravel, so a served schema starts compact.
 # the stack under the pinned profile
 docker compose -f docker-compose.yml -f docker-compose.vps.yml up -d
 # latency percentiles, served / refused, peak CPU and memory per container
-python dev_tools/eval/load_test.py <label> <clients> <requests>
+python dev_tools/eval/harness/load_test.py <label> <clients> <requests>
 # memory as the kernel sees it
 MSYS_NO_PATHCONV=1 docker exec vera-mcp cat /sys/fs/cgroup/memory.peak
 # per-arm latency, probe width, batch window
-python dev_tools/eval/arm_latency.py
-python dev_tools/eval/probe_sweep.py
-python dev_tools/eval/cluster_batch_sweep.py
+python dev_tools/eval/studies/arm_latency.py
+python dev_tools/eval/studies/probe_sweep.py
+python dev_tools/eval/studies/cluster_batch_sweep.py
 ```
 
 ! On Windows use `127.0.0.1`, ✗ `localhost`: Python resolving `localhost` costs about 2 s a

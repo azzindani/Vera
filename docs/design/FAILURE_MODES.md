@@ -51,7 +51,7 @@ that arm to 40.9% on its own — the best of the three — and nobody refitted. 
 shipped at 38.6% Recall@5 while the offline harness reported 50.0%.
 
 **Stopped by** two changes. The weights are read from the environment, so refitting does
-not require a release. And `dev_tools/eval/e2e.py` scores through the shipped binary
+not require a release. And `dev_tools/eval/harness/e2e.py` scores through the shipped binary
 rather than reimplementing fusion — the old harness reported 50.0% for a server
 delivering 38.6% because it fused with its own weights.
 

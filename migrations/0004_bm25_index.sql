@@ -8,7 +8,7 @@
 -- `pg_search` is Tantivy — Lucene's algorithms in Rust — as a Postgres index
 -- type. Same arm, same job, with posting lists instead of a scan.
 --
--- Measured on this corpus, 39 labelled queries (`dev_tools/eval/bm25_compare.py`
+-- Measured on this corpus, 39 labelled queries (`dev_tools/eval/studies/bm25_compare.py`
 -- and `fused_bm25.py`):
 --
 --     latency      355K  170 ms -> 86 ms      5.1M  6,282 ms -> 1,858 ms

@@ -46,7 +46,7 @@ echo "== eval · 50 labelled cases =="
 # plausible nonsense instead of failing.
 BM25_VOCAB="$VOCAB" \
 EMBED_ENDPOINT="${EMBED_ENDPOINT:-http://localhost:8080}" \
-  python dev_tools/eval/run.py --by-type
+  python dev_tools/eval/harness/run.py --by-type
 
 echo
 echo "done · compare against the previous corpus before switching .mcp.json"

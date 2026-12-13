@@ -154,8 +154,8 @@ bound **3.75×** — out-spans the pool in **40 of 40 cases**, and in situ:
 | shipped, bound 2.00× | 54.5% | **59.1%** | **0.454** |
 
 ```bash
-python dev_tools/eval/e2e_sweep.py       # the table above
-python dev_tools/eval/fit_factors.py     # the spread, and what the cap costs
+python dev_tools/eval/harness/e2e_sweep.py       # the table above
+python dev_tools/eval/studies/fit_factors.py     # the spread, and what the cap costs
 ```
 
 The unconstrained fit has the best Recall@5 measured on this corpus and is the
@@ -248,7 +248,7 @@ power needs authority. One weight vector cannot serve both.
 | `procedural` | relevance, completeness |
 | `numeric` | exactness, structural |
 
-! These are **fitted against `dev_tools/eval/queries.json`, ✗ chosen.** Every
+! These are **fitted against `dev_tools/eval/sets/articles/queries.json`, ✗ chosen.** Every
 case in that set already carries its `type`, so per-type weights are directly
 measurable — and a weight that does not improve Recall@5 for its type does not
 ship. This is the same discipline that governs the fusion weights, and for the
@@ -368,11 +368,11 @@ the tiers of §6 should spend their budget on.
 
 ### What the pool already contains
 
-`dev_tools/eval/pool_depth.py` runs **only the text arm** — the best single arm
+`dev_tools/eval/studies/pool_depth.py` runs **only the text arm** — the best single arm
 at 40.9% — to a given depth and asks where the labelled answer actually is:
 
 ```
-python dev_tools/eval/pool_depth.py          # 40 in-domain labelled cases
+python dev_tools/eval/studies/pool_depth.py          # 40 in-domain labelled cases
 ```
 
 | pool depth | A · labelled article present | B · right regulation, wrong clause | C · regulation absent | A+B |
@@ -509,7 +509,7 @@ Declaring the tables is Ravel's (`Ravel/docs/pipeline/ENRICHMENT.md`).
 
 ## 9. What the factors are worth, measured
 
-`dev_tools/eval/fit_pool.py` fits against the pool **the engine builds**: the engine at
+`dev_tools/eval/studies/fit_pool.py` fits against the pool **the engine builds**: the engine at
 `TOP_K=60` with every factor off returns its fused pool, and a Python mirror of
 `factors.rs` (vocabulary, floor, currency rule) reranks it. The mirror reproduces the
 engine's top 10 on 196 of 196 questions. Measured on Indonesia's 1.7M corpus, 166 questions

@@ -46,7 +46,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
-QUERIES = HERE / "queries.json"
+QUERIES = HERE / "sets" / "articles" / "queries.json"
 VERDICTS = {"JUGA_BENAR", "SEBAGIAN", "TIDAK"}
 COLUMNS = ["id", "type", "query", "labelled_answer", "labelled_text", "kind", "engine_rank",
            "engine_answer", "engine_text", "similarity", "verdict", "note", "candidate_chunk"]
@@ -67,7 +67,7 @@ def _label_text(conn, ref) -> tuple[str, str]:
 def export(a) -> None:
     import psycopg
 
-    sys.path.insert(0, str(HERE))
+    sys.path.insert(0, str(HERE / "harness"))
     from e2e import HttpServer
     from run import resolve_targets
 

@@ -168,7 +168,7 @@ the reason.
 
 Fitting the factor weights took **625 weight combinations against 40 labelled
 cases**. The in-sample best was +17.5 points; leave-one-out was **+7.5**
-(`SCORING.md` §2, `dev_tools/eval/fit_factors.py`). Ten points of that apparent
+(`SCORING.md` §2, `dev_tools/eval/studies/fit_factors.py`). Ten points of that apparent
 gain was the fitting procedure flattering itself.
 
 **An agent setting `authority=0.8` has no fitting signal at all.** It cannot run

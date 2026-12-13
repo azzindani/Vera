@@ -30,7 +30,7 @@ import json
 import random
 from pathlib import Path
 
-QUERIES = Path(__file__).resolve().parents[1] / "queries.json"
+QUERIES = Path(__file__).resolve().parents[1] / "sets" / "articles" / "queries.json"
 VERDICTS = {"BENAR", "SEBAGIAN", "SALAH", "AMBIGU"}
 COLUMNS = ["id", "type", "query", "labelled_answer", "clause_text", "verdict", "note"]
 

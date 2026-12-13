@@ -34,7 +34,7 @@ SETS = {
 
 
 def _issues(name: str) -> list[dict]:
-    data = json.loads((EVAL / name).read_text(encoding="utf-8"))
+    data = json.loads((EVAL / "sets" / "issues" / name).read_text(encoding="utf-8"))
     return data["queries"] if isinstance(data, dict) else data
 
 

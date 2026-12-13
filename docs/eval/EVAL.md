@@ -79,7 +79,7 @@ fusion measures itself: the first one reported 50.0% for an engine that delivere
 `near_duplicates` lists twins (another document holding a near-identical clause, cosine
 distance < 0.03); `underspecified` cases score a twin as a hit.
 
-**Calibration** reads only the training split: `dev_tools/eval/calibration/<corpus>.train.json`
+**Calibration** reads only the training split: `dev_tools/eval/sets/calibration/<corpus>.train.json`
 (`holdout: false`, plus general off-topic questions where a set has fewer than 10).
 
 **The fresh set is used once per lever.** A lever is chosen on `queries.json` and then

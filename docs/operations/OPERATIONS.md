@@ -133,12 +133,12 @@ as someone raises `PER_ARM_K`. So it is asserted rather than assumed:
 cargo test -p store -- --ignored batching_clusters_does_not_change_which_rows_win
 ```
 
-Run `dev_tools/eval/e2e.py` against the running server before and after. It scores
+Run `dev_tools/eval/harness/e2e.py` against the running server before and after. It scores
 through the shipped binary, which is the only way to know what the *server* does — an
 offline harness that reimplements fusion measures itself.
 
 ```bash
-VERA_HTTP=http://localhost:8081 python dev_tools/eval/e2e.py
+VERA_HTTP=http://localhost:8081 python dev_tools/eval/harness/e2e.py
 ```
 
 ---

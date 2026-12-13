@@ -137,7 +137,7 @@ Qwen3-Embedding is trained with Matryoshka representation learning, so the first
 `N` dimensions of a vector are independently meaningful. Truncating and
 renormalising is therefore pure SQL — `l2_normalize(subvector(dense, 1, N))` — with
 no GPU and no re-embedding. Measured against the eval set, flat scan, full corpus
-(`python dev_tools/eval/mrl_recall.py`, 39 queries with resolvable targets):
+(`python dev_tools/eval/studies/mrl_recall.py`, 39 queries with resolvable targets):
 
 | dims | stored | @5 | @10 | @20 | @50 |
 |---|---|---|---|---|---|

@@ -121,7 +121,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dsn", required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--queries", type=Path, default=Path(__file__).parents[1] / "queries.json")
+    ap.add_argument("--queries", type=Path, default=Path(__file__).parents[1] / "sets" / "articles" / "queries.json")
     ap.add_argument("--seed", type=int, default=20261114)
     a = ap.parse_args()
     rng = random.Random(a.seed)

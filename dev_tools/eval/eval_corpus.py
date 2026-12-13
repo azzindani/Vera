@@ -147,7 +147,7 @@ def _score(stem: Path, set_corpus: dict, split: str, harness_base: dict[str, str
     )
     with open(f"{stem}.txt", "w", encoding="utf-8") as summary:
         done = subprocess.run(
-            [sys.executable, "-X", "utf8", str(HERE / "e2e.py")],
+            [sys.executable, "-X", "utf8", str(HERE / "harness" / "e2e.py")],
             cwd=ROOT, env=env, stdout=summary, stderr=subprocess.STDOUT, check=False,
         )
     return done.returncode
@@ -309,7 +309,7 @@ def main() -> None:
     )
     with open(f"{stem}.txt", "w", encoding="utf-8") as summary:
         done = subprocess.run(
-            [sys.executable, "-X", "utf8", str(HERE / "e2e.py")],
+            [sys.executable, "-X", "utf8", str(HERE / "harness" / "e2e.py")],
             cwd=ROOT,
             env=harness_env,
             stdout=summary,

@@ -54,7 +54,7 @@ leaves (8,192, ~16M rows). Below that, one level holds every leaf in a few tens 
 loses nothing. No `std` domain reaches it (the largest has 643 leaves).
 
 **Routing recall**, 191 questions on Indonesia's 1.7M corpus, 5 leaves probed
-(`dev_tools/eval/routing_levels.py`): one level 86.4%; 29 parents with 8 probed 83.8%; 58
+(`dev_tools/eval/studies/routing_levels.py`): one level 86.4%; 29 parents with 8 probed 83.8%; 58
 parents with 16 probed 85.3%. The loss follows the **share of leaves the probed parents
 cover** (~28% costs 1-2.6 points, ~14% costs 4-6), so the default must grow with the corpus.
 End to end, two levels forced: Recall@5 56.6% against 57.1%, the global BM25 arm recovering
@@ -99,13 +99,13 @@ holding its DSN, never the DSN.
 gate on its own training questions:
 
 ```
-ravel db calibrate <corpus> --queries dev_tools/eval/calibration/<corpus>.train.json \
+ravel db calibrate <corpus> --queries dev_tools/eval/sets/calibration/<corpus>.train.json \
   --dsn "host=127.0.0.1 port=25432 dbname=std user=vera options=-csearch_path=<corpus>,public"
 ```
 
 A new edition is a schema built beside the live one and swapped by rename (§7.9).
 
-**Gates calibrated in `std`** (2026-12-05, training splits in `dev_tools/eval/calibration/`):
+**Gates calibrated in `std`** (2026-12-05, training splits in `dev_tools/eval/sets/calibration/`):
 
 | domain | floor | real refused | off-topic refused | AUC |
 |---|---|---|---|---|

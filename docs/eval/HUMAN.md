@@ -75,7 +75,7 @@ marked ✗ reviewed by a domain expert until one has.
 
 ## 4. What is built
 
-`dev_tools/eval/human_<corpus>.json`, one per corpus of `std_all`, pooled as `std_human`
+`dev_tools/eval/sets/human/human_<corpus>.json`, one per corpus of `std_all`, pooled as `std_human`
 (`eval_corpus.py std_human`). Each case is `{query, answer_identifiers, level, overlap}`;
 `overlap` marks an answer resting on two instruments or more (Taiwan's severance in the
 Labour Standards Act and the Labour Pension Act; a German pregnancy dismissal in the
@@ -126,8 +126,8 @@ floor, ✗ the measure. Every number at @5 @10 @15 @20 @25, per set and pooled
 query, and its latency is what a person waits.
 
 ```bash
-LOAD_QUERIES='human_*.json' python dev_tools/eval/load_test.py human 1 <n>   # one at a time
-LOAD_QUERIES='human_*.json' python dev_tools/eval/load_test.py human 4 <n>   # under load
+LOAD_QUERIES='human_*.json' python dev_tools/eval/harness/load_test.py human 1 <n>   # one at a time
+LOAD_QUERIES='human_*.json' python dev_tools/eval/harness/load_test.py human 4 <n>   # under load
 ```
 
 with the embedder's `QUERY_CACHE=0` for a new question's cost (`load_test.py`).

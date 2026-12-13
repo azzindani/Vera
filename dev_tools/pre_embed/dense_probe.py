@@ -55,7 +55,7 @@ def resolve_targets(cur, q):
     labelled article counts — which is also the honest reading, since an
     article split across three chunks has three correct answers.
 
-    Mirrors dev_tools/eval/run.py. Duplicated rather than imported: run.py
+    Mirrors dev_tools/eval/harness/run.py. Duplicated rather than imported: run.py
     requires a BM25 vocabulary at import time and this probe has no use for
     one.
     """

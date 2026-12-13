@@ -73,7 +73,7 @@ def embed(text: str) -> list[float]:
 
 def resolve_targets(cur, q) -> set[str]:
     """Chunk ids counting as correct. Labels name ARTICLES, so any chunk of a
-    labelled article is a hit -- mirrors dev_tools/eval/run.py."""
+    labelled article is a hit -- mirrors dev_tools/eval/harness/run.py."""
     ids = set(q.get("answer_chunks", []))
     for ref in q.get("answer_articles", []):
         cur.execute(
