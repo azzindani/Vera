@@ -1,0 +1,80 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "de_h01",
+   "type": "human",
+   "level": 3,
+   "query": "Ich bin vor zwei Monaten aus meiner Mietwohnung ausgezogen. Der Vermieter behält die ganze Kaution und sagt, die Kratzer im Parkett seien von mir, obwohl sie vom normalen Wohnen kommen. Darf er das, und wie lange kann er überhaupt noch Ansprüche wegen der Wohnung geltend machen?",
+   "answer_identifiers": [
+    "§ 551 BGB",
+    "§ 538 BGB",
+    "§ 548 BGB"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h02",
+   "type": "human",
+   "level": 3,
+   "query": "Ich bin seit fünf Wochen krankgeschrieben und habe jetzt die Kündigung bekommen. Mein Chef meint, ab nächster Woche zahlt er sowieso nichts mehr. Muss er während der Krankheit weiter Lohn zahlen, auch nach der Kündigung, und bis wann muss ich mich gegen die Kündigung wehren?",
+   "answer_identifiers": [
+    "§ 3 EntgFG",
+    "§ 8 EntgFG",
+    "§ 4 KSchG"
+   ],
+   "label_provisions": 3,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h03",
+   "type": "human",
+   "level": 3,
+   "query": "Ich habe im Internet ein Sofa bestellt und will es nach zehn Tagen zurückgeben, weil es nicht ins Wohnzimmer passt. Der Händler sagt, das geht nicht mehr und den Rückversand müsste ich sowieso selbst zahlen. Stimmt das, und wann bekomme ich mein Geld zurück?",
+   "answer_identifiers": [
+    "§ 312g BGB",
+    "§ 355 BGB",
+    "§ 357 BGB"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h04",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Vater ist gestorben, ein Testament gibt es nicht. Wir sind drei Kinder. Jetzt haben wir erfahren, dass er hohe Schulden hatte. Erben wir automatisch, müssen wir für die Schulden geradestehen und wie viel Zeit haben wir, um das Erbe abzulehnen?",
+   "answer_identifiers": [
+    "§ 1924 BGB",
+    "§ 1967 BGB",
+    "§ 1944 BGB"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h05",
+   "type": "human",
+   "level": 3,
+   "query": "Ich bin im vierten Monat schwanger, mein Arbeitsvertrag ist befristet und läuft in zwei Monaten aus. Darf mein Arbeitgeber mir jetzt kündigen oder den Vertrag einfach auslaufen lassen? Und wie lange könnte ich nach der Geburt Elterngeld bekommen?",
+   "answer_identifiers": [
+    "§ 17 MuSchG",
+    "§ 15 TzBfG",
+    "§ 4 BEEG"
+   ],
+   "label_provisions": 3,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

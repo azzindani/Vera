@@ -1,0 +1,49 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "es_h01",
+   "type": "human",
+   "level": 3,
+   "query": "Me han despedido por carta mientras estaba de baja médica, y la carta no explica bien los motivos. ¿Es válido un despido así, qué me corresponde si el juez dice que es improcedente y cuánto tiempo tengo para reclamar?",
+   "answer_identifiers": [
+    "Real Decreto Legislativo 2/2015, Artículo 55",
+    "Real Decreto Legislativo 2/2015, Artículo 56",
+    "Ley 36/2011, Artículo 103"
+   ],
+   "label_provisions": 3,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h02",
+   "type": "human",
+   "level": 1,
+   "query": "Dejé el piso de alquiler hace dos meses y el casero no me devuelve la fianza ni me dice por qué. ¿Cuánto tiempo tiene para devolverla y qué pasa si se retrasa?",
+   "answer_identifiers": [
+    "Ley 29/1994, Artículo 36"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h03",
+   "type": "human",
+   "level": 3,
+   "query": "Compré un móvil por internet y a los diez días quiero devolverlo porque no me convence. La tienda dice que ya no se puede y que en todo caso pago yo el envío. ¿Tengo derecho a devolverlo, quién paga la devolución y en cuánto tiempo me deben reembolsar?",
+   "answer_identifiers": [
+    "Real Decreto Legislativo 1/2007, Artículo 102",
+    "Real Decreto Legislativo 1/2007, Artículo 104",
+    "Real Decreto Legislativo 1/2007, Artículo 107",
+    "Real Decreto Legislativo 1/2007, Artículo 108"
+   ],
+   "label_provisions": 4,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

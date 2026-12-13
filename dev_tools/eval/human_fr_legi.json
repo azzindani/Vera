@@ -1,0 +1,77 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "fr_h01",
+   "type": "human",
+   "level": 3,
+   "query": "Je me suis blessé sur un chantier et je suis en arrêt depuis un mois. Mon employeur vient de me convoquer à un entretien préalable à un licenciement. A-t-il le droit de me licencier pendant mon arrêt, et que se passe-t-il s'il le fait quand même ?",
+   "answer_identifiers": [
+    "Code du travail, art. L1226-9",
+    "Code du travail, art. L1226-7",
+    "Code du travail, art. L1226-13"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h02",
+   "type": "human",
+   "level": 1,
+   "query": "J'ai rendu les clés de mon appartement il y a trois mois, l'état des lieux de sortie était identique à celui d'entrée, et mon propriétaire ne m'a toujours pas rendu ma caution. Combien de temps a-t-il pour me la rendre et que risque-t-il s'il tarde ?",
+   "answer_identifiers": [
+    "Loi n° 89-462 du 6 juillet 1989, art. 22"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h03",
+   "type": "human",
+   "level": 3,
+   "query": "Mon père est décédé sans testament. Il laisse sa seconde épouse et nous, ses trois enfants d'un premier mariage. Qui hérite de quoi ? Ma belle-mère peut-elle choisir de garder l'usufruit de toute la maison ?",
+   "answer_identifiers": [
+    "Code civil, art. 734",
+    "Code civil, art. 757"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h04",
+   "type": "human",
+   "level": 3,
+   "query": "J'ai acheté un aspirateur il y a huit mois, il ne s'allume plus. Le magasin me dit de m'adresser au fabricant. Est-ce au vendeur de s'en occuper, dois-je prouver que le défaut existait déjà, et puis-je exiger un remplacement plutôt qu'une réparation ?",
+   "answer_identifiers": [
+    "Code de la consommation, art. L217-3",
+    "Code de la consommation, art. L217-7",
+    "Code de la consommation, art. L217-8",
+    "Code de la consommation, art. L217-9"
+   ],
+   "label_provisions": 4,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h05",
+   "type": "human",
+   "level": 3,
+   "query": "Mon patron veut que je travaille tous les dimanches dans sa boutique de meubles, sans rien de plus sur la paie. Est-ce qu'il a le droit de m'imposer le dimanche ?",
+   "answer_identifiers": [
+    "Code du travail, art. L3132-3",
+    "Code du travail, art. L3132-12"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

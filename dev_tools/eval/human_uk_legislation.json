@@ -1,0 +1,49 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "uk_h01",
+   "type": "human",
+   "level": 3,
+   "query": "I handed in my notice and my last payslip was almost nothing: my employer took off the cost of a training course I did last year, which I never agreed to repay. Can they just take it out of my wages, and where can I complain?",
+   "answer_identifiers": [
+    "Employment Rights Act 1996 s. 13",
+    "Employment Rights Act 1996 s. 23"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h02",
+   "type": "human",
+   "level": 3,
+   "query": "I bought a laptop online and after three weeks the screen keeps going black. The shop says it's the manufacturer's problem. Can I get my money back, or do I have to accept a repair, and does it matter how long I've had it?",
+   "answer_identifiers": [
+    "Consumer Rights Act 2015 s. 9",
+    "Consumer Rights Act 2015 s. 19",
+    "Consumer Rights Act 2015 s. 22",
+    "Consumer Rights Act 2015 s. 24"
+   ],
+   "label_provisions": 4,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h03",
+   "type": "human",
+   "level": 3,
+   "query": "I'm moving out of a flat I rented for two years and just found out my landlord never put my deposit into any protection scheme. What should he have done, and can I claim anything from him for that?",
+   "answer_identifiers": [
+    "Housing Act 2004 s. 213",
+    "Housing Act 2004 s. 214"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

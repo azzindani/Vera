@@ -1,0 +1,62 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "jp_h01",
+   "type": "human",
+   "level": 3,
+   "query": "アパートを退去したら、大家から敷金は返さないと言われ、さらに普通に住んでいただけでできた壁紙の汚れの張り替え費用まで請求されました。敷金は返してもらえないのでしょうか。張り替え費用も払う必要がありますか。",
+   "answer_identifiers": [
+    "民法第六百二十二条の二",
+    "民法第六百二十一条"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h02",
+   "type": "human",
+   "level": 3,
+   "query": "社長から突然「来週から来なくていい」と言われました。理由の説明もありません。こんな解雇は有効なのでしょうか。せめて何かお金はもらえないのでしょうか。",
+   "answer_identifiers": [
+    "労働基準法第二十条",
+    "労働契約法第十六条"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h03",
+   "type": "human",
+   "level": 3,
+   "query": "父が亡くなった後、多額の借金があることが分かりました。相続したくないのですが、いつまでに、どこで手続きをすればいいですか。放棄したら子どもの私たちはどうなりますか。",
+   "answer_identifiers": [
+    "民法第九百十五条",
+    "民法第九百三十八条",
+    "民法第九百三十九条"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h04",
+   "type": "human",
+   "level": 3,
+   "query": "毎日十時間以上働いていて、週末も出勤することがあるのに、残業代が一円も出ません。会社は「固定給だから」と言います。これは許されるのでしょうか。",
+   "answer_identifiers": [
+    "労働基準法第三十二条",
+    "労働基準法第三十七条"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

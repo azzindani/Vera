@@ -386,6 +386,159 @@
       ],
       "measured": "2026-11-29, four sets (ca, us_cfr, jp, de), 485: plain 74.2/84.9/87.4/88.9/92.2 (MRR 0.599); blind 79.6/88.5/90.5/91.8/93.6 (MRR 0.663); right domain 474/482, off-topic refused 39/59. Six sets from 2026-12-05 (Indonesia fresh, France added): see SCALING.md §4",
       "_doc": "The corpora rebuilt to the Ravel 1.0 standard (work/std), in database std. Every domain served competes for each question (config/domains.std.json); six have question sets."
+    },
+    "std_de_gii_human": {
+      "bundle": "work/std/bundles/de_gii",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "de_gii"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_de_gii.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "algorithms": "algorithms.no_prior.json",
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_fr_legi_human": {
+      "bundle": "work/std/bundles/fr_legi",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "fr_legi"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_fr_legi.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_es_boe_human": {
+      "bundle": "work/std/bundles/es_boe",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "es_boe"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_es_boe.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_uk_legislation_human": {
+      "bundle": "work/std/bundles/uk_legislation",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "uk_legislation"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_uk_legislation.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_jp_egov_human": {
+      "bundle": "work/std/bundles/jp_egov",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "jp_egov"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_jp_egov.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "algorithms": "algorithms.no_prior.json",
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_id_reg_markdown_human": {
+      "bundle": "work/std/bundles/id_reg_markdown",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "id_reg_markdown"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_id_reg_markdown.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_human": {
+      "bundle": "work/std/bundles/ca_laws",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std"
+      },
+      "domains": "domains.std.json",
+      "algorithms": "algorithms.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Every human set (HUMAN.md), pooled.",
+      "sets": [
+        "std_de_gii_human",
+        "std_fr_legi_human",
+        "std_es_boe_human",
+        "std_uk_legislation_human",
+        "std_jp_egov_human",
+        "std_id_reg_markdown_human"
+      ]
     }
   }
 }

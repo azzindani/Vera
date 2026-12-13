@@ -1,0 +1,62 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "id_h01",
+   "type": "human",
+   "level": 1,
+   "query": "Saya karyawan kontrak di pabrik, kontrak saya sudah diperpanjang tiga kali dan total sudah lima tahun bekerja untuk pekerjaan produksi yang terus-menerus. Apakah perusahaan boleh terus memperpanjang kontrak seperti itu, dan apakah saya seharusnya sudah menjadi karyawan tetap?",
+   "answer_identifiers": [
+    "UU 13/2003 Pasal 59"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "id_h02",
+   "type": "human",
+   "level": 3,
+   "query": "Suami saya ternyata menikah lagi secara diam-diam tanpa meminta izin saya. Apakah boleh suami beristri lebih dari satu tanpa persetujuan istri pertama, dan apa syarat yang seharusnya dipenuhi?",
+   "answer_identifiers": [
+    "UU 1/1974 Pasal 3",
+    "UU 1/1974 Pasal 4",
+    "UU 1/1974 Pasal 5"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "id_h03",
+   "type": "human",
+   "level": 3,
+   "query": "Saya membeli kulkas lewat toko online, barang yang datang penyok dan tidak sesuai dengan deskripsi. Penjual menolak mengganti dan bilang itu risiko pengiriman. Apa hak saya sebagai pembeli dan apakah penjual wajib mengganti?",
+   "answer_identifiers": [
+    "UU 8/1999 Pasal 4",
+    "UU 8/1999 Pasal 7",
+    "UU 8/1999 Pasal 19"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "id_h04",
+   "type": "human",
+   "level": 3,
+   "query": "Anak saya kelas 5 SD sering dipukul dan diejek oleh kakak kelasnya sampai tidak mau sekolah. Apakah perbuatan seperti itu dilarang hukum, dan apa ancaman hukumannya bagi pelaku?",
+   "answer_identifiers": [
+    "UU 35/2014 Pasal 76C",
+    "UU 35/2014 Pasal 80"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}
