@@ -185,6 +185,20 @@ single cause: a gazette holds text on every subject, so its nearest chunk is nea
 question in its language. Domain selection, ✗ ranking, is where the 9 points to 95% lie
 first.
 
+**The issue sets, same settings and day** (`eval_corpus.py std_<c>_issues --label base1213`
+with the flags above): plain-language situations from court decisions, labelled with the
+provisions the court applied (§2).
+
+| set | n | @5 | @10 | @15 | @20 | @25 | same text @25 | earlier @25 |
+|---|---|---|---|---|---|---|---|---|
+| France (`fr_legi_issues`) | 265 | 16.2 | 21.9 | 25.3 | 30.6 | 35.8 | 43.0 | 48.3, 2026-12-08, before `fr_jorf` |
+| Austria (`at_ris_issues`) | 138 | 24.6 | 28.3 | 31.9 | 34.8 | 38.4 | 38.4 | 38.4, 2026-12-12 |
+| UK (`uk_legislation_issues`) | 82 | 23.2 | 34.1 | 41.5 | 46.3 | 47.6 | 47.6 | 47.6, 2026-12-12 |
+
+Austria and the UK reproduce to the decimal. France lost 12.5 points at @25 when the gazette
+arrived, as its article set did; same text recovers 7.2 of them. The UK run exits 1 because
+one real question was refused (uki049), which the harness flags.
+
 ### 2026-12-05 · 13 domains, eight sets
 
 Database `std`, 13 domains, 5,127,705 chunks; eight sets, 1,288 in-domain questions and 156
