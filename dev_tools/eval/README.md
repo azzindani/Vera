@@ -43,6 +43,19 @@ that is not listed.
 | `issues_fr_legi.json` | France, issue questions (`draft/issues.py sample-fr`): 265 lay questions from Cour de cassation / Conseil d'État abstracts since 2017, labelled with the articles each decision applied; scored with coverage (`EVAL.md` §2) |
 | `issues_at_ris.json` | Austria, issue questions (`draft/issues.py sample-at`): 138 German lay questions from VfGH headnotes, labelled with the norms each decision applied |
 | `issues_uk_legislation.json` | the UK, issue questions (`draft/issues.py sample-uk`): 82 lay questions from GOV.UK detailed guides, labelled with the sections of Acts each guide cites |
+| `human_at_ris.json` | Austria, human questions (`HUMAN.md`): 2 situations written first, labelled with every provision an expert answer rests on |
+| `human_ca_laws.json` | Canada, human questions (`HUMAN.md`): 1 situations written first, labelled with every provision an expert answer rests on |
+| `human_de_gii.json` | Germany, human questions (`HUMAN.md`): 6 situations written first, labelled with every provision an expert answer rests on |
+| `human_es_boe.json` | Spain, human questions (`HUMAN.md`): 3 situations written first, labelled with every provision an expert answer rests on |
+| `human_eu_lex.json` | the EU, human questions (`HUMAN.md`): 3 situations written first, labelled with every provision an expert answer rests on |
+| `human_fr_legi.json` | France, human questions (`HUMAN.md`): 5 situations written first, labelled with every provision an expert answer rests on |
+| `human_hk_elegislation.json` | Hong Kong, human questions (`HUMAN.md`): 2 situations written first, labelled with every provision an expert answer rests on |
+| `human_id_reg_markdown.json` | Indonesia, human questions (`HUMAN.md`): 4 situations written first, labelled with every provision an expert answer rests on |
+| `human_jp_egov.json` | Japan, human questions (`HUMAN.md`): 6 situations written first, labelled with every provision an expert answer rests on |
+| `human_no_lovdata.json` | Norway, human questions (`HUMAN.md`): 3 situations written first, labelled with every provision an expert answer rests on |
+| `human_tw_law.json` | Taiwan, human questions (`HUMAN.md`): 5 situations written first, labelled with every provision an expert answer rests on |
+| `human_uk_legislation.json` | the UK, human questions (`HUMAN.md`): 3 situations written first, labelled with every provision an expert answer rests on |
+| `human_us_cfr.json` | the US, human questions (`HUMAN.md`): 1 situations written first, labelled with every provision an expert answer rests on |
 | `calibration/` | each set's training split (`holdout: false`), as `ravel db calibrate <corpus> --queries calibration/<corpus>.train.json` read it for database `std` on 2026-12-05 (`SCALING.md` §4). Norway's holds 9 off-topic questions and the calibration needs 10: 6 general off-topic training questions of the Canadian, German and Spanish sets are added to it, off-topic for every domain |
 | `review/` | the legal reviewers' sheets and their instructions (`review/README.md`) |
 | `draft/` | drafting a set: `sample.py` / `sample_corpus.py` (+ `corpus_*.json`, one per corpus) sample clauses and write `_view.txt` to draft from (`--view` rebuilds it alone), `check.py` / `check_citation.py` label and merge, `review.py` and `alternatives.py` export and import domain review; `issues.py` samples and checks issue sets (`issues_<corpus>.json` candidates, `.drafts*.json` drafts; `precheck` flags leaking drafts without a database, `test_issues.py` tests the rules) |
