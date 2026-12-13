@@ -537,8 +537,162 @@
         "std_es_boe_human",
         "std_uk_legislation_human",
         "std_jp_egov_human",
-        "std_id_reg_markdown_human"
+        "std_id_reg_markdown_human",
+        "std_no_lovdata_human",
+        "std_tw_law_human",
+        "std_hk_elegislation_human",
+        "std_ca_laws_human",
+        "std_us_cfr_human",
+        "std_eu_lex_human",
+        "std_at_ris_human"
       ]
+    },
+    "std_no_lovdata_human": {
+      "bundle": "work/std/bundles/no_lovdata",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "no_lovdata"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_no_lovdata.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_tw_law_human": {
+      "bundle": "work/std/bundles/tw_law",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "tw_law"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_tw_law.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_hk_elegislation_human": {
+      "bundle": "work/std/bundles/hk_elegislation",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "hk_elegislation"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_hk_elegislation.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_ca_laws_human": {
+      "bundle": "work/std/bundles/ca_laws",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "ca_laws"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_ca_laws.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_us_cfr_human": {
+      "bundle": "work/std/bundles/us_cfr",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "us_cfr"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_us_cfr.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "algorithms": "algorithms.no_prior.json",
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_eu_lex_human": {
+      "bundle": "work/std/bundles/eu_lex",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "eu_lex"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_eu_lex.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_at_ris_human": {
+      "bundle": "work/std/bundles/at_ris",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "at_ris"
+      },
+      "domains": "domains.std.json",
+      "queries": "human_at_ris.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
     }
   }
 }

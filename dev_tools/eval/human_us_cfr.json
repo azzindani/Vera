@@ -1,0 +1,22 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "us_h01",
+   "type": "human",
+   "level": 3,
+   "query": "My mother just had a stroke and I need several weeks off work to take care of her. I've worked at my company for two years. Can I take unpaid leave without losing my job, how much time can I take, and will I get the same position back?",
+   "answer_identifiers": [
+    "29 CFR 825.100",
+    "29 CFR 825.110",
+    "29 CFR 825.113",
+    "29 CFR 825.200",
+    "29 CFR 825.214"
+   ],
+   "label_provisions": 5,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "no_h01",
+   "type": "human",
+   "level": 3,
+   "query": "Jeg har vært sykmeldt i fire måneder etter en ulykke, og nå har arbeidsgiveren sagt meg opp fordi de trenger noen i stillingen. Kan de gjøre det mens jeg er syk, og hvor lang oppsigelsestid har jeg krav på etter seks år i bedriften?",
+   "answer_identifiers": [
+    "LOV-2005-06-17-62 § 15-8",
+    "LOV-2005-06-17-62 § 15-7",
+    "LOV-2005-06-17-62 § 15-3"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h02",
+   "type": "human",
+   "level": 1,
+   "query": "Jeg flytter ut av en leilighet, og utleier vil beholde hele depositumet fordi han mener veggene må males. Depositumet står på en egen konto. Hvordan får jeg pengene ut når han ikke vil samarbeide?",
+   "answer_identifiers": [
+    "LOV-1999-03-26-17 § 3-5"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h03",
+   "type": "human",
+   "level": 3,
+   "query": "Vaskemaskinen jeg kjøpte for to og et halvt år siden har sluttet å virke, og butikken sier garantien er ute. Har jeg fortsatt rett til å klage, og kan jeg kreve en ny maskin eller pengene tilbake?",
+   "answer_identifiers": [
+    "LOV-2002-06-21-34 § 27",
+    "LOV-2002-06-21-34 § 29",
+    "LOV-2002-06-21-34 § 32"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: designed; questions being drafted.** The sets in `EVAL.md` §2 mostly ask
+**Status: 44 questions in 13 corpora written and labelled (2026-12-13); first run pending.** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -73,11 +73,23 @@ Labels for level 4 are drafted under `dev_tools/eval/draft` rules: the drafter n
 cell, and the provision is read back from the corpus, never typed (`check.py`). They are
 marked ✗ reviewed by a domain expert until one has.
 
-## 4. Building it, in order
+## 4. What is built
 
-1. Levels 1 and 3 in every language of `std_all`: situations written first, answers found
-   in the corpus and read, multi-instrument answers marked as overlap.
-2. Level 4: cross-country questions, three countries and several facets each.
+`dev_tools/eval/human_<corpus>.json`, one per corpus of `std_all`, pooled as `std_human`
+(`eval_corpus.py std_human`). Each case is `{query, answer_identifiers, level, overlap}`;
+`overlap` marks an answer resting on two instruments or more (Taiwan's severance in the
+Labour Standards Act and the Labour Pension Act; a German pregnancy dismissal in the
+MuSchG, TzBfG and BEEG).
 
-Each set enters `std_all`'s report as its own row, with the five Recall cut-offs and
-coverage of its labelled provisions.
+| | questions | of them overlap | level 4 |
+|---|---|---|---|
+| batch 1 (de, fr, es, uk, jp, id) | 24 | 4 | 0 |
+| batch 2 (no, tw, hk, ca, us, eu, at) and level 4 | 20 | 5 | 5 |
+| **all** | **44** | **9** | **5** |
+
+Level 4, as built: one question in each named country's set, labelled with that country's
+provisions, so a country the reply leaves out scores 0 in its own set. Two questions: a
+factory's labour rules in Germany, Japan and Taiwan; a data breach's notification in the
+EU, Japan and Taiwan.
+
+Next: more overlap and comparison questions per corpus, and a second reader for the labels.

@@ -1,0 +1,20 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "ca_h01",
+   "type": "human",
+   "level": 3,
+   "query": "I've worked for a bank in Ontario for four years and they just let me go with one day's notice, saying my position was eliminated. What notice or pay should I have got, is there severance, and can I challenge the dismissal?",
+   "answer_identifiers": [
+    "L-2, s. 230",
+    "L-2, s. 235",
+    "L-2, s. 240"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

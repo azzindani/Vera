@@ -1,0 +1,33 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "at_h01",
+   "type": "human",
+   "level": 1,
+   "query": "Ich ziehe aus meiner Mietwohnung in Wien aus und der Vermieter will die Kaution erst in ein paar Monaten zurückgeben und sagt, er hat sie nirgends angelegt. Darf er das, und wann muss er sie zurückzahlen?",
+   "answer_identifiers": [
+    "§ 16b Mietrechtsgesetz"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h02",
+   "type": "human",
+   "level": 3,
+   "query": "Ich bin Angestellte und seit acht Jahren in derselben Firma. Jetzt soll ich gekündigt werden, während ich gerade im Krankenstand bin. Welche Kündigungsfrist gilt, bekomme ich während des Krankenstands weiter mein Gehalt und habe ich Anspruch auf eine Abfertigung?",
+   "answer_identifiers": [
+    "Art. 1 § 20 Angestelltengesetz",
+    "Art. 1 § 8 Angestelltengesetz",
+    "Art. 1 § 23 Angestelltengesetz"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

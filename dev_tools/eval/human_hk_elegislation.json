@@ -1,0 +1,33 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "hk_h01",
+   "type": "human",
+   "level": 3,
+   "query": "My boss told me today is my last day after six years with the company because business is slow. He gave no notice and says I get nothing extra. Is he allowed to do that, and what should I be paid?",
+   "answer_identifiers": [
+    "Cap. 57 s. 6",
+    "Cap. 57 s. 7",
+    "Cap. 57 s. 31B"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h02",
+   "type": "human",
+   "level": 1,
+   "query": "I bought a new fridge from an appliance shop and it stopped cooling after two weeks. The shop says I have to deal with the manufacturer. Isn't the shop responsible for selling me something that works?",
+   "answer_identifiers": [
+    "Cap. 26 s. 16"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

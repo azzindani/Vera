@@ -75,6 +75,22 @@
    "overlap": true,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_e01",
+   "type": "enterprise",
+   "level": 4,
+   "query": "We are a mid-sized electronics manufacturer choosing between Germany, Japan and Taiwan for a new factory with about 300 production workers. Before deciding we need to compare the labour rules: can we hire production staff on fixed-term contracts, what are the limits on overtime and how must it be paid, and what notice and severance would we owe if we later have to cut jobs?",
+   "answer_identifiers": [
+    "§ 14 TzBfG",
+    "§ 3 ArbZG",
+    "§ 622 BGB",
+    "§ 1a KSchG"
+   ],
+   "label_provisions": 4,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

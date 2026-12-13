@@ -1,0 +1,50 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "eu_h01",
+   "type": "human",
+   "level": 3,
+   "query": "My flight from Lisbon to Berlin was cancelled the evening before departure and the airline only offered me a flight two days later. Am I entitled to compensation, and what else must the airline do for me while I wait?",
+   "answer_identifiers": [
+    "Regulation (EC) No 261/2004, Article 5",
+    "Regulation (EC) No 261/2004, Article 7",
+    "Regulation (EC) No 261/2004, Article 8",
+    "Regulation (EC) No 261/2004, Article 9"
+   ],
+   "label_provisions": 4,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h02",
+   "type": "human",
+   "level": 3,
+   "query": "An online shop I bought from once keeps sending me advertising emails and still has my address and phone number. I want them to stop and delete everything about me. Can I demand that, and how quickly must they respond?",
+   "answer_identifiers": [
+    "Regulation (EU) 2016/679, Article 17",
+    "Regulation (EU) 2016/679, Article 21",
+    "Regulation (EU) 2016/679, Article 12"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_e02",
+   "type": "enterprise",
+   "level": 4,
+   "query": "Our company runs a customer loyalty app in the EU, Japan and Taiwan. If hackers steal customer data, who do we have to notify in each place, how fast, and do we also have to tell the customers themselves?",
+   "answer_identifiers": [
+    "Regulation (EU) 2016/679, Article 33",
+    "Regulation (EU) 2016/679, Article 34"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

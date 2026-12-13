@@ -1,0 +1,78 @@
+{
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "tw_h01",
+   "type": "human",
+   "level": 3,
+   "query": "公司說業績不好要資遣我，只提前三天通知，我在這裡做了五年。公司可以這樣做嗎？預告期應該多久，資遣費又要怎麼算？",
+   "answer_identifiers": [
+    "勞動基準法第11條",
+    "勞動基準法第16條",
+    "勞動基準法第17條",
+    "勞工退休金條例第12條"
+   ],
+   "label_provisions": 4,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h02",
+   "type": "human",
+   "level": 3,
+   "query": "我租房子的時候房東收了三個月的押金，現在要搬走了，房東說要扣掉一些清潔費才退。押金可以收這麼多嗎？退租時房東什麼時候要還我押金？",
+   "answer_identifiers": [
+    "土地法第99條",
+    "租賃住宅市場發展及管理條例第7條"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h03",
+   "type": "human",
+   "level": 1,
+   "query": "我在網路上買了一件外套，收到後覺得不適合，第五天想退貨，賣家說拆封了就不能退，而且要我付運費。我可以退嗎？",
+   "answer_identifiers": [
+    "消費者保護法第19條"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_e01",
+   "type": "enterprise",
+   "level": 4,
+   "query": "We are a mid-sized electronics manufacturer choosing between Germany, Japan and Taiwan for a new factory with about 300 production workers. Before deciding we need to compare the labour rules: can we hire production staff on fixed-term contracts, what are the limits on overtime and how must it be paid, and what notice and severance would we owe if we later have to cut jobs?",
+   "answer_identifiers": [
+    "勞動基準法第9條",
+    "勞動基準法第32條",
+    "勞動基準法第24條",
+    "勞動基準法第16條",
+    "勞工退休金條例第12條"
+   ],
+   "label_provisions": 5,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_e02",
+   "type": "enterprise",
+   "level": 4,
+   "query": "Our company runs a customer loyalty app in the EU, Japan and Taiwan. If hackers steal customer data, who do we have to notify in each place, how fast, and do we also have to tell the customers themselves?",
+   "answer_identifiers": [
+    "個人資料保護法第12條"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}
