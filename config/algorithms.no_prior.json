@@ -7,7 +7,7 @@
     "recall_at_10": 0.658,
     "mrr": 0.415,
     "n": 196,
-    "harness": "dev_tools/eval/fit_pool.py",
+    "harness": "dev_tools/eval/studies/fit_pool.py",
     "note": "2026-11-14, the engine's own fused pool with factors off, same 196 cases as `balanced`."
    },
    "factors": {
@@ -27,7 +27,7 @@
     "recall_at_10": 0.658,
     "mrr": 0.415,
     "n": 196,
-    "harness": "dev_tools/eval/fit_pool.py",
+    "harness": "dev_tools/eval/studies/fit_pool.py",
     "note": "2026-11-14, the engine's own fused pool with factors off, same 196 cases as `balanced`."
    },
    "factors": {

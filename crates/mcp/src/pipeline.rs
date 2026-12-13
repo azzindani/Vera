@@ -136,7 +136,7 @@ pub struct Config {
     ///
     /// ! Needs `dense_tail_from`: a round's chunks are placed by dense distance, and
     /// with the tail in the engine's order there is nowhere principled to put them.
-    /// ! Simulated over 6 rounds (`dev_tools/eval/loop_sim.py`): only the second pays.
+    /// ! Simulated over 6 rounds (`dev_tools/eval/studies/loop_sim.py`): only the second pays.
     pub rounds: usize,
     /// Regulations one later round searches inside.
     pub round_documents: usize,
@@ -247,7 +247,7 @@ impl Default for Config {
             round_per_document: 2,
             round_scan: 30,
             max_rewordings: 3,
-            // Fitted, ✗ chosen: dev_tools/eval/fit_factors.py, +7.5 points
+            // Fitted, ✗ chosen: dev_tools/eval/studies/fit_factors.py, +7.5 points
             // leave-one-out over the text arm.
             factor_weights: engine::Weights::FITTED,
             // ! Derived from `factor_weights` immediately above, ✗ a second
@@ -462,7 +462,7 @@ const ENRICHMENT_KEYS: &[&str] = &[];
 const EXPLAINED_FETCH: i64 = 8;
 /// Operative chunks of an explained article placed above its explanation.
 ///
-/// ! Two, as measured (`dev_tools/eval/article_sim.py`): a long article is split, and its
+/// ! Two, as measured (`dev_tools/eval/studies/article_sim.py`): a long article is split, and its
 /// first chunks carry the clause the explanation's "Ayat (1)" refers to.
 const EXPLAINED_ARTICLE_CHUNKS: usize = 2;
 
@@ -1645,7 +1645,7 @@ impl Pipeline {
     ///    corpus declares its definitions provision, that goes after the law's other
     ///    operative text unless the question asks what something means.
     ///
-    /// ! Measured offline over the engine's own pool (`dev_tools/eval/article_sim.py`):
+    /// ! Measured offline over the engine's own pool (`dev_tools/eval/studies/article_sim.py`):
     /// 2 and 3 together win 16 cases and lose 2 (holdout 9 and 0); the definitions rule
     /// another 10 and 3 (`definition_sim.py`, holdout 2 and 0). None has a weight to fit,
     /// so nothing here was tuned on the eval set.
@@ -2993,7 +2993,7 @@ mod tests {
 // these tests exist partly to prove the canary works.
 //
 // ! What these do NOT test is retrieval quality. The vectors are derived from
-// hashes and say nothing about meaning; `dev_tools/eval/e2e.py` is the only
+// hashes and say nothing about meaning; `dev_tools/eval/harness/e2e.py` is the only
 // thing that scores that. These test MECHANICS -- that options are honoured,
 // that the pool is built and cut in the right order, that factors reorder
 // rather than filter, and that the contract comes back whole.

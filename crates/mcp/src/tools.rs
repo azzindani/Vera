@@ -385,7 +385,7 @@ mod tests {
             recall_at_10: None,
             mrr: None,
             n: 44,
-            harness: "dev_tools/eval/e2e.py".to_owned(),
+            harness: "dev_tools/eval/harness/e2e.py".to_owned(),
             note: None,
         });
         let defs = definitions(&r);

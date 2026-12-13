@@ -44,7 +44,7 @@
         "recall_at_10": 0.684,
         "mrr": 0.438,
         "n": 196,
-        "harness": "dev_tools/eval/e2e.py",
+        "harness": "dev_tools/eval/harness/e2e.py",
         "note": "Refitted 2026-11-14 on the 1.7M id_reg_markdown corpus and 196 labelled cases (fit_pool.py over the pool the engine builds, mirror 196/196 identical): the shipped weights are within noise of the best of 300 configurations on the 166 training cases (MRR 0.444 vs 0.451), so they stand. Against `literal` they win 16 cases and lose 11, +2.6 points Recall@5, 95% CI [-2.6, +7.7]: not a significant gain. The relevance floor demotes rather than removes since this refit: Recall@5 one case lower (0.577 -> 0.571), the answer inside the top 50 for 85.2% of cases instead of 78.1%. Σw = 1.0, prior bound 2.00x."
       },
       "factors": {
@@ -64,7 +64,7 @@
         "recall_at_10": 0.658,
         "mrr": 0.415,
         "n": 196,
-        "harness": "dev_tools/eval/fit_pool.py",
+        "harness": "dev_tools/eval/studies/fit_pool.py",
         "note": "2026-11-14, the engine's own fused pool with factors off, same 196 cases as `balanced`."
       },
       "factors": {

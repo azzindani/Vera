@@ -280,7 +280,7 @@ impl SearchOps {
     /// reason: `pg_search` is not in stock Postgres, so CI and a fresh clone run
     /// without it. Both paths are BM25 over the same text and return
     /// substantially the same rows — measured 84.4% Jaccard at depth 100, and
-    /// fused recall identical at @20 and @50 (`dev_tools/eval/fused_bm25.py`) —
+    /// fused recall identical at @20 and @50 (`dev_tools/eval/studies/fused_bm25.py`) —
     /// so falling back costs latency, ✗ answers.
     ///
     /// ! It costs a LOT of latency: 1,858 ms against 6,282 ms at 5M rows, and

@@ -20,7 +20,7 @@
 //!
 //! # What these weights are worth
 //!
-//! Measured through the real server by `dev_tools/eval/e2e.py` — one binary,
+//! Measured through the real server by `dev_tools/eval/harness/e2e.py` — one binary,
 //! the weights varied per request, so every row is the product, ✗ an arm
 //! (`docs/eval/EVAL.md` §1). 44 cases:
 //!
@@ -144,7 +144,7 @@ pub struct Vocabulary {
 
 /// A definitions provision ("In this Regulation, X means ...") and the questions it answers.
 ///
-/// ! Why it is declared (`ROADMAP.md` Stage 3, `dev_tools/eval/definition_sim.py`): a law's
+/// ! Why it is declared (`ROADMAP.md` Stage 3, `dev_tools/eval/studies/definition_sim.py`): a law's
 /// definitions article mentions every term the law uses, so it matches nearly any question
 /// about that law and takes the law's first slot. Within one regulation's slots it now goes
 /// after the law's other operative text, ✗ before, unless the question asks what something
@@ -591,7 +591,7 @@ pub fn topical(f: &Facets<'_>, query_terms: &[&str], v: &Vocabulary) -> f32 {
 ///
 /// ! Deliberately **not** `bm25::tokenize`, which keeps every run of two or
 /// more alphanumerics. The floor below was fitted against this rule
-/// (`dev_tools/eval/fit_factors.py::terms`) and the two disagree on short
+/// (`dev_tools/eval/studies/fit_factors.py::terms`) and the two disagree on short
 /// words, so using the wrong one would apply a threshold nothing measured.
 #[must_use]
 pub fn content_terms(text: &str, v: &Vocabulary) -> Vec<String> {
@@ -678,7 +678,7 @@ impl Weights {
         topical: 0.0,
     };
 
-    /// The fitted weights (`dev_tools/eval/fit_factors.py`), chosen in 36 of
+    /// The fitted weights (`dev_tools/eval/studies/fit_factors.py`), chosen in 36 of
     /// 40 leave-one-out folds.
     ///
     /// ! `temporal` and `topical` are 0.0 because they were **measured** to add
@@ -1357,7 +1357,7 @@ mod tests {
 
     #[test]
     fn coverage_matches_the_python_that_fitted_the_floor() {
-        // ! Printed by dev_tools/eval/fit_factors.py for the same inputs. The
+        // ! Printed by dev_tools/eval/studies/fit_factors.py for the same inputs. The
         // floor is a threshold on this number, so a tokenisation difference
         // between the two would apply a cut nothing measured.
         let body = "Pemegang izin usaha pertambangan wajib melaksanakan pengelolaan";
@@ -1498,7 +1498,7 @@ mod tests {
         // two silently diverged once already: 9c50c87 corrected the Rust and
         // left the Python inverted, so weights were fitted against one
         // hierarchy and applied against another. Neither number moved.
-        let src = include_str!("../../../dev_tools/eval/fit_factors.py");
+        let src = include_str!("../../../dev_tools/eval/studies/fit_factors.py");
         let body = src
             .split_once("HIERARCHY = {")
             .expect("fit_factors.py must define HIERARCHY")
@@ -1543,7 +1543,7 @@ mod tests {
     fn the_rust_prior_matches_the_python_that_fitted_it() {
         // ! A transcription slip in the hierarchy table or a formula would be
         // invisible: the engine would still rank, just not the way anything
-        // was measured. These three are printed by dev_tools/eval/fit_factors.py
+        // was measured. These three are printed by dev_tools/eval/studies/fit_factors.py
         // for the same inputs, and pin this implementation to the one the
         // fit was measured on.
         let w = Weights::FITTED;

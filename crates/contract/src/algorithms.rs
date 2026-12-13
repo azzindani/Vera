@@ -71,7 +71,7 @@ use crate::options::{Expansion, FactorWeights};
 /// The largest `1 + Σw` any algorithm may declare.
 ///
 /// ! Not a round number and not the median pool spread. 2.00× is the
-/// constraint the shipped fit was run under (`dev_tools/eval/fit_factors.py`),
+/// constraint the shipped fit was run under (`dev_tools/eval/studies/fit_factors.py`),
 /// and the reason it is *below* the 2.56× median is that the median is not the
 /// binding case: the narrowest pool measured spans 1.31×, and a bound chosen
 /// against the median would out-span the pool in every case below it.
@@ -104,7 +104,7 @@ pub struct Fitted {
     /// Labelled cases the figure came from. Small `n` is not disqualifying —
     /// hiding it is.
     pub n: u32,
-    /// The command that produced it, e.g. `dev_tools/eval/e2e.py`.
+    /// The command that produced it, e.g. `dev_tools/eval/harness/e2e.py`.
     pub harness: String,
     /// Anything that qualifies the number: a corpus version, a known staleness.
     #[serde(default)]
@@ -363,7 +363,7 @@ impl Registry {
                     recall_at_10: Some(0.591),
                     mrr: Some(0.454),
                     n: 44,
-                    harness: "dev_tools/eval/e2e.py".to_owned(),
+                    harness: "dev_tools/eval/harness/e2e.py".to_owned(),
                     note: Some(
                         "Fitted before the 2026-09-19 re-embed, on a corpus where the dense arm \
                          contributed 0.0%. Needs refitting (docs/design/SCORING.md §9)."
