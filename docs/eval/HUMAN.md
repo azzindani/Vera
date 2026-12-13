@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: 175 questions in 13 corpora written and labelled (2026-12-13), 355 provisions; first run pending.** The sets in `EVAL.md` §2 mostly ask
+**Status: 175 questions in 13 corpora, 355 provisions; first measured 2026-12-13 (§6): 51.4% Recall@25, 18.6% of answers whole.** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -131,4 +131,50 @@ LOAD_QUERIES='human_*.json' python dev_tools/eval/load_test.py human 4 <n>   # u
 ```
 
 with the embedder's `QUERY_CACHE=0` for a new question's cost (`load_test.py`).
+
+## 6. Results · `std`, 2026-12-13
+
+```bash
+EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_human --label h2   --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3   --set DOMAIN_LEXICAL_WEIGHT=0.05
+```
+
+The settings `vera-std` serves; 17 domains, 8.14M chunks.
+
+| set | n | @5 | @10 | @15 | @20 | @25 | right domain |
+|---|---|---|---|---|---|---|---|
+| Indonesia | 17 | 64.7 | 70.6 | 70.6 | 76.5 | 76.5 | 17/17 |
+| Japan | 19 | 47.4 | 57.9 | 63.2 | 63.2 | 73.7 | 16/19 |
+| Taiwan | 17 | 35.3 | 52.9 | 58.8 | 58.8 | 64.7 | 10/13 |
+| Austria | 12 | 33.3 | 41.7 | 58.3 | 58.3 | 58.3 | 7/10 |
+| Canada | 9 | 22.2 | 22.2 | 33.3 | 44.4 | 55.6 | 4/9 |
+| Norway | 12 | 25.0 | 50.0 | 50.0 | 50.0 | 50.0 | 10/11 |
+| EU | 11 | 9.1 | 18.2 | 36.4 | 45.5 | 45.5 | 5/10 |
+| Spain | 10 | 30.0 | 30.0 | 30.0 | 40.0 | 40.0 | 6/7 |
+| Hong Kong | 10 | 30.0 | 40.0 | 40.0 | 40.0 | 40.0 | 3/7 |
+| Germany | 18 | 22.2 | 27.8 | 33.3 | 38.9 | 38.9 | 4/18 |
+| UK | 13 | 23.1 | 30.8 | 30.8 | 30.8 | 38.5 | 4/10 |
+| France | 17 | 17.6 | 23.5 | 29.4 | 29.4 | 35.3 | 8/17 |
+| US | 10 | 10.0 | 20.0 | 20.0 | 20.0 | 30.0 | 6/10 |
+| **all** | **175** | **30.3** | **39.4** | **44.6** | **47.4** | **51.4** | **100/158** |
+
+| the whole answer, pooled | n | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|---|
+| coverage (share of provisions) | 113 | 18.1 | 26.3 | 31.9 | 33.9 | 35.1 |
+| every provision | 113 | 6.2 | 13.3 | 17.7 | 18.6 | 18.6 |
+| instruments reached (overlap) | 23 | 23.9 | 36.2 | 40.6 | 42.0 | 42.0 |
+| level 1 (citizen) | 65 | 27.7 | 38.5 | 44.6 | 46.2 | 49.2 |
+| level 3 (expert) | 104 | 33.7 | 42.3 | 47.1 | 51.0 | 53.8 |
+| level 4 (enterprise, per country) | 6 | 0.0 | 0.0 | 0.0 | 0.0 | 33.3 |
+
+**What it says.** On the article sets the same engine finds 86.6% at @25 (`EVAL.md` §3); on
+questions as people ask them, 51.4%, and the whole answer for fewer than one in five. The
+largest single loss is the country: the right domain answered 100 of 158 answered
+questions (`.test/eval/std_human_h2.*.cases.json`). Germany's situations went to Austria
+(10 of 18) and Spain (3); France's to the collective agreements `fr_kali` (4) and the gazette
+`fr_jorf` (5); English ones from the EU set to Spain (3). Two corpora take questions in
+languages not theirs: `es_boe` (Germany 3, EU 3, Japan, Hong Kong, Austria) and `fr_kali`
+(France 4, Canada, Hong Kong, UK). 17 of 175 were refused outright.
+An answer resting on two instruments reaches 42% of them at @25. Level 4 finds one country's
+provisions for two of six cells. These are the numbers to raise; the article sets no longer
+say how Vera serves a person.
 
