@@ -28,6 +28,143 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h03",
+   "type": "human",
+   "level": 1,
+   "query": "Ich mache fast jede Woche zehn Überstunden, bekomme aber nur den normalen Stundenlohn. Steht mir ein Zuschlag zu?",
+   "answer_identifiers": [
+    "§ 10 Arbeitszeitgesetz"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h04",
+   "type": "human",
+   "level": 3,
+   "query": "Ich habe gekündigt und noch zwölf Urlaubstage offen. Der Chef sagt, die verfallen. Wie viel Urlaub steht mir eigentlich zu, und bekomme ich die offenen Tage ausbezahlt?",
+   "answer_identifiers": [
+    "§ 2 Urlaubsgesetz",
+    "§ 10 Urlaubsgesetz"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h05",
+   "type": "human",
+   "level": 1,
+   "query": "Ich habe meinem Arbeitgeber gesagt, dass ich schwanger bin, und eine Woche später die Kündigung bekommen. Ist die gültig?",
+   "answer_identifiers": [
+    "§ 10 Mutterschutzgesetz 1979"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h06",
+   "type": "human",
+   "level": 1,
+   "query": "Ich habe online eine Jacke bestellt und will sie nach einer Woche zurückschicken. Wie lange kann ich vom Kauf zurücktreten?",
+   "answer_identifiers": [
+    "§ 11 Fern- und Auswärtsgeschäfte-Gesetz"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h07",
+   "type": "human",
+   "level": 3,
+   "query": "Nach der Trennung will mein Ex-Mann, dass unser Sohn nur bei ihm lebt. Wer hat die Obsorge, und kann das Gericht sie ändern?",
+   "answer_identifiers": [
+    "§ 177 Allgemeines bürgerliches Gesetzbuch",
+    "§ 180 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h08",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Vater ist ohne Testament gestorben. Er hinterlässt meine Mutter und uns zwei Kinder. Wer erbt wie viel?",
+   "answer_identifiers": [
+    "§ 731 Allgemeines bürgerliches Gesetzbuch",
+    "§ 732 Allgemeines bürgerliches Gesetzbuch",
+    "§ 744 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h09",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Vorgesetzter macht mir anzügliche Bemerkungen und berührt mich, obwohl ich nein gesagt habe. Was kann ich verlangen?",
+   "answer_identifiers": [
+    "§ 6 Gleichbehandlungsgesetz",
+    "§ 12 Gleichbehandlungsgesetz"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h10",
+   "type": "human",
+   "level": 3,
+   "query": "Ich habe online angeblich originale Kopfhörer um 300 Euro gekauft und eine Fälschung bekommen, der Verkäufer ist verschwunden. Ist das Betrug, und gilt das als schwerer Betrug?",
+   "answer_identifiers": [
+    "§ 146 Strafgesetzbuch",
+    "§ 147 Strafgesetzbuch"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h11",
+   "type": "human",
+   "level": 1,
+   "query": "Mein Ex-Freund hat sich mit meinem alten Passwort in mein E-Mail-Konto eingeloggt. Ist das strafbar?",
+   "answer_identifiers": [
+    "§ 118a Strafgesetzbuch"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_h12",
+   "type": "human",
+   "level": 3,
+   "query": "Ich bin auf einem vereisten Gehweg vor einem Geschäft gestürzt und habe mir den Arm gebrochen. Wer haftet für den Schaden?",
+   "answer_identifiers": [
+    "§ 1319a Allgemeines bürgerliches Gesetzbuch",
+    "§ 1295 Allgemeines bürgerliches Gesetzbuch"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

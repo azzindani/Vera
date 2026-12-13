@@ -43,6 +43,126 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h04",
+   "type": "human",
+   "level": 1,
+   "query": "Arbeidsgiveren min har ikke betalt lønn på to måneder og sier de har dårlig likviditet. Hva sier loven om når lønn skal utbetales?",
+   "answer_identifiers": [
+    "LOV-2005-06-17-62 § 14-15"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h05",
+   "type": "human",
+   "level": 3,
+   "query": "Lederen min kommer med seksuelle kommentarer og tar på meg, selv om jeg har sagt nei. HR gjør ingenting. Er dette ulovlig, og hva plikter arbeidsgiveren å gjøre?",
+   "answer_identifiers": [
+    "LOV-2017-06-16-51 § 13",
+    "LOV-2005-06-17-62 § 4-3"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h06",
+   "type": "human",
+   "level": 1,
+   "query": "Sjefen sier at jeg ikke kan ta ut tre uker sammenhengende sommerferie i år fordi det er travelt. Har jeg ikke krav på det?",
+   "answer_identifiers": [
+    "LOV-1988-04-29-21 § 5"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h07",
+   "type": "human",
+   "level": 3,
+   "query": "Etter samlivsbruddet vil faren til barnet vårt ikke la meg se henne. Hvordan avgjøres hvor barnet skal bo fast, og hvilken rett har jeg til samvær?",
+   "answer_identifiers": [
+    "LOV-1981-04-08-7 § 36",
+    "LOV-1981-04-08-7 § 42"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h08",
+   "type": "human",
+   "level": 1,
+   "query": "Jeg kjøpte 'originale' hodetelefoner på nett og fikk en billig kopi, og selgeren er borte. Er dette bedrageri?",
+   "answer_identifiers": [
+    "LOV-2005-05-20-28 § 371"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h09",
+   "type": "human",
+   "level": 1,
+   "query": "Eksen min logget seg inn på e-posten min med et gammelt passord og leste meldingene mine. Er det straffbart?",
+   "answer_identifiers": [
+    "LOV-2005-05-20-28 § 204"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h10",
+   "type": "human",
+   "level": 1,
+   "query": "Sønnen min på 17 har lånt 30 000 kroner av en kamerat til pengespill uten at vi visste det. Er et slikt lån gyldig?",
+   "answer_identifiers": [
+    "LOV-2010-03-26-9 § 9"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h11",
+   "type": "human",
+   "level": 3,
+   "query": "Utleieren har sagt opp leiekontrakten min med én måneds varsel fordi han vil selge leiligheten. Kontrakten er tidsubestemt. Er det lovlig, og hvor lang oppsigelsestid har jeg?",
+   "answer_identifiers": [
+    "LOV-1999-03-26-17 § 9-5",
+    "LOV-1999-03-26-17 § 9-6"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_h12",
+   "type": "human",
+   "level": 1,
+   "query": "Jeg ble oppsagt uten gyldig grunn etter ti år. Hva kan retten gjøre hvis oppsigelsen var usaklig?",
+   "answer_identifiers": [
+    "LOV-2005-06-17-62 § 15-12"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

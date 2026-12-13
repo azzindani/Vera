@@ -72,6 +72,177 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h06",
+   "type": "human",
+   "level": 3,
+   "query": "Mon patron m'a dit au téléphone de ne plus revenir, sans aucune lettre ni entretien. Ça fait six ans que je travaille dans l'entreprise. Est-ce un vrai licenciement, et combien puis-je obtenir s'il n'est pas justifié ?",
+   "answer_identifiers": [
+    "Code du travail, art. L1232-2",
+    "Code du travail, art. L1232-6",
+    "Code du travail, art. L1235-3"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h07",
+   "type": "human",
+   "level": 1,
+   "query": "Mon employeur me paie avec deux à trois mois de retard depuis le début de l'année. Est-ce qu'il a le droit, et jusqu'à quand puis-je réclamer les salaires en retard ?",
+   "answer_identifiers": [
+    "Code du travail, art. L3242-1",
+    "Code du travail, art. L3245-1"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h08",
+   "type": "human",
+   "level": 3,
+   "query": "Parce que je n'ai pas atteint mes objectifs de vente, mon employeur m'a rétrogradé de chef d'équipe à vendeur avec une baisse de salaire, sans me convoquer. Peut-il faire cela sans procédure ?",
+   "answer_identifiers": [
+    "Code du travail, art. L1331-1",
+    "Code du travail, art. L1332-1",
+    "Code du travail, art. L1332-2"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h09",
+   "type": "human",
+   "level": 1,
+   "query": "Ma belle-sœur a glissé dans une galerie marchande sur une flaque due à une fuite du toit et s'est cassé le poignet. Aucun panneau ne signalait le danger. Le centre commercial doit-il l'indemniser ?",
+   "answer_identifiers": [
+    "Code civil, art. 1242",
+    "Code civil, art. 1241"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h10",
+   "type": "human",
+   "level": 3,
+   "query": "J'ai acheté sur un site des écouteurs présentés comme originaux avec garantie d'un an ; j'ai reçu une contrefaçon et le vendeur ne répond plus. Est-ce une escroquerie, et le site peut-il être poursuivi pour avoir trompé les acheteurs ?",
+   "answer_identifiers": [
+    "Code pénal, art. 313-1",
+    "Code de la consommation, art. L121-2"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h11",
+   "type": "human",
+   "level": 3,
+   "query": "Depuis notre séparation, mes beaux-parents gardent ma fille de deux ans chez eux et refusent que je la voie. Qui décide où vit l'enfant, et les grands-parents ont-ils des droits sur elle ?",
+   "answer_identifiers": [
+    "Code civil, art. 371-4",
+    "Code civil, art. 373-2",
+    "Code civil, art. 373-2-9"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h12",
+   "type": "human",
+   "level": 3,
+   "query": "Pendant notre mariage, sans contrat, mon mari a acheté des parts d'une école de langues avec nos salaires. Nous divorçons : ces parts sont-elles à partager, et que garde-t-il pour lui seul ?",
+   "answer_identifiers": [
+    "Code civil, art. 1401",
+    "Code civil, art. 1405"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h13",
+   "type": "human",
+   "level": 3,
+   "query": "Mon ancien compagnon s'est connecté à ma messagerie avec un vieux mot de passe et a lu mes courriels. Que risque-t-il ?",
+   "answer_identifiers": [
+    "Code pénal, art. 323-1",
+    "Code pénal, art. 226-15"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h14",
+   "type": "human",
+   "level": 3,
+   "query": "Mon supérieur me fait des remarques à connotation sexuelle depuis des semaines malgré mes refus, et les RH ne font rien. Que doit faire l'employeur, et est-ce une infraction pénale ?",
+   "answer_identifiers": [
+    "Code du travail, art. L1153-1",
+    "Code du travail, art. L1153-5",
+    "Code pénal, art. 222-33"
+   ],
+   "label_provisions": 3,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h15",
+   "type": "human",
+   "level": 3,
+   "query": "Mon fils de 17 ans a emprunté 3 000 euros à un particulier pour des paris en ligne, sans nous le dire. Le prêteur nous réclame l'argent. Ce prêt est-il valable ?",
+   "answer_identifiers": [
+    "Code civil, art. 1146",
+    "Code civil, art. 1148",
+    "Code civil, art. 1149"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h16",
+   "type": "human",
+   "level": 1,
+   "query": "Un voisin m'a vendu un vélo presque neuf pour 50 euros et la police me dit qu'il était volé. Je risque quelque chose alors que le voleur n'est pas arrêté ?",
+   "answer_identifiers": [
+    "Code pénal, art. 321-1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_h17",
+   "type": "human",
+   "level": 1,
+   "query": "Un ancien salarié a emporté nos recettes de fabrication, connues de trois personnes et stockées chiffrées, et les utilise chez un concurrent. Ces recettes sont-elles protégées par la loi ?",
+   "answer_identifiers": [
+    "Code de commerce, art. L151-1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

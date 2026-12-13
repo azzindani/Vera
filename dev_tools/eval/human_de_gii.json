@@ -91,6 +91,181 @@
    "overlap": true,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h06",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Arbeitgeber hat mich zurückgestuft, weil ich die Verkaufsziele zwei Quartale verfehlt habe, und will mir ab nächstem Monat 600 Euro weniger zahlen. Ich habe nichts unterschrieben. Darf er mir einfach eine schlechtere Stelle und weniger Geld geben?",
+   "answer_identifiers": [
+    "§ 106 GewO",
+    "§ 611a BGB",
+    "§ 2 KSchG"
+   ],
+   "label_provisions": 3,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h07",
+   "type": "human",
+   "level": 3,
+   "query": "Unsere Firma zahlt seit drei Monaten kein Gehalt, angeblich wegen Liquiditätsproblemen. Ab wann ist das Gehalt eigentlich fällig, und kann ich Zinsen auf das verspätete Geld verlangen?",
+   "answer_identifiers": [
+    "§ 614 BGB",
+    "§ 286 BGB",
+    "§ 288 BGB"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h08",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Chef verlangt, dass alle Mitarbeiter auch am Wochenende ihren Standort über eine App teilen, und hat Handys in der Pause verboten. Darf der Arbeitgeber das, und hat der Betriebsrat dabei etwas zu sagen?",
+   "answer_identifiers": [
+    "§ 26 BDSG",
+    "§ 87 BetrVG"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h09",
+   "type": "human",
+   "level": 3,
+   "query": "Meine Mutter ist im Supermarkt auf einer Pfütze unter einem undichten Dach ausgerutscht und hat sich die Hüfte gebrochen. Ein Warnschild gab es nicht. Muss der Markt für die Behandlung und ein Schmerzensgeld aufkommen?",
+   "answer_identifiers": [
+    "§ 823 BGB",
+    "§ 253 BGB"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h10",
+   "type": "human",
+   "level": 3,
+   "query": "Ich habe online angeblich originale Kopfhörer mit Garantie gekauft, geliefert wurde eine billige Fälschung und der Verkäufer antwortet nicht mehr. Kann ich ihn anzeigen, und was kann ich zivilrechtlich wegen der Ware verlangen?",
+   "answer_identifiers": [
+    "§ 263 StGB",
+    "§ 437 BGB"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h11",
+   "type": "human",
+   "level": 3,
+   "query": "Mein 17-jähriger Sohn hat ohne unser Wissen bei einer Privatperson 3.000 Euro geliehen, um Online-Wetten zu bezahlen. Jetzt will der Mann das Geld von uns. Ist so ein Vertrag mit einem Minderjährigen überhaupt gültig?",
+   "answer_identifiers": [
+    "§ 106 BGB",
+    "§ 107 BGB",
+    "§ 108 BGB"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h12",
+   "type": "human",
+   "level": 3,
+   "query": "Nach der Trennung von meinem Mann sind meine Schwiegereltern mit unserer zweijährigen Tochter zu sich gezogen und lassen mich sie nicht mehr sehen. Welche Rechte habe ich als Mutter, und haben die Großeltern überhaupt ein Recht auf das Kind?",
+   "answer_identifiers": [
+    "§ 1626 BGB",
+    "§ 1632 BGB",
+    "§ 1684 BGB",
+    "§ 1685 BGB"
+   ],
+   "label_provisions": 4,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h13",
+   "type": "human",
+   "level": 3,
+   "query": "Meine Frau hat während unserer Ehe 100.000 Euro in eine Sprachschule investiert, die heute viel mehr wert ist. Wir lassen uns scheiden, einen Ehevertrag gibt es nicht. Steht mir davon etwas zu?",
+   "answer_identifiers": [
+    "§ 1363 BGB",
+    "§ 1373 BGB",
+    "§ 1378 BGB"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h14",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Ex-Freund hat sich mit meinem alten Passwort in mein E-Mail-Konto eingeloggt und meine Nachrichten gelesen. Ist das strafbar, und muss ich selbst Anzeige erstatten, damit etwas passiert?",
+   "answer_identifiers": [
+    "§ 202a StGB",
+    "§ 205 StGB"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h15",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Abteilungsleiter macht mir seit Wochen anzügliche Bemerkungen und fasst mich an, obwohl ich das klar abgelehnt habe. Die Personalabteilung reagiert nicht. Was muss der Arbeitgeber tun, und darf ich der Arbeit fernbleiben, bis das aufhört?",
+   "answer_identifiers": [
+    "§ 3 AGG",
+    "§ 12 AGG",
+    "§ 14 AGG"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h16",
+   "type": "human",
+   "level": 3,
+   "query": "Ein ehemaliger Mitarbeiter hat unsere Rezepturen mitgenommen und produziert jetzt bei der Konkurrenz. Die Rezepte waren nur wenigen zugänglich und verschlüsselt gespeichert. Sind sie geschützt, und kann er sich strafbar gemacht haben?",
+   "answer_identifiers": [
+    "§ 2 GeschGehG",
+    "§ 4 GeschGehG",
+    "§ 23 GeschGehG"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_h17",
+   "type": "human",
+   "level": 1,
+   "query": "Ein Bekannter hat mir ein fast neues Fahrrad für 50 Euro verkauft, jetzt meldet sich die Polizei, das Rad sei gestohlen. Mache ich mich strafbar, obwohl der Dieb noch gar nicht gefasst ist?",
+   "answer_identifiers": [
+    "§ 259 StGB"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

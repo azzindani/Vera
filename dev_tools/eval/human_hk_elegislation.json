@@ -28,6 +28,114 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h03",
+   "type": "human",
+   "level": 3,
+   "query": "I resigned last month and my employer still hasn't paid my last salary or my outstanding wages. When are wages due, and how soon must they pay me after I leave?",
+   "answer_identifiers": [
+    "Cap. 57 s. 23",
+    "Cap. 57 s. 25"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h04",
+   "type": "human",
+   "level": 3,
+   "query": "My supervisor keeps making sexual remarks and touched me after I refused. HR did nothing. Is this unlawful, and is the company responsible?",
+   "answer_identifiers": [
+    "Cap. 480 s. 2",
+    "Cap. 480 s. 23",
+    "Cap. 480 s. 46"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h05",
+   "type": "human",
+   "level": 1,
+   "query": "I've worked for my company for three years but my boss says I'm not entitled to any paid annual leave. How many days should I get?",
+   "answer_identifiers": [
+    "Cap. 57 s. 41AA"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h06",
+   "type": "human",
+   "level": 1,
+   "query": "I told my employer I'm pregnant and was given notice a week later. Can they dismiss me now?",
+   "answer_identifiers": [
+    "Cap. 57 s. 15"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h07",
+   "type": "human",
+   "level": 1,
+   "query": "My ex logged into my email with an old password and read my messages. Is that an offence?",
+   "answer_identifiers": [
+    "Cap. 200 s. 161"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h08",
+   "type": "human",
+   "level": 1,
+   "query": "I paid for 'genuine' headphones online and received a fake; the seller vanished. Is that fraud?",
+   "answer_identifiers": [
+    "Cap. 210 s. 16A"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h09",
+   "type": "human",
+   "level": 1,
+   "query": "My ex-husband wants our daughter to live with him. What does the court consider when deciding custody?",
+   "answer_identifiers": [
+    "Cap. 13 s. 3"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_h10",
+   "type": "human",
+   "level": 3,
+   "query": "I was dismissed after ten years with no reason given. Can I get reinstated or compensation, and what counts as a valid reason for dismissal?",
+   "answer_identifiers": [
+    "Cap. 57 s. 32K",
+    "Cap. 57 s. 32N"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

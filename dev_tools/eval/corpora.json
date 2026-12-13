@@ -532,19 +532,45 @@
       },
       "_doc": "Every human set (HUMAN.md), pooled.",
       "sets": [
-        "std_de_gii_human",
-        "std_fr_legi_human",
-        "std_es_boe_human",
-        "std_uk_legislation_human",
-        "std_jp_egov_human",
-        "std_id_reg_markdown_human",
-        "std_no_lovdata_human",
-        "std_tw_law_human",
-        "std_hk_elegislation_human",
-        "std_ca_laws_human",
-        "std_us_cfr_human",
-        "std_eu_lex_human",
-        "std_at_ris_human"
+        {
+          "corpus": "std_de_gii_human"
+        },
+        {
+          "corpus": "std_fr_legi_human"
+        },
+        {
+          "corpus": "std_es_boe_human"
+        },
+        {
+          "corpus": "std_uk_legislation_human"
+        },
+        {
+          "corpus": "std_jp_egov_human"
+        },
+        {
+          "corpus": "std_id_reg_markdown_human"
+        },
+        {
+          "corpus": "std_no_lovdata_human"
+        },
+        {
+          "corpus": "std_tw_law_human"
+        },
+        {
+          "corpus": "std_hk_elegislation_human"
+        },
+        {
+          "corpus": "std_ca_laws_human"
+        },
+        {
+          "corpus": "std_us_cfr_human"
+        },
+        {
+          "corpus": "std_eu_lex_human"
+        },
+        {
+          "corpus": "std_at_ris_human"
+        }
       ]
     },
     "std_no_lovdata_human": {

@@ -73,6 +73,171 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h04",
+   "type": "human",
+   "level": 3,
+   "query": "公司已經三個月沒發薪水，說是週轉不靈。我可以不經預告直接離職嗎？薪水應該多久發一次？",
+   "answer_identifiers": [
+    "勞動基準法第22條",
+    "勞動基準法第23條",
+    "勞動基準法第14條"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h05",
+   "type": "human",
+   "level": 1,
+   "query": "因為業績沒達標，主管把我從店長調去當店員，薪水也少了一萬元，我沒有同意。公司可以這樣調動嗎？",
+   "answer_identifiers": [
+    "勞動基準法第10-1條"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h06",
+   "type": "human",
+   "level": 1,
+   "query": "我在公司做滿兩年了，老闆說我們公司沒有特休。我到底有幾天特休？",
+   "answer_identifiers": [
+    "勞動基準法第38條"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h07",
+   "type": "human",
+   "level": 3,
+   "query": "主管常常對我說帶有性暗示的話，我拒絕後就被冷落。這算性騷擾嗎？公司有義務處理嗎？",
+   "answer_identifiers": [
+    "性別平等工作法第12條",
+    "性別平等工作法第13條"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h08",
+   "type": "human",
+   "level": 3,
+   "query": "我在網路上買了標示正品保固的耳機，收到的是仿冒品，賣家已經聯絡不上。這可以告詐欺嗎？",
+   "answer_identifiers": [
+    "中華民國刑法第339條",
+    "中華民國刑法第339-4條"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h09",
+   "type": "human",
+   "level": 3,
+   "query": "我和先生分居後，公婆把兩歲的女兒帶走不讓我見。如果離婚，孩子的親權怎麼決定？",
+   "answer_identifiers": [
+    "民法第1055條",
+    "民法第1055-1條"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h10",
+   "type": "human",
+   "level": 1,
+   "query": "太太婚後用薪水投資了一間補習班，現在很值錢。離婚的話我可以分到嗎？",
+   "answer_identifiers": [
+    "民法第1030-1條"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h11",
+   "type": "human",
+   "level": 3,
+   "query": "我十七歲的兒子瞞著我們向朋友借了十萬元，現在對方要我們還。未成年人借錢的契約有效嗎？",
+   "answer_identifiers": [
+    "民法第77條",
+    "民法第79條"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h12",
+   "type": "human",
+   "level": 3,
+   "query": "我媽媽在賣場因為屋頂漏水造成的積水滑倒骨折，現場沒有任何警示。賣場要負責賠償嗎？",
+   "answer_identifiers": [
+    "民法第184條",
+    "民法第191條",
+    "消費者保護法第7條"
+   ],
+   "label_provisions": 3,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h13",
+   "type": "human",
+   "level": 1,
+   "query": "前男友用舊密碼登入我的電子郵件信箱看我的信，這樣犯法嗎？",
+   "answer_identifiers": [
+    "中華民國刑法第358條"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h14",
+   "type": "human",
+   "level": 3,
+   "query": "我騎機車被汽車撞傷，對方說他有保險叫我自己找保險公司。我可以向誰請求賠償？",
+   "answer_identifiers": [
+    "民法第191-2條",
+    "強制汽車責任保險法第7條"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "tw_h15",
+   "type": "human",
+   "level": 1,
+   "query": "朋友用五百元賣我一台很新的腳踏車，後來警察說是贓車。小偷還沒抓到，我也會有罪嗎？",
+   "answer_identifiers": [
+    "中華民國刑法第349條"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

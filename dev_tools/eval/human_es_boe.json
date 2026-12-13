@@ -44,6 +44,104 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h04",
+   "type": "human",
+   "level": 3,
+   "query": "Llevo tres meses sin cobrar la nómina y la empresa dice que no tiene liquidez. ¿Puedo dejar el trabajo y cobrar la indemnización como si me hubieran despedido?",
+   "answer_identifiers": [
+    "Real Decreto Legislativo 2/2015, Artículo 29",
+    "Real Decreto Legislativo 2/2015, Artículo 50"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h05",
+   "type": "human",
+   "level": 3,
+   "query": "Por no llegar a los objetivos me han bajado de encargado a dependiente y me han reducido el sueldo sin firmar nada. ¿Puede la empresa hacer esto así?",
+   "answer_identifiers": [
+    "Real Decreto Legislativo 2/2015, Artículo 39",
+    "Real Decreto Legislativo 2/2015, Artículo 41"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h06",
+   "type": "human",
+   "level": 1,
+   "query": "Me voy de la empresa a final de mes y me quedan doce días de vacaciones sin disfrutar. La empresa dice que se pierden. ¿Es así?",
+   "answer_identifiers": [
+    "Real Decreto Legislativo 2/2015, Artículo 38",
+    "Real Decreto Legislativo 2/2015, Artículo 49"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h07",
+   "type": "human",
+   "level": 3,
+   "query": "Compré por internet unos auriculares 'originales con garantía' y me llegó una imitación; el vendedor ya no contesta. ¿Es una estafa que pueda denunciar?",
+   "answer_identifiers": [
+    "Ley Orgánica 10/1995, Artículo 248",
+    "Ley Orgánica 10/1995, Artículo 249"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h08",
+   "type": "human",
+   "level": 3,
+   "query": "Mi expareja entró en mi correo electrónico con una contraseña antigua y leyó mis mensajes. ¿Es delito?",
+   "answer_identifiers": [
+    "Ley Orgánica 10/1995, Artículo 197",
+    "Ley Orgánica 10/1995, Artículo 197 bis"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h09",
+   "type": "human",
+   "level": 3,
+   "query": "Mi jefe me hace comentarios sexuales y me insinúa que si no accedo no me renovarán. ¿Es delito, y qué obligación tiene la empresa de evitarlo?",
+   "answer_identifiers": [
+    "Ley Orgánica 10/1995, Artículo 184",
+    "Ley Orgánica 3/2007, Artículo 7",
+    "Ley Orgánica 3/2007, Artículo 48"
+   ],
+   "label_provisions": 3,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_h10",
+   "type": "human",
+   "level": 1,
+   "query": "Un conocido me vendió una bicicleta casi nueva por 50 euros y ahora la policía dice que era robada. ¿Puedo tener problemas aunque no hayan cogido al ladrón?",
+   "answer_identifiers": [
+    "Ley Orgánica 10/1995, Artículo 298"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

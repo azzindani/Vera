@@ -86,6 +86,181 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h05",
+   "type": "human",
+   "level": 3,
+   "query": "営業目標を達成できなかったという理由で、課長から一般社員に降格され、給料も月五万円下げられました。私は同意していません。会社はこんなことを一方的にできるのですか。",
+   "answer_identifiers": [
+    "労働契約法第八条",
+    "労働契約法第九条",
+    "労働基準法第九十一条"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h06",
+   "type": "human",
+   "level": 1,
+   "query": "会社の資金繰りが悪いと言われ、三か月も給料が払われていません。給料の支払いについて法律ではどう決まっているのですか。",
+   "answer_identifiers": [
+    "労働基準法第二十四条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h07",
+   "type": "human",
+   "level": 1,
+   "query": "入社して一年たちますが、有給休暇を申請したら「うちには有給はない」と言われました。本当に取れないのでしょうか。",
+   "answer_identifiers": [
+    "労働基準法第三十九条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h08",
+   "type": "human",
+   "level": 1,
+   "query": "上司から性的な発言を繰り返され、断ったら仕事を外されました。会社には対策をとる義務はないのでしょうか。",
+   "answer_identifiers": [
+    "雇用の分野における男女の均等な機会及び待遇の確保等に関する法律第十一条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h09",
+   "type": "human",
+   "level": 3,
+   "query": "スーパーの床に雨漏りでできた水たまりがあり、母が滑って骨折しました。注意の表示もありませんでした。店に治療費や慰謝料を請求できますか。",
+   "answer_identifiers": [
+    "民法第七百十七条",
+    "民法第七百九条"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h10",
+   "type": "human",
+   "level": 1,
+   "query": "十七歳の息子が親に黙って知人から三十万円を借りていました。貸した人が親に返せと言ってきます。未成年者の借金の契約は有効なのですか。",
+   "answer_identifiers": [
+    "民法第五条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h11",
+   "type": "human",
+   "level": 3,
+   "query": "夫と別居してから、義理の両親が二歳の娘を連れて行き、会わせてくれません。離婚するとしたら親権はどう決まり、子どもと会う権利はどうなりますか。",
+   "answer_identifiers": [
+    "民法第八百十九条",
+    "民法第七百六十六条"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h12",
+   "type": "human",
+   "level": 1,
+   "query": "結婚中に妻が自分の名義で語学学校に出資し、今は価値が大きく上がっています。離婚する場合、私も分けてもらえるのでしょうか。",
+   "answer_identifiers": [
+    "民法第七百六十八条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h13",
+   "type": "human",
+   "level": 3,
+   "query": "元交際相手が昔のパスワードで私のメールにログインし、メッセージを読んでいました。これは犯罪になりますか。",
+   "answer_identifiers": [
+    "不正アクセス行為の禁止等に関する法律第三条",
+    "不正アクセス行為の禁止等に関する法律第十一条"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h14",
+   "type": "human",
+   "level": 1,
+   "query": "ネット通販で「正規品・保証付き」のイヤホンを買ったら偽物が届き、販売者と連絡が取れません。詐欺として訴えられますか。",
+   "answer_identifiers": [
+    "刑法第二百四十六条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h15",
+   "type": "human",
+   "level": 3,
+   "query": "十年住んでいる賃貸マンションの大家から、建て替えたいので契約を更新しないと通知されました。立ち退かなければならないのでしょうか。",
+   "answer_identifiers": [
+    "借地借家法第二十六条",
+    "借地借家法第二十八条"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h16",
+   "type": "human",
+   "level": 1,
+   "query": "交差点で車にはねられてけがをしました。運転していた人に治療費などを請求できますか。",
+   "answer_identifiers": [
+    "自動車損害賠償保障法第三条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_h17",
+   "type": "human",
+   "level": 1,
+   "query": "知り合いから新品同様の自転車を五千円で譲ってもらったら、盗品だと警察に言われました。犯人はまだ捕まっていませんが、私も罪になりますか。",
+   "answer_identifiers": [
+    "刑法第二百五十六条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

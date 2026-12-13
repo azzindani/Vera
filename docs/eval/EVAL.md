@@ -204,6 +204,13 @@ Austria and the UK reproduce to the decimal. France lost 12.5 points at @25 when
 arrived, as its article set did; same text recovers 7.2 of them. The UK run exits 1 because
 one real question was refused (uki049), which the harness flags.
 
+**Searching more domains does not recover them** (`--label wide5m10`: `DOMAINS_PER_QUERY=5
+DOMAIN_MARGIN=0.10`, the rest as above): thirteen sets pooled 68.8 / 77.7 / 81.2 / 83.3 /
+86.0, against 69.4 / 78.5 / 82.0 / 83.7 / 86.6 on the baseline. Five sets lose at @25
+(Germany 90.1 → 87.6, Spain 86.2 → 82.8, EU 83.0 → 80.7, Hong Kong 82.4 → 80.2, Austria
+90.8 → 89.2); France gains 1.6, the UK 0.8. More domains admit more chunks that outrank the
+answer, so the right corpus reached is not the answer found. `vera-std` keeps 3 and 0.05.
+
 ### 2026-12-05 · 13 domains, eight sets
 
 Database `std`, 13 domains, 5,127,705 chunks; eight sets, 1,288 in-domain questions and 156

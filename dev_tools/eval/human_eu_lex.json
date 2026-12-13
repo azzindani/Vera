@@ -45,6 +45,116 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h03",
+   "type": "human",
+   "level": 3,
+   "query": "I was denied boarding on an overbooked flight from Paris and my next flight was six hours later. What compensation and help am I entitled to?",
+   "answer_identifiers": [
+    "Regulation (EC) No 261/2004, Article 4",
+    "Regulation (EC) No 261/2004, Article 7"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h04",
+   "type": "human",
+   "level": 1,
+   "query": "My flight from Madrid has been delayed by five hours and I've been in the airport all afternoon. What must the airline provide while I wait?",
+   "answer_identifiers": [
+    "Regulation (EC) No 261/2004, Article 6"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h05",
+   "type": "human",
+   "level": 3,
+   "query": "I ordered a jacket from an online shop in another EU country and want to send it back after a week. How long do I have, who pays the return, and when do I get my money?",
+   "answer_identifiers": [
+    "Directive 2011/83/EU, Article 9",
+    "Directive 2011/83/EU, Article 13",
+    "Directive 2011/83/EU, Article 14"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h06",
+   "type": "human",
+   "level": 3,
+   "query": "My new laptop stopped working after ten months and the seller says it's the manufacturer's problem. Is the seller liable, do I have to prove the defect, and can I ask for a replacement?",
+   "answer_identifiers": [
+    "Directive (EU) 2019/771, Article 10",
+    "Directive (EU) 2019/771, Article 11",
+    "Directive (EU) 2019/771, Article 13"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h07",
+   "type": "human",
+   "level": 3,
+   "query": "I want to know what personal data a company holds about me and who they've shared it with. Can I demand that, and how fast must they answer?",
+   "answer_identifiers": [
+    "Regulation (EU) 2016/679, Article 15",
+    "Regulation (EU) 2016/679, Article 12"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h08",
+   "type": "human",
+   "level": 1,
+   "query": "My train from Brussels to Amsterdam arrived two hours late. Am I entitled to any money back?",
+   "answer_identifiers": [
+    "Regulation (EU) 2021/782, Article 19"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h09",
+   "type": "human",
+   "level": 1,
+   "query": "A website won't let me buy because my card is from another EU country and redirects me to a more expensive local version. Is that allowed?",
+   "answer_identifiers": [
+    "Regulation (EU) 2018/302, Article 4"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_h10",
+   "type": "human",
+   "level": 1,
+   "query": "I travelled to Italy with my phone contract from Germany and was charged extra for calls. Can my operator do that?",
+   "answer_identifiers": [
+    "Regulation (EU) 2022/612, Article 4"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

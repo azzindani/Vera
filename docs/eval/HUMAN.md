@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: 44 questions in 13 corpora written and labelled (2026-12-13); first run pending.** The sets in `EVAL.md` §2 mostly ask
+**Status: 175 questions in 13 corpora written and labelled (2026-12-13), 355 provisions; first run pending.** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -84,15 +84,27 @@ MuSchG, TzBfG and BEEG).
 | | questions | of them overlap | level 4 |
 |---|---|---|---|
 | batch 1 (de, fr, es, uk, jp, id) | 24 | 4 | 0 |
-| batch 2 (no, tw, hk, ca, us, eu, at) and level 4 | 20 | 5 | 5 |
-| **all** | **44** | **9** | **5** |
+| batch 2 (no, tw, hk, ca, us, eu, at) and level 4 | 20 | 5 | 6 |
+| batch 3: the situations 140 example questions bring, in every corpus that holds their law | 131 | 15 | 0 |
+| **all** | **175** | **24** | **6** |
+
+Batch 3's situations, each written in every jurisdiction that holds the law: wages months
+late, demotion with a pay cut, location tracking and phone bans, sexual harassment by a
+superior, dismissal without notice, redundancy, pregnancy dismissal, holidays refused; a
+child kept by grandparents, an investment split on divorce, a minor's loan, intestate
+inheritance; a fall on a wet shop floor, a fake product bought online, a lost bag, a
+cancelled or overbooked flight, a traffic accident; someone reading one's e-mail, a bike
+that turns out stolen, a trade secret taken to a rival; a foundation founding a company
+(Indonesia's 2001 law and its 2004 amendment).
 
 Level 4, as built: one question in each named country's set, labelled with that country's
 provisions, so a country the reply leaves out scores 0 in its own set. Two questions: a
 factory's labour rules in Germany, Japan and Taiwan; a data breach's notification in the
 EU, Japan and Taiwan.
 
-Next: more overlap and comparison questions per corpus, and a second reader for the labels.
+Out for lack of law in the corpus: the UK's Occupiers' Liability Act 1957, the EU Working Time Directive; Indonesia after 2017 (§2).
+
+Next: more overlap and comparison questions per corpus, more level 4, and a second reader for the labels.
 
 ## 5. How it is measured
 

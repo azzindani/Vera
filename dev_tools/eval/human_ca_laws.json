@@ -15,6 +15,112 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_h02",
+   "type": "human",
+   "level": 3,
+   "query": "We're divorcing and can't agree on where our two kids should live or who decides about school. What does the court base its decision on, and what kind of order can it make?",
+   "answer_identifiers": [
+    "D-3.4, s. 16",
+    "D-3.4, s. 16.1"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_h03",
+   "type": "human",
+   "level": 1,
+   "query": "My ex has stopped paying anything for our children since the divorce. Can I ask the court for child support?",
+   "answer_identifiers": [
+    "D-3.4, s. 15.1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_h04",
+   "type": "human",
+   "level": 1,
+   "query": "I paid for 'authentic' headphones on a website and received a cheap fake; the seller disappeared. Is that a crime in Canada?",
+   "answer_identifiers": [
+    "C-46, s. 380"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_h05",
+   "type": "human",
+   "level": 1,
+   "query": "Someone logged into my email account without permission and read my messages. Is that a criminal offence?",
+   "answer_identifiers": [
+    "C-46, s. 342.1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_h06",
+   "type": "human",
+   "level": 1,
+   "query": "I work for a federally regulated trucking company. How much paid vacation am I entitled to?",
+   "answer_identifiers": [
+    "L-2, s. 184"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_h07",
+   "type": "human",
+   "level": 1,
+   "query": "An online retailer told me hackers stole customer data including mine. Did they have to report it to anyone?",
+   "answer_identifiers": [
+    "P-8.6, s. 10.1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_h08",
+   "type": "human",
+   "level": 3,
+   "query": "I work at a bank and I'm pregnant. How much maternity leave can I take, and what do I need to tell my employer before going on leave?",
+   "answer_identifiers": [
+    "L-2, s. 206",
+    "L-2, s. 209"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_h09",
+   "type": "human",
+   "level": 1,
+   "query": "A friend sold me a nearly new bike for $50 and the police say it was stolen. Can I be charged even though they haven't caught the thief?",
+   "answer_identifiers": [
+    "C-46, s. 354"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

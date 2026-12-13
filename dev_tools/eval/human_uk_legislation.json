@@ -44,6 +44,146 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h04",
+   "type": "human",
+   "level": 3,
+   "query": "I've worked for the same company for five years and was dismissed last week for 'not fitting the team', with no warning or meeting. Can I claim unfair dismissal, and what would they have to show to justify it?",
+   "answer_identifiers": [
+    "Employment Rights Act 1996 s. 94",
+    "Employment Rights Act 1996 s. 98",
+    "Employment Rights Act 1996 s. 108"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h05",
+   "type": "human",
+   "level": 3,
+   "query": "My employer is closing our warehouse and says I'm being let go after eight years. Am I entitled to redundancy pay, and how is it worked out?",
+   "answer_identifiers": [
+    "Employment Rights Act 1996 s. 135",
+    "Employment Rights Act 1996 s. 155",
+    "Employment Rights Act 1996 s. 162"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h06",
+   "type": "human",
+   "level": 3,
+   "query": "My manager keeps making sexual comments about me and touching my arm even after I told him to stop. HR says it's just banter. Is this unlawful, and is the company responsible for what he does?",
+   "answer_identifiers": [
+    "Equality Act 2010 s. 26",
+    "Equality Act 2010 s. 40",
+    "Equality Act 2010 s. 109"
+   ],
+   "label_provisions": 3,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h07",
+   "type": "human",
+   "level": 3,
+   "query": "Two weeks after I told my boss I was pregnant, I was dismissed for 'performance', though my reviews were always good. What protection do I have?",
+   "answer_identifiers": [
+    "Equality Act 2010 s. 18",
+    "Employment Rights Act 1996 s. 99"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h08",
+   "type": "human",
+   "level": 1,
+   "query": "My ex logged into my email account with an old password and read my messages. Is that a crime?",
+   "answer_identifiers": [
+    "Computer Misuse Act 1990 s. 1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h09",
+   "type": "human",
+   "level": 1,
+   "query": "I paid for 'genuine' headphones on a website and got a cheap fake; the seller has disappeared. Has a crime been committed?",
+   "answer_identifiers": [
+    "Fraud Act 2006 s. 1",
+    "Fraud Act 2006 s. 2"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h10",
+   "type": "human",
+   "level": 3,
+   "query": "My landlord changed the locks while I was at work and put my things outside, saying he wants the flat back. I never got any notice. Can he do that, and how should he have ended my tenancy?",
+   "answer_identifiers": [
+    "Housing Act 1988 s. 21",
+    "Protection from Eviction Act 1977 s. 1"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h11",
+   "type": "human",
+   "level": 3,
+   "query": "Since we split up my ex won't let me see our son. How does a court decide where he lives and how much time he spends with each of us?",
+   "answer_identifiers": [
+    "Children Act 1989 s. 1",
+    "Children Act 1989 s. 8"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h12",
+   "type": "human",
+   "level": 1,
+   "query": "We're divorcing after twenty years and my husband says the house and his pension are his alone because he earned the money. What does the court look at when splitting things?",
+   "answer_identifiers": [
+    "Matrimonial Causes Act 1973 s. 25"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_h13",
+   "type": "human",
+   "level": 1,
+   "query": "A friend sold me a nearly new bike for £50 and now the police say it was stolen. Could I be in trouble even though the thief hasn't been caught?",
+   "answer_identifiers": [
+    "Theft Act 1968 s. 22"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }

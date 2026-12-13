@@ -17,6 +17,127 @@
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h02",
+   "type": "human",
+   "level": 3,
+   "query": "I regularly work 50 hours a week in a warehouse but get the same pay as for 40. My manager says I'm salaried so there's no overtime. Is that right?",
+   "answer_identifiers": [
+    "29 CFR 778.101",
+    "29 CFR 778.107",
+    "29 CFR 541.100"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h03",
+   "type": "human",
+   "level": 1,
+   "query": "My supervisor keeps making sexual comments and hinted my promotion depends on going out with him. Is that illegal harassment?",
+   "answer_identifiers": [
+    "29 CFR 1604.11"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h04",
+   "type": "human",
+   "level": 1,
+   "query": "After I told my employer I was pregnant they took me off the schedule. Can they treat me differently because of the pregnancy?",
+   "answer_identifiers": [
+    "29 CFR 1604.10"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h05",
+   "type": "human",
+   "level": 1,
+   "query": "I was bumped from an overbooked flight even though I had a confirmed ticket and checked in on time. What compensation do I get?",
+   "answer_identifiers": [
+    "14 CFR 250.5"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h06",
+   "type": "human",
+   "level": 1,
+   "query": "The airline lost my checked bag on a domestic flight. What is the most they have to pay?",
+   "answer_identifiers": [
+    "14 CFR 254.4"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h07",
+   "type": "human",
+   "level": 3,
+   "query": "Someone used my credit card number and my debit card for purchases I never made. How much of this can I be held responsible for?",
+   "answer_identifiers": [
+    "12 CFR 1026.12",
+    "12 CFR 1005.6"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h08",
+   "type": "human",
+   "level": 3,
+   "query": "A debt collector calls me several times a day, including late at night and at work. Is that allowed?",
+   "answer_identifiers": [
+    "12 CFR 1006.14",
+    "12 CFR 1006.6"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h09",
+   "type": "human",
+   "level": 1,
+   "query": "My doctor's office won't give me a copy of my own medical records. Do I have a right to them?",
+   "answer_identifiers": [
+    "45 CFR 164.524"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_h10",
+   "type": "human",
+   "level": 1,
+   "query": "I have a back condition and asked my employer for a standing desk; they refused. Do they have to accommodate me?",
+   "answer_identifiers": [
+    "29 CFR 1630.9"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, in the manner of real consultations (Azzindani/Indonesian_Legal_QA as the example, no row copied); labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }
  ]
 }
