@@ -37,9 +37,13 @@ if len(sys.argv) < 4:
 LABEL, CLIENTS, TOTAL = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 SEED = int(sys.argv[4]) if len(sys.argv) > 4 else 7
 URL = os.environ.get("VERA_HTTP", "http://127.0.0.1:8081").rstrip("/") + "/mcp"
-QUERIES = Path(__file__).parent / "queries.json"
+# ! LOAD_QUERIES: a glob of other set files under dev_tools/eval (`human_*.json`), pooled in name
+# order, so the bench can time the questions an eval set asks: a person's situation is several
+# times longer than an article query, and that is the latency a person waits.
+_GLOB = os.environ.get("LOAD_QUERIES", "queries.json")
+QUERY_FILES = sorted(Path(__file__).parent.glob(_GLOB))
 
-spec = json.loads(QUERIES.read_text(encoding="utf-8"))["queries"]
+spec = [q for f in QUERY_FILES for q in json.loads(f.read_text(encoding="utf-8"))["queries"]]
 # ! REWRITES (a {case id: [rewordings]} file, e.g. rewrites_holdout.json) narrows the run to
 # the questions it covers. REWORD=1 also sends their rewordings, so the same questions can
 # be timed with and without them.

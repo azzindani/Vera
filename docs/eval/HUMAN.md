@@ -93,3 +93,30 @@ factory's labour rules in Germany, Japan and Taiwan; a data breach's notificatio
 EU, Japan and Taiwan.
 
 Next: more overlap and comparison questions per corpus, and a second reader for the labels.
+
+## 5. How it is measured
+
+A person needs the whole answer, so Recall (any labelled provision in the top k) is the
+floor, ✗ the measure. Every number at @5 @10 @15 @20 @25, per set and pooled
+(`eval_corpus.py std_human`):
+
+| measure | question it answers | where |
+|---|---|---|
+| Recall@k | did any provision of the answer surface? | `e2e.py`, every set |
+| coverage@k | what share of the answer's provisions surfaced? | cases with two provisions or more |
+| every provision@k | was the WHOLE answer there? | the same cases |
+| instruments@k | for an answer resting on two instruments or more, what share of the instruments was reached? | `overlap` cases |
+| by level | Recall at each level (1 citizen, 3 expert, 4 enterprise) | cases with `level` |
+| right domain | did the country the question is about answer it? | every set |
+| level 4, per country | did each named country's provisions surface for the one question? | the question in each country's set |
+
+**The bench**, on the same questions: a situation is several times longer than an article
+query, and its latency is what a person waits.
+
+```bash
+LOAD_QUERIES='human_*.json' python dev_tools/eval/load_test.py human 1 <n>   # one at a time
+LOAD_QUERIES='human_*.json' python dev_tools/eval/load_test.py human 4 <n>   # under load
+```
+
+with the embedder's `QUERY_CACHE=0` for a new question's cost (`load_test.py`).
+

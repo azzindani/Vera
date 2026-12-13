@@ -168,7 +168,30 @@ def _aggregate(parts: list[tuple[str, Path]]) -> str:
     ood = [c for _, c in total if c["type"] == "out_of_domain"]
     head = f"{'set':22} {'n':>5}  " + "  ".join(f"@{k:<4}" for k in cuts) + \
         "   MRR    right domain   off-topic refused   served elsewhere"
-    return "\n".join([head, *lines, _row("ALL", real, ood, cuts)])
+    return "\n".join([head, *lines, _row("ALL", real, ood, cuts), *_whole(real, cuts)])
+
+
+def _whole(real: list[dict], cuts: tuple[int, ...]) -> list[str]:
+    """Pooled, for sets whose answers rest on several provisions (`HUMAN.md`): the share
+    of labelled provisions found, how often ALL of them were, and for answers resting on
+    two instruments or more the share of instruments reached; then Recall by level."""
+    out = []
+    cov = [c["coverage"] for c in real if c.get("coverage")]
+    if cov:
+        out.append(f"coverage, n={len(cov):<4}       " + "  ".join(
+            f"{100 * sum(x[str(k)] for x in cov) / len(cov):5.1f}" for k in cuts))
+        out.append(f"every provision, n={len(cov):<4} " + "  ".join(
+            f"{100 * sum(1 for x in cov if x[str(k)] == 1) / len(cov):5.1f}" for k in cuts))
+    inst = [c["instruments"] for c in real if c.get("instruments")]
+    if inst:
+        out.append(f"instruments, n={len(inst):<4}    " + "  ".join(
+            f"{100 * sum(x[str(k)] for x in inst) / len(inst):5.1f}" for k in cuts))
+    for lvl in sorted({c["level"] for c in real if c.get("level")}):
+        rows = [c for c in real if c.get("level") == lvl]
+        out.append(f"level {lvl}, n={len(rows):<4}        " + "  ".join(
+            f"{100 * sum(1 for c in rows if c['rank'] and c['rank'] <= k) / len(rows):5.1f}"
+            for k in cuts))
+    return out
 
 
 def _row(name: str, real: list[dict], ood: list[dict], cuts: tuple[int, ...]) -> str:

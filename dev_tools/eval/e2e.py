@@ -371,6 +371,12 @@ def main():
     # the share of its labelled provisions with a chunk in the top k. Recall counts a
     # case found when ANY of them is; a person with an issue needs all of them.
     cover: dict[int, list[float]] = {k: [] for k in (5, 10, 15, 20, 25)}
+    # ! A person needs the WHOLE answer (`HUMAN.md`): `complete` counts a case only when every
+    # labelled provision has a chunk in the top k; `instruments`, for a case whose answer rests
+    # on two instruments or more (`overlap`), the share of instruments (`about`) reached.
+    complete: dict[int, list[int]] = {k: [] for k in cover}
+    instruments: dict[int, list[float]] = {k: [] for k in cover}
+    by_level: dict[int, list[tuple[bool, float | None]]] = {}
 
     cases = [q for q in spec["queries"] if selected(q, split)]
     # EVAL_CLIENTS: questions in flight at once (`eval_corpus.py` sends the engine's
@@ -434,17 +440,29 @@ def main():
             named[1] += 1 if ids and ids[0] in targets else 0
             named[2] += 1 if regs and regs[0] else 0
         idents = q.get("answer_identifiers", [])
-        covered = None
+        covered = inst = None
         if len(idents) >= 2:
-            sets = []
+            sets, by_instrument = [], {}
             for ident in idents:
-                cur.execute("SELECT id FROM chunks WHERE identifier = %s", (ident,))
-                sets.append({r[0] for r in cur.fetchall()})
+                cur.execute("SELECT id, about FROM chunks WHERE identifier = %s", (ident,))
+                rows = cur.fetchall()
+                sets.append({r[0] for r in rows})
+                for cid, about in rows:
+                    by_instrument.setdefault(about or "", set()).add(cid)
             sets = [x for x in sets if x]
             if len(sets) >= 2:
                 covered = {k: sum(1 for x in sets if x & set(ids[:k])) / len(sets) for k in cover}
                 for k, v in covered.items():
                     cover[k].append(v)
+                    complete[k].append(1 if v == 1 else 0)
+            if q.get("overlap") and len(by_instrument) >= 2:
+                inst = {k: sum(1 for x in by_instrument.values() if x & set(ids[:k]))
+                        / len(by_instrument) for k in cover}
+                for k, v in inst.items():
+                    instruments[k].append(v)
+        if "level" in q:
+            by_level.setdefault(q["level"], []).append(
+                (any(x in targets for x in ids[:25]), covered[25] if covered else None))
         t = by_type.setdefault(q["type"], [0, 0])
         t[0] += 1 if h5 else 0
         t[1] += 1
@@ -454,7 +472,8 @@ def main():
                          "rank_same_text": next(
                              (i + 1 for i, x in enumerate(ids) if x in either), None),
                          "near_duplicates": q.get("near_duplicates", 0),
-                         "coverage": covered,
+                         "coverage": covered, "level": q.get("level"),
+                         "overlap": q.get("overlap"), "instruments": inst,
                          "domain": answered_by, "own": own})
 
     srv.close()
@@ -498,6 +517,17 @@ def main():
         cuts = [k for k in cover if k <= max(depth, 5)]
         print(f"  coverage of labelled provisions, n={len(cover[5])} multi-provision cases: "
               + "   ".join(f"@{k} {100 * sum(cover[k]) / len(cover[k]):.1f}%" for k in cuts))
+    if complete[5]:
+        print(f"  every labelled provision found, n={len(complete[5])}: "
+              + "   ".join(f"@{k} {100 * sum(complete[k]) / len(complete[k]):.1f}%" for k in cuts))
+    if instruments[5]:
+        print(f"  instruments reached, n={len(instruments[5])} overlap cases: "
+              + "   ".join(f"@{k} {100 * sum(instruments[k]) / len(instruments[k]):.1f}%"
+                         for k in cuts))
+    for lvl, rows in sorted(by_level.items()):
+        covs = [c for _, c in rows if c is not None]
+        print(f"  level {lvl}: n={len(rows)}  Recall@25 {100 * sum(h for h, _ in rows) / len(rows):.1f}%"
+              + (f"   coverage@25 {100 * sum(covs) / len(covs):.1f}% (n={len(covs)})" if covs else ""))
     print(f"  right regulation in top 5 {100 * reg5 / n:.1f}%   "
           f"(right law, wrong article {100 * (reg5 - hit5) / n:.1f}%)")
     if named[0]:
