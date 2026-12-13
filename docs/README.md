@@ -33,6 +33,7 @@ name alone (`SCORING.md` §3) is unambiguous; this page says where it lives.
 | [`CONFIGURATION.md`](operations/CONFIGURATION.md) | every tunable, where it is read, what moving it costs |
 | [`HARDWARE.md`](operations/HARDWARE.md) | what Vera costs, measured: `std` today, one corpus to 20.6M rows |
 | [`SCALING.md`](operations/SCALING.md) | two-level routing, several corpora as domains, one query in several domains |
+| [`POSTGRES.md`](operations/POSTGRES.md) | the database image, its pinned extensions, moving to another major (19 prepared) |
 
 ## eval/ — how it is judged
 
