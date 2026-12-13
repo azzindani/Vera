@@ -1,0 +1,19 @@
+{
+  "_README": "Sampling config for id_reg_markdown in sample_corpus.py (the human set, HUMAN.md). Markers are sample.py's, in Indonesian; Postgres ~*. People ask about national law far more than regional (the Klinik profile, id_legal_qa.profile.json), so national instruments take 80%.",
+  "corpus": "id_reg_markdown",
+  "seed": 20261213,
+  "min_chars": 200,
+  "strata": [
+    {"types": ["UNDANG-UNDANG", "PERATURAN PEMERINTAH", "PERATURAN PEMERINTAH PENGGANTI UNDANG-UNDANG", "PERATURAN PRESIDEN", "KEPUTUSAN PRESIDEN", "INSTRUKSI PRESIDEN"], "share": 0.8},
+    {"types": "*", "share": 0.2}
+  ],
+  "types": {
+    "definitional": {"marker": "yang dimaksud dengan", "n": 14},
+    "numeric":      {"marker": "([0-9]+\\s*\\([a-z ]+\\)\\s*(hari|bulan|tahun)|persen|%|Rp\\s?[0-9])", "n": 14},
+    "procedural":   {"marker": "(tata cara|permohonan|diajukan|prosedur|tahapan)", "n": 14},
+    "obligation":   {"marker": "\\mwajib\\M", "n": 12},
+    "exception":    {"marker": "(kecuali|dikecualikan|tidak berlaku bagi|tidak termasuk|dibebaskan dari)", "n": 12},
+    "sanction":     {"marker": "(pidana penjara|pidana kurungan|denda paling|sanksi administratif)", "n": 12},
+    "authority":    {"marker": "(berwenang|kewenangan|memberikan izin|ditetapkan oleh)", "n": 10}
+  }
+}

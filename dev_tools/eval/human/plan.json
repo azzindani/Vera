@@ -1,0 +1,14 @@
+{
+  "_README": "The human set's sampling plan (HUMAN.md §2), the same for every corpus: per kind, which of the corpus's markers (draft/corpus_<c>.json `types`) finds its clauses, and how many. Kinds follow how people ask in the example consulted: may I (obligation, exception), how do I (procedural), what happens if (sanction), how long or how much (numeric), who decides (authority), what counts as (definitional). `overlap`: clause pairs of different instruments on the same matter, cosine distance in `overlap_distance`.",
+  "kinds": {
+    "may_i":         {"marker": "obligation",   "n": 2},
+    "unless":        {"marker": "exception",    "n": 2},
+    "how_do_i":      {"marker": "procedural",   "n": 2},
+    "what_happens":  {"marker": "sanction",     "n": 2},
+    "how_long":      {"marker": "numeric",      "n": 2},
+    "who_decides":   {"marker": "authority",    "n": 1},
+    "what_counts":   {"marker": "definitional", "n": 1}
+  },
+  "overlap": 6,
+  "overlap_distance": [0.04, 0.15]
+}
