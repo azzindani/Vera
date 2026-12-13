@@ -27,12 +27,6 @@ It also writes `_view.txt`, every sampled clause as `## <type>:<i> | <identifier
 and the opening of its text, the key a draft names (`"<type>:<i>": "question"`). `--view`
 writes only that, from the samples already in `--out`, and queries nothing.
 
-`--human dev_tools/eval/human/plan.json` samples for the human set instead (`HUMAN.md`):
-per kind in the plan, clauses by the corpus's own marker for it, written `human_<kind>.json`;
-and `overlap.json`, a clause with a clause of ANOTHER instrument on the same matter
-(cosine distance in the plan's `overlap_distance`), for a question that needs both: a law
-and its implementing rule, an amendment and what it amends, two regimes that overlap.
-
 ! Nothing here writes a question. The drafter writes them under `EVAL.md` §2, and every
 draft is machine-checked (`check.py`) before it is scored.
 """
@@ -131,7 +125,6 @@ def main() -> None:
     ap.add_argument("--dsn")
     ap.add_argument("--config", type=Path)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--human", type=Path, help="sample for the human set from this plan")
     ap.add_argument("--view", action="store_true",
                     help="write only _view.txt from the samples already in --out")
     args = ap.parse_args()
@@ -148,9 +141,6 @@ def main() -> None:
               for s in cfg["strata"]]
     args.out.mkdir(parents=True, exist_ok=True)
     seen: set[str] = set()
-    if args.human:
-        human(args, cfg, strata, seed, min_chars, rng, seen)
-        return
     with psycopg.connect(args.dsn) as conn:
         for name, t in cfg["types"].items():
             picked: list[tuple] = []
@@ -187,42 +177,6 @@ def main() -> None:
             (args.out / f"{name}.json").write_text(
                 json.dumps(cases, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"{name:14} {len(cases)}")
-    (args.out / "_view.txt").write_text(view(args.out), encoding="utf-8")
-
-
-def human(args, cfg, strata, seed, min_chars, rng, seen) -> None:
-    """The human set's samples: clauses per kind, and overlapping-instrument pairs."""
-    plan = json.loads(args.human.read_text(encoding="utf-8"))
-    with psycopg.connect(args.dsn) as conn:
-        for kind, k in plan["kinds"].items():
-            marker = cfg["types"][k["marker"]]["marker"]
-            picked: list[tuple] = []
-            for types, share in strata:
-                want = max(1, round(k["n"] * share))
-                rows = candidates(conn, types, marker, 40 * want, seed + 7, min_chars)
-                picked += take(rows, want, seen)
-            rng.shuffle(picked)
-            cases = [row_dict(r) for r in picked[: k["n"]]]
-            (args.out / f"human_{kind}.json").write_text(
-                json.dumps(cases, ensure_ascii=False, indent=1), encoding="utf-8")
-            print(f"human_{kind:14} {len(cases)}")
-        lo, hi = plan["overlap_distance"]
-        pool = candidates(conn, "*", ".", 400, seed + 11, min_chars)
-        pairs = []
-        for r in pool:
-            if len(pairs) >= plan["overlap"]:
-                break
-            if r[1] in seen:
-                continue
-            other = next((n for n in neighbours(conn, r) if lo <= n[-1] <= hi
-                          and n[1] not in seen), None)
-            if other:
-                seen.update((r[1], other[1]))
-                pairs.append({"clause": row_dict(r), "other": row_dict(other[:-1]),
-                              "distance": round(float(other[-1]), 4)})
-        (args.out / "overlap.json").write_text(
-            json.dumps(pairs, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"overlap        {len(pairs)}")
     (args.out / "_view.txt").write_text(view(args.out), encoding="utf-8")
 
 

@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: designed; sampling built, questions being drafted.** The sets in `EVAL.md` §2 mostly ask
+**Status: designed; questions being drafted.** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -20,26 +20,21 @@ Levels 2 and 3 exist today (the article sets; the issue sets: `EVAL.md` §3). Le
 
 ## 2. Where the questions come from
 
-**Drafted from law Vera holds, in every language it serves; ✗ copied from a Q&A dataset.**
-A real consultation is answered from whatever law applies, and a corpus may not hold it:
-`id_reg_markdown` has no UU or PP after 2017 (`max(year)`, 2026-12-13), so a lawyer's
-answer citing Cipta Kerja could never be found, and the miss would be the corpus's, ✗
-Vera's. Real consultations are the **example**: they show how people ask and what an
-expert's answer rests on. The questions are written in that manner from a clause, or
-clauses, of a corpus, so every label is in the database by construction.
+**Question first, ✗ clause first.** A question drafted to fit a sampled clause is one more
+article set (`EVAL.md` §2): it measures finding that clause, ✗ answering a person. Here
+the question is written first, as a person in that situation asks it: a long situation,
+several issues mixed, the law unnamed. The answer is then found by reading the corpus
+directly (✗ through Vera, which is what is measured): every provision an expert would rest
+the answer on, often across instruments (a law and its implementing rule, an amendment,
+two regimes that overlap) or across countries (§3).
 
-| what the example shows | how the set follows it |
-|---|---|
-| people describe a situation, ✗ name a law ("my employer won't let me go home until I hit the target") | a question per clause, written as the person living it would ask, in the corpus's language, without the law's name or terms |
-| they ask: may I, what happens if, how do I, what can I claim, who decides, how long | kinds sampled by each corpus's own markers (`draft/corpus_<c>.json`): obligation, exception, procedural, sanction, numeric, authority, definitional |
-| an expert's answer often rests on more than one instrument: a law and its implementing rule, an amendment and what it amends | `overlap`: two clauses of different instruments on the same matter (`sample_corpus.py --human`); the question needs both, scored on coverage |
-| a company compares countries on several facets | level 4 (§3) |
+**Only what the database holds.** A question whose answer rests on law no corpus holds is
+rewritten or dropped (`id_reg_markdown` has no UU or PP after 2017, `max(year)`,
+2026-12-13): a miss must be Vera's, ✗ the corpus's.
 
-Example consulted: `Azzindani/Indonesian_Legal_QA` (hukumonline Klinik, 8,078 questions
-and answers), read for its manner only; no row of it is in a set.
-
-Sampling: `sample_corpus.py --human dev_tools/eval/human/plan.json` per corpus; drafting and
-`check.py` as every set (`EVAL.md` §2).
+Real consultations are the example of manner, ✗ the questions: `Azzindani/Indonesian_Legal_QA`
+(hukumonline Klinik) was read for how people ask and what an answer rests on; no row of it
+is in a set. Every language Vera serves gets its own questions.
 
 ## 3. Level 4, the enterprise question
 
@@ -80,10 +75,9 @@ marked ✗ reviewed by a domain expert until one has.
 
 ## 4. Building it, in order
 
-1. Level 1 and overlap, every corpus in `std_all`: 12 situation questions and 6 overlap
-   questions each, from `sample_corpus.py --human`.
-2. Level 4, first grid: countries Vera holds with tax, investment and labour law;
-   20 to 30 questions, three countries and four facets each.
+1. Levels 1 and 3 in every language of `std_all`: situations written first, answers found
+   in the corpus and read, multi-instrument answers marked as overlap.
+2. Level 4: cross-country questions, three countries and several facets each.
 
-Each corpus's set enters `std_all`'s report as its own row, with its level, and the five
-Recall cut-offs (@5 … @25) as every set.
+Each set enters `std_all`'s report as its own row, with the five Recall cut-offs and
+coverage of its labelled provisions.
