@@ -2,157 +2,151 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "eu_h01",
+   "id": "eu_w01",
    "type": "human",
    "level": 3,
-   "query": "My flight from Lisbon to Berlin was cancelled the evening before departure and the airline only offered me a flight two days later. Am I entitled to compensation, and what else must the airline do for me while I wait?",
+   "query": "Instagram removed my small business account for 'policy violations' without saying which post. What must the platform tell me, and how do I contest it?",
    "answer_identifiers": [
-    "Regulation (EC) No 261/2004, Article 5",
-    "Regulation (EC) No 261/2004, Article 7",
-    "Regulation (EC) No 261/2004, Article 8",
-    "Regulation (EC) No 261/2004, Article 9"
+    "Regulation (EU) 2022/2065, Article 17",
+    "Regulation (EU) 2022/2065, Article 20"
    ],
-   "label_provisions": 4,
+   "label_provisions": 2,
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "eu_h02",
+   "id": "eu_w02",
+   "type": "human",
+   "level": 1,
+   "query": "I'm a nurse trained in Romania and want to work in Ireland. What training standards does my qualification have to meet to be recognised automatically?",
+   "answer_identifiers": [
+    "Directive 2005/36/EC, Article 31"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_w03",
    "type": "human",
    "level": 3,
-   "query": "An online shop I bought from once keeps sending me advertising emails and still has my address and phone number. I want them to stop and delete everything about me. Can I demand that, and how quickly must they respond?",
+   "query": "Our package holiday to Crete was cancelled three days before departure because of wildfires, and half the excursions we booked were not provided last year with the same company. What are our rights?",
    "answer_identifiers": [
-    "Regulation (EU) 2016/679, Article 17",
-    "Regulation (EU) 2016/679, Article 21",
-    "Regulation (EU) 2016/679, Article 12"
+    "Directive (EU) 2015/2302, Article 12",
+    "Directive (EU) 2015/2302, Article 13"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_w04",
+   "type": "human",
+   "level": 1,
+   "query": "We are building an app that analyses photos of moles to flag possible skin cancer. How is it classified as a medical device?",
+   "answer_identifiers": [
+    "Regulation (EU) 2017/745, Article 51"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_w05",
+   "type": "human",
+   "level": 1,
+   "query": "Our customer service chatbot uses AI. Do we have to tell users they are talking to a machine?",
+   "answer_identifiers": [
+    "Regulation (EU) 2024/1689, Article 50"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_w06",
+   "type": "human",
+   "level": 1,
+   "query": "My long-distance bus from Lisbon to Madrid was cancelled at the station. What must the bus company offer me?",
+   "answer_identifiers": [
+    "Regulation (EU) No 181/2011, Article 19"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_w07",
+   "type": "human",
+   "level": 1,
+   "query": "I'm an Italian citizen and want to live in the Netherlands for a year while I look for work. Do I have the right to stay longer than three months?",
+   "answer_identifiers": [
+    "Directive 2004/38/EC, Article 7"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_w08",
+   "type": "human",
+   "level": 1,
+   "query": "Someone used my card details to buy €900 of electronics online. How quickly must my bank refund me?",
+   "answer_identifiers": [
+    "Directive (EU) 2015/2366, Article 73"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_w09",
+   "type": "human",
+   "level": 3,
+   "query": "My gym contract says I can never cancel during the first three years and that the gym can raise the fee whenever it likes. Is that enforceable?",
+   "answer_identifiers": [
+    "Directive 93/13/EEC, Article 3",
+    "Directive 93/13/EEC, Article 6"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "eu_w10",
+   "type": "human",
+   "level": 3,
+   "query": "Our Polish construction firm will send 20 workers to a site in Belgium for eight months. Which country's social security covers them, and which Belgian employment terms must we apply?",
+   "answer_identifiers": [
+    "Regulation (EC) No 883/2004, Article 11",
+    "Regulation (EC) No 883/2004, Article 13",
+    "Directive 96/71/EC, Article 3"
    ],
    "label_provisions": 3,
-   "overlap": false,
+   "overlap": true,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "eu_e02",
+   "id": "eu_w11",
    "type": "enterprise",
    "level": 4,
-   "query": "Our company runs a customer loyalty app in the EU, Japan and Taiwan. If hackers steal customer data, who do we have to notify in each place, how fast, and do we also have to tell the customers themselves?",
+   "query": "We are a Chinese toy maker planning to sell plastic toys across the EU and maybe assemble them in Poland. What must we do as the manufacturer before placing toys on the market, and do the chemicals we import need registering?",
    "answer_identifiers": [
-    "Regulation (EU) 2016/679, Article 33",
-    "Regulation (EU) 2016/679, Article 34"
+    "Directive 2009/48/EC, Article 4",
+    "Regulation (EC) No 1907/2006, Article 6"
    ],
    "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "eu_h03",
-   "type": "human",
-   "level": 3,
-   "query": "I was denied boarding on an overbooked flight from Paris and my next flight was six hours later. What compensation and help am I entitled to?",
-   "answer_identifiers": [
-    "Regulation (EC) No 261/2004, Article 4",
-    "Regulation (EC) No 261/2004, Article 7"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "eu_h04",
-   "type": "human",
-   "level": 1,
-   "query": "My flight from Madrid has been delayed by five hours and I've been in the airport all afternoon. What must the airline provide while I wait?",
-   "answer_identifiers": [
-    "Regulation (EC) No 261/2004, Article 6"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "eu_h05",
-   "type": "human",
-   "level": 3,
-   "query": "I ordered a jacket from an online shop in another EU country and want to send it back after a week. How long do I have, who pays the return, and when do I get my money?",
-   "answer_identifiers": [
-    "Directive 2011/83/EU, Article 9",
-    "Directive 2011/83/EU, Article 13",
-    "Directive 2011/83/EU, Article 14"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "eu_h06",
-   "type": "human",
-   "level": 3,
-   "query": "My new laptop stopped working after ten months and the seller says it's the manufacturer's problem. Is the seller liable, do I have to prove the defect, and can I ask for a replacement?",
-   "answer_identifiers": [
-    "Directive (EU) 2019/771, Article 10",
-    "Directive (EU) 2019/771, Article 11",
-    "Directive (EU) 2019/771, Article 13"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "eu_h07",
-   "type": "human",
-   "level": 3,
-   "query": "I want to know what personal data a company holds about me and who they've shared it with. Can I demand that, and how fast must they answer?",
-   "answer_identifiers": [
-    "Regulation (EU) 2016/679, Article 15",
-    "Regulation (EU) 2016/679, Article 12"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "eu_h08",
-   "type": "human",
-   "level": 1,
-   "query": "My train from Brussels to Amsterdam arrived two hours late. Am I entitled to any money back?",
-   "answer_identifiers": [
-    "Regulation (EU) 2021/782, Article 19"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "eu_h09",
-   "type": "human",
-   "level": 1,
-   "query": "A website won't let me buy because my card is from another EU country and redirects me to a more expensive local version. Is that allowed?",
-   "answer_identifiers": [
-    "Regulation (EU) 2018/302, Article 4"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "eu_h10",
-   "type": "human",
-   "level": 1,
-   "query": "I travelled to Italy with my phone contract from Germany and was charged extra for calls. Can my operator do that?",
-   "answer_identifiers": [
-    "Regulation (EU) 2022/612, Article 4"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
+   "overlap": true,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }

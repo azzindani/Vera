@@ -2,115 +2,12 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "uk_h01",
-   "type": "human",
-   "level": 3,
-   "query": "I handed in my notice and my last payslip was almost nothing: my employer took off the cost of a training course I did last year, which I never agreed to repay. Can they just take it out of my wages, and where can I complain?",
-   "answer_identifiers": [
-    "Employment Rights Act 1996 s. 13",
-    "Employment Rights Act 1996 s. 23"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h02",
-   "type": "human",
-   "level": 3,
-   "query": "I bought a laptop online and after three weeks the screen keeps going black. The shop says it's the manufacturer's problem. Can I get my money back, or do I have to accept a repair, and does it matter how long I've had it?",
-   "answer_identifiers": [
-    "Consumer Rights Act 2015 s. 9",
-    "Consumer Rights Act 2015 s. 19",
-    "Consumer Rights Act 2015 s. 22",
-    "Consumer Rights Act 2015 s. 24"
-   ],
-   "label_provisions": 4,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h03",
-   "type": "human",
-   "level": 3,
-   "query": "I'm moving out of a flat I rented for two years and just found out my landlord never put my deposit into any protection scheme. What should he have done, and can I claim anything from him for that?",
-   "answer_identifiers": [
-    "Housing Act 2004 s. 213",
-    "Housing Act 2004 s. 214"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h04",
-   "type": "human",
-   "level": 3,
-   "query": "I've worked for the same company for five years and was dismissed last week for 'not fitting the team', with no warning or meeting. Can I claim unfair dismissal, and what would they have to show to justify it?",
-   "answer_identifiers": [
-    "Employment Rights Act 1996 s. 94",
-    "Employment Rights Act 1996 s. 98",
-    "Employment Rights Act 1996 s. 108"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h05",
-   "type": "human",
-   "level": 3,
-   "query": "My employer is closing our warehouse and says I'm being let go after eight years. Am I entitled to redundancy pay, and how is it worked out?",
-   "answer_identifiers": [
-    "Employment Rights Act 1996 s. 135",
-    "Employment Rights Act 1996 s. 155",
-    "Employment Rights Act 1996 s. 162"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h06",
-   "type": "human",
-   "level": 3,
-   "query": "My manager keeps making sexual comments about me and touching my arm even after I told him to stop. HR says it's just banter. Is this unlawful, and is the company responsible for what he does?",
-   "answer_identifiers": [
-    "Equality Act 2010 s. 26",
-    "Equality Act 2010 s. 40",
-    "Equality Act 2010 s. 109"
-   ],
-   "label_provisions": 3,
-   "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h07",
-   "type": "human",
-   "level": 3,
-   "query": "Two weeks after I told my boss I was pregnant, I was dismissed for 'performance', though my reviews were always good. What protection do I have?",
-   "answer_identifiers": [
-    "Equality Act 2010 s. 18",
-    "Employment Rights Act 1996 s. 99"
-   ],
-   "label_provisions": 2,
-   "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h08",
+   "id": "uk_w01",
    "type": "human",
    "level": 1,
-   "query": "My ex logged into my email account with an old password and read my messages. Is that a crime?",
+   "query": "A former sales manager downloaded our whole customer list before leaving to join a competitor. Is that a criminal offence?",
    "answer_identifiers": [
-    "Computer Misuse Act 1990 s. 1"
+    "Data Protection Act 2018 s. 170"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -118,13 +15,65 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "uk_h09",
+   "id": "uk_w02",
    "type": "human",
    "level": 1,
-   "query": "I paid for 'genuine' headphones on a website and got a cheap fake; the seller has disappeared. Has a crime been committed?",
+   "query": "I am selling the house I have lived in for twelve years. Do I have to pay capital gains tax on the profit?",
    "answer_identifiers": [
-    "Fraud Act 2006 s. 1",
-    "Fraud Act 2006 s. 2"
+    "Taxation of Chargeable Gains Act 1992 s. 222"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w03",
+   "type": "human",
+   "level": 1,
+   "query": "I let my spare bedroom to a lodger for £500 a month. Do I need to pay income tax on that?",
+   "answer_identifiers": [
+    "Income Tax (Trading and Other Income) Act 2005 s. 783A"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w04",
+   "type": "human",
+   "level": 3,
+   "query": "I was a director of a small company that kept trading for a year while it was clearly going under. Now the liquidator says I am personally liable. Can that be right?",
+   "answer_identifiers": [
+    "Insolvency Act 1986 s. 214"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w05",
+   "type": "human",
+   "level": 1,
+   "query": "My civil partner and I separated two years ago. Can I now apply to end the civil partnership?",
+   "answer_identifiers": [
+    "Civil Partnership Act 2004 s. 44"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w06",
+   "type": "human",
+   "level": 3,
+   "query": "I have been a council tenant in Leeds for six years. Do I have the right to buy my flat, and how long must I have been a tenant?",
+   "answer_identifiers": [
+    "Housing Act 1985 s. 118",
+    "Housing Act 1985 s. 119"
    ],
    "label_provisions": 2,
    "overlap": false,
@@ -132,56 +81,99 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "uk_h10",
+   "id": "uk_w07",
    "type": "human",
    "level": 3,
-   "query": "My landlord changed the locks while I was at work and put my things outside, saying he wants the flat back. I never got any notice. Can he do that, and how should he have ended my tenancy?",
+   "query": "We want to take our daughter out of school and teach her at home. Is that legal, and what can the council do if they think she is not being educated?",
    "answer_identifiers": [
-    "Housing Act 1988 s. 21",
-    "Protection from Eviction Act 1977 s. 1"
+    "Education Act 1996 s. 7",
+    "Education Act 1996 s. 437"
    ],
    "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w08",
+   "type": "human",
+   "level": 3,
+   "query": "Our village pub is up for sale and may become flats. Can the community stop the sale long enough to raise money and bid for it?",
+   "answer_identifiers": [
+    "Localism Act 2011 s. 87",
+    "Localism Act 2011 s. 95"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w09",
+   "type": "human",
+   "level": 3,
+   "query": "I am a director and my wife owns the firm we are about to hire as our main supplier. What do I have to do?",
+   "answer_identifiers": [
+    "Companies Act 2006 s. 175",
+    "Companies Act 2006 s. 177"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w10",
+   "type": "human",
+   "level": 3,
+   "query": "A friend runs a WhatsApp group selling crypto investment tips for a monthly fee and manages money for some members. Does he need to be authorised?",
+   "answer_identifiers": [
+    "Financial Services and Markets Act 2000 s. 19",
+    "Financial Services and Markets Act 2000 s. 23"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w11",
+   "type": "human",
+   "level": 1,
+   "query": "I only watch streaming services on my TV, never live broadcasts. Do I still need a TV licence?",
+   "answer_identifiers": [
+    "Communications Act 2003 s. 363"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w12",
+   "type": "human",
+   "level": 1,
+   "query": "My son was convicted of dealing drugs, and the court now wants to take the money he made. How does a confiscation order work?",
+   "answer_identifiers": [
+    "Proceeds of Crime Act 2002 s. 6"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "uk_w13",
+   "type": "enterprise",
+   "level": 4,
+   "query": "We are a US maker of outdoor furniture opening a UK subsidiary that expects about £200,000 profit in its first year. What corporation tax rate applies, and when must it register for VAT?",
+   "answer_identifiers": [
+    "Corporation Tax Act 2010 s. 3",
+    "Corporation Tax Act 2010 s. 18A",
+    "Value Added Tax Act 1994 s. 3"
+   ],
+   "label_provisions": 3,
    "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h11",
-   "type": "human",
-   "level": 3,
-   "query": "Since we split up my ex won't let me see our son. How does a court decide where he lives and how much time he spends with each of us?",
-   "answer_identifiers": [
-    "Children Act 1989 s. 1",
-    "Children Act 1989 s. 8"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h12",
-   "type": "human",
-   "level": 1,
-   "query": "We're divorcing after twenty years and my husband says the house and his pension are his alone because he earned the money. What does the court look at when splitting things?",
-   "answer_identifiers": [
-    "Matrimonial Causes Act 1973 s. 25"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "uk_h13",
-   "type": "human",
-   "level": 1,
-   "query": "A friend sold me a nearly new bike for £50 and now the police say it was stolen. Could I be in trouble even though the thief hasn't been caught?",
-   "answer_identifiers": [
-    "Theft Act 1968 s. 22"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }

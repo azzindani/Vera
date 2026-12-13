@@ -2,27 +2,39 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "jp_h01",
+   "id": "jp_w01",
    "type": "human",
-   "level": 3,
-   "query": "アパートを退去したら、大家から敷金は返さないと言われ、さらに普通に住んでいただけでできた壁紙の汚れの張り替え費用まで請求されました。敷金は返してもらえないのでしょうか。張り替え費用も払う必要がありますか。",
+   "level": 1,
+   "query": "会社員ですが、副業のハンドメイド販売で年に15万円くらいの利益があります。会社で年末調整をしてもらっていれば、確定申告はしなくていいのでしょうか？",
    "answer_identifiers": [
-    "民法第六百二十二条の二",
-    "民法第六百二十一条"
+    "所得税法第百二十一条"
    ],
-   "label_provisions": 2,
+   "label_provisions": 1,
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "jp_h02",
+   "id": "jp_w02",
+   "type": "human",
+   "level": 1,
+   "query": "去年、住宅ローンを組んで家を新築しました。ローンがあると所得税が安くなる制度があると聞きましたが、どういう条件で受けられますか？",
+   "answer_identifiers": [
+    "租税特別措置法第四十一条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w03",
    "type": "human",
    "level": 3,
-   "query": "社長から突然「来週から来なくていい」と言われました。理由の説明もありません。こんな解雇は有効なのでしょうか。せめて何かお金はもらえないのでしょうか。",
+   "query": "ふるさと納税で3つの自治体に合計6万円寄附しました。所得税と住民税から、それぞれどういう仕組みで控除されるのですか？",
    "answer_identifiers": [
-    "労働基準法第二十条",
-    "労働契約法第十六条"
+    "所得税法第七十八条",
+    "地方税法第三十七条の二"
    ],
    "label_provisions": 2,
    "overlap": true,
@@ -30,28 +42,104 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "jp_h03",
+   "id": "jp_w04",
    "type": "human",
-   "level": 3,
-   "query": "父が亡くなった後、多額の借金があることが分かりました。相続したくないのですが、いつまでに、どこで手続きをすればいいですか。放棄したら子どもの私たちはどうなりますか。",
+   "level": 1,
+   "query": "自転車で通勤している途中に転んで手首を骨折しました。会社は「仕事中じゃないから労災にならない」と言いますが、本当ですか？",
    "answer_identifiers": [
-    "民法第九百十五条",
-    "民法第九百三十八条",
-    "民法第九百三十九条"
+    "労働者災害補償保険法第七条"
    ],
-   "label_provisions": 3,
+   "label_provisions": 1,
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "jp_h04",
+   "id": "jp_w05",
+   "type": "human",
+   "level": 1,
+   "query": "契約社員として働いて1年半になります。来春に出産予定ですが、正社員ではなくても育児休業は取れますか？",
+   "answer_identifiers": [
+    "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第五条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w06",
+   "type": "human",
+   "level": 1,
+   "query": "一人暮らしの父が認知症気味で、デイサービスを使わせたいのですが、まず何をどこに申請すればいいのでしょうか。",
+   "answer_identifiers": [
+    "介護保険法第二十七条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w07",
+   "type": "human",
+   "level": 1,
+   "query": "65歳になりますが、まだ働いているので年金をもらうのを70歳まで遅らせたいと思っています。遅らせると何か得になるのですか？",
+   "answer_identifiers": [
+    "国民年金法第二十八条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w08",
    "type": "human",
    "level": 3,
-   "query": "毎日十時間以上働いていて、週末も出勤することがあるのに、残業代が一円も出ません。会社は「固定給だから」と言います。これは許されるのでしょうか。",
+   "query": "小さな株式会社の取締役をしています。社長が独断で知人の会社に3000万円を貸して回収できなくなりました。私は反対しなかったのですが、私まで会社に賠償しなければならないのでしょうか？",
    "answer_identifiers": [
-    "労働基準法第三十二条",
-    "労働基準法第三十七条"
+    "会社法第四百二十三条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w09",
+   "type": "human",
+   "level": 1,
+   "query": "非上場の株式会社で、来月の定時株主総会の招集通知をまだ出していません。何日前までに出せば間に合いますか？",
+   "answer_identifiers": [
+    "会社法第二百九十九条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w10",
+   "type": "human",
+   "level": 1,
+   "query": "健康食品のネット通販を始めます。商品ページに「飲むだけでがんが消えた」というお客様の声を載せたいのですが、問題になりますか？",
+   "answer_identifiers": [
+    "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律第六十六条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w11",
+   "type": "human",
+   "level": 3,
+   "query": "空き地に誰かが冷蔵庫や古タイヤを何度も捨てていきます。犯人が分かった場合、どれくらいの罪になるのでしょうか。",
+   "answer_identifiers": [
+    "廃棄物の処理及び清掃に関する法律第十六条",
+    "廃棄物の処理及び清掃に関する法律第二十五条"
    ],
    "label_provisions": 2,
    "overlap": false,
@@ -59,206 +147,83 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "jp_e01",
+   "id": "jp_w12",
+   "type": "human",
+   "level": 1,
+   "query": "市議会議員選挙に立候補する友人を応援したいです。私個人のXやInstagramで投票を呼びかけてもいいですか？",
+   "answer_identifiers": [
+    "公職選挙法第百四十二条の三"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w13",
+   "type": "human",
+   "level": 3,
+   "query": "大学生の息子が逮捕されたと警察から連絡がありました。起訴されるかどうか決まるまで、最長で何日くらい拘束されるのですか？",
+   "answer_identifiers": [
+    "刑事訴訟法第二百五条",
+    "刑事訴訟法第二百八条"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w14",
+   "type": "human",
+   "level": 1,
+   "query": "市が随意契約で市長の親族の会社に高額の工事を発注しているようです。住民として何か調べさせたり止めさせたりする手段はありますか？",
+   "answer_identifiers": [
+    "地方自治法第二百四十二条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w15",
+   "type": "human",
+   "level": 1,
+   "query": "人間関係がつらくて自己都合で会社を辞めました。失業手当はすぐにもらえますか？",
+   "answer_identifiers": [
+    "雇用保険法第三十三条"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w16",
+   "type": "human",
+   "level": 1,
+   "query": "趣味で買ったドローンを、自宅のある住宅街の上で飛ばして空撮したいのですが、許可は必要ですか？",
+   "answer_identifiers": [
+    "航空法第百三十二条の八十五"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "jp_w17",
    "type": "enterprise",
    "level": 4,
-   "query": "We are a mid-sized electronics manufacturer choosing between Germany, Japan and Taiwan for a new factory with about 300 production workers. Before deciding we need to compare the labour rules: can we hire production staff on fixed-term contracts, what are the limits on overtime and how must it be paid, and what notice and severance would we owe if we later have to cut jobs?",
+   "query": "当社はベトナムの縫製メーカーで、日本に販売子会社を作り、本国のエンジニアを数名派遣したいと考えています。子会社の法人税率はどのくらいか、また在留資格で許された以外の仕事をさせた場合に会社が受ける罰則を教えてください。",
    "answer_identifiers": [
-    "労働契約法第十八条",
-    "労働基準法第三十二条",
-    "労働基準法第三十七条",
-    "労働基準法第二十条"
+    "法人税法第六十六条",
+    "出入国管理及び難民認定法第十九条",
+    "出入国管理及び難民認定法第七十三条の二"
    ],
-   "label_provisions": 4,
+   "label_provisions": 3,
    "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_e02",
-   "type": "enterprise",
-   "level": 4,
-   "query": "Our company runs a customer loyalty app in the EU, Japan and Taiwan. If hackers steal customer data, who do we have to notify in each place, how fast, and do we also have to tell the customers themselves?",
-   "answer_identifiers": [
-    "個人情報の保護に関する法律第二十六条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h05",
-   "type": "human",
-   "level": 3,
-   "query": "営業目標を達成できなかったという理由で、課長から一般社員に降格され、給料も月五万円下げられました。私は同意していません。会社はこんなことを一方的にできるのですか。",
-   "answer_identifiers": [
-    "労働契約法第八条",
-    "労働契約法第九条",
-    "労働基準法第九十一条"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h06",
-   "type": "human",
-   "level": 1,
-   "query": "会社の資金繰りが悪いと言われ、三か月も給料が払われていません。給料の支払いについて法律ではどう決まっているのですか。",
-   "answer_identifiers": [
-    "労働基準法第二十四条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h07",
-   "type": "human",
-   "level": 1,
-   "query": "入社して一年たちますが、有給休暇を申請したら「うちには有給はない」と言われました。本当に取れないのでしょうか。",
-   "answer_identifiers": [
-    "労働基準法第三十九条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h08",
-   "type": "human",
-   "level": 1,
-   "query": "上司から性的な発言を繰り返され、断ったら仕事を外されました。会社には対策をとる義務はないのでしょうか。",
-   "answer_identifiers": [
-    "雇用の分野における男女の均等な機会及び待遇の確保等に関する法律第十一条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h09",
-   "type": "human",
-   "level": 3,
-   "query": "スーパーの床に雨漏りでできた水たまりがあり、母が滑って骨折しました。注意の表示もありませんでした。店に治療費や慰謝料を請求できますか。",
-   "answer_identifiers": [
-    "民法第七百十七条",
-    "民法第七百九条"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h10",
-   "type": "human",
-   "level": 1,
-   "query": "十七歳の息子が親に黙って知人から三十万円を借りていました。貸した人が親に返せと言ってきます。未成年者の借金の契約は有効なのですか。",
-   "answer_identifiers": [
-    "民法第五条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h11",
-   "type": "human",
-   "level": 3,
-   "query": "夫と別居してから、義理の両親が二歳の娘を連れて行き、会わせてくれません。離婚するとしたら親権はどう決まり、子どもと会う権利はどうなりますか。",
-   "answer_identifiers": [
-    "民法第八百十九条",
-    "民法第七百六十六条"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h12",
-   "type": "human",
-   "level": 1,
-   "query": "結婚中に妻が自分の名義で語学学校に出資し、今は価値が大きく上がっています。離婚する場合、私も分けてもらえるのでしょうか。",
-   "answer_identifiers": [
-    "民法第七百六十八条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h13",
-   "type": "human",
-   "level": 3,
-   "query": "元交際相手が昔のパスワードで私のメールにログインし、メッセージを読んでいました。これは犯罪になりますか。",
-   "answer_identifiers": [
-    "不正アクセス行為の禁止等に関する法律第三条",
-    "不正アクセス行為の禁止等に関する法律第十一条"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h14",
-   "type": "human",
-   "level": 1,
-   "query": "ネット通販で「正規品・保証付き」のイヤホンを買ったら偽物が届き、販売者と連絡が取れません。詐欺として訴えられますか。",
-   "answer_identifiers": [
-    "刑法第二百四十六条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h15",
-   "type": "human",
-   "level": 3,
-   "query": "十年住んでいる賃貸マンションの大家から、建て替えたいので契約を更新しないと通知されました。立ち退かなければならないのでしょうか。",
-   "answer_identifiers": [
-    "借地借家法第二十六条",
-    "借地借家法第二十八条"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h16",
-   "type": "human",
-   "level": 1,
-   "query": "交差点で車にはねられてけがをしました。運転していた人に治療費などを請求できますか。",
-   "answer_identifiers": [
-    "自動車損害賠償保障法第三条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "jp_h17",
-   "type": "human",
-   "level": 1,
-   "query": "知り合いから新品同様の自転車を五千円で譲ってもらったら、盗品だと警察に言われました。犯人はまだ捕まっていませんが、私も罪になりますか。",
-   "answer_identifiers": [
-    "刑法第二百五十六条"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }

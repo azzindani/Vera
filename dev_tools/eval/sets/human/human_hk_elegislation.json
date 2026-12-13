@@ -2,27 +2,12 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "hk_h01",
-   "type": "human",
-   "level": 3,
-   "query": "My boss told me today is my last day after six years with the company because business is slow. He gave no notice and says I get nothing extra. Is he allowed to do that, and what should I be paid?",
-   "answer_identifiers": [
-    "Cap. 57 s. 6",
-    "Cap. 57 s. 7",
-    "Cap. 57 s. 31B"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "hk_h02",
+   "id": "hk_w01",
    "type": "human",
    "level": 1,
-   "query": "I bought a new fridge from an appliance shop and it stopped cooling after two weeks. The shop says I have to deal with the manufacturer. Isn't the shop responsible for selling me something that works?",
+   "query": "I paid for a part-time master's degree to get promoted at work. Can I deduct the tuition fees from my salaries tax?",
    "answer_identifiers": [
-    "Cap. 26 s. 16"
+    "Cap. 112 s. 12"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -30,13 +15,39 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "hk_h03",
+   "id": "hk_w02",
+   "type": "human",
+   "level": 1,
+   "query": "Water has been leaking from the roof of our old building into my top-floor flat for months. The owners' corporation says the roof is not their problem. Who has to repair it?",
+   "answer_identifiers": [
+    "Cap. 344 s. 18"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_w03",
+   "type": "human",
+   "level": 1,
+   "query": "Our trade association of driving schools wants to agree a minimum lesson price that all members must charge. Is that allowed?",
+   "answer_identifiers": [
+    "Cap. 619 s. 6"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_w04",
    "type": "human",
    "level": 3,
-   "query": "I resigned last month and my employer still hasn't paid my last salary or my outstanding wages. When are wages due, and how soon must they pay me after I leave?",
+   "query": "A shop in Mong Kok is selling copied DVDs of my independent film. What rights do I have, and is the shop committing a crime?",
    "answer_identifiers": [
-    "Cap. 57 s. 23",
-    "Cap. 57 s. 25"
+    "Cap. 528 s. 22",
+    "Cap. 528 s. 118"
    ],
    "label_provisions": 2,
    "overlap": false,
@@ -44,27 +55,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "hk_h04",
-   "type": "human",
-   "level": 3,
-   "query": "My supervisor keeps making sexual remarks and touched me after I refused. HR did nothing. Is this unlawful, and is the company responsible?",
-   "answer_identifiers": [
-    "Cap. 480 s. 2",
-    "Cap. 480 s. 23",
-    "Cap. 480 s. 46"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "hk_h05",
+   "id": "hk_w05",
    "type": "human",
    "level": 1,
-   "query": "I've worked for my company for three years but my boss says I'm not entitled to any paid annual leave. How many days should I get?",
+   "query": "I am a director of a private company and want the company to lend me HK$2 million to buy a flat. Can the company do that?",
    "answer_identifiers": [
-    "Cap. 57 s. 41AA"
+    "Cap. 622 s. 500"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -72,12 +68,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "hk_h06",
+   "id": "hk_w06",
    "type": "human",
    "level": 1,
-   "query": "I told my employer I'm pregnant and was given notice a week later. Can they dismiss me now?",
+   "query": "My brother was stopped after a wedding dinner and failed a breath test. What offence is that and what penalty could he face?",
    "answer_identifiers": [
-    "Cap. 57 s. 15"
+    "Cap. 374 s. 39"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -85,12 +81,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "hk_h07",
+   "id": "hk_w07",
    "type": "human",
    "level": 1,
-   "query": "My ex logged into my email with an old password and read my messages. Is that an offence?",
+   "query": "My cousin came to Hong Kong as a visitor and has been helping in my restaurant kitchen for cash. Is that a problem?",
    "answer_identifiers": [
-    "Cap. 200 s. 161"
+    "Cap. 115 s. 41"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -98,12 +94,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "hk_h08",
+   "id": "hk_w08",
    "type": "human",
    "level": 1,
-   "query": "I paid for 'genuine' headphones online and received a fake; the seller vanished. Is that fraud?",
+   "query": "I heard at dinner that a listed company is about to get a takeover offer and bought its shares the next morning. Could that be insider dealing?",
    "answer_identifiers": [
-    "Cap. 210 s. 16A"
+    "Cap. 571 s. 270"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -111,12 +107,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "hk_h09",
+   "id": "hk_w09",
    "type": "human",
    "level": 1,
-   "query": "My ex-husband wants our daughter to live with him. What does the court consider when deciding custody?",
+   "query": "I was made bankrupt two years ago. When will I be discharged and free of my debts?",
    "answer_identifiers": [
-    "Cap. 13 s. 3"
+    "Cap. 6 s. 30A"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -124,16 +120,42 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "hk_h10",
+   "id": "hk_w10",
    "type": "human",
-   "level": 3,
-   "query": "I was dismissed after ten years with no reason given. Can I get reinstated or compensation, and what counts as a valid reason for dismissal?",
+   "level": 1,
+   "query": "I turn 65 next month. Can I take out all my MPF savings at once?",
    "answer_identifiers": [
-    "Cap. 57 s. 32K",
-    "Cap. 57 s. 32N"
+    "Cap. 485 s. 15"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_w11",
+   "type": "human",
+   "level": 1,
+   "query": "I signed a provisional agreement to buy a second-hand flat. When does stamp duty have to be paid on that agreement?",
+   "answer_identifiers": [
+    "Cap. 117 s. 29A"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "hk_w12",
+   "type": "enterprise",
+   "level": 4,
+   "query": "We are a Singapore software company thinking about putting our Asian regional trading entity in Hong Kong. Which of our profits would be taxed there, and at what rates?",
+   "answer_identifiers": [
+    "Cap. 112 s. 14",
+    "Cap. 112 Sch. 8"
    ],
    "label_provisions": 2,
-   "overlap": false,
+   "overlap": true,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }

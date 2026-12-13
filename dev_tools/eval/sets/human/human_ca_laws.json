@@ -2,28 +2,13 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "ca_h01",
+   "id": "ca_w01",
    "type": "human",
    "level": 3,
-   "query": "I've worked for a bank in Ontario for four years and they just let me go with one day's notice, saying my position was eliminated. What notice or pay should I have got, is there severance, and can I challenge the dismissal?",
+   "query": "I became a permanent resident last year. Can I sponsor my mother and father to come and live with me in Canada?",
    "answer_identifiers": [
-    "L-2, s. 230",
-    "L-2, s. 235",
-    "L-2, s. 240"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "ca_h02",
-   "type": "human",
-   "level": 3,
-   "query": "We're divorcing and can't agree on where our two kids should live or who decides about school. What does the court base its decision on, and what kind of order can it make?",
-   "answer_identifiers": [
-    "D-3.4, s. 16",
-    "D-3.4, s. 16.1"
+    "I-2.5, s. 12",
+    "I-2.5, s. 13"
    ],
    "label_provisions": 2,
    "overlap": false,
@@ -31,12 +16,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "ca_h03",
+   "id": "ca_w02",
    "type": "human",
    "level": 1,
-   "query": "My ex has stopped paying anything for our children since the divorce. Can I ask the court for child support?",
+   "query": "I moved from Halifax to Calgary for a new job. Can I deduct the moving costs on my tax return?",
    "answer_identifiers": [
-    "D-3.4, s. 15.1"
+    "I-3.3, s. 62"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -44,12 +29,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "ca_h04",
+   "id": "ca_w03",
    "type": "human",
    "level": 1,
-   "query": "I paid for 'authentic' headphones on a website and received a cheap fake; the seller disappeared. Is that a crime in Canada?",
+   "query": "I just started selling homemade candles online and made about $18,000 this year. Do I have to charge GST?",
    "answer_identifiers": [
-    "C-46, s. 380"
+    "E-15, s. 148"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -57,12 +42,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "ca_h05",
+   "id": "ca_w04",
    "type": "human",
    "level": 1,
-   "query": "Someone logged into my email account without permission and read my messages. Is that a criminal offence?",
+   "query": "Our union wants to run ads before the federal election criticising one party's labour policy. Are there spending limits for us?",
    "answer_identifiers": [
-    "C-46, s. 342.1"
+    "E-2.01, s. 350"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -70,12 +55,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "ca_h06",
+   "id": "ca_w05",
    "type": "human",
    "level": 1,
-   "query": "I work for a federally regulated trucking company. How much paid vacation am I entitled to?",
+   "query": "I work on a federally regulated dock and my supervisor told me to operate a crane with a faulty brake. Can I refuse?",
    "answer_identifiers": [
-    "L-2, s. 184"
+    "L-2, s. 128"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -83,12 +68,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "ca_h07",
+   "id": "ca_w06",
    "type": "human",
    "level": 1,
-   "query": "An online retailer told me hackers stole customer data including mine. Did they have to report it to anyone?",
+   "query": "Our small company wants to ship lithium batteries by truck to customers in other provinces. Do we need anything special?",
    "answer_identifiers": [
-    "P-8.6, s. 10.1"
+    "T-19.01, s. 5"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -96,29 +81,94 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "ca_h08",
+   "id": "ca_w07",
    "type": "human",
-   "level": 3,
-   "query": "I work at a bank and I'm pregnant. How much maternity leave can I take, and what do I need to tell my employer before going on leave?",
+   "level": 1,
+   "query": "I was pulled over after smoking cannabis a couple of hours earlier. Is driving after cannabis an offence like drunk driving?",
    "answer_identifiers": [
-    "L-2, s. 206",
-    "L-2, s. 209"
+    "C-46, s. 320.14"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_w08",
+   "type": "human",
+   "level": 1,
+   "query": "My Air Canada flight was delayed seven hours because of crew scheduling. Am I owed compensation?",
+   "answer_identifiers": [
+    "SOR/2019-150, s. 19"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_w09",
+   "type": "human",
+   "level": 1,
+   "query": "A federal agency rejected my licence application without good reasons. How can I challenge the decision in court, and how long do I have?",
+   "answer_identifiers": [
+    "F-7, s. 18.1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_w10",
+   "type": "human",
+   "level": 1,
+   "query": "Our plant spilled diesel into a creek this morning. What are we required to do right now?",
+   "answer_identifiers": [
+    "C-15.31, s. 95"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_w11",
+   "type": "human",
+   "level": 1,
+   "query": "Can I grow cannabis plants at home for my own use, and how many?",
+   "answer_identifiers": [
+    "C-24.5, s. 12"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_w12",
+   "type": "human",
+   "level": 1,
+   "query": "I want to fly my drone near the city's airport for some aerial photos. Is that allowed?",
+   "answer_identifiers": [
+    "SOR/96-433, s. 901.14"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "ca_w13",
+   "type": "enterprise",
+   "level": 4,
+   "query": "We are a German auto parts maker comparing Ontario and Mexico for a plant. What federal corporate tax rate would our Canadian subsidiary pay, and could we bring in our own engineers through the economic immigration class?",
+   "answer_identifiers": [
+    "I-3.3, s. 123",
+    "I-2.5, s. 12"
    ],
    "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "ca_h09",
-   "type": "human",
-   "level": 1,
-   "query": "A friend sold me a nearly new bike for $50 and the police say it was stolen. Can I be charged even though they haven't caught the thief?",
-   "answer_identifiers": [
-    "C-46, s. 354"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
+   "overlap": true,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }

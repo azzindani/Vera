@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: 175 questions in 13 corpora, 355 provisions; first measured 2026-12-13 (§6): 51.4% Recall@25, 18.6% of answers whole.** The sets in `EVAL.md` §2 mostly ask
+**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); measured 2026-12-13 (§6).** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -32,9 +32,11 @@ two regimes that overlap) or across countries (§3).
 rewritten or dropped (`id_reg_markdown` has no UU or PP after 2017, `max(year)`,
 2026-12-13): a miss must be Vera's, ✗ the corpus's.
 
-Real consultations are the example of manner, ✗ the questions: `Azzindani/Indonesian_Legal_QA`
-(hukumonline Klinik) was read for how people ask and what an answer rests on; no row of it
-is in a set. Every language Vera serves gets its own questions.
+Real consultations are the example of manner, ✗ the questions: a collection of lawyers'
+answers to the public (kept locally, ✗ in the repository) was read for how people ask and
+what an answer rests on; no question of it is in a set. Every language Vera serves gets its
+own questions, and **no situation is repeated across countries**: a set written as one
+template translated thirteen times measures thirteen phrasings of one need.
 
 ## 3. Level 4, the enterprise question
 
@@ -77,34 +79,53 @@ marked ✗ reviewed by a domain expert until one has.
 
 `dev_tools/eval/sets/human/human_<corpus>.json`, one per corpus of `std_all`, pooled as `std_human`
 (`eval_corpus.py std_human`). Each case is `{query, answer_identifiers, level, overlap}`;
-`overlap` marks an answer resting on two instruments or more (Taiwan's severance in the
-Labour Standards Act and the Labour Pension Act; a German pregnancy dismissal in the
-MuSchG, TzBfG and BEEG).
+`overlap` marks an answer resting on two instruments or more.
 
-| | questions | of them overlap | level 4 |
-|---|---|---|---|
-| batch 1 (de, fr, es, uk, jp, id) | 24 | 4 | 0 |
-| batch 2 (no, tw, hk, ca, us, eu, at) and level 4 | 20 | 5 | 6 |
-| batch 3: the situations 140 example questions bring, in every corpus that holds their law | 131 | 15 | 0 |
-| **all** | **175** | **24** | **6** |
+**181 questions, 260 provisions, every label read back from the corpus** (rewritten
+2026-12-13; the first 175 repeated a handful of templates across countries and are replaced).
+Each corpus's set is drawn from what it holds, one situation per area, with the areas spread
+over the legal life of a person and a company:
 
-Batch 3's situations, each written in every jurisdiction that holds the law: wages months
-late, demotion with a pay cut, location tracking and phone bans, sexual harassment by a
-superior, dismissal without notice, redundancy, pregnancy dismissal, holidays refused; a
-child kept by grandparents, an investment split on divorce, a minor's loan, intestate
-inheritance; a fall on a wet shop floor, a fake product bought online, a lost bag, a
-cancelled or overbooked flight, a traffic accident; someone reading one's e-mail, a bike
-that turns out stolen, a trade secret taken to a rival; a foundation founding a company
-(Indonesia's 2001 law and its 2004 amendment).
+| area | for example |
+|---|---|
+| social security, pensions, care | a mother who needs care after a fall (DE); a mason's early invalidity pension (AT); deferring the pension to 70 (JP); Medicare's enrolment window (US) |
+| tax | an inherited house from an aunt (DE); a lodger's rent (UK); hometown donations (JP); parents in the household (TW); tuition for a master's (HK) |
+| housing and land | a barn conversion outside the village (DE); squatters in an inherited flat (ES); a roof leak the owners' corporation denies (HK); right to buy a council flat (UK) |
+| family and inheritance | disinheriting a child abroad (ES); a cohabitant's inheritance (NO); a 16-year-old's marriage (ID); a student daughter's maintenance (FR) |
+| work | quitting over a shouting boss (DE); a two-year agency posting (DE); a crane with a faulty brake (CA); tipped minimum wage (US) |
+| companies and insolvency | a managing director paying suppliers while insolvent (DE); a minority shareholder never paid a dividend (ES); a loan to a director (HK); wrongful trading (UK) |
+| crime and procedure | a penal order for an insult (DE); self-defence outside a bar (NO); a son's detention before charge (JP, TW); drink driving (HK) |
+| consumers, IP, platforms | a hotel using a hobby photographer's picture (DE); a café playing a composer's songs (ID); an account removed by a platform (EU); a disputed credit report (US) |
+| public law and the state | a village head's third term (ID); public-information requests (ID); a citizen audit of a city contract (JP); a municipal school roof without tender (FR) |
+| environment, transport, drones | a tofu factory's effluent (ID); a diesel spill (CA); drones over a village, an airport, a house sale (AT, TW, CA, US) |
 
-Level 4, as built: one question in each named country's set, labelled with that country's
-provisions, so a country the reply leaves out scores 0 in its own set. Two questions: a
-factory's labour rules in Germany, Japan and Taiwan; a data breach's notification in the
-EU, Japan and Taiwan.
+Level 4, eleven enterprise questions, each a different business: an Indian IT firm founding a
+GmbH (DE), a Slovenian window maker (AT), a French software start-up (ES), a Swedish data
+centre financed by group loans (NO), a Vietnamese garment maker's Japanese subsidiary (JP), a
+Japanese semiconductor plant (TW), a Singapore regional hub (HK), a US furniture maker (UK), a
+German parts plant compared with Mexico (CA), a Chinese toy maker (EU), a Korean electronics
+plant compared with Vietnam (ID). Each is scored in its country's set.
 
-Out for lack of law in the corpus: the UK's Occupiers' Liability Act 1957, the EU Working Time Directive; Indonesia after 2017 (§2).
+| set | n | overlap | level 1 | level 3 | level 4 |
+|---|---|---|---|---|---|
+| `at_ris` | 13 | 1 | 6 | 6 | 1 |
+| `ca_laws` | 13 | 1 | 11 | 1 | 1 |
+| `de_gii` | 17 | 2 | 3 | 13 | 1 |
+| `es_boe` | 14 | 2 | 7 | 6 | 1 |
+| `eu_lex` | 11 | 2 | 6 | 4 | 1 |
+| `fr_legi` | 12 | 0 | 4 | 8 | 0 |
+| `hk_elegislation` | 12 | 1 | 10 | 1 | 1 |
+| `id_reg_markdown` | 16 | 1 | 5 | 10 | 1 |
+| `jp_egov` | 17 | 2 | 12 | 4 | 1 |
+| `no_lovdata` | 13 | 1 | 11 | 1 | 1 |
+| `tw_law` | 16 | 2 | 12 | 3 | 1 |
+| `uk_legislation` | 13 | 1 | 6 | 6 | 1 |
+| `us_cfr` | 14 | 0 | 13 | 1 | 0 |
+| **all** | **181** | **16** | **106** | **64** | **11** |
 
-Next: more overlap and comparison questions per corpus, more level 4, and a second reader for the labels.
+Out for lack of law in the corpus: the UK's Occupiers' Liability Act 1957, the EU Working
+Time Directive; Indonesia after 2017 (§2); France's tax code articles on VAT thresholds and
+corporate tax (`Code général des impôts` 293 B, 219 are not in `fr_legi`).
 
 ## 5. How it is measured
 
@@ -126,13 +147,16 @@ floor, ✗ the measure. Every number at @5 @10 @15 @20 @25, per set and pooled
 query, and its latency is what a person waits.
 
 ```bash
-LOAD_QUERIES='human_*.json' python dev_tools/eval/harness/load_test.py human 1 <n>   # one at a time
-LOAD_QUERIES='human_*.json' python dev_tools/eval/harness/load_test.py human 4 <n>   # under load
+LOAD_QUERIES='sets/human/*.json' python dev_tools/eval/harness/load_test.py human 1 <n>   # one at a time
+LOAD_QUERIES='sets/human/*.json' python dev_tools/eval/harness/load_test.py human 4 <n>   # under load
 ```
 
 with the embedder's `QUERY_CACHE=0` for a new question's cost (`load_test.py`).
 
 ## 6. Results · `std`, 2026-12-13
+
+**These are the first 175 questions, replaced in §4 because they repeated templates; the 181
+are measured next (`--label h3`), and their numbers replace these.**
 
 ```bash
 EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_human --label h2   --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3   --set DOMAIN_LEXICAL_WEIGHT=0.05

@@ -2,27 +2,26 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "no_h01",
+   "id": "no_w01",
    "type": "human",
    "level": 3,
-   "query": "Jeg har vært sykmeldt i fire måneder etter en ulykke, og nå har arbeidsgiveren sagt meg opp fordi de trenger noen i stillingen. Kan de gjøre det mens jeg er syk, og hvor lang oppsigelsestid har jeg krav på etter seks år i bedriften?",
+   "query": "Jeg er selvstendig næringsdrivende frisør og har vært sykmeldt i tre uker. Får jeg sykepenger fra første dag, og hvordan regnes de ut?",
    "answer_identifiers": [
-    "LOV-2005-06-17-62 § 15-8",
-    "LOV-2005-06-17-62 § 15-7",
-    "LOV-2005-06-17-62 § 15-3"
+    "LOV-1997-02-28-19 § 8-34",
+    "LOV-1997-02-28-19 § 8-35"
    ],
-   "label_provisions": 3,
+   "label_provisions": 2,
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "no_h02",
+   "id": "no_w02",
    "type": "human",
    "level": 1,
-   "query": "Jeg flytter ut av en leilighet, og utleier vil beholde hele depositumet fordi han mener veggene må males. Depositumet står på en egen konto. Hvordan får jeg pengene ut når han ikke vil samarbeide?",
+   "query": "Vi venter barn i mai. Hvor mange uker av foreldrepengene er satt av til far, og kan mor ta dem hvis jeg ikke tar dem ut?",
    "answer_identifiers": [
-    "LOV-1999-03-26-17 § 3-5"
+    "LOV-1997-02-28-19 § 14-12"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -30,27 +29,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "no_h03",
-   "type": "human",
-   "level": 3,
-   "query": "Vaskemaskinen jeg kjøpte for to og et halvt år siden har sluttet å virke, og butikken sier garantien er ute. Har jeg fortsatt rett til å klage, og kan jeg kreve en ny maskin eller pengene tilbake?",
-   "answer_identifiers": [
-    "LOV-2002-06-21-34 § 27",
-    "LOV-2002-06-21-34 § 29",
-    "LOV-2002-06-21-34 § 32"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "no_h04",
+   "id": "no_w03",
    "type": "human",
    "level": 1,
-   "query": "Arbeidsgiveren min har ikke betalt lønn på to måneder og sier de har dårlig likviditet. Hva sier loven om når lønn skal utbetales?",
+   "query": "Jeg leier ut sokkelleiligheten i huset jeg selv bor i. Må jeg skatte av leieinntektene?",
    "answer_identifiers": [
-    "LOV-2005-06-17-62 § 14-15"
+    "LOV-1999-03-26-14 § 7-2"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -58,109 +42,133 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "no_h05",
+   "id": "no_w04",
    "type": "human",
-   "level": 3,
-   "query": "Lederen min kommer med seksuelle kommentarer og tar på meg, selv om jeg har sagt nei. HR gjør ingenting. Er dette ulovlig, og hva plikter arbeidsgiveren å gjøre?",
+   "level": 1,
+   "query": "Vi er et verksted i Stavanger og vil ansette en sveiser fra Filippinene. Hva slags tillatelse trenger han for å jobbe her?",
    "answer_identifiers": [
-    "LOV-2017-06-16-51 § 13",
-    "LOV-2005-06-17-62 § 4-3"
+    "LOV-2008-05-15-35 § 23"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w05",
+   "type": "human",
+   "level": 1,
+   "query": "Aksjeselskapet mitt gikk med underskudd i fjor, men vi har penger på konto fra tidligere år. Kan jeg likevel ta ut utbytte?",
+   "answer_identifiers": [
+    "LOV-1997-06-13-44 § 8-1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w06",
+   "type": "human",
+   "level": 1,
+   "query": "En mann gikk løs på meg utenfor et utested og jeg slo tilbake så han brakk nesen. Nå er jeg anmeldt. Kan jeg straffes når jeg bare forsvarte meg?",
+   "answer_identifiers": [
+    "LOV-2005-05-20-28 § 18"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w07",
+   "type": "human",
+   "level": 1,
+   "query": "En snekker skylder meg 15 000 kroner for et arbeid han aldri fullførte. Hvor kan jeg ta saken uten advokat?",
+   "answer_identifiers": [
+    "LOV-2005-06-17-90 § 6-2"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w08",
+   "type": "human",
+   "level": 1,
+   "query": "Jeg har startet et lite enkeltpersonforetak som selger strikkede plagg. Når må jeg registrere meg i Merverdiavgiftsregisteret?",
+   "answer_identifiers": [
+    "LOV-2009-06-19-58 § 2-1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w09",
+   "type": "human",
+   "level": 1,
+   "query": "Vi vil telte to netter ved et vann på fjellet. En hytteeier i nærheten sier vi må flytte. Hvor nær hytter kan man egentlig telte?",
+   "answer_identifiers": [
+    "LOV-1957-06-28-16 § 9"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w10",
+   "type": "human",
+   "level": 1,
+   "query": "Samboeren min døde plutselig. Vi hadde bodd sammen i åtte år og har en sønn sammen, men var ikke gift og hadde ikke testament. Arver jeg noe?",
+   "answer_identifiers": [
+    "LOV-2019-06-14-21 § 12"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w11",
+   "type": "human",
+   "level": 1,
+   "query": "Båten min ble påkjørt i havna av en annen fritidsbåt, men jeg lå også litt feil fortøyd. Hvordan fordeles ansvaret for skadene?",
+   "answer_identifiers": [
+    "LOV-1994-06-24-39 § 161"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w12",
+   "type": "human",
+   "level": 1,
+   "query": "Datteren min på 12 blir utestengt og trakassert av klassen, og skolen sier de har snakket med elevene. Hva har skolen plikt til å gjøre?",
+   "answer_identifiers": [
+    "LOV-2023-06-09-30 § 12-2"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "no_w13",
+   "type": "enterprise",
+   "level": 4,
+   "query": "Vi er et svensk konsern som vurderer å legge et nytt datasenter til Norge og finansiere det med lån fra morselskapet. Kan datterselskapet trekke fra rentene, og kan det senere dele ut utbytte til oss selv om første år går med underskudd?",
+   "answer_identifiers": [
+    "LOV-1999-03-26-14 § 10-2",
+    "LOV-1997-06-13-44 § 8-1"
    ],
    "label_provisions": 2,
    "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "no_h06",
-   "type": "human",
-   "level": 1,
-   "query": "Sjefen sier at jeg ikke kan ta ut tre uker sammenhengende sommerferie i år fordi det er travelt. Har jeg ikke krav på det?",
-   "answer_identifiers": [
-    "LOV-1988-04-29-21 § 5"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "no_h07",
-   "type": "human",
-   "level": 3,
-   "query": "Etter samlivsbruddet vil faren til barnet vårt ikke la meg se henne. Hvordan avgjøres hvor barnet skal bo fast, og hvilken rett har jeg til samvær?",
-   "answer_identifiers": [
-    "LOV-1981-04-08-7 § 36",
-    "LOV-1981-04-08-7 § 42"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "no_h08",
-   "type": "human",
-   "level": 1,
-   "query": "Jeg kjøpte 'originale' hodetelefoner på nett og fikk en billig kopi, og selgeren er borte. Er dette bedrageri?",
-   "answer_identifiers": [
-    "LOV-2005-05-20-28 § 371"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "no_h09",
-   "type": "human",
-   "level": 1,
-   "query": "Eksen min logget seg inn på e-posten min med et gammelt passord og leste meldingene mine. Er det straffbart?",
-   "answer_identifiers": [
-    "LOV-2005-05-20-28 § 204"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "no_h10",
-   "type": "human",
-   "level": 1,
-   "query": "Sønnen min på 17 har lånt 30 000 kroner av en kamerat til pengespill uten at vi visste det. Er et slikt lån gyldig?",
-   "answer_identifiers": [
-    "LOV-2010-03-26-9 § 9"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "no_h11",
-   "type": "human",
-   "level": 3,
-   "query": "Utleieren har sagt opp leiekontrakten min med én måneds varsel fordi han vil selge leiligheten. Kontrakten er tidsubestemt. Er det lovlig, og hvor lang oppsigelsestid har jeg?",
-   "answer_identifiers": [
-    "LOV-1999-03-26-17 § 9-5",
-    "LOV-1999-03-26-17 § 9-6"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "no_h12",
-   "type": "human",
-   "level": 1,
-   "query": "Jeg ble oppsagt uten gyldig grunn etter ti år. Hva kan retten gjøre hvis oppsigelsen var usaklig?",
-   "answer_identifiers": [
-    "LOV-2005-06-17-62 § 15-12"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }

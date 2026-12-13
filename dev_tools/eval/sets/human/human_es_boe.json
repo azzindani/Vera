@@ -2,27 +2,26 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "es_h01",
+   "id": "es_w01",
    "type": "human",
    "level": 3,
-   "query": "Me han despedido por carta mientras estaba de baja médica, y la carta no explica bien los motivos. ¿Es válido un despido así, qué me corresponde si el juez dice que es improcedente y cuánto tiempo tengo para reclamar?",
+   "query": "Tengo 63 años y llevo 38 cotizados. ¿Puedo jubilarme ya o tengo que esperar, y cuánto tiempo de paro me queda si me despiden antes?",
    "answer_identifiers": [
-    "Real Decreto Legislativo 2/2015, Artículo 55",
-    "Real Decreto Legislativo 2/2015, Artículo 56",
-    "Ley 36/2011, Artículo 103"
+    "Real Decreto Legislativo 8/2015, Artículo 205",
+    "Real Decreto Legislativo 8/2015, Artículo 269"
    ],
-   "label_provisions": 3,
-   "overlap": true,
+   "label_provisions": 2,
+   "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "es_h02",
+   "id": "es_w02",
    "type": "human",
    "level": 1,
-   "query": "Dejé el piso de alquiler hace dos meses y el casero no me devuelve la fianza ni me dice por qué. ¿Cuánto tiempo tiene para devolverla y qué pasa si se retrasa?",
+   "query": "Iba en bici al trabajo y me atropelló un coche. La mutua dice que es enfermedad común, no accidente laboral. ¿Quién tiene razón?",
    "answer_identifiers": [
-    "Ley 29/1994, Artículo 36"
+    "Real Decreto Legislativo 8/2015, Artículo 156"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -30,113 +29,160 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "es_h03",
+   "id": "es_w03",
    "type": "human",
    "level": 3,
-   "query": "Compré un móvil por internet y a los diez días quiero devolverlo porque no me convence. La tienda dice que ya no se puede y que en todo caso pago yo el envío. ¿Tengo derecho a devolverlo, quién paga la devolución y en cuánto tiempo me deben reembolsar?",
+   "query": "Mi padre quiere dejar toda la herencia a mi hermana porque yo vivo en el extranjero y no le visito. ¿Puede desheredarme así, sin más? ¿Qué parte me corresponde sí o sí?",
    "answer_identifiers": [
-    "Real Decreto Legislativo 1/2007, Artículo 102",
-    "Real Decreto Legislativo 1/2007, Artículo 104",
-    "Real Decreto Legislativo 1/2007, Artículo 107",
-    "Real Decreto Legislativo 1/2007, Artículo 108"
-   ],
-   "label_provisions": 4,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "es_h04",
-   "type": "human",
-   "level": 3,
-   "query": "Llevo tres meses sin cobrar la nómina y la empresa dice que no tiene liquidez. ¿Puedo dejar el trabajo y cobrar la indemnización como si me hubieran despedido?",
-   "answer_identifiers": [
-    "Real Decreto Legislativo 2/2015, Artículo 29",
-    "Real Decreto Legislativo 2/2015, Artículo 50"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "es_h05",
-   "type": "human",
-   "level": 3,
-   "query": "Por no llegar a los objetivos me han bajado de encargado a dependiente y me han reducido el sueldo sin firmar nada. ¿Puede la empresa hacer esto así?",
-   "answer_identifiers": [
-    "Real Decreto Legislativo 2/2015, Artículo 39",
-    "Real Decreto Legislativo 2/2015, Artículo 41"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "es_h06",
-   "type": "human",
-   "level": 1,
-   "query": "Me voy de la empresa a final de mes y me quedan doce días de vacaciones sin disfrutar. La empresa dice que se pierden. ¿Es así?",
-   "answer_identifiers": [
-    "Real Decreto Legislativo 2/2015, Artículo 38",
-    "Real Decreto Legislativo 2/2015, Artículo 49"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "es_h07",
-   "type": "human",
-   "level": 3,
-   "query": "Compré por internet unos auriculares 'originales con garantía' y me llegó una imitación; el vendedor ya no contesta. ¿Es una estafa que pueda denunciar?",
-   "answer_identifiers": [
-    "Ley Orgánica 10/1995, Artículo 248",
-    "Ley Orgánica 10/1995, Artículo 249"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "es_h08",
-   "type": "human",
-   "level": 3,
-   "query": "Mi expareja entró en mi correo electrónico con una contraseña antigua y leyó mis mensajes. ¿Es delito?",
-   "answer_identifiers": [
-    "Ley Orgánica 10/1995, Artículo 197",
-    "Ley Orgánica 10/1995, Artículo 197 bis"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "es_h09",
-   "type": "human",
-   "level": 3,
-   "query": "Mi jefe me hace comentarios sexuales y me insinúa que si no accedo no me renovarán. ¿Es delito, y qué obligación tiene la empresa de evitarlo?",
-   "answer_identifiers": [
-    "Ley Orgánica 10/1995, Artículo 184",
-    "Ley Orgánica 3/2007, Artículo 7",
-    "Ley Orgánica 3/2007, Artículo 48"
+    "Real Decreto de 24 de julio de 1889, Artículo 806",
+    "Real Decreto de 24 de julio de 1889, Artículo 807",
+    "Real Decreto de 24 de julio de 1889, Artículo 808"
    ],
    "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w04",
+   "type": "human",
+   "level": 1,
+   "query": "Mi abuela escribió su testamento a mano en un cuaderno, sin notario, y lo firmó. ¿Vale eso como testamento?",
+   "answer_identifiers": [
+    "Real Decreto de 24 de julio de 1889, Artículo 688"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w05",
+   "type": "human",
+   "level": 3,
+   "query": "Unos desconocidos han entrado a vivir en el piso que heredé y que estaba vacío. La policía dice que es un tema civil. ¿Es delito lo que hacen y cómo los saco rápido?",
+   "answer_identifiers": [
+    "Ley Orgánica 10/1995, Artículo 245",
+    "Ley 1/2000, Artículo 250"
+   ],
+   "label_provisions": 2,
    "overlap": true,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "es_h10",
+   "id": "es_w06",
    "type": "human",
    "level": 1,
-   "query": "Un conocido me vendió una bicicleta casi nueva por 50 euros y ahora la policía dice que era robada. ¿Puedo tener problemas aunque no hayan cogido al ladrón?",
+   "query": "Me ha llegado una multa de tráfico de 200 euros por exceso de velocidad. ¿Si pago enseguida me hacen descuento, y qué pierdo si pago?",
    "answer_identifiers": [
-    "Ley Orgánica 10/1995, Artículo 298"
+    "Real Decreto Legislativo 6/2015, Artículo 94"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w07",
+   "type": "human",
+   "level": 3,
+   "query": "Mi inquilino lleva cuatro meses sin pagar el alquiler y no contesta. ¿Puedo resolver el contrato y cómo es el procedimiento de desahucio?",
+   "answer_identifiers": [
+    "Ley 29/1994, Artículo 27",
+    "Ley 1/2000, Artículo 440"
+   ],
+   "label_provisions": 2,
+   "overlap": true,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w08",
+   "type": "human",
+   "level": 1,
+   "query": "Voy a ser padre en marzo. ¿Cuántas semanas de permiso me corresponden y tengo que cogerlas todas seguidas tras el parto?",
+   "answer_identifiers": [
+    "Real Decreto Legislativo 2/2015, Artículo 48"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w09",
+   "type": "human",
+   "level": 1,
+   "query": "Compramos un piso nuevo hace cinco años y ahora aparecen grietas en los muros de carga. La constructora dice que ya pasó la garantía. ¿Hasta cuándo responden?",
+   "answer_identifiers": [
+    "Ley 38/1999, Artículo 17"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w10",
+   "type": "human",
+   "level": 3,
+   "query": "Soy socio minoritario de una SL que lleva seis años con beneficios y nunca reparte dividendos. Quiero salirme. ¿Tengo derecho a separarme y que me paguen mis participaciones?",
+   "answer_identifiers": [
+    "Real Decreto Legislativo 1/2010, Artículo 346",
+    "Real Decreto Legislativo 1/2010, Artículo 348 bis"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w11",
+   "type": "human",
+   "level": 1,
+   "query": "Vendo mi piso de Valencia con ganancia y con el dinero compro otro para vivir en Madrid. ¿Tengo que pagar IRPF por la ganancia?",
+   "answer_identifiers": [
+    "Ley 35/2006, Artículo 38"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w12",
+   "type": "human",
+   "level": 1,
+   "query": "Quiero poner una cámara en la puerta de mi chalet que también graba parte de la acera. ¿Es legal?",
+   "answer_identifiers": [
+    "Ley Orgánica 3/2018, Artículo 22"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w13",
+   "type": "human",
+   "level": 3,
+   "query": "En la comunidad de vecinos queremos instalar un ascensor, pero dos vecinos del bajo se niegan a pagar. ¿Qué mayoría hace falta y están obligados a pagar?",
+   "answer_identifiers": [
+    "Ley 49/1960, Artículo diecisiete"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "es_w14",
+   "type": "enterprise",
+   "level": 4,
+   "query": "Somos una startup francesa de software y vamos a constituir una sociedad en Barcelona. ¿Qué tipo del impuesto sobre sociedades pagaríamos los primeros años?",
+   "answer_identifiers": [
+    "Ley 27/2014, Artículo 29"
    ],
    "label_provisions": 1,
    "overlap": false,

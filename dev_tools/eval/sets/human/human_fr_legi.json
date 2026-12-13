@@ -2,6 +2,156 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
+   "id": "fr_w01",
+   "type": "human",
+   "level": 3,
+   "query": "Après mon congé maternité, j'aimerais m'arrêter un an pour m'occuper de mon fils. Mon employeur peut-il refuser, et est-ce que je retrouve mon poste ensuite ?",
+   "answer_identifiers": [
+    "Code du travail, art. L1225-47"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w02",
+   "type": "human",
+   "level": 3,
+   "query": "Mon employeur et moi sommes d'accord pour que je parte avec une rupture conventionnelle. Comment ça se passe concrètement, puis-je changer d'avis après avoir signé, et qui doit valider ?",
+   "answer_identifiers": [
+    "Code du travail, art. L1237-11",
+    "Code du travail, art. L1237-13",
+    "Code du travail, art. L1237-14"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w03",
+   "type": "human",
+   "level": 3,
+   "query": "Mon père a désigné sa nouvelle compagne comme bénéficiaire de son assurance-vie de 200 000 euros. Nous, ses enfants, pouvons-nous réclamer cette somme dans la succession ?",
+   "answer_identifiers": [
+    "Code des assurances, art. L132-12",
+    "Code des assurances, art. L132-13"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w04",
+   "type": "human",
+   "level": 3,
+   "query": "Dans notre copropriété, le syndic propose de ravaler la façade et d'installer des bornes de recharge pour voitures. Quelle majorité faut-il en assemblée générale pour chacun de ces travaux ?",
+   "answer_identifiers": [
+    "Loi n° 65-557 du 10 juillet 1965, art. 24",
+    "Loi n° 65-557 du 10 juillet 1965, art. 25"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w05",
+   "type": "human",
+   "level": 3,
+   "query": "Je tiens une boulangerie depuis sept ans dans un local loué. Le bailleur m'envoie un congé sans offre de renouvellement. Ai-je droit au renouvellement du bail, et comment doit-il donner congé ?",
+   "answer_identifiers": [
+    "Code de commerce, art. L145-8",
+    "Code de commerce, art. L145-9"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w06",
+   "type": "human",
+   "level": 1,
+   "query": "Mon CDD de dix-huit mois se termine et l'employeur ne le renouvelle pas. Ai-je droit au chômage ?",
+   "answer_identifiers": [
+    "Code du travail, art. L5422-1"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w07",
+   "type": "human",
+   "level": 3,
+   "query": "Ma fille a 20 ans, elle est étudiante et vit chez moi. Son père a arrêté de payer la pension en disant qu'elle est majeure. A-t-il le droit ?",
+   "answer_identifiers": [
+    "Code civil, art. 371-2",
+    "Code civil, art. 373-2-5"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w08",
+   "type": "human",
+   "level": 1,
+   "query": "Mon voisin a installé une caméra qui filme directement mon jardin et ma terrasse. Que puis-je faire ?",
+   "answer_identifiers": [
+    "Code civil, art. 9"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w09",
+   "type": "human",
+   "level": 1,
+   "query": "Je suis secrétaire de mairie d'une commune de 900 habitants. Pour refaire le toit de l'école, 35 000 euros, faut-il une mise en concurrence ou peut-on choisir l'artisan du village ?",
+   "answer_identifiers": [
+    "Code de la commande publique, art. R2122-8"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w10",
+   "type": "human",
+   "level": 1,
+   "query": "Nous montons une association de quartier pour organiser une brocante et un jardin partagé. Que faut-il faire pour qu'elle puisse ouvrir un compte et recevoir des subventions ?",
+   "answer_identifiers": [
+    "Loi du 1er juillet 1901, art. 5"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "fr_w11",
+   "type": "human",
+   "level": 3,
+   "query": "Je veux construire un abri de jardin de 15 m² et agrandir ma maison de 30 m². Faut-il un permis de construire ou une simple déclaration ?",
+   "answer_identifiers": [
+    "Code de l'urbanisme, art. R*421-14",
+    "Code de l'urbanisme, art. R*421-17"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
    "id": "fr_h01",
    "type": "human",
    "level": 3,
@@ -12,234 +162,6 @@
     "Code du travail, art. L1226-13"
    ],
    "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h02",
-   "type": "human",
-   "level": 1,
-   "query": "J'ai rendu les clés de mon appartement il y a trois mois, l'état des lieux de sortie était identique à celui d'entrée, et mon propriétaire ne m'a toujours pas rendu ma caution. Combien de temps a-t-il pour me la rendre et que risque-t-il s'il tarde ?",
-   "answer_identifiers": [
-    "Loi n° 89-462 du 6 juillet 1989, art. 22"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h03",
-   "type": "human",
-   "level": 3,
-   "query": "Mon père est décédé sans testament. Il laisse sa seconde épouse et nous, ses trois enfants d'un premier mariage. Qui hérite de quoi ? Ma belle-mère peut-elle choisir de garder l'usufruit de toute la maison ?",
-   "answer_identifiers": [
-    "Code civil, art. 734",
-    "Code civil, art. 757"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h04",
-   "type": "human",
-   "level": 3,
-   "query": "J'ai acheté un aspirateur il y a huit mois, il ne s'allume plus. Le magasin me dit de m'adresser au fabricant. Est-ce au vendeur de s'en occuper, dois-je prouver que le défaut existait déjà, et puis-je exiger un remplacement plutôt qu'une réparation ?",
-   "answer_identifiers": [
-    "Code de la consommation, art. L217-3",
-    "Code de la consommation, art. L217-7",
-    "Code de la consommation, art. L217-8",
-    "Code de la consommation, art. L217-9"
-   ],
-   "label_provisions": 4,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h05",
-   "type": "human",
-   "level": 3,
-   "query": "Mon patron veut que je travaille tous les dimanches dans sa boutique de meubles, sans rien de plus sur la paie. Est-ce qu'il a le droit de m'imposer le dimanche ?",
-   "answer_identifiers": [
-    "Code du travail, art. L3132-3",
-    "Code du travail, art. L3132-12"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h06",
-   "type": "human",
-   "level": 3,
-   "query": "Mon patron m'a dit au téléphone de ne plus revenir, sans aucune lettre ni entretien. Ça fait six ans que je travaille dans l'entreprise. Est-ce un vrai licenciement, et combien puis-je obtenir s'il n'est pas justifié ?",
-   "answer_identifiers": [
-    "Code du travail, art. L1232-2",
-    "Code du travail, art. L1232-6",
-    "Code du travail, art. L1235-3"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h07",
-   "type": "human",
-   "level": 1,
-   "query": "Mon employeur me paie avec deux à trois mois de retard depuis le début de l'année. Est-ce qu'il a le droit, et jusqu'à quand puis-je réclamer les salaires en retard ?",
-   "answer_identifiers": [
-    "Code du travail, art. L3242-1",
-    "Code du travail, art. L3245-1"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h08",
-   "type": "human",
-   "level": 3,
-   "query": "Parce que je n'ai pas atteint mes objectifs de vente, mon employeur m'a rétrogradé de chef d'équipe à vendeur avec une baisse de salaire, sans me convoquer. Peut-il faire cela sans procédure ?",
-   "answer_identifiers": [
-    "Code du travail, art. L1331-1",
-    "Code du travail, art. L1332-1",
-    "Code du travail, art. L1332-2"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h09",
-   "type": "human",
-   "level": 1,
-   "query": "Ma belle-sœur a glissé dans une galerie marchande sur une flaque due à une fuite du toit et s'est cassé le poignet. Aucun panneau ne signalait le danger. Le centre commercial doit-il l'indemniser ?",
-   "answer_identifiers": [
-    "Code civil, art. 1242",
-    "Code civil, art. 1241"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h10",
-   "type": "human",
-   "level": 3,
-   "query": "J'ai acheté sur un site des écouteurs présentés comme originaux avec garantie d'un an ; j'ai reçu une contrefaçon et le vendeur ne répond plus. Est-ce une escroquerie, et le site peut-il être poursuivi pour avoir trompé les acheteurs ?",
-   "answer_identifiers": [
-    "Code pénal, art. 313-1",
-    "Code de la consommation, art. L121-2"
-   ],
-   "label_provisions": 2,
-   "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h11",
-   "type": "human",
-   "level": 3,
-   "query": "Depuis notre séparation, mes beaux-parents gardent ma fille de deux ans chez eux et refusent que je la voie. Qui décide où vit l'enfant, et les grands-parents ont-ils des droits sur elle ?",
-   "answer_identifiers": [
-    "Code civil, art. 371-4",
-    "Code civil, art. 373-2",
-    "Code civil, art. 373-2-9"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h12",
-   "type": "human",
-   "level": 3,
-   "query": "Pendant notre mariage, sans contrat, mon mari a acheté des parts d'une école de langues avec nos salaires. Nous divorçons : ces parts sont-elles à partager, et que garde-t-il pour lui seul ?",
-   "answer_identifiers": [
-    "Code civil, art. 1401",
-    "Code civil, art. 1405"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h13",
-   "type": "human",
-   "level": 3,
-   "query": "Mon ancien compagnon s'est connecté à ma messagerie avec un vieux mot de passe et a lu mes courriels. Que risque-t-il ?",
-   "answer_identifiers": [
-    "Code pénal, art. 323-1",
-    "Code pénal, art. 226-15"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h14",
-   "type": "human",
-   "level": 3,
-   "query": "Mon supérieur me fait des remarques à connotation sexuelle depuis des semaines malgré mes refus, et les RH ne font rien. Que doit faire l'employeur, et est-ce une infraction pénale ?",
-   "answer_identifiers": [
-    "Code du travail, art. L1153-1",
-    "Code du travail, art. L1153-5",
-    "Code pénal, art. 222-33"
-   ],
-   "label_provisions": 3,
-   "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h15",
-   "type": "human",
-   "level": 3,
-   "query": "Mon fils de 17 ans a emprunté 3 000 euros à un particulier pour des paris en ligne, sans nous le dire. Le prêteur nous réclame l'argent. Ce prêt est-il valable ?",
-   "answer_identifiers": [
-    "Code civil, art. 1146",
-    "Code civil, art. 1148",
-    "Code civil, art. 1149"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h16",
-   "type": "human",
-   "level": 1,
-   "query": "Un voisin m'a vendu un vélo presque neuf pour 50 euros et la police me dit qu'il était volé. Je risque quelque chose alors que le voleur n'est pas arrêté ?",
-   "answer_identifiers": [
-    "Code pénal, art. 321-1"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "fr_h17",
-   "type": "human",
-   "level": 1,
-   "query": "Un ancien salarié a emporté nos recettes de fabrication, connues de trois personnes et stockées chiffrées, et les utilise chez un concurrent. Ces recettes sont-elles protégées par la loi ?",
-   "answer_identifiers": [
-    "Code de commerce, art. L151-1"
-   ],
-   "label_provisions": 1,
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"

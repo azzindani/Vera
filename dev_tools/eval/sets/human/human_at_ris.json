@@ -2,12 +2,148 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "at_h01",
+   "id": "at_w01",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Mann ist 61, hat 38 Jahre als Maurer gearbeitet und kann wegen der Bandscheiben nicht mehr auf die Baustelle. Kann er vorzeitig in Pension gehen, und wann gilt man als invalid?",
+   "answer_identifiers": [
+    "§ 253 Allgemeines Sozialversicherungsgesetz",
+    "§ 255 Allgemeines Sozialversicherungsgesetz"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w02",
+   "type": "human",
+   "level": 3,
+   "query": "Ich will in Graz ein kleines Café mit Alkoholausschank aufmachen, habe aber keine Gastro-Ausbildung, nur zehn Jahre Erfahrung als Kellnerin. Brauche ich einen Befähigungsnachweis, und was umfasst die Gewerbeberechtigung?",
+   "answer_identifiers": [
+    "§ 94 Gewerbeordnung 1994",
+    "§ 111 Gewerbeordnung 1994",
+    "§ 18 Gewerbeordnung 1994"
+   ],
+   "label_provisions": 3,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w03",
    "type": "human",
    "level": 1,
-   "query": "Ich ziehe aus meiner Mietwohnung in Wien aus und der Vermieter will die Kaution erst in ein paar Monaten zurückgeben und sagt, er hat sie nirgends angelegt. Darf er das, und wann muss er sie zurückzahlen?",
+   "query": "Ich bin Bundesbeamter in Linz und soll gegen meinen Willen nach Wien versetzt werden, weil meine Dienststelle zusammengelegt wird. Ich habe zwei kleine Kinder. Geht das einfach so?",
    "answer_identifiers": [
-    "§ 16b Mietrechtsgesetz"
+    "§ 38 Beamten-Dienstrechtsgesetz 1979"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w04",
+   "type": "human",
+   "level": 1,
+   "query": "Wir sind eine kleine Gemeinde und brauchen eine neue Software für das Bürgerservice um rund 60.000 Euro. Müssen wir ausschreiben oder dürfen wir direkt einen Anbieter beauftragen?",
+   "answer_identifiers": [
+    "§ 46 Bundesvergabegesetz 2018"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w05",
+   "type": "human",
+   "level": 1,
+   "query": "Mein Lohn wird wegen alter Schulden gepfändet, mir bleibt kaum etwas zum Leben. Wie viel muss mir monatlich mindestens bleiben?",
+   "answer_identifiers": [
+    "§ 291a Exekutionsordnung"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w06",
+   "type": "human",
+   "level": 1,
+   "query": "Ich bin Zahnärztin und möchte auf Instagram mit Vorher-Nachher-Fotos und einem Rabatt für Neukundinnen werben. Ist das erlaubt?",
+   "answer_identifiers": [
+    "§ 53 Ärztegesetz 1998"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w07",
+   "type": "human",
+   "level": 1,
+   "query": "Ich bin seit 15 Jahren im Betrieb, über 50 und wurde gekündigt, der Betriebsrat hat nicht widersprochen. Kann ich die Kündigung trotzdem bekämpfen, weil ich kaum mehr einen Job finde?",
+   "answer_identifiers": [
+    "§ 105 Arbeitsverfassungsgesetz"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w08",
+   "type": "human",
+   "level": 3,
+   "query": "Ich bin Prokuristin in einer GmbH. Der Geschäftsführer ist im Urlaub, und ein Käufer will das Betriebsgrundstück. Darf ich den Kaufvertrag allein unterschreiben?",
+   "answer_identifiers": [
+    "§ 48 Unternehmensgesetzbuch",
+    "§ 49 Unternehmensgesetzbuch"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w09",
+   "type": "human",
+   "level": 3,
+   "query": "Ich habe 45.000 Euro Schulden aus einer gescheiterten Selbstständigkeit, verdiene jetzt 1.900 netto. Kann ich mit den Gläubigern einen Zahlungsplan machen, und was, wenn die nicht zustimmen?",
+   "answer_identifiers": [
+    "§ 193 Insolvenzordnung",
+    "§ 194 Insolvenzordnung"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w10",
+   "type": "human",
+   "level": 3,
+   "query": "Das Finanzamt hat meinen Einkommensteuerbescheid ganz anders festgesetzt als erklärt, Nachzahlung 3.200 Euro. Wie lange habe ich Zeit für ein Rechtsmittel und wo bringe ich es ein?",
+   "answer_identifiers": [
+    "§ 243 Bundesabgabenordnung",
+    "§ 245 Bundesabgabenordnung"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "at_w11",
+   "type": "human",
+   "level": 1,
+   "query": "Ich habe mir eine Drohne mit Kamera gekauft und möchte damit über unserem Dorf und dem Badesee filmen. Brauche ich dafür eine Bewilligung?",
+   "answer_identifiers": [
+    "§ 24f Luftfahrtgesetz"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -30,139 +166,16 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "at_h03",
-   "type": "human",
-   "level": 1,
-   "query": "Ich mache fast jede Woche zehn Überstunden, bekomme aber nur den normalen Stundenlohn. Steht mir ein Zuschlag zu?",
+   "id": "at_w12",
+   "type": "enterprise",
+   "level": 4,
+   "query": "Wir sind ein slowenischer Hersteller von Holzfenstern und überlegen eine Produktion in Kärnten. Welche Körperschaftsteuer zahlt eine österreichische GmbH, und brauchen wir für die Fensterproduktion eine reglementierte Gewerbeberechtigung?",
    "answer_identifiers": [
-    "§ 10 Arbeitszeitgesetz"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h04",
-   "type": "human",
-   "level": 3,
-   "query": "Ich habe gekündigt und noch zwölf Urlaubstage offen. Der Chef sagt, die verfallen. Wie viel Urlaub steht mir eigentlich zu, und bekomme ich die offenen Tage ausbezahlt?",
-   "answer_identifiers": [
-    "§ 2 Urlaubsgesetz",
-    "§ 10 Urlaubsgesetz"
+    "§ 22 Körperschaftsteuergesetz 1988",
+    "§ 94 Gewerbeordnung 1994"
    ],
    "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h05",
-   "type": "human",
-   "level": 1,
-   "query": "Ich habe meinem Arbeitgeber gesagt, dass ich schwanger bin, und eine Woche später die Kündigung bekommen. Ist die gültig?",
-   "answer_identifiers": [
-    "§ 10 Mutterschutzgesetz 1979"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h06",
-   "type": "human",
-   "level": 1,
-   "query": "Ich habe online eine Jacke bestellt und will sie nach einer Woche zurückschicken. Wie lange kann ich vom Kauf zurücktreten?",
-   "answer_identifiers": [
-    "§ 11 Fern- und Auswärtsgeschäfte-Gesetz"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h07",
-   "type": "human",
-   "level": 3,
-   "query": "Nach der Trennung will mein Ex-Mann, dass unser Sohn nur bei ihm lebt. Wer hat die Obsorge, und kann das Gericht sie ändern?",
-   "answer_identifiers": [
-    "§ 177 Allgemeines bürgerliches Gesetzbuch",
-    "§ 180 Allgemeines bürgerliches Gesetzbuch"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h08",
-   "type": "human",
-   "level": 3,
-   "query": "Mein Vater ist ohne Testament gestorben. Er hinterlässt meine Mutter und uns zwei Kinder. Wer erbt wie viel?",
-   "answer_identifiers": [
-    "§ 731 Allgemeines bürgerliches Gesetzbuch",
-    "§ 732 Allgemeines bürgerliches Gesetzbuch",
-    "§ 744 Allgemeines bürgerliches Gesetzbuch"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h09",
-   "type": "human",
-   "level": 3,
-   "query": "Mein Vorgesetzter macht mir anzügliche Bemerkungen und berührt mich, obwohl ich nein gesagt habe. Was kann ich verlangen?",
-   "answer_identifiers": [
-    "§ 6 Gleichbehandlungsgesetz",
-    "§ 12 Gleichbehandlungsgesetz"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h10",
-   "type": "human",
-   "level": 3,
-   "query": "Ich habe online angeblich originale Kopfhörer um 300 Euro gekauft und eine Fälschung bekommen, der Verkäufer ist verschwunden. Ist das Betrug, und gilt das als schwerer Betrug?",
-   "answer_identifiers": [
-    "§ 146 Strafgesetzbuch",
-    "§ 147 Strafgesetzbuch"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h11",
-   "type": "human",
-   "level": 1,
-   "query": "Mein Ex-Freund hat sich mit meinem alten Passwort in mein E-Mail-Konto eingeloggt. Ist das strafbar?",
-   "answer_identifiers": [
-    "§ 118a Strafgesetzbuch"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "at_h12",
-   "type": "human",
-   "level": 3,
-   "query": "Ich bin auf einem vereisten Gehweg vor einem Geschäft gestürzt und habe mir den Arm gebrochen. Wer haftet für den Schaden?",
-   "answer_identifiers": [
-    "§ 1319a Allgemeines bürgerliches Gesetzbuch",
-    "§ 1295 Allgemeines bürgerliches Gesetzbuch"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
+   "overlap": true,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }

@@ -2,14 +2,124 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "de_h01",
+   "id": "de_w01",
    "type": "human",
    "level": 3,
-   "query": "Ich bin vor zwei Monaten aus meiner Mietwohnung ausgezogen. Der Vermieter behält die ganze Kaution und sagt, die Kratzer im Parkett seien von mir, obwohl sie vom normalen Wohnen kommen. Darf er das, und wie lange kann er überhaupt noch Ansprüche wegen der Wohnung geltend machen?",
+   "query": "Meine Mutter (84) kommt nach einem Sturz allein nicht mehr zurecht, sie braucht Hilfe beim Waschen und Anziehen und vergisst Medikamente. Wie wird festgestellt, wie viel Pflege sie braucht, und welche Stufen gibt es da?",
    "answer_identifiers": [
-    "§ 551 BGB",
-    "§ 538 BGB",
-    "§ 548 BGB"
+    "§ 14 SGB 11",
+    "§ 15 SGB 11"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w02",
+   "type": "human",
+   "level": 3,
+   "query": "Die Kasse hat den Rollator mit Sitz für meinen Vater abgelehnt, das Rezept vom Orthopäden liegt seit sieben Wochen dort. Ich habe gehört, wenn die zu lange brauchen, gilt es als genehmigt? Und bezahlen die so was überhaupt?",
+   "answer_identifiers": [
+    "§ 33 SGB 5",
+    "§ 13 SGB 5"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w03",
+   "type": "human",
+   "level": 3,
+   "query": "Bin Jahrgang 1962, seit der Lehre durchgehend versichert, also über 45 Jahre. Ab wann kann ich ohne Abschläge in Rente, und was wäre, wenn ich schon mit 63 aufhöre?",
+   "answer_identifiers": [
+    "§ 36 SGB 6",
+    "§ 236 SGB 6"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w04",
+   "type": "human",
+   "level": 1,
+   "query": "Ich habe selbst gekündigt, weil mein Chef mich ständig angeschrien hat. Die Arbeitsagentur will mir jetzt zwölf Wochen kein Arbeitslosengeld zahlen. Ist das rechtens?",
+   "answer_identifiers": [
+    "§ 159 SGB 3"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w05",
+   "type": "human",
+   "level": 3,
+   "query": "Unsere kleine GmbH kann seit zwei Monaten die Lieferanten nicht mehr bezahlen, ich bin Geschäftsführer. Ein Freund meint, ich hafte jetzt persönlich, wenn ich weiter Rechnungen begleiche. Wann muss ich Insolvenz anmelden und was darf ich bis dahin noch zahlen?",
+   "answer_identifiers": [
+    "§ 15a InsO",
+    "§ 15b InsO"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w06",
+   "type": "human",
+   "level": 3,
+   "query": "Wir haben ein altes Bauernhaus weit außerhalb des Dorfes gekauft und wollen die Scheune zu zwei Ferienwohnungen umbauen. Das Bauamt sagt, im Außenbereich gehe das nicht. Stimmt das, und was wäre anders, wenn das Haus im Ort stünde?",
+   "answer_identifiers": [
+    "§ 35 BauGB",
+    "§ 34 BauGB"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w07",
+   "type": "human",
+   "level": 3,
+   "query": "Meine Tante hat mir ihr Haus vererbt, Wert etwa 450.000 Euro. Ich bin ihr Neffe. Wie viel davon ist steuerfrei, und hilft es, wenn ich selbst einziehe?",
+   "answer_identifiers": [
+    "§ 16 ErbStG",
+    "§ 13 ErbStG"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w08",
+   "type": "human",
+   "level": 1,
+   "query": "Ich bin angestellte Lehrerin und habe mir für den Unterricht einen Laptop, Fachbücher und eine Fortbildung in Wien selbst gekauft. Kann ich das in der Steuererklärung angeben?",
+   "answer_identifiers": [
+    "§ 9 EStG"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w09",
+   "type": "human",
+   "level": 3,
+   "query": "Ein Hotel hat eins meiner Landschaftsfotos ohne zu fragen auf seine Website gestellt. Ich bin Hobbyfotograf, kein Profi. Darf ich trotzdem Geld verlangen und die Löschung fordern?",
+   "answer_identifiers": [
+    "§ 15 UrhG",
+    "§ 19a UrhG",
+    "§ 97 UrhG"
    ],
    "label_provisions": 3,
    "overlap": false,
@@ -17,46 +127,84 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "de_h02",
+   "id": "de_w10",
    "type": "human",
    "level": 3,
-   "query": "Ich bin seit fünf Wochen krankgeschrieben und habe jetzt die Kündigung bekommen. Mein Chef meint, ab nächster Woche zahlt er sowieso nichts mehr. Muss er während der Krankheit weiter Lohn zahlen, auch nach der Kündigung, und bis wann muss ich mich gegen die Kündigung wehren?",
+   "query": "Wir sind ein Fahrradhändler. Der Hersteller schreibt uns jetzt vor, seine E-Bikes nicht unter 3.000 Euro zu verkaufen und nicht auf Amazon anzubieten, sonst liefert er nicht mehr. Ist so eine Vorgabe erlaubt, und können wir Schadensersatz verlangen?",
    "answer_identifiers": [
-    "§ 3 EntgFG",
-    "§ 8 EntgFG",
-    "§ 4 KSchG"
+    "§ 1 GWB",
+    "§ 33 GWB"
    ],
-   "label_provisions": 3,
-   "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h03",
-   "type": "human",
-   "level": 3,
-   "query": "Ich habe im Internet ein Sofa bestellt und will es nach zehn Tagen zurückgeben, weil es nicht ins Wohnzimmer passt. Der Händler sagt, das geht nicht mehr und den Rückversand müsste ich sowieso selbst zahlen. Stimmt das, und wann bekomme ich mein Geld zurück?",
-   "answer_identifiers": [
-    "§ 312g BGB",
-    "§ 355 BGB",
-    "§ 357 BGB"
-   ],
-   "label_provisions": 3,
+   "label_provisions": 2,
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "de_h04",
+   "id": "de_w11",
    "type": "human",
    "level": 3,
-   "query": "Mein Vater ist gestorben, ein Testament gibt es nicht. Wir sind drei Kinder. Jetzt haben wir erfahren, dass er hohe Schulden hatte. Erben wir automatisch, müssen wir für die Schulden geradestehen und wie viel Zeit haben wir, um das Erbe abzulehnen?",
+   "query": "Nach einem Rohrbruch zahlt die Hausratversicherung nur die Hälfte, weil wir im Winter drei Wochen verreist waren und die Heizung abgestellt hatten. Darf die Versicherung deshalb kürzen?",
    "answer_identifiers": [
-    "§ 1924 BGB",
-    "§ 1967 BGB",
-    "§ 1944 BGB"
+    "§ 28 VVG",
+    "§ 81 VVG"
    ],
-   "label_provisions": 3,
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w12",
+   "type": "human",
+   "level": 3,
+   "query": "Heute kam ein gelber Brief vom Amtsgericht: ein Mahnbescheid über 1.800 Euro von einer Firma, die ich gar nicht kenne. Was muss ich tun und bis wann?",
+   "answer_identifiers": [
+    "§ 692 ZPO",
+    "§ 694 ZPO"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w13",
+   "type": "human",
+   "level": 3,
+   "query": "Mein Sohn (22) hat einen Strafbefehl wegen Beleidigung bekommen, 40 Tagessätze. Er findet das ungerecht. Kann er sich wehren, und wie viel Zeit bleibt?",
+   "answer_identifiers": [
+    "§ 409 StPO",
+    "§ 410 StPO"
+   ],
+   "label_provisions": 2,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w14",
+   "type": "human",
+   "level": 1,
+   "query": "Ich halte ein paar Aktien eines Dax-Konzerns und will auf der Hauptversammlung wissen, wie viel der Vorstand an Beratungshonoraren ausgegeben hat. Muss man mir das beantworten?",
+   "answer_identifiers": [
+    "§ 131 AktG"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "de_w15",
+   "type": "human",
+   "level": 3,
+   "query": "Ich bin seit zwei Jahren als Leiharbeiter beim selben Autozulieferer eingesetzt, mache die gleiche Arbeit wie die Stammbelegschaft. Darf das so lange gehen, und bin ich nicht eigentlich längst dort angestellt?",
+   "answer_identifiers": [
+    "§ 1 AÜG",
+    "§ 10 AÜG"
+   ],
+   "label_provisions": 2,
    "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
@@ -77,193 +225,17 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "de_e01",
+   "id": "de_w16",
    "type": "enterprise",
    "level": 4,
-   "query": "We are a mid-sized electronics manufacturer choosing between Germany, Japan and Taiwan for a new factory with about 300 production workers. Before deciding we need to compare the labour rules: can we hire production staff on fixed-term contracts, what are the limits on overtime and how must it be paid, and what notice and severance would we owe if we later have to cut jobs?",
+   "query": "Wir sind ein indisches IT-Unternehmen und gründen eine GmbH in München. Wie hoch ist die Körperschaftsteuer, und wie holen wir unsere Softwareentwickler aus Bangalore legal nach Deutschland?",
    "answer_identifiers": [
-    "§ 14 TzBfG",
-    "§ 3 ArbZG",
-    "§ 622 BGB",
-    "§ 1a KSchG"
-   ],
-   "label_provisions": 4,
-   "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h06",
-   "type": "human",
-   "level": 3,
-   "query": "Mein Arbeitgeber hat mich zurückgestuft, weil ich die Verkaufsziele zwei Quartale verfehlt habe, und will mir ab nächstem Monat 600 Euro weniger zahlen. Ich habe nichts unterschrieben. Darf er mir einfach eine schlechtere Stelle und weniger Geld geben?",
-   "answer_identifiers": [
-    "§ 106 GewO",
-    "§ 611a BGB",
-    "§ 2 KSchG"
+    "§ 23 KStG",
+    "§ 18b AufenthG",
+    "§ 39 AufenthG"
    ],
    "label_provisions": 3,
    "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h07",
-   "type": "human",
-   "level": 3,
-   "query": "Unsere Firma zahlt seit drei Monaten kein Gehalt, angeblich wegen Liquiditätsproblemen. Ab wann ist das Gehalt eigentlich fällig, und kann ich Zinsen auf das verspätete Geld verlangen?",
-   "answer_identifiers": [
-    "§ 614 BGB",
-    "§ 286 BGB",
-    "§ 288 BGB"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h08",
-   "type": "human",
-   "level": 3,
-   "query": "Mein Chef verlangt, dass alle Mitarbeiter auch am Wochenende ihren Standort über eine App teilen, und hat Handys in der Pause verboten. Darf der Arbeitgeber das, und hat der Betriebsrat dabei etwas zu sagen?",
-   "answer_identifiers": [
-    "§ 26 BDSG",
-    "§ 87 BetrVG"
-   ],
-   "label_provisions": 2,
-   "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h09",
-   "type": "human",
-   "level": 3,
-   "query": "Meine Mutter ist im Supermarkt auf einer Pfütze unter einem undichten Dach ausgerutscht und hat sich die Hüfte gebrochen. Ein Warnschild gab es nicht. Muss der Markt für die Behandlung und ein Schmerzensgeld aufkommen?",
-   "answer_identifiers": [
-    "§ 823 BGB",
-    "§ 253 BGB"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h10",
-   "type": "human",
-   "level": 3,
-   "query": "Ich habe online angeblich originale Kopfhörer mit Garantie gekauft, geliefert wurde eine billige Fälschung und der Verkäufer antwortet nicht mehr. Kann ich ihn anzeigen, und was kann ich zivilrechtlich wegen der Ware verlangen?",
-   "answer_identifiers": [
-    "§ 263 StGB",
-    "§ 437 BGB"
-   ],
-   "label_provisions": 2,
-   "overlap": true,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h11",
-   "type": "human",
-   "level": 3,
-   "query": "Mein 17-jähriger Sohn hat ohne unser Wissen bei einer Privatperson 3.000 Euro geliehen, um Online-Wetten zu bezahlen. Jetzt will der Mann das Geld von uns. Ist so ein Vertrag mit einem Minderjährigen überhaupt gültig?",
-   "answer_identifiers": [
-    "§ 106 BGB",
-    "§ 107 BGB",
-    "§ 108 BGB"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h12",
-   "type": "human",
-   "level": 3,
-   "query": "Nach der Trennung von meinem Mann sind meine Schwiegereltern mit unserer zweijährigen Tochter zu sich gezogen und lassen mich sie nicht mehr sehen. Welche Rechte habe ich als Mutter, und haben die Großeltern überhaupt ein Recht auf das Kind?",
-   "answer_identifiers": [
-    "§ 1626 BGB",
-    "§ 1632 BGB",
-    "§ 1684 BGB",
-    "§ 1685 BGB"
-   ],
-   "label_provisions": 4,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h13",
-   "type": "human",
-   "level": 3,
-   "query": "Meine Frau hat während unserer Ehe 100.000 Euro in eine Sprachschule investiert, die heute viel mehr wert ist. Wir lassen uns scheiden, einen Ehevertrag gibt es nicht. Steht mir davon etwas zu?",
-   "answer_identifiers": [
-    "§ 1363 BGB",
-    "§ 1373 BGB",
-    "§ 1378 BGB"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h14",
-   "type": "human",
-   "level": 3,
-   "query": "Mein Ex-Freund hat sich mit meinem alten Passwort in mein E-Mail-Konto eingeloggt und meine Nachrichten gelesen. Ist das strafbar, und muss ich selbst Anzeige erstatten, damit etwas passiert?",
-   "answer_identifiers": [
-    "§ 202a StGB",
-    "§ 205 StGB"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h15",
-   "type": "human",
-   "level": 3,
-   "query": "Mein Abteilungsleiter macht mir seit Wochen anzügliche Bemerkungen und fasst mich an, obwohl ich das klar abgelehnt habe. Die Personalabteilung reagiert nicht. Was muss der Arbeitgeber tun, und darf ich der Arbeit fernbleiben, bis das aufhört?",
-   "answer_identifiers": [
-    "§ 3 AGG",
-    "§ 12 AGG",
-    "§ 14 AGG"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h16",
-   "type": "human",
-   "level": 3,
-   "query": "Ein ehemaliger Mitarbeiter hat unsere Rezepturen mitgenommen und produziert jetzt bei der Konkurrenz. Die Rezepte waren nur wenigen zugänglich und verschlüsselt gespeichert. Sind sie geschützt, und kann er sich strafbar gemacht haben?",
-   "answer_identifiers": [
-    "§ 2 GeschGehG",
-    "§ 4 GeschGehG",
-    "§ 23 GeschGehG"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "de_h17",
-   "type": "human",
-   "level": 1,
-   "query": "Ein Bekannter hat mir ein fast neues Fahrrad für 50 Euro verkauft, jetzt meldet sich die Polizei, das Rad sei gestohlen. Mache ich mich strafbar, obwohl der Dieb noch gar nicht gefasst ist?",
-   "answer_identifiers": [
-    "§ 259 StGB"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
    "holdout": false,
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   }

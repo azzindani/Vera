@@ -2,97 +2,78 @@
  "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
-   "id": "us_h01",
+   "id": "us_w01",
+   "type": "human",
+   "level": 1,
+   "query": "I have severe back problems and can't work anymore. How does Social Security decide if I count as disabled?",
+   "answer_identifiers": [
+    "20 CFR 404.1505"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w02",
+   "type": "human",
+   "level": 1,
+   "query": "I turn 65 in August. When is my window to sign up for Medicare Part B without a penalty?",
+   "answer_identifiers": [
+    "42 CFR 407.14"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w03",
+   "type": "human",
+   "level": 1,
+   "query": "I run a small roofing crew. At what height do my guys need harnesses or guardrails?",
+   "answer_identifiers": [
+    "29 CFR 1926.501"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w04",
+   "type": "human",
+   "level": 1,
+   "query": "I got a two-year conditional green card through marriage. What do my husband and I have to file to make it permanent, and when?",
+   "answer_identifiers": [
+    "8 CFR 216.4"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w05",
+   "type": "human",
+   "level": 1,
+   "query": "We are launching a sleep supplement and want the label to say it supports healthy sleep. Do we have to tell the FDA?",
+   "answer_identifiers": [
+    "21 CFR 101.93"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w06",
    "type": "human",
    "level": 3,
-   "query": "My mother just had a stroke and I need several weeks off work to take care of her. I've worked at my company for two years. Can I take unpaid leave without losing my job, how much time can I take, and will I get the same position back?",
+   "query": "I want to earn money taking drone photos of houses for real estate agents. What certificate do I need, and how high can I fly?",
    "answer_identifiers": [
-    "29 CFR 825.100",
-    "29 CFR 825.110",
-    "29 CFR 825.113",
-    "29 CFR 825.200",
-    "29 CFR 825.214"
-   ],
-   "label_provisions": 5,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "us_h02",
-   "type": "human",
-   "level": 3,
-   "query": "I regularly work 50 hours a week in a warehouse but get the same pay as for 40. My manager says I'm salaried so there's no overtime. Is that right?",
-   "answer_identifiers": [
-    "29 CFR 778.101",
-    "29 CFR 778.107",
-    "29 CFR 541.100"
-   ],
-   "label_provisions": 3,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "us_h03",
-   "type": "human",
-   "level": 1,
-   "query": "My supervisor keeps making sexual comments and hinted my promotion depends on going out with him. Is that illegal harassment?",
-   "answer_identifiers": [
-    "29 CFR 1604.11"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "us_h04",
-   "type": "human",
-   "level": 1,
-   "query": "After I told my employer I was pregnant they took me off the schedule. Can they treat me differently because of the pregnancy?",
-   "answer_identifiers": [
-    "29 CFR 1604.10"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "us_h05",
-   "type": "human",
-   "level": 1,
-   "query": "I was bumped from an overbooked flight even though I had a confirmed ticket and checked in on time. What compensation do I get?",
-   "answer_identifiers": [
-    "14 CFR 250.5"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "us_h06",
-   "type": "human",
-   "level": 1,
-   "query": "The airline lost my checked bag on a domestic flight. What is the most they have to pay?",
-   "answer_identifiers": [
-    "14 CFR 254.4"
-   ],
-   "label_provisions": 1,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "us_h07",
-   "type": "human",
-   "level": 3,
-   "query": "Someone used my credit card number and my debit card for purchases I never made. How much of this can I be held responsible for?",
-   "answer_identifiers": [
-    "12 CFR 1026.12",
-    "12 CFR 1005.6"
+    "14 CFR 107.12",
+    "14 CFR 107.51"
    ],
    "label_provisions": 2,
    "overlap": false,
@@ -100,26 +81,12 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "us_h08",
-   "type": "human",
-   "level": 3,
-   "query": "A debt collector calls me several times a day, including late at night and at work. Is that allowed?",
-   "answer_identifiers": [
-    "12 CFR 1006.14",
-    "12 CFR 1006.6"
-   ],
-   "label_provisions": 2,
-   "overlap": false,
-   "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
-  },
-  {
-   "id": "us_h09",
+   "id": "us_w07",
    "type": "human",
    "level": 1,
-   "query": "My doctor's office won't give me a copy of my own medical records. Do I have a right to them?",
+   "query": "I'm a full-time college student working 10 hours a week. Can I get SNAP food benefits?",
    "answer_identifiers": [
-    "45 CFR 164.524"
+    "7 CFR 273.5"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -127,12 +94,90 @@
    "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
   },
   {
-   "id": "us_h10",
+   "id": "us_w08",
    "type": "human",
    "level": 1,
-   "query": "I have a back condition and asked my employer for a standing desk; they refused. Do they have to accommodate me?",
+   "query": "My landlord has a no-pets rule, but my doctor says I need an emotional support dog. Does the landlord have to allow it?",
    "answer_identifiers": [
-    "29 CFR 1630.9"
+    "24 CFR 100.204"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w09",
+   "type": "human",
+   "level": 1,
+   "query": "I signed for a home equity line of credit two days ago and now regret it. Can I cancel?",
+   "answer_identifiers": [
+    "12 CFR 1026.23"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w10",
+   "type": "human",
+   "level": 1,
+   "query": "My credit report shows a late payment that never happened. Can I dispute it directly with the bank that reported it?",
+   "answer_identifiers": [
+    "12 CFR 1022.43"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w11",
+   "type": "human",
+   "level": 1,
+   "query": "I was laid off and chose COBRA. How long can I keep my employer's health insurance?",
+   "answer_identifiers": [
+    "26 CFR 54.4980B-7"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w12",
+   "type": "human",
+   "level": 1,
+   "query": "We make granola that is about 80% organic ingredients. Can we put 'organic' on the front of the package?",
+   "answer_identifiers": [
+    "7 CFR 205.301"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w13",
+   "type": "human",
+   "level": 1,
+   "query": "I'm a server and my restaurant pays me $2.13 an hour plus tips. Is that legal, and what if my tips don't add up to minimum wage?",
+   "answer_identifiers": [
+    "29 CFR 531.50"
+   ],
+   "label_provisions": 1,
+   "overlap": false,
+   "holdout": false,
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "us_w14",
+   "type": "human",
+   "level": 1,
+   "query": "I teach at a public school and have federal student loans. Can they be forgiven, and what do I need to do?",
+   "answer_identifiers": [
+    "34 CFR 685.219"
    ],
    "label_provisions": 1,
    "overlap": false,
