@@ -146,9 +146,11 @@ EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_all --labe
   --set DOMAIN_LEXICAL_WEIGHT=0.05
 ```
 
-`std_all` now names all thirteen sets. Indonesia's (fresh split) did not finish: one
-question passed the harness's 120 s timeout at the start of the run, cold and with the
-machine's RAM full, and the set aborted; it is rerun on its own.
+`std_all` now names all thirteen sets. Indonesia's (fresh split) did not finish in that
+run: one question passed the harness's 120 s timeout at the start, cold and with the
+machine's RAM full, and the set aborted. It was rerun on its own the same evening
+(`eval_corpus.py std_id_reg_markdown --split fresh --label base1213`, same flags); it
+exits 1 because 18 of its 55 off-topic questions were answered (37 refused).
 
 | set | n | @5 | @10 | @15 | @20 | @25 | same text @25 |
 |---|---|---|---|---|---|---|---|
@@ -164,9 +166,12 @@ machine's RAM full, and the set aborted; it is rerun on its own.
 | EU | 88 | 56.8 | 73.9 | 77.3 | 81.8 | 83.0 | 84.1 |
 | Hong Kong | 131 | 68.7 | 78.6 | 79.4 | 80.9 | 82.4 | 83.2 |
 | France (`fr_legi`) | 125 | 39.2 | 44.8 | 47.2 | 50.4 | 56.8 | 63.2 |
-| **twelve sets, pooled** | **1,429** | **69.3** | **78.9** | **82.0** | **83.5** | **86.0** | **86.9** |
+| Indonesia (fresh, rerun) | 468 | 69.4 | 77.1 | 82.1 | 84.2 | 88.5 | 89.3 |
+| twelve sets, pooled | 1,429 | 69.3 | 78.9 | 82.0 | 83.5 | 86.0 | 86.9 |
+| **thirteen sets, pooled** | **1,897** | **69.4** | **78.5** | **82.0** | **83.7** | **86.6** | **87.5** |
 
-Same text, pooled: 70.5 / 80.1 / 83.1 / 84.5 / 86.9 (§4; `CITATIONS.md` §2).
+Same text, thirteen sets pooled: 70.7 / 79.8 / 83.1 / 84.7 / 87.5 (§4; `CITATIONS.md` §2).
+The miss analysis below is over the twelve sets of the first run.
 
 **Why the 187 misses at @25 miss** (read from `.test/eval/std_all_base1213.*.cases.json`;
 a miss counts when neither the labelled chunk nor a same-text copy is in the top 25):
