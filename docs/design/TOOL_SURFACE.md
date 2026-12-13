@@ -220,7 +220,8 @@ exactly the sibling key) and no measurable latency.
 what a result means — so it is opt-in and marked `expanded_from` on the wire,
 never folded silently into the ranking.
 
-`citations` is the knowledge-graph axis, and the corpus supports it **today,
+`citations` across corpora (a court decision citing the law it applies), resolved at
+ingest: `CITATIONS.md`. Within one corpus, the knowledge-graph axis is supported **today,
 without a re-embed**:
 
 | | |

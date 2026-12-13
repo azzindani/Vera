@@ -24,6 +24,7 @@ name alone (`SCORING.md` §3) is unambiguous; this page says where it lives.
 | [`SCORING.md`](design/SCORING.md) | how Vera ranks: the relevance floor, the factors, named algorithms |
 | [`EMBEDDING.md`](design/EMBEDDING.md) | the vector space, declared by the corpus; the startup canary |
 | [`FAILURE_MODES.md`](design/FAILURE_MODES.md) | the ways the design can be wrong without saying so |
+| [`CITATIONS.md`](design/CITATIONS.md) | one provision found through another source: same-text scoring, following a citation to the law, the agent's part (designed) |
 
 ## operations/ — running it
 
