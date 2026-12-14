@@ -134,6 +134,47 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-14 · `DOMAIN_RANK=evidence`
+
+The same 17 domains and thirteen sets, the same settings plus one: domains ranked by their
+evidence (the documents hold the question, then nearest chunk + lexical weight), a domain's
+own gate deciding only whether the query is legal at all (`domains::pick_by_evidence`).
+`vera-std` serves it since 2026-12-14.
+
+```bash
+EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_all --label ev1214   --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3   --set DOMAIN_LEXICAL_WEIGHT=0.05 --set DOMAIN_RANK=evidence
+```
+
+| set | n | @5 | @10 | @15 | @20 | @25 | @25 on 2026-12-13 |
+|---|---|---|---|---|---|---|---|
+| Taiwan | 143 | 93.0 | 97.2 | 97.9 | 99.3 | 99.3 | 100.0 |
+| Germany | 121 | 79.3 | 87.6 | 90.9 | 92.6 | 93.4 | 90.1 |
+| Norway | 123 | 74.8 | 87.0 | 88.6 | 88.6 | 92.7 | 91.9 |
+| Austria | 130 | 83.1 | 87.7 | 88.5 | 89.2 | 92.3 | 90.8 |
+| Canada | 114 | 75.4 | 83.3 | 88.6 | 90.4 | 92.1 | 83.3 |
+| Hong Kong | 131 | 77.1 | 87.8 | 88.5 | 90.1 | 91.6 | 82.4 |
+| UK | 117 | 66.7 | 82.9 | 89.7 | 90.6 | 91.5 | 88.9 |
+| Japan | 135 | 65.9 | 79.3 | 83.0 | 85.2 | 89.6 | 89.6 |
+| Indonesia (fresh) | 468 | 69.4 | 77.1 | 82.1 | 84.2 | 88.5 | 88.5 |
+| Spain | 87 | 59.8 | 73.6 | 81.6 | 81.6 | 86.2 | 86.2 |
+| US CFR | 115 | 70.4 | 79.1 | 81.7 | 82.6 | 85.2 | 86.1 |
+| EU | 88 | 56.8 | 73.9 | 76.1 | 81.8 | 84.1 | 83.0 |
+| France (`fr_legi`) | 125 | 39.2 | 44.8 | 47.2 | 50.4 | 56.8 | 56.8 |
+| **thirteen sets, pooled** | **1,897** | **70.6** | **80.0** | **83.4** | **85.2** | **88.2** | **86.6** |
+
+Pooled +1.2 to +1.6 at every cut-off; the right domain answered 1,726 of 1,889. Canada
+(+8.8) and Hong Kong (+9.2) gain most: their questions had gone to a corpus whose gate
+served while their own refused. Two sets lose at @25: Taiwan one question (tw057, rank 21 →
+41, a second domain's results merged above it) and the US CFR one net (us002, us005 to the
+Federal Register `us_fr`; us059 back from `fr_jorf`). Off-topic refusals are the same in
+every set (the gates still decide them). On the human sets (`HUMAN.md` §6), 45.3 → 46.4.
+
+**Chosen from recorded verdicts before it was built.** Every domain's gate on every question
+(`harness/domain_verdicts.py`, 2,480 article and issue questions, 181 human ones), replayed
+under each rule: the right country among the domains searched 2,357 → 2,397 and 146 → 157,
+ranked first 2,064 → 2,086. A heavier lexical weight lost on both (0.3: 2,290 and 139), so
+`DOMAIN_LEXICAL_WEIGHT` stays 0.05.
+
 ### 2026-12-13 · 17 domains, twelve sets
 
 Database `std`, 17 domains, 8,144,135 chunks (`fr_jorf`, `fr_kali`, `fi_finlex`, `us_fr`

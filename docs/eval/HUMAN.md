@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 45.3% Recall@25, 13.4% of answers whole, p50 0.95 s (§6, 2026-12-14).** The sets in `EVAL.md` §2 mostly ask
+**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 46.4% Recall@25 with `DOMAIN_RANK=evidence`, 13.4% of answers whole, p50 0.66 s (§6, 2026-12-14).** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -205,3 +205,10 @@ others' questions are the two gazettes, `fr_jorf` (12: France 5, Spain 3, Austri
 among them) and `at_ris` (6 of Germany's). A question in German routed to Hong Kong or Spain
 is a gate that does not weigh the question's language. These are the numbers to raise
 (`.test/eval/std_human_h3.*.cases.json`).
+
+**With `DOMAIN_RANK=evidence`** (`--label h3ev`, the settings `vera-std` serves since
+2026-12-14; `EVAL.md` §3): 26.5 / 35.9 / 42.0 / 44.2 / **46.4**, the right domain 117/174.
+Norway 61.5, Taiwan 75.0, the US 50.0 at @25 gain; the UK loses one (30.8). The
+whole answer is unchanged (13.4% at @25): the country was the first loss, ✗ the only one.
+Bench on it, warm cache: 1 client p50 664 ms, p95 842; 4 clients p50 962 ms, 4.06
+queries/s; the first pass after a restart, cold, p50 2.4 s.
