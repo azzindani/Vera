@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); measured 2026-12-13 (§6).** The sets in `EVAL.md` §2 mostly ask
+**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 45.3% Recall@25, 13.4% of answers whole, p50 0.95 s (§6, 2026-12-14).** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -153,52 +153,55 @@ LOAD_QUERIES='sets/human/*.json' python dev_tools/eval/harness/load_test.py huma
 
 with the embedder's `QUERY_CACHE=0` for a new question's cost (`load_test.py`).
 
-## 6. Results · `std`, 2026-12-13
-
-**These are the first 175 questions, replaced in §4 because they repeated templates; the 181
-are measured next (`--label h3`), and their numbers replace these.**
+## 6. Results · `std`, 2026-12-14
 
 ```bash
-EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_human --label h2   --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3   --set DOMAIN_LEXICAL_WEIGHT=0.05
+EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_human --label h3 --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3 --set DOMAIN_LEXICAL_WEIGHT=0.05
 ```
 
-The settings `vera-std` serves; 17 domains, 8.14M chunks.
+The settings `vera-std` serves; 17 domains. The 181 questions of §4.
 
 | set | n | @5 | @10 | @15 | @20 | @25 | right domain |
 |---|---|---|---|---|---|---|---|
-| Indonesia | 17 | 64.7 | 70.6 | 70.6 | 76.5 | 76.5 | 17/17 |
-| Japan | 19 | 47.4 | 57.9 | 63.2 | 63.2 | 73.7 | 16/19 |
-| Taiwan | 17 | 35.3 | 52.9 | 58.8 | 58.8 | 64.7 | 10/13 |
-| Austria | 12 | 33.3 | 41.7 | 58.3 | 58.3 | 58.3 | 7/10 |
-| Canada | 9 | 22.2 | 22.2 | 33.3 | 44.4 | 55.6 | 4/9 |
-| Norway | 12 | 25.0 | 50.0 | 50.0 | 50.0 | 50.0 | 10/11 |
-| EU | 11 | 9.1 | 18.2 | 36.4 | 45.5 | 45.5 | 5/10 |
-| Spain | 10 | 30.0 | 30.0 | 30.0 | 40.0 | 40.0 | 6/7 |
-| Hong Kong | 10 | 30.0 | 40.0 | 40.0 | 40.0 | 40.0 | 3/7 |
-| Germany | 18 | 22.2 | 27.8 | 33.3 | 38.9 | 38.9 | 4/18 |
-| UK | 13 | 23.1 | 30.8 | 30.8 | 30.8 | 38.5 | 4/10 |
-| France | 17 | 17.6 | 23.5 | 29.4 | 29.4 | 35.3 | 8/17 |
-| US | 10 | 10.0 | 20.0 | 20.0 | 20.0 | 30.0 | 6/10 |
-| **all** | **175** | **30.3** | **39.4** | **44.6** | **47.4** | **51.4** | **100/158** |
+| Taiwan | 16 | 43.8 | 50.0 | 56.2 | 62.5 | 68.8 | 14/16 |
+| Japan | 17 | 35.3 | 41.2 | 47.1 | 52.9 | 58.8 | 16/17 |
+| Indonesia | 16 | 43.8 | 43.8 | 56.2 | 56.2 | 56.2 | 16/16 |
+| Norway | 13 | 23.1 | 46.2 | 46.2 | 53.8 | 53.8 | 11/13 |
+| Austria | 13 | 15.4 | 23.1 | 38.5 | 46.2 | 53.8 | 5/12 |
+| Germany | 17 | 29.4 | 41.2 | 52.9 | 52.9 | 52.9 | 5/17 |
+| US | 14 | 21.4 | 42.9 | 42.9 | 42.9 | 42.9 | 8/14 |
+| UK | 13 | 7.7 | 23.1 | 23.1 | 38.5 | 38.5 | 7/13 |
+| EU | 11 | 27.3 | 27.3 | 36.4 | 36.4 | 36.4 | 6/8 |
+| France | 12 | 25.0 | 25.0 | 25.0 | 25.0 | 33.3 | 5/12 |
+| Canada | 13 | 15.4 | 30.8 | 30.8 | 30.8 | 30.8 | 4/12 |
+| Spain | 14 | 14.3 | 21.4 | 28.6 | 28.6 | 28.6 | 10/13 |
+| Hong Kong | 12 | 16.7 | 16.7 | 16.7 | 16.7 | 16.7 | 7/11 |
+| **all** | **181** | **25.4** | **34.3** | **39.8** | **43.1** | **45.3** | **114/174** |
 
 | the whole answer, pooled | n | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|---|
-| coverage (share of provisions) | 113 | 18.1 | 26.3 | 31.9 | 33.9 | 35.1 |
-| every provision | 113 | 6.2 | 13.3 | 17.7 | 18.6 | 18.6 |
-| instruments reached (overlap) | 23 | 23.9 | 36.2 | 40.6 | 42.0 | 42.0 |
-| level 1 (citizen) | 65 | 27.7 | 38.5 | 44.6 | 46.2 | 49.2 |
-| level 3 (expert) | 104 | 33.7 | 42.3 | 47.1 | 51.0 | 53.8 |
-| level 4 (enterprise, per country) | 6 | 0.0 | 0.0 | 0.0 | 0.0 | 33.3 |
+| coverage (share of provisions) | 67 | 15.4 | 19.9 | 25.4 | 26.9 | 29.6 |
+| every provision | 67 | 3.0 | 6.0 | 9.0 | 9.0 | 13.4 |
+| instruments reached (overlap) | 13 | 7.7 | 14.1 | 17.9 | 17.9 | 17.9 |
+| level 1 (citizen) | 106 | 22.6 | 34.0 | 37.7 | 40.6 | 42.5 |
+| level 3 (expert) | 64 | 31.2 | 35.9 | 43.8 | 48.4 | 51.6 |
+| level 4 (enterprise, per country) | 11 | 18.2 | 27.3 | 36.4 | 36.4 | 36.4 |
 
-**What it says.** On the article sets the same engine finds 86.6% at @25 (`EVAL.md` §3); on
-questions as people ask them, 51.4%, and the whole answer for fewer than one in five. The
-largest single loss is the country: the right domain answered 100 of 158 answered
-questions (`.test/eval/std_human_h2.*.cases.json`). Germany's situations went to Austria
-(10 of 18) and Spain (3); France's to the collective agreements `fr_kali` (4) and the gazette
-`fr_jorf` (5); English ones from the EU set to Spain (3). Two corpora take questions in
-languages not theirs: `es_boe` (Germany 3, EU 3, Japan, Hong Kong, Austria) and `fr_kali`
-(France 4, Canada, Hong Kong, UK). 17 of 175 were refused outright.
-An answer resting on two instruments reaches 42% of them at @25. Level 4 finds one country's
-provisions for two of six cells. These are the numbers to raise; the article sets no longer
-say how Vera serves a person.
+**The bench** on the same questions, `vera-std` on 8082, while `fr_juri` embedded on the same
+GPU (`LOAD_QUERIES='sets/human/*.json' VERA_HTTP=http://127.0.0.1:8082 load_test.py human-c<n> <n> 60`;
+the embedder's cache was warm from the eval, so this is search cost, ✗ a new question's):
 
+| clients | served | p50 ms | p90 | p95 | max | queries/s | peak `vera-db` CPU |
+|---|---|---|---|---|---|---|---|
+| 1 | 60/60 | 951 | 1248 | 1286 | 1417 | 1.06 | 356% |
+| 4 | 60/60 | 1072 | 1263 | 1327 | 1444 | 3.66 | 1200% |
+
+**What it says.** Wider situations score lower than the first, template-like 175 (51.4% at
+@25, `--label h2`): 45.3%, and the whole answer for 13.4% of multi-provision questions. **The
+country is the largest loss.** When the question's own domain ranks first, 57.9% are found at
+@25 (66/114); when another does, 26.7% (16/60); 7 were refused. The domains that take
+others' questions are the two gazettes, `fr_jorf` (12: France 5, Spain 3, Austria) and `us_fr`
+(11: the US 3, Canada 2, the EU 2), then `es_boe` (7), `hk_elegislation` (7, German questions
+among them) and `at_ris` (6 of Germany's). A question in German routed to Hong Kong or Spain
+is a gate that does not weigh the question's language. These are the numbers to raise
+(`.test/eval/std_human_h3.*.cases.json`).
