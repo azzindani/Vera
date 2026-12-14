@@ -88,7 +88,26 @@ fn domain_selection() -> Result<domains::Selection, ConfigError> {
     Ok(domains::Selection {
         max: parsed("DOMAINS_PER_QUERY", "positive integer", 1usize)?,
         margin: parsed("DOMAIN_MARGIN", "number", 0.0f32)?,
+        by_evidence: domain_rank()?,
     })
+}
+
+/// `DOMAIN_RANK`: `serves` (a domain whose own gate serves ranks first, as measured before
+/// 2026-12-14) or `evidence` (`domains::pick_by_evidence`); empty is unset.
+fn domain_rank() -> Result<bool, ConfigError> {
+    let raw = std::env::var("DOMAIN_RANK")
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| "serves".to_owned());
+    match raw.trim() {
+        "serves" => Ok(false),
+        "evidence" => Ok(true),
+        _ => Err(ConfigError::Invalid {
+            key: "DOMAIN_RANK",
+            value: raw.clone(),
+            kind: "`serves` or `evidence`",
+        }),
+    }
 }
 
 /// `DOMAIN_MERGE`: `dense` or `grouped`; empty is unset, as for every other knob (`parsed`).
@@ -1049,10 +1068,15 @@ async fn dispatch(
             )
             .await;
             let chosen = domains::select(&verdicts, q, limits.selection);
-            let mut out = if let [only] = chosen.as_slice() {
+            // ! A query no domain serves is refused by the winner's own gate, as before.
+            let legal = verdicts.iter().any(|v| v.serves && !v.failed);
+            let mut out = if let [only] = chosen.as_slice()
+                && (only.serves || !legal)
+            {
                 search_knowledge(&only.domain.pipe, &args).await
             } else {
-                // ! A domain chosen though its gate refuses was named by the query
+                // ! A domain chosen though its gate refuses was named by the query, or
+                // ranked first by evidence while another domain's gate served
                 // (`domains::select`): searched without asking that gate again.
                 let pipes = chosen
                     .iter()
@@ -1602,6 +1626,7 @@ mod tests {
             selection: domains::Selection {
                 max: 1,
                 margin: 0.0,
+                by_evidence: false,
             },
             domain_merge: domains::Merge::Dense,
             domain_concurrency: 1,

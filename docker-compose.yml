@@ -228,6 +228,7 @@ services:
       # Multi-domain search (docs/operations/SCALING.md §5). Unset: one domain per query.
       DOMAINS_PER_QUERY: ${DOMAINS_PER_QUERY:-}
       DOMAIN_MARGIN: ${DOMAIN_MARGIN:-}
+      DOMAIN_RANK: ${DOMAIN_RANK:-}
       DOMAIN_MERGE: ${DOMAIN_MERGE:-}
       DOMAIN_CONCURRENCY: ${DOMAIN_CONCURRENCY:-}
     volumes:

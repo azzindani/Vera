@@ -151,6 +151,10 @@ pub(crate) struct Selection {
     /// A domain that serves the query and whose nearest chunk is within this cosine of the
     /// winner's is searched too. 0 searches only ties; 1 every domain that serves.
     pub(crate) margin: f32,
+    /// `DOMAIN_RANK=evidence`: rank by the evidence alone (`holds`, then `standing`), and let a
+    /// domain's own gate decide only whether the query is legal at all (`pick_by_evidence`).
+    /// `false` (`serves`) is the engine every number before 2026-12-14 was measured on.
+    pub(crate) by_evidence: bool,
 }
 
 /// Whether `query` names this jurisdiction. A Latin name is a whole word (`Japan` ✗ in
@@ -189,6 +193,7 @@ pub(crate) fn select<'a, 'v>(
         .iter()
         .map(|v| Seen {
             serves: v.serves,
+            holds: v.holds,
             failed: v.failed,
             standing: v.standing,
             named: v.domain.names.iter().any(|n| names(&lower, n)),
@@ -199,8 +204,11 @@ pub(crate) fn select<'a, 'v>(
 
 /// What selection reads of one domain's verdict.
 #[derive(Debug, Clone, Copy)]
+// ! Four independent facts of one verdict, ✗ states of one machine.
+#[allow(clippy::struct_excessive_bools)]
 struct Seen {
     serves: bool,
+    holds: bool,
     failed: bool,
     standing: f32,
     named: bool,
@@ -208,6 +216,9 @@ struct Seen {
 
 /// `select` over verdicts as `gates` ranked them: the indices searched, in order.
 fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
+    if sel.by_evidence {
+        return pick_by_evidence(seen, sel);
+    }
     let Some(first) = seen.first() else {
         return Vec::new();
     };
@@ -223,6 +234,46 @@ fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
         .filter(|&i| !seen[i].failed && !seen[i].named && near(&seen[i]))
         .collect();
     out.extend(named.into_iter().chain(close).take(sel.max - 1));
+    out
+}
+
+/// `pick` under `DOMAIN_RANK=evidence`.
+///
+/// ! Whether a corpus's own gate serves is a floor measured on that corpus's own questions
+/// (its centroids), ✗ evidence that it answers better than another. Measured on the human
+/// sets (2026-12-14, `HUMAN.md` §6): in 10 of the 64 questions another country answered, the
+/// right corpus's gate refused though its nearest chunk lay nearest of all (a Spanish
+/// tenant, 0.702 against the French gazette's 0.591), so `serves` first sent the question to
+/// whichever corpus served. Here the gates decide only that the query is legal (some domain
+/// serves; none, and it is refused by the winner's gate as before); which domains search it
+/// is the evidence: the ones whose documents hold it, then the nearest chunk with its
+/// lexical weight. A chosen domain whose gate refused is searched without asking again, as
+/// a named one is.
+fn pick_by_evidence(seen: &[Seen], sel: Selection) -> Vec<usize> {
+    if seen.is_empty() {
+        return Vec::new();
+    }
+    if !seen.iter().any(|v| v.serves && !v.failed) {
+        return vec![0];
+    }
+    let mut order: Vec<usize> = (0..seen.len()).filter(|&i| !seen[i].failed).collect();
+    // ! Stable: ties keep the order `gates` ranked them in.
+    order.sort_by(|&a, &b| {
+        seen[b]
+            .holds
+            .cmp(&seen[a].holds)
+            .then(seen[b].standing.total_cmp(&seen[a].standing))
+    });
+    let first = order[0];
+    let mut out = vec![first];
+    if sel.max <= 1 {
+        return out;
+    }
+    let rest = || order.iter().copied().skip(1);
+    let named = rest().filter(|&i| seen[i].named);
+    let close =
+        rest().filter(|&i| !seen[i].named && seen[i].standing >= seen[first].standing - sel.margin);
+    out.extend(named.chain(close).take(sel.max - 1));
     out
 }
 
@@ -529,6 +580,7 @@ mod tests {
     fn seen(serves: bool, standing: f32, named: bool) -> Seen {
         Seen {
             serves,
+            holds: true,
             failed: false,
             standing,
             named,
@@ -543,7 +595,8 @@ mod tests {
                 &v,
                 Selection {
                     max: 1,
-                    margin: 1.0
+                    margin: 1.0,
+                    by_evidence: false,
                 }
             ),
             vec![0]
@@ -611,6 +664,7 @@ mod tests {
         let sel = Selection {
             max: 3,
             margin: 0.02,
+            by_evidence: false,
         };
         assert_eq!(pick(&v, sel), vec![0, 2, 1]);
         // A margin of 1 takes every domain that serves; a refusing one only when named.
@@ -619,7 +673,8 @@ mod tests {
                 &v,
                 Selection {
                     max: 9,
-                    margin: 1.0
+                    margin: 1.0,
+                    by_evidence: false,
                 }
             ),
             vec![0, 2, 1, 3]
@@ -634,7 +689,8 @@ mod tests {
                 &refused,
                 Selection {
                     max: 5,
-                    margin: 1.0
+                    margin: 1.0,
+                    by_evidence: false,
                 }
             ),
             vec![0]
@@ -647,9 +703,52 @@ mod tests {
                 &v,
                 Selection {
                     max: 5,
-                    margin: 1.0
+                    margin: 1.0,
+                    by_evidence: false,
                 }
             ),
+            vec![0]
+        );
+    }
+
+    fn evidence(max: usize, margin: f32) -> Selection {
+        Selection {
+            max,
+            margin,
+            by_evidence: true,
+        }
+    }
+
+    #[test]
+    fn by_evidence_a_refusing_gate_does_not_hide_the_nearest_corpus() {
+        // The Spanish tenant: Spain's gate refuses at 0.702, the French gazette serves at 0.591.
+        let v = [seen(true, 0.591, false), seen(false, 0.702, false)];
+        assert_eq!(pick(&v, evidence(1, 0.05)), vec![1]);
+        assert_eq!(pick(&v, evidence(3, 0.05)), vec![1]);
+        assert_eq!(pick(&v, evidence(3, 0.2)), vec![1, 0]);
+        // Serves-first, as measured before: the gazette.
+        let old = Selection {
+            max: 1,
+            margin: 0.05,
+            by_evidence: false,
+        };
+        assert_eq!(pick(&v, old), vec![0]);
+    }
+
+    #[test]
+    fn by_evidence_holding_the_question_still_comes_first_and_nothing_legal_is_refused() {
+        let mut thin = seen(true, 0.75, false);
+        thin.holds = false;
+        let v = [thin, seen(false, 0.70, false)];
+        assert_eq!(pick(&v, evidence(1, 0.0)), vec![1]);
+        // No domain serves: refused by the winner's gate, as before.
+        let refused = [seen(false, 0.40, false), seen(false, 0.45, true)];
+        assert_eq!(pick(&refused, evidence(5, 1.0)), vec![0]);
+        // A failed gate is never searched.
+        let mut failed = seen(true, 0.90, true);
+        failed.failed = true;
+        assert_eq!(
+            pick(&[seen(true, 0.6, false), failed], evidence(5, 1.0)),
             vec![0]
         );
     }
