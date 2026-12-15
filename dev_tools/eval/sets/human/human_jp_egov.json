@@ -166,12 +166,13 @@
    "query": "大学生の息子が逮捕されたと警察から連絡がありました。起訴されるかどうか決まるまで、最長で何日くらい拘束されるのですか？",
    "answer_identifiers": [
     "刑事訴訟法第二百五条",
-    "刑事訴訟法第二百八条"
+    "刑事訴訟法第二百八条",
+    "刑事訴訟法第二百三条"
    ],
-   "label_provisions": 2,
+   "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "jp_w14",

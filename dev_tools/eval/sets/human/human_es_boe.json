@@ -8,12 +8,14 @@
    "query": "Tengo 63 años y llevo 38 cotizados. ¿Puedo jubilarme ya o tengo que esperar, y cuánto tiempo de paro me queda si me despiden antes?",
    "answer_identifiers": [
     "Real Decreto Legislativo 8/2015, Artículo 205",
-    "Real Decreto Legislativo 8/2015, Artículo 269"
+    "Real Decreto Legislativo 8/2015, Artículo 269",
+    "Real Decreto Legislativo 8/2015, Artículo 207",
+    "Real Decreto Legislativo 8/2015, Artículo 208"
    ],
-   "label_provisions": 2,
+   "label_provisions": 4,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "es_w02",
@@ -36,12 +38,17 @@
    "answer_identifiers": [
     "Real Decreto de 24 de julio de 1889, Artículo 806",
     "Real Decreto de 24 de julio de 1889, Artículo 807",
-    "Real Decreto de 24 de julio de 1889, Artículo 808"
+    "Real Decreto de 24 de julio de 1889, Artículo 808",
+    "Real Decreto de 24 de julio de 1889, Artículo 813",
+    "Real Decreto de 24 de julio de 1889, Artículo 848",
+    "Real Decreto de 24 de julio de 1889, Artículo 849",
+    "Real Decreto de 24 de julio de 1889, Artículo 851",
+    "Real Decreto de 24 de julio de 1889, Artículo 853"
    ],
-   "label_provisions": 3,
+   "label_provisions": 8,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "es_w04",
@@ -90,12 +97,14 @@
    "query": "Mi inquilino lleva cuatro meses sin pagar el alquiler y no contesta. ¿Puedo resolver el contrato y cómo es el procedimiento de desahucio?",
    "answer_identifiers": [
     "Ley 29/1994, Artículo 27",
-    "Ley 1/2000, Artículo 440"
+    "Ley 1/2000, Artículo 440",
+    "Ley 1/2000, Artículo 250",
+    "Ley 1/2000, Artículo 444"
    ],
-   "label_provisions": 2,
+   "label_provisions": 4,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "es_w08",

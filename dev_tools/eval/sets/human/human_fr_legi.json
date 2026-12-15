@@ -22,12 +22,13 @@
    "answer_identifiers": [
     "Code du travail, art. L1237-11",
     "Code du travail, art. L1237-13",
-    "Code du travail, art. L1237-14"
+    "Code du travail, art. L1237-14",
+    "Code du travail, art. L1237-12"
    ],
-   "label_provisions": 3,
+   "label_provisions": 4,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "fr_w03",
@@ -64,12 +65,13 @@
    "query": "Je tiens une boulangerie depuis sept ans dans un local loué. Le bailleur m'envoie un congé sans offre de renouvellement. Ai-je droit au renouvellement du bail, et comment doit-il donner congé ?",
    "answer_identifiers": [
     "Code de commerce, art. L145-8",
-    "Code de commerce, art. L145-9"
+    "Code de commerce, art. L145-9",
+    "Code de commerce, art. L145-14"
    ],
-   "label_provisions": 2,
+   "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "fr_w06",

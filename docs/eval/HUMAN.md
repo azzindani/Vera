@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 47.0% Recall@25 as `vera-std` serves, 14.9% of answers whole, p50 0.62 s (§6, 2026-12-15).** The sets in `EVAL.md` §2 mostly ask
+**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 48.6% Recall@25 as `vera-std` serves, 14.9% of answers whole, p50 0.62 s (§6, 2026-12-15, labels completed).** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -81,7 +81,7 @@ marked ✗ reviewed by a domain expert until one has.
 (`eval_corpus.py std_human`). Each case is `{query, answer_identifiers, level, overlap}`;
 `overlap` marks an answer resting on two instruments or more.
 
-**181 questions, 260 provisions, every label read back from the corpus** (rewritten
+**181 questions, 284 provisions (260 as first written, completed 2026-12-15, §6), every label read back from the corpus** (rewritten
 2026-12-13; the first 175 repeated a handful of templates across countries and are replaced).
 Each corpus's set is drawn from what it holds, one situation per area, with the areas spread
 over the legal life of a person and a company:
@@ -238,3 +238,28 @@ provision of the same instrument is returned, 19.9% absent though their corpus w
 Civil Code's disinheritance articles 848-857, which an answer rests on and the label (the
 forced share, 806-808) left out. The labels are to be completed by reading each
 instrument's section in the corpus, ✗ from what Vera returned.
+
+**The labels completed** (2026-12-15, `--label h4`, the settings `vera-std` serves). For the
+questions whose law was returned without the labelled provision, each instrument's section
+around the label was read in the corpus (✗ in Vera's results) and the provisions an answer
+rests on were added: 24 to 15 questions, among them the Civil Code's disinheritance
+articles (`es_w03`), early retirement (`es_w01`), the eviction procedure for unpaid rent
+(`es_w07`), § 72 UrhG for a hobby photographer's pictures (`de_w09`), the eviction indemnity
+of a commercial lease (`fr_w05`), rehabilitation by a judge's order (`id_w12`), the police's
+48 hours before the prosecutor (`jp_w13`), the posted-worker rule of Regulation 883/2004
+Art. 12 (`eu_w10`). One label was wrong and is replaced: for a group loan's interest
+(`no_w13`) the tax act's § 10-2 (group contributions) gives way to §§ 6-40, 6-41. Now 181
+questions, 284 provisions.
+
+| | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|
+| Recall | 29.3 | 39.2 | 44.2 | 47.5 | **48.6** |
+| coverage (n=67) | 17.4 | 24.2 | 30.1 | 31.6 | 33.5 |
+| every provision | 3.0 | 7.5 | 11.9 | 11.9 | 14.9 |
+| instruments (n=13) | 11.5 | 17.9 | 21.8 | 21.8 | 21.8 |
+| level 1 (106) | 25.5 | 37.7 | 40.6 | 42.5 | 43.4 |
+| level 3 (64) | 35.9 | 42.2 | 50.0 | 56.2 | 57.8 |
+| level 4 (11) | 27.3 | 36.4 | 45.5 | 45.5 | 45.5 |
+
+These are the human sets' numbers from here; `h3` and `h3lang` were measured on the
+incomplete labels. Level 1, the citizen in their own words, is now the lowest: 43.4% at @25.

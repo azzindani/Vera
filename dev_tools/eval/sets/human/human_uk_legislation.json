@@ -101,12 +101,14 @@
    "query": "Our village pub is up for sale and may become flats. Can the community stop the sale long enough to raise money and bid for it?",
    "answer_identifiers": [
     "Localism Act 2011 s. 87",
-    "Localism Act 2011 s. 95"
+    "Localism Act 2011 s. 95",
+    "Localism Act 2011 s. 88",
+    "Localism Act 2011 s. 89"
    ],
-   "label_provisions": 2,
+   "label_provisions": 4,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "uk_w09",

@@ -8,12 +8,13 @@
    "query": "Jeg er selvstendig næringsdrivende frisør og har vært sykmeldt i tre uker. Får jeg sykepenger fra første dag, og hvordan regnes de ut?",
    "answer_identifiers": [
     "LOV-1997-02-28-19 § 8-34",
-    "LOV-1997-02-28-19 § 8-35"
+    "LOV-1997-02-28-19 § 8-35",
+    "LOV-1997-02-28-19 § 8-36"
    ],
-   "label_provisions": 2,
+   "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "no_w02",
@@ -164,13 +165,14 @@
    "level": 4,
    "query": "Vi er et svensk konsern som vurderer å legge et nytt datasenter til Norge og finansiere det med lån fra morselskapet. Kan datterselskapet trekke fra rentene, og kan det senere dele ut utbytte til oss selv om første år går med underskudd?",
    "answer_identifiers": [
-    "LOV-1999-03-26-14 § 10-2",
-    "LOV-1997-06-13-44 § 8-1"
+    "LOV-1997-06-13-44 § 8-1",
+    "LOV-1999-03-26-14 § 6-40",
+    "LOV-1999-03-26-14 § 6-41"
    ],
-   "label_provisions": 2,
+   "label_provisions": 3,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   }
  ]
 }

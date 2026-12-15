@@ -129,12 +129,13 @@
    "answer_identifiers": [
     "Regulation (EC) No 883/2004, Article 11",
     "Regulation (EC) No 883/2004, Article 13",
-    "Directive 96/71/EC, Article 3"
+    "Directive 96/71/EC, Article 3",
+    "Regulation (EC) No 883/2004, Article 12"
    ],
-   "label_provisions": 3,
+   "label_provisions": 4,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "eu_w11",
@@ -143,12 +144,14 @@
    "query": "We are a Chinese toy maker planning to sell plastic toys across the EU and maybe assemble them in Poland. What must we do as the manufacturer before placing toys on the market, and do the chemicals we import need registering?",
    "answer_identifiers": [
     "Directive 2009/48/EC, Article 4",
-    "Regulation (EC) No 1907/2006, Article 6"
+    "Regulation (EC) No 1907/2006, Article 6",
+    "Directive 2009/48/EC, Article 6",
+    "Regulation (EC) No 1907/2006, Article 7"
    ],
-   "label_provisions": 2,
+   "label_provisions": 4,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   }
  ]
 }

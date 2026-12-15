@@ -119,12 +119,13 @@
    "answer_identifiers": [
     "§ 15 UrhG",
     "§ 19a UrhG",
-    "§ 97 UrhG"
+    "§ 97 UrhG",
+    "§ 72 UrhG"
    ],
-   "label_provisions": 3,
+   "label_provisions": 4,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   },
   {
    "id": "de_w10",

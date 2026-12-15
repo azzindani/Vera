@@ -204,12 +204,13 @@
    "query": "我們是一家日本的半導體設備商，打算在台南設廠。可以直接聘請外國工程師和技術人員來台工作嗎？如果透過仲介找到沒有工作許可的外國人來幫忙，公司要負什麼責任？",
    "answer_identifiers": [
     "就業服務法第46條",
-    "就業服務法第44條"
+    "就業服務法第44條",
+    "就業服務法第48條"
    ],
-   "label_provisions": 2,
+   "label_provisions": 3,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
   }
  ]
 }
