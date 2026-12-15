@@ -134,6 +134,37 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-15 · `DOMAIN_LANGUAGE_BONUS=0.05`
+
+The settings of 2026-12-14 plus one: a domain that declares the question's language
+(`config/languages.json`, each domain's `languages` in `config/domains.std.json`) gains 0.05
+on its standing (`domains::Languages`). `vera-std` serves it since 2026-12-15.
+
+```bash
+EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_all --label lang1215   --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3   --set DOMAIN_LEXICAL_WEIGHT=0.05 --set DOMAIN_RANK=evidence --set DOMAIN_LANGUAGE_BONUS=0.05
+```
+
+| set | n | @5 | @10 | @15 | @20 | @25 | @25 on 2026-12-14 |
+|---|---|---|---|---|---|---|---|
+| Taiwan | 143 | 93.0 | 97.2 | 97.9 | 99.3 | 99.3 | 99.3 |
+| Germany | 121 | 80.2 | 89.3 | 91.7 | 93.4 | 95.0 | 93.4 |
+| Austria | 130 | 84.6 | 87.7 | 88.5 | 90.0 | 93.1 | 92.3 |
+| Norway | 123 | 75.6 | 87.8 | 89.4 | 89.4 | 92.7 | 92.7 |
+| UK | 117 | 67.5 | 83.8 | 90.6 | 91.5 | 92.3 | 91.5 |
+| Canada | 114 | 75.4 | 83.3 | 88.6 | 90.4 | 92.1 | 92.1 |
+| Hong Kong | 131 | 77.1 | 87.8 | 88.5 | 90.1 | 91.6 | 91.6 |
+| Japan | 135 | 65.9 | 79.3 | 83.0 | 85.2 | 90.4 | 89.6 |
+| Indonesia (fresh) | 468 | 69.4 | 77.1 | 82.1 | 84.2 | 88.5 | 88.5 |
+| Spain | 87 | 60.9 | 74.7 | 81.6 | 81.6 | 87.4 | 86.2 |
+| US CFR | 115 | 72.2 | 80.9 | 83.5 | 84.3 | 87.0 | 85.2 |
+| EU | 88 | 58.0 | 73.9 | 80.7 | 81.8 | 85.2 | 84.1 |
+| France (`fr_legi`) | 125 | 40.0 | 44.8 | 47.2 | 50.4 | 57.6 | 56.8 |
+| **thirteen sets, pooled** | **1,897** | **71.2** | **80.3** | **83.9** | **85.5** | **88.8** | **88.2** |
+
+No set loses at any cut-off; the right domain answered 1,735 of 1,889 (1,726); off-topic
+refusals the same in every set. The human sets: 28.7 / 38.1 / 42.5 / 45.9 / 47.0 (46.4), the
+right domain 125/174 (117), the whole answer 14.9% (13.4) (`HUMAN.md` §6).
+
 ### 2026-12-14 · `DOMAIN_RANK=evidence`
 
 The same 17 domains and thirteen sets, the same settings plus one: domains ranked by their

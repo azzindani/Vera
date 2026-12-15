@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 46.4% Recall@25 with `DOMAIN_RANK=evidence`, 13.4% of answers whole, p50 0.66 s (§6, 2026-12-14).** The sets in `EVAL.md` §2 mostly ask
+**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 47.0% Recall@25 as `vera-std` serves, 14.9% of answers whole, p50 0.62 s (§6, 2026-12-15).** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -223,3 +223,18 @@ refusals are 17 of 2,661 (0.6%). The seventh, `eu_w07` (an Italian moving to the
 Netherlands), names countries Vera does not serve; EU law answers it, but the same rule
 refuses some 20 off-topic questions (drink-driving in Italy, parental leave in Sweden) that
 EU law would answer wrongly. Neither change pays; the loss to raise is the whole answer.
+
+**With `DOMAIN_LANGUAGE_BONUS=0.05`** (`--label h3lang`, `vera-std` since 2026-12-15, `EVAL.md`
+§3): 28.7 / 38.1 / 42.5 / 45.9 / **47.0**; the right domain 125/174; coverage 31.8, every
+provision 14.9 at @25. Bench on it, warm: 1 client p50 617 ms, p95 771; 4 clients p50 1006 ms,
+3.86 queries/s.
+
+**Where the rest of the whole answer is lost** (`studies/provision_map.py`, 146 provisions of
+the 67 multi-provision questions, top 60 over a 200-deep pool, `DOMAIN_RANK=evidence` before
+the bonus): 28.8% returned in the first 25, 4.1% at 26-60, 36.3% absent while another
+provision of the same instrument is returned, 19.9% absent though their corpus was searched,
+11.0% absent because their corpus was not searched. Depth is not the loss. Part of the
+36.3% is the labels: for a father disinheriting a child (`es_w03`) Vera returned the
+Civil Code's disinheritance articles 848-857, which an answer rests on and the label (the
+forced share, 806-808) left out. The labels are to be completed by reading each
+instrument's section in the corpus, ✗ from what Vera returned.
