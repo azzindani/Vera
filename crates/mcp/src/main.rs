@@ -123,6 +123,14 @@ fn domain_merge() -> Result<domains::Merge, ConfigError> {
     })
 }
 
+/// A file a variable names, or `None` when it is unset or empty.
+fn optional_path(key: &str) -> Option<std::path::PathBuf> {
+    std::env::var(key)
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .map(|v| v.trim().into())
+}
+
 /// A variable with a defensible default, parsed strictly.
 fn parsed<T: std::str::FromStr>(
     key: &'static str,
@@ -254,6 +262,11 @@ struct Settings {
     /// retrieved for it names it too (`docs/design/FAILURE_MODES.md` §4). `None`: no rule
     /// beyond what each corpus declares.
     jurisdictions_file: Option<std::path::PathBuf>,
+    /// `LANGUAGES_FILE`: how a query's language is told (`domains::Languages`).
+    languages_file: Option<std::path::PathBuf>,
+    /// `DOMAIN_LANGUAGE_BONUS`: added to a domain's standing when it declares the query's
+    /// language (`domains::gates`). 0: languages ignored, as before 2026-12-15.
+    domain_language_bonus: f32,
     max_concurrency: usize,
     transport: Transport,
     http_addr: String,
@@ -291,14 +304,10 @@ impl Settings {
             database_url: required("DATABASE_URL")?,
             embed_endpoint: required("EMBED_ENDPOINT")?,
             bm25_vocab: required("BM25_VOCAB")?.into(),
-            domains_file: std::env::var("DOMAINS_FILE")
-                .ok()
-                .filter(|v| !v.trim().is_empty())
-                .map(|v| v.trim().into()),
-            jurisdictions_file: std::env::var("JURISDICTIONS_FILE")
-                .ok()
-                .filter(|v| !v.trim().is_empty())
-                .map(|v| v.trim().into()),
+            domains_file: optional_path("DOMAINS_FILE"),
+            jurisdictions_file: optional_path("JURISDICTIONS_FILE"),
+            languages_file: optional_path("LANGUAGES_FILE"),
+            domain_language_bonus: parsed("DOMAIN_LANGUAGE_BONUS", "number", 0.0f32)?,
 
             max_concurrency: parsed("MAX_CONCURRENCY", "positive integer", 4usize)?,
             transport: parsed("TRANSPORT", "transport (stdio|http)", Transport::Stdio)?,
@@ -448,6 +457,22 @@ impl Settings {
                 key: "DOMAIN_CONCURRENCY",
                 value: "0".into(),
                 kind: "positive integer",
+            });
+        }
+        // ! A cosine bonus: past 1 the language outweighs every cosine; without a file
+        // there is no language to match, and a bonus would silently do nothing.
+        if !(0.0..=1.0).contains(&self.domain_language_bonus) {
+            return Err(ConfigError::Invalid {
+                key: "DOMAIN_LANGUAGE_BONUS",
+                value: self.domain_language_bonus.to_string(),
+                kind: "number from 0 to 1",
+            });
+        }
+        if self.domain_language_bonus > 0.0 && self.languages_file.is_none() {
+            return Err(ConfigError::Invalid {
+                key: "DOMAIN_LANGUAGE_BONUS",
+                value: self.domain_language_bonus.to_string(),
+                kind: "0 unless LANGUAGES_FILE is set",
             });
         }
         Ok(())
@@ -617,7 +642,23 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         selection: s.selection,
         domain_merge: s.domain_merge,
         domain_concurrency: s.domain_concurrency,
+        domain_language_bonus: s.domain_language_bonus,
     };
+    let languages = Arc::new(match &s.languages_file {
+        None => domains::Languages::default(),
+        Some(path) => {
+            let body = std::fs::read_to_string(path)
+                .map_err(|e| format!("LANGUAGES_FILE={} \u{b7} {e}", path.display()))?;
+            let l = domains::Languages::parse(&body)
+                .map_err(|e| format!("LANGUAGES_FILE={} \u{b7} {e}", path.display()))?;
+            log!(
+                "languages \u{b7} {} told \u{b7} bonus {}",
+                l.len(),
+                s.domain_language_bonus
+            );
+            l
+        }
+    });
 
     match s.transport {
         Transport::Http => {
@@ -631,6 +672,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
                 permits,
                 queue_wait: Some(s.queue_wait),
                 limits,
+                languages: languages.clone(),
             });
             log!(
                 "transport http \u{b7} {} \u{b7} queue wait {}ms",
@@ -651,6 +693,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
                 permits,
                 queue_wait: None,
                 limits,
+                languages: languages.clone(),
             });
             serve_stdio(&server).await
         }
@@ -672,6 +715,7 @@ async fn open_domains(
             algorithms: None,
             dsn_env: "DATABASE_URL".to_owned(),
             jurisdiction: Vec::new(),
+            languages: Vec::new(),
         }],
         Some(path) => {
             let body = std::fs::read_to_string(path)
@@ -909,7 +953,17 @@ async fn open_domain(
         .iter()
         .map(|n| n.trim().to_lowercase())
         .collect();
-    Ok(domains::Domain { name, pipe, names })
+    let languages = entry
+        .languages
+        .iter()
+        .map(|n| n.trim().to_lowercase())
+        .collect();
+    Ok(domains::Domain {
+        name,
+        pipe,
+        names,
+        languages,
+    })
 }
 async fn serve_stdio(server: &Server) -> Result<(), Box<dyn std::error::Error>> {
     let mut lines = BufReader::new(tokio::io::stdin()).lines();
@@ -951,6 +1005,8 @@ pub(crate) struct Server {
     /// correct only for a serial transport.
     pub(crate) queue_wait: Option<std::time::Duration>,
     pub(crate) limits: Limits,
+    /// How a query's language is told (`LANGUAGES_FILE`); empty tells none.
+    pub(crate) languages: Arc<domains::Languages>,
 }
 
 /// Caps on what one response may contain.
@@ -972,6 +1028,8 @@ pub(crate) struct Limits {
     pub(crate) domain_merge: domains::Merge,
     /// `DOMAIN_CONCURRENCY` (`search_many`).
     pub(crate) domain_concurrency: usize,
+    /// `DOMAIN_LANGUAGE_BONUS` (`domains::gates`).
+    pub(crate) domain_language_bonus: f32,
 }
 
 impl Server {
@@ -993,7 +1051,14 @@ impl Server {
                 let Some(permit) = self.admit().await else {
                     return Some(protocol::busy(id.as_ref(), self.queue_wait));
                 };
-                let out = dispatch(&self.domains, &self.registry, &params, self.limits).await;
+                let out = dispatch(
+                    &self.domains,
+                    &self.registry,
+                    &params,
+                    self.limits,
+                    &self.languages,
+                )
+                .await;
                 drop(permit);
                 Some(protocol::ok(id.as_ref(), &protocol::tool_content(&out)))
             }
@@ -1029,11 +1094,31 @@ async fn admit_within(
     }
 }
 
+/// Every domain's gate on `q`, ranked, under the engine's limits (`domains::gates`).
+async fn verdicts_for<'a>(
+    domains: &'a [domains::Domain],
+    q: &str,
+    limits: Limits,
+    languages: &domains::Languages,
+) -> Vec<domains::Verdict<'a>> {
+    domains::gates(
+        domains,
+        q,
+        limits.domain_select_lexical,
+        limits.domain_lexical_weight,
+        limits.domain_concurrency,
+        languages.detect(q),
+        limits.domain_language_bonus,
+    )
+    .await
+}
+
 async fn dispatch(
     domains: &[domains::Domain],
     registry: &contract::Registry,
     params: &Value,
     limits: Limits,
+    languages: &domains::Languages,
 ) -> Value {
     let name = params.get("name").and_then(Value::as_str).unwrap_or("");
     let args = params.get("arguments").cloned().unwrap_or(json!({}));
@@ -1059,14 +1144,7 @@ async fn dispatch(
             let Some(q) = args.get("query").and_then(Value::as_str) else {
                 return search_knowledge(&domains[0].pipe, &args).await;
             };
-            let verdicts = domains::gates(
-                domains,
-                q,
-                limits.domain_select_lexical,
-                limits.domain_lexical_weight,
-                limits.domain_concurrency,
-            )
-            .await;
+            let verdicts = verdicts_for(domains, q, limits, languages).await;
             let chosen = domains::select(&verdicts, q, limits.selection);
             // ! A query no domain serves is refused by the winner's own gate, as before.
             let legal = verdicts.iter().any(|v| v.serves && !v.failed);
@@ -1091,17 +1169,11 @@ async fn dispatch(
             let Some(q) = args.get("query").and_then(Value::as_str) else {
                 return explain_routing(&domains[0].pipe, &args).await;
             };
-            let verdicts = domains::gates(
-                domains,
-                q,
-                limits.domain_select_lexical,
-                limits.domain_lexical_weight,
-                limits.domain_concurrency,
-            )
-            .await;
+            let verdicts = verdicts_for(domains, q, limits, languages).await;
             let mut out = explain_routing(&verdicts[0].domain.pipe, &args).await;
             note(&mut out, &verdicts);
             if let Some(obj) = out.as_object_mut() {
+                obj.insert("query_language".into(), json!(languages.detect(q)));
                 obj.insert(
                     "domains".into(),
                     verdicts
@@ -1115,6 +1187,7 @@ async fn dispatch(
                                 "holds_query": v.holds,
                                 "would_serve": v.serves,
                                 "gate_failed": v.failed,
+                                "same_language": v.same_language,
                             })
                         })
                         .collect(),
@@ -1615,6 +1688,8 @@ mod tests {
             bm25_vocab: "/vocab/corpus.bm25.json".into(),
             domains_file: None,
             jurisdictions_file: None,
+            languages_file: None,
+            domain_language_bonus: 0.0,
             max_concurrency: 4,
             transport: Transport::Http,
             http_addr: "0.0.0.0:8081".into(),

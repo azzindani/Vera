@@ -258,6 +258,8 @@ def main() -> None:
                 # ! The engine as served: a question about a country no domain covers is
                 # refused (`FAILURE_MODES.md` §4). Set JURISDICTIONS_FILE= to measure without.
                 "JURISDICTIONS_FILE": "/cfg/jurisdictions.json",
+                # The languages a query is told in; the bonus stays 0 unless `--set`.
+                "LANGUAGES_FILE": "/cfg/languages.json",
             }
             if domains
             else {}

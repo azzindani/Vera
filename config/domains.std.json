@@ -1,5 +1,5 @@
 {
-  "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database `std`, one schema each. Vocabularies are each bundle's own, mounted read-only at /bundles from Ravel's work/. `jurisdiction`: the names a query gives each domain's country; a query naming one searches it too when DOMAINS_PER_QUERY > 1 (SCALING.md §6).",
+  "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database `std`, one schema each. Vocabularies are each bundle's own, mounted read-only at /bundles from Ravel's work/. `jurisdiction`: the names a query gives each domain's country; a query naming one searches it too when DOMAINS_PER_QUERY > 1 (SCALING.md §6). `languages`: the languages its documents are written in, as config/languages.json names them; a query detected in one adds DOMAIN_LANGUAGE_BONUS to the domain's standing.",
   "domains": [
     {
       "name": "ca_laws",
@@ -9,6 +9,10 @@
       "jurisdiction": [
         "Canada",
         "Canadian"
+      ],
+      "languages": [
+        "en",
+        "fr"
       ]
     },
     {
@@ -23,6 +27,9 @@
         "American",
         "Code of Federal Regulations",
         "CFR"
+      ],
+      "languages": [
+        "en"
       ]
     },
     {
@@ -34,6 +41,9 @@
         "Japan",
         "Japanese",
         "日本"
+      ],
+      "languages": [
+        "ja"
       ]
     },
     {
@@ -49,6 +59,9 @@
         "deutsche",
         "deutschen",
         "deutsches"
+      ],
+      "languages": [
+        "de"
       ]
     },
     {
@@ -60,6 +73,9 @@
         "European Union",
         "EU",
         "European"
+      ],
+      "languages": [
+        "en"
       ]
     },
     {
@@ -73,6 +89,9 @@
         "USA",
         "American",
         "Federal Register"
+      ],
+      "languages": [
+        "en"
       ]
     },
     {
@@ -84,6 +103,9 @@
         "Indonesia",
         "Indonesian",
         "Republik Indonesia"
+      ],
+      "languages": [
+        "id"
       ]
     },
     {
@@ -98,6 +120,9 @@
         "française",
         "francais",
         "francaise"
+      ],
+      "languages": [
+        "fr"
       ]
     },
     {
@@ -113,6 +138,9 @@
         "española",
         "espana",
         "espanol"
+      ],
+      "languages": [
+        "es"
       ]
     },
     {
@@ -126,6 +154,9 @@
         "Norge",
         "norsk",
         "norske"
+      ],
+      "languages": [
+        "no"
       ]
     },
     {
@@ -142,6 +173,9 @@
         "England",
         "Scotland",
         "Wales"
+      ],
+      "languages": [
+        "en"
       ]
     },
     {
@@ -155,6 +189,9 @@
         "台灣",
         "臺灣",
         "中華民國"
+      ],
+      "languages": [
+        "zh"
       ]
     },
     {
@@ -166,6 +203,10 @@
         "Hong Kong",
         "HKSAR",
         "香港"
+      ],
+      "languages": [
+        "en",
+        "zh"
       ]
     },
     {
@@ -180,6 +221,9 @@
         "österreichisch",
         "österreichischen",
         "österreichische"
+      ],
+      "languages": [
+        "de"
       ]
     },
     {
@@ -193,6 +237,9 @@
         "Suomi",
         "Suomen",
         "suomalainen"
+      ],
+      "languages": [
+        "fi"
       ]
     },
     {
@@ -209,6 +256,9 @@
         "francaise",
         "convention collective",
         "conventions collectives"
+      ],
+      "languages": [
+        "fr"
       ]
     },
     {
@@ -225,6 +275,9 @@
         "francaise",
         "Journal officiel",
         "JORF"
+      ],
+      "languages": [
+        "fr"
       ]
     }
   ]

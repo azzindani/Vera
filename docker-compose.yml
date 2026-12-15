@@ -223,6 +223,8 @@ services:
       DOMAINS_FILE: ${DOMAINS_FILE:-}
       # The world's jurisdictions (config/jurisdictions.json, FAILURE_MODES.md §4).
       JURISDICTIONS_FILE: ${JURISDICTIONS_FILE:-}
+      LANGUAGES_FILE: ${LANGUAGES_FILE:-}
+      DOMAIN_LANGUAGE_BONUS: ${DOMAIN_LANGUAGE_BONUS:-}
       DOMAIN_SELECT_LEXICAL: ${DOMAIN_SELECT_LEXICAL:-}
       DOMAIN_LEXICAL_WEIGHT: ${DOMAIN_LEXICAL_WEIGHT:-}
       # Multi-domain search (docs/operations/SCALING.md §5). Unset: one domain per query.

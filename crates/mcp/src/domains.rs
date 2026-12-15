@@ -9,7 +9,7 @@
 //! ! The agent still never names a domain (`CLAUDE.md` §7.13). Each domain's own gate
 //! judges the query, and the best domain that would serve it answers ([`gates`]).
 
-use std::collections::{BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -43,6 +43,11 @@ pub(crate) struct Entry {
     /// (`select`), up to `DOMAINS_PER_QUERY`. Absent: never named.
     #[serde(default)]
     pub(crate) jurisdiction: Vec<String>,
+    /// The languages its documents are written in, as `LANGUAGES_FILE` names them (`de`,
+    /// `ja`). A query detected in one of them adds `DOMAIN_LANGUAGE_BONUS` to this domain's
+    /// standing (`gates`). Absent: no language, never the bonus.
+    #[serde(default)]
+    pub(crate) languages: Vec<String>,
 }
 
 fn default_dsn_env() -> String {
@@ -141,6 +146,128 @@ pub(crate) struct Domain {
     pub(crate) pipe: Arc<Pipeline>,
     /// Its jurisdiction's names, lowercased (`Entry::jurisdiction`).
     pub(crate) names: Vec<String>,
+    /// Its documents' languages, lowercased (`Entry::languages`).
+    pub(crate) languages: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LanguagesFile {
+    /// The file's own notes, ignored.
+    #[serde(default, rename = "_doc")]
+    _doc: Option<serde_json::Value>,
+    /// Tried first, in order: a query holding any character of a range is in that language.
+    #[serde(default)]
+    scripts: Vec<ScriptEntry>,
+    /// Then the language whose words the query holds most of; a tie is no language.
+    #[serde(default)]
+    stopwords: BTreeMap<String, Vec<String>>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ScriptEntry {
+    language: String,
+    /// Code point ranges, `"3040-30FF"`, hexadecimal, inclusive.
+    ranges: Vec<String>,
+}
+
+/// How a query's language is told (`LANGUAGES_FILE`, `DOMAIN_LANGUAGE_BONUS`).
+///
+/// ! Declared, ✗ compiled in: which scripts and words mark a language is data about the
+/// languages served, as the jurisdictions are. Deliberately coarse: a script decides
+/// Japanese and Chinese, the most frequent function words the Latin-script languages; a
+/// query with none of them, or a tie, has no language and earns no domain the bonus.
+///
+/// ! Why it exists. With one vector space for every language, a German question about
+/// household insurance lay nearer English policy text in the US Federal Register (0.631)
+/// than the German insurance law (0.577), and `us_fr` answered it (2026-12-15,
+/// `HUMAN.md` §6). Replayed over the recorded verdicts, a bonus of 0.05 for the domain in
+/// the question's language put the right country first in 129 of 181 human questions
+/// (120 without) and 2,097 of 2,480 article and issue questions (2,086); a bonus that
+/// decides alone (1.0) lost the article sets (1,990): EU and English corpora answer
+/// questions asked in other languages.
+#[derive(Debug, Default)]
+pub(crate) struct Languages {
+    scripts: Vec<(String, Vec<(u32, u32)>)>,
+    stopwords: Vec<(String, HashSet<String>)>,
+}
+
+impl Languages {
+    /// Parse a `LANGUAGES_FILE`.
+    ///
+    /// # Errors
+    /// Malformed JSON, an unknown key, an empty language, or a range that is not `HEX-HEX`
+    /// in order.
+    pub(crate) fn parse(body: &str) -> Result<Self, String> {
+        let file: LanguagesFile = serde_json::from_str(body).map_err(|e| e.to_string())?;
+        let mut out = Self::default();
+        for s in file.scripts {
+            let lang = s.language.trim().to_lowercase();
+            if lang.is_empty() {
+                return Err("a script with no language".to_owned());
+            }
+            let mut ranges = Vec::new();
+            for r in &s.ranges {
+                let bad = || format!("{lang}: range {r:?} is not HEX-HEX in order");
+                let (a, b) = r.split_once('-').ok_or_else(bad)?;
+                let a = u32::from_str_radix(a.trim(), 16).map_err(|_| bad())?;
+                let b = u32::from_str_radix(b.trim(), 16).map_err(|_| bad())?;
+                if a > b {
+                    return Err(bad());
+                }
+                ranges.push((a, b));
+            }
+            out.scripts.push((lang, ranges));
+        }
+        for (lang, words) in file.stopwords {
+            let lang = lang.trim().to_lowercase();
+            if lang.is_empty() {
+                return Err("stopwords with no language".to_owned());
+            }
+            let set = words
+                .iter()
+                .map(|w| w.trim().to_lowercase())
+                .filter(|w| !w.is_empty());
+            out.stopwords.push((lang, set.collect()));
+        }
+        Ok(out)
+    }
+
+    /// How many languages it can tell.
+    pub(crate) fn len(&self) -> usize {
+        self.scripts.len() + self.stopwords.len()
+    }
+
+    /// The query's language, or `None` when nothing marks one or two tie.
+    pub(crate) fn detect(&self, query: &str) -> Option<&str> {
+        for (lang, ranges) in &self.scripts {
+            let held = |c: char| ranges.iter().any(|&(a, b)| (a..=b).contains(&u32::from(c)));
+            if query.chars().any(held) {
+                return Some(lang);
+            }
+        }
+        let lower = query.to_lowercase();
+        let words: Vec<&str> = lower
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .collect();
+        let mut best: Option<(&str, usize)> = None;
+        let mut tie = false;
+        for (lang, set) in &self.stopwords {
+            let n = words.iter().filter(|w| set.contains(**w)).count();
+            match best {
+                _ if n == 0 => {}
+                Some((_, m)) if n == m => tie = true,
+                Some((_, m)) if n < m => {}
+                _ => {
+                    best = Some((lang, n));
+                    tie = false;
+                }
+            }
+        }
+        if tie { None } else { best.map(|(l, _)| l) }
+    }
 }
 
 /// How many domains one query searches, and which (`DOMAINS_PER_QUERY`, `DOMAIN_MARGIN`).
@@ -278,6 +405,8 @@ fn pick_by_evidence(seen: &[Seen], sel: Selection) -> Vec<usize> {
 }
 
 /// One domain's gate on one query.
+// ! Independent facts of one verdict, ✗ states of one machine.
+#[allow(clippy::struct_excessive_bools)]
 pub(crate) struct Verdict<'a> {
     pub(crate) domain: &'a Domain,
     pub(crate) serves: bool,
@@ -291,6 +420,8 @@ pub(crate) struct Verdict<'a> {
     pub(crate) holds: bool,
     /// The gate could not be asked (the embedder or the database failed).
     pub(crate) failed: bool,
+    /// The domain declares the language the query was detected in (`Languages`).
+    pub(crate) same_language: bool,
     /// What ranks domains that serve and hold the query alike, and what `DOMAIN_MARGIN` is
     /// measured on: `nearest_chunk + DOMAIN_LEXICAL_WEIGHT × lexical`. At weight 0 it is the
     /// nearest chunk, as every number before 2026-12-12 was measured.
@@ -333,6 +464,8 @@ pub(crate) async fn gates<'a>(
     min_lexical: f32,
     lexical_weight: f32,
     concurrency: usize,
+    language: Option<&str>,
+    language_bonus: f32,
 ) -> Vec<Verdict<'a>> {
     let mut replies: Vec<Option<Result<_, _>>> = Vec::with_capacity(domains.len());
     replies.resize_with(domains.len(), || None);
@@ -356,27 +489,33 @@ pub(crate) async fn gates<'a>(
     let mut out: Vec<Verdict<'a>> = domains
         .iter()
         .zip(replies)
-        .map(|(domain, reply)| match reply {
-            Some(Ok(r)) => Verdict {
-                domain,
-                serves: !r.would_refuse,
-                similarity: r.centroid_similarity,
-                nearest_chunk: r.nearest_chunk,
-                lexical: r.lexical_evidence,
-                holds: r.lexical_evidence >= min_lexical,
-                failed: false,
-                standing: standing(r.nearest_chunk, r.lexical_evidence, lexical_weight),
-            },
-            Some(Err(_)) | None => Verdict {
-                domain,
-                serves: false,
-                similarity: f32::NEG_INFINITY,
-                nearest_chunk: f32::NEG_INFINITY,
-                lexical: 0.0,
-                holds: false,
-                failed: true,
-                standing: f32::NEG_INFINITY,
-            },
+        .map(|(domain, reply)| {
+            let same_language = language.is_some_and(|l| domain.languages.iter().any(|d| d == l));
+            let bonus = if same_language { language_bonus } else { 0.0 };
+            match reply {
+                Some(Ok(r)) => Verdict {
+                    domain,
+                    serves: !r.would_refuse,
+                    similarity: r.centroid_similarity,
+                    nearest_chunk: r.nearest_chunk,
+                    lexical: r.lexical_evidence,
+                    holds: r.lexical_evidence >= min_lexical,
+                    failed: false,
+                    same_language,
+                    standing: standing(r.nearest_chunk, r.lexical_evidence, lexical_weight) + bonus,
+                },
+                Some(Err(_)) | None => Verdict {
+                    domain,
+                    serves: false,
+                    similarity: f32::NEG_INFINITY,
+                    nearest_chunk: f32::NEG_INFINITY,
+                    lexical: 0.0,
+                    holds: false,
+                    failed: true,
+                    same_language,
+                    standing: f32::NEG_INFINITY,
+                },
+            }
         })
         .collect();
     rank(&mut out);
@@ -652,6 +791,35 @@ mod tests {
     }
 
     #[test]
+    fn the_shipped_languages_file_tells_every_language_the_std_domains_declare() {
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../config/");
+        let body = std::fs::read_to_string(format!("{root}languages.json")).expect("file");
+        let l = Languages::parse(&body).expect("valid");
+        let std = std::fs::read_to_string(format!("{root}domains.std.json")).expect("file");
+        let told: Vec<&str> = l
+            .scripts
+            .iter()
+            .map(|(x, _)| x.as_str())
+            .chain(l.stopwords.iter().map(|(x, _)| x.as_str()))
+            .collect();
+        for e in parse(&std).expect("domains") {
+            assert!(!e.languages.is_empty(), "{} declares no language", e.name);
+            for lang in &e.languages {
+                assert!(
+                    told.contains(&lang.as_str()),
+                    "{}: {lang} is not told",
+                    e.name
+                );
+            }
+        }
+        assert_eq!(l.detect("我的房東不退押金"), Some("zh"));
+        assert_eq!(
+            l.detect("Saya mau membeli rumah dengan sertifikat"),
+            Some("id")
+        );
+    }
+
+    #[test]
     fn named_jurisdictions_come_first_then_the_near_ones_up_to_the_cap() {
         // Japan wins; the query names Germany, which its gate refuses (an English question
         // below the floor), and France and Spain lie near.
@@ -751,6 +919,35 @@ mod tests {
             pick(&[seen(true, 0.6, false), failed], evidence(5, 1.0)),
             vec![0]
         );
+    }
+
+    #[test]
+    fn a_query_is_told_by_its_script_first_then_by_its_words() {
+        let l = Languages::parse(
+            r#"{"_doc": "x",
+                "scripts": [{"language": "ja", "ranges": ["3040-30FF"]},
+                            {"language": "zh", "ranges": ["4E00-9FFF"]}],
+                "stopwords": {"de": ["der", "die", "und", "ich"],
+                              "en": ["the", "and", "i", "my"]}}"#,
+        )
+        .expect("valid");
+        assert_eq!(l.len(), 4);
+        assert_eq!(
+            l.detect("会社法の取締役"),
+            Some("ja"),
+            "kana decides before Han"
+        );
+        assert_eq!(l.detect("勞動基準法第17條"), Some("zh"));
+        assert_eq!(l.detect("Ich habe die Kündigung und der Chef"), Some("de"));
+        assert_eq!(l.detect("My landlord and the deposit"), Some("en"));
+        assert_eq!(l.detect("Rollator"), None, "no marked word: no language");
+        assert_eq!(l.detect("ich my"), None, "a tie: no language");
+        assert!(
+            Languages::parse(r#"{"scripts": [{"language": "ja", "ranges": ["30FF-3040"]}]}"#)
+                .is_err()
+        );
+        assert!(Languages::parse(r#"{"scripts": [{"language": " ", "ranges": []}]}"#).is_err());
+        assert!(Languages::parse(r#"{"words": {}}"#).is_err());
     }
 
     #[test]
