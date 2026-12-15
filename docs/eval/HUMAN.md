@@ -212,3 +212,14 @@ Norway 61.5, Taiwan 75.0, the US 50.0 at @25 gain; the UK loses one (30.8). The
 whole answer is unchanged (13.4% at @25): the country was the first loss, ✗ the only one.
 Bench on it, warm cache: 1 client p50 664 ms, p95 842; 4 clients p50 962 ms, 4.06
 queries/s; the first pass after a restart, cold, p50 2.4 s.
+
+**The 7 refusals, examined and left** (2026-12-15, from the recorded verdicts
+`.test/eval/verdicts_{human,articles}_h3.jsonl`). Six lie under the gate's centroid floor
+(0.52) with strong evidence elsewhere (`hk_w08`: nearest chunk 0.805; `es_w05`: 63% of the
+question's IDF mass in `es_boe`). A rescue, serve when a domain's nearest chunk and lexical
+evidence both clear a bar, was replayed over 2,661 in-domain and 263 off-topic questions:
+every bar that rescues ~8 refused questions also serves 7 to 63 off-topic ones, and
+refusals are 17 of 2,661 (0.6%). The seventh, `eu_w07` (an Italian moving to the
+Netherlands), names countries Vera does not serve; EU law answers it, but the same rule
+refuses some 20 off-topic questions (drink-driving in Italy, parental leave in Sweden) that
+EU law would answer wrongly. Neither change pays; the loss to raise is the whole answer.
