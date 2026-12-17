@@ -29,8 +29,13 @@ URL = os.environ.get("VERA_HTTP", "http://127.0.0.1:8082").rstrip("/") + "/mcp"
 
 
 def own_of(name: str) -> str:
-    """The corpus a set was drafted from: `queries_at_ris.json`, `issues_at_ris.json`."""
+    """The corpus a set was drafted from: `queries_at_ris.json`, `issues_at_ris.json`,
+    `calibration/at_ris.train.json`."""
     stem = Path(name).stem
+    # ! A calibration set is named `<corpus>.<split>.json`: before 2026-12-17 every one of
+    # them fell through to Indonesia.
+    if stem.endswith((".train", ".holdout")):
+        return stem.rsplit(".", 1)[0]
     if stem in ("queries", "queries_fresh"):
         return "id_reg_markdown"
     for prefix in ("queries_", "issues_", "human_"):

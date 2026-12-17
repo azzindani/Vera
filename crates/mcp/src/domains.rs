@@ -22,7 +22,7 @@ use crate::pipeline::Pipeline;
 ///
 /// ! It names the variable that holds the connection string, ✗ the string: a DSN carries
 /// a password (`CLAUDE.md` §7.14), and this file is meant to live in git.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Entry {
     /// What `list_domains` calls it: `id_reg`, `ca_laws`.
@@ -48,6 +48,12 @@ pub(crate) struct Entry {
     /// standing (`gates`). Absent: no language, never the bonus.
     #[serde(default)]
     pub(crate) languages: Vec<String>,
+    /// How near its nearest chunk lies to a question that is NOT its own: the 99th
+    /// percentile over questions drafted from the other corpora (`domain_baselines.py`).
+    /// `DOMAIN_BASELINE_WEIGHT` × it is taken off this domain's standing (`gates`).
+    /// Absent: 0, never corrected.
+    #[serde(default)]
+    pub(crate) baseline: Option<f32>,
 }
 
 fn default_dsn_env() -> String {
@@ -148,6 +154,19 @@ pub(crate) struct Domain {
     pub(crate) names: Vec<String>,
     /// Its documents' languages, lowercased (`Entry::languages`).
     pub(crate) languages: Vec<String>,
+    /// Its off-topic nearest chunk (`Entry::baseline`), 0 when undeclared.
+    pub(crate) baseline: f32,
+}
+
+/// What a domain's standing is made of besides its nearest chunk (`gates`).
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub(crate) struct Weights {
+    /// `DOMAIN_LEXICAL_WEIGHT`: × the gate's lexical evidence.
+    pub(crate) lexical: f32,
+    /// `DOMAIN_LANGUAGE_BONUS`: added when the domain declares the query's language.
+    pub(crate) language_bonus: f32,
+    /// `DOMAIN_BASELINE_WEIGHT`: × the domain's `baseline`, taken off.
+    pub(crate) baseline: f32,
 }
 
 #[derive(Debug, Deserialize)]
@@ -452,6 +471,14 @@ pub(crate) struct Verdict<'a> {
 /// chosen on the training questions (`queries.json`, Canada's calibration set): 0.20-0.30
 /// all selected every one of 670 correctly, and the lowest a right domain scored was 0.24.
 ///
+/// ! A big corpus finds a near chunk for anything. The nearest chunk is a maximum, and a
+/// maximum over 2.6 million chunks (`fr_jorf`) lies higher than one over 47 thousand
+/// (`fi_finlex`) for the same unrelated question: a Norwegian question on hiring a welder
+/// (`no_w04`) lay 0.661 from the French gazette, 0.575 from Norway's own law. So each
+/// domain may declare `baseline`, how near its nearest chunk lies to questions that are
+/// not its own, and `weights.baseline` × it is taken off: what ranks is how far a domain
+/// rises above its own noise (`EVAL.md` §3, 2026-12-17).
+///
 /// ! The first domain alone, then the rest `concurrency` at a time (`DOMAIN_CONCURRENCY`):
 /// each asks the embedder for the same text, and after the first the embedder's query
 /// cache answers (`EMBEDDING.md`, `QUERY_CACHE`), so what is left per domain is its
@@ -462,10 +489,9 @@ pub(crate) async fn gates<'a>(
     domains: &'a [Domain],
     query: &str,
     min_lexical: f32,
-    lexical_weight: f32,
+    weights: Weights,
     concurrency: usize,
     language: Option<&str>,
-    language_bonus: f32,
 ) -> Vec<Verdict<'a>> {
     let mut replies: Vec<Option<Result<_, _>>> = Vec::with_capacity(domains.len());
     replies.resize_with(domains.len(), || None);
@@ -491,7 +517,11 @@ pub(crate) async fn gates<'a>(
         .zip(replies)
         .map(|(domain, reply)| {
             let same_language = language.is_some_and(|l| domain.languages.iter().any(|d| d == l));
-            let bonus = if same_language { language_bonus } else { 0.0 };
+            let bonus = if same_language {
+                weights.language_bonus
+            } else {
+                0.0
+            } - weights.baseline * domain.baseline;
             match reply {
                 Some(Ok(r)) => Verdict {
                     domain,
@@ -502,7 +532,8 @@ pub(crate) async fn gates<'a>(
                     holds: r.lexical_evidence >= min_lexical,
                     failed: false,
                     same_language,
-                    standing: standing(r.nearest_chunk, r.lexical_evidence, lexical_weight) + bonus,
+                    standing: standing(r.nearest_chunk, r.lexical_evidence, weights.lexical)
+                        + bonus,
                 },
                 Some(Err(_)) | None => Verdict {
                     domain,
@@ -788,6 +819,16 @@ mod tests {
         for gone in ["australia", "new zealand", "澳洲", "singapore", "印度"] {
             assert!(w.foreign.iter().any(|n| n == gone), "{gone} is foreign");
         }
+    }
+
+    #[test]
+    fn a_domain_may_declare_its_baseline_and_absent_is_none() {
+        let e = parse(
+            r#"{"domains": [{"name": "a", "vocab": "/v", "baseline": 0.61}, {"name": "b", "vocab": "/v"}]}"#,
+        )
+        .expect("valid");
+        assert_eq!(e[0].baseline, Some(0.61));
+        assert_eq!(e[1].baseline, None);
     }
 
     #[test]

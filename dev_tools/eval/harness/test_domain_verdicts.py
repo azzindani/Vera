@@ -21,6 +21,8 @@ def test_own_of_names_the_corpus_a_set_was_drafted_from() -> None:
     assert dv.own_of("issues_uk_legislation.json") == "uk_legislation"
     assert dv.own_of("queries.json") == "id_reg_markdown"
     assert dv.own_of("queries_fresh.json") == "id_reg_markdown"
+    assert dv.own_of("sets/calibration/at_ris.train.json") == "at_ris"
+    assert dv.own_of("id_reg_markdown.train.json") == "id_reg_markdown"
 
 
 def test_simulate_counts_own_corpus_searched_and_skips_off_topic() -> None:

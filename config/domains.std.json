@@ -13,7 +13,8 @@
       "languages": [
         "en",
         "fr"
-      ]
+      ],
+      "baseline": 0.7397
     },
     {
       "name": "us_cfr",
@@ -30,7 +31,8 @@
       ],
       "languages": [
         "en"
-      ]
+      ],
+      "baseline": 0.7387
     },
     {
       "name": "jp_egov",
@@ -44,7 +46,8 @@
       ],
       "languages": [
         "ja"
-      ]
+      ],
+      "baseline": 0.7146
     },
     {
       "name": "de_gii",
@@ -62,7 +65,8 @@
       ],
       "languages": [
         "de"
-      ]
+      ],
+      "baseline": 0.7102
     },
     {
       "name": "eu_lex",
@@ -76,7 +80,8 @@
       ],
       "languages": [
         "en"
-      ]
+      ],
+      "baseline": 0.7266
     },
     {
       "name": "us_fr",
@@ -92,7 +97,8 @@
       ],
       "languages": [
         "en"
-      ]
+      ],
+      "baseline": 0.75
     },
     {
       "name": "id_reg_markdown",
@@ -106,7 +112,8 @@
       ],
       "languages": [
         "id"
-      ]
+      ],
+      "baseline": 0.6659
     },
     {
       "name": "fr_legi",
@@ -123,7 +130,8 @@
       ],
       "languages": [
         "fr"
-      ]
+      ],
+      "baseline": 0.702
     },
     {
       "name": "es_boe",
@@ -141,7 +149,8 @@
       ],
       "languages": [
         "es"
-      ]
+      ],
+      "baseline": 0.7399
     },
     {
       "name": "no_lovdata",
@@ -157,7 +166,8 @@
       ],
       "languages": [
         "no"
-      ]
+      ],
+      "baseline": 0.6578
     },
     {
       "name": "uk_legislation",
@@ -176,7 +186,8 @@
       ],
       "languages": [
         "en"
-      ]
+      ],
+      "baseline": 0.721
     },
     {
       "name": "tw_law",
@@ -192,7 +203,8 @@
       ],
       "languages": [
         "zh"
-      ]
+      ],
+      "baseline": 0.7301
     },
     {
       "name": "hk_elegislation",
@@ -207,7 +219,8 @@
       "languages": [
         "en",
         "zh"
-      ]
+      ],
+      "baseline": 0.7266
     },
     {
       "name": "at_ris",
@@ -224,7 +237,8 @@
       ],
       "languages": [
         "de"
-      ]
+      ],
+      "baseline": 0.7269
     },
     {
       "name": "fi_finlex",
@@ -240,7 +254,8 @@
       ],
       "languages": [
         "fi"
-      ]
+      ],
+      "baseline": 0.5831
     },
     {
       "name": "fr_kali",
@@ -259,7 +274,8 @@
       ],
       "languages": [
         "fr"
-      ]
+      ],
+      "baseline": 0.7061
     },
     {
       "name": "fr_jorf",
@@ -278,7 +294,8 @@
       ],
       "languages": [
         "fr"
-      ]
+      ],
+      "baseline": 0.8264
     }
   ]
 }

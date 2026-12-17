@@ -267,6 +267,9 @@ struct Settings {
     /// `DOMAIN_LANGUAGE_BONUS`: added to a domain's standing when it declares the query's
     /// language (`domains::gates`). 0: languages ignored, as before 2026-12-15.
     domain_language_bonus: f32,
+    /// `DOMAIN_BASELINE_WEIGHT`: × each domain's declared `baseline`, taken off its
+    /// standing (`domains::gates`). 0: raw nearest chunks, as before 2026-12-17.
+    domain_baseline_weight: f32,
     max_concurrency: usize,
     transport: Transport,
     http_addr: String,
@@ -308,6 +311,7 @@ impl Settings {
             jurisdictions_file: optional_path("JURISDICTIONS_FILE"),
             languages_file: optional_path("LANGUAGES_FILE"),
             domain_language_bonus: parsed("DOMAIN_LANGUAGE_BONUS", "number", 0.0f32)?,
+            domain_baseline_weight: parsed("DOMAIN_BASELINE_WEIGHT", "number", 0.0f32)?,
 
             max_concurrency: parsed("MAX_CONCURRENCY", "positive integer", 4usize)?,
             transport: parsed("TRANSPORT", "transport (stdio|http)", Transport::Stdio)?,
@@ -465,6 +469,13 @@ impl Settings {
             return Err(ConfigError::Invalid {
                 key: "DOMAIN_LANGUAGE_BONUS",
                 value: self.domain_language_bonus.to_string(),
+                kind: "number from 0 to 1",
+            });
+        }
+        if !(0.0..=1.0).contains(&self.domain_baseline_weight) {
+            return Err(ConfigError::Invalid {
+                key: "DOMAIN_BASELINE_WEIGHT",
+                value: self.domain_baseline_weight.to_string(),
                 kind: "number from 0 to 1",
             });
         }
@@ -643,6 +654,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         domain_merge: s.domain_merge,
         domain_concurrency: s.domain_concurrency,
         domain_language_bonus: s.domain_language_bonus,
+        domain_baseline_weight: s.domain_baseline_weight,
     };
     let languages = Arc::new(match &s.languages_file {
         None => domains::Languages::default(),
@@ -716,6 +728,7 @@ async fn open_domains(
             dsn_env: "DATABASE_URL".to_owned(),
             jurisdiction: Vec::new(),
             languages: Vec::new(),
+            baseline: None,
         }],
         Some(path) => {
             let body = std::fs::read_to_string(path)
@@ -963,6 +976,7 @@ async fn open_domain(
         pipe,
         names,
         languages,
+        baseline: entry.baseline.unwrap_or(0.0),
     })
 }
 async fn serve_stdio(server: &Server) -> Result<(), Box<dyn std::error::Error>> {
@@ -1030,6 +1044,8 @@ pub(crate) struct Limits {
     pub(crate) domain_concurrency: usize,
     /// `DOMAIN_LANGUAGE_BONUS` (`domains::gates`).
     pub(crate) domain_language_bonus: f32,
+    /// `DOMAIN_BASELINE_WEIGHT` (`domains::gates`).
+    pub(crate) domain_baseline_weight: f32,
 }
 
 impl Server {
@@ -1105,10 +1121,13 @@ async fn verdicts_for<'a>(
         domains,
         q,
         limits.domain_select_lexical,
-        limits.domain_lexical_weight,
+        domains::Weights {
+            lexical: limits.domain_lexical_weight,
+            language_bonus: limits.domain_language_bonus,
+            baseline: limits.domain_baseline_weight,
+        },
         limits.domain_concurrency,
         languages.detect(q),
-        limits.domain_language_bonus,
     )
     .await
 }
@@ -1690,6 +1709,7 @@ mod tests {
             jurisdictions_file: None,
             languages_file: None,
             domain_language_bonus: 0.0,
+            domain_baseline_weight: 0.0,
             max_concurrency: 4,
             transport: Transport::Http,
             http_addr: "0.0.0.0:8081".into(),
@@ -1740,6 +1760,18 @@ mod tests {
         // would refuse to start on \u2014 which no operator would ever see, because
         // they would have set the variable.
         assert!(settings().validate().is_ok());
+    }
+
+    #[test]
+    fn a_baseline_weight_past_one_is_refused() {
+        // ! It would take more than a domain's whole noise off: the smallest corpus,
+        // whose baseline is lowest, would answer everything.
+        let mut s = settings();
+        s.domain_baseline_weight = 1.5;
+        let e = s.validate().unwrap_err();
+        assert!(e.to_string().contains("DOMAIN_BASELINE_WEIGHT"), "{e}");
+        s.domain_baseline_weight = 1.0;
+        assert!(s.validate().is_ok());
     }
 
     #[test]
