@@ -1150,11 +1150,9 @@ impl Pipeline {
         // after `truncate` the number that would have said so is gone.
         let scored = ranked.len();
         ranked.truncate(depth.unwrap_or(applied.top_k));
-        progress.push(format!(
-            "returning {} of {} candidates",
-            ranked.len(),
-            pool.len()
-        ));
+        // ! Of `scored`, ✗ the pool: `expand: siblings` adds candidates after the pool is
+        // built, and the line read "returning 200 of 39 candidates" (agent pilot, 2026-12-17).
+        progress.push(format!("returning {} of {scored} candidates", ranked.len()));
         let results = self.to_results(&ranked, &dense, &sparse, &currency);
 
         Ok(self.assemble(Assembly {
