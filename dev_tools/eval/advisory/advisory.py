@@ -2,7 +2,13 @@
 provisions it cites are scored against the issue sets' labels. stdlib + psycopg.
 
     python dev_tools/eval/advisory/advisory.py scenarios [--per-set 12]
+    python dev_tools/eval/advisory/advisory.py scenarios --human [--per-set 1]
     python dev_tools/eval/advisory/advisory.py score runs/<label>.jsonl
+
+`--human` draws from the human sets (`sets/human/human_<corpus>.json`, `HUMAN.md`): a
+person's situation in their own words, citizen to enterprise, every language. A run's row
+may carry `searches` and `reads`, counted from the agent's transcript (✗ its own account),
+and the score reports them beside the provisions.
 
 `scenarios` writes `scenarios.json`: id and question only, ✗ the labels, so the agent
 sees what a client would ask and nothing the scorer knows. `score` reads the agent's
@@ -33,8 +39,14 @@ SETS = {
 }
 
 
+def _human() -> dict[str, str]:
+    """Every human set and the schema its labels live in: `human_<corpus>.json` -> corpus."""
+    return {f.name: f.stem.removeprefix("human_") for f in sorted((EVAL / "sets" / "human").glob("human_*.json"))}
+
+
 def _issues(name: str) -> list[dict]:
-    data = json.loads((EVAL / "sets" / "issues" / name).read_text(encoding="utf-8"))
+    kind = "human" if name.startswith("human_") else "issues"
+    data = json.loads((EVAL / "sets" / kind / name).read_text(encoding="utf-8"))
     return data["queries"] if isinstance(data, dict) else data
 
 
@@ -58,12 +70,12 @@ def coverage(cited: set[str], labels: list[set[str]]) -> tuple[int, int]:
     return sum(1 for s in resolved if s & cited), len(resolved)
 
 
-def scenarios(per_set: int) -> None:
+def scenarios(per_set: int, human: bool = False) -> None:
     out = []
-    for name in SETS:
+    for name in _human() if human else SETS:
         for q in pick(_issues(name), per_set):
             out.append({"id": q["id"], "question": q["query"]})
-    target = HERE / "scenarios.json"
+    target = HERE / ("scenarios_human.json" if human else "scenarios.json")
     target.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(out)} scenarios -> {target}")
 
@@ -71,11 +83,11 @@ def scenarios(per_set: int) -> None:
 def score(run: Path) -> None:
     import psycopg
 
-    labels = {q["id"]: (schema, q) for name, schema in SETS.items() for q in _issues(name)}
+    labels = {q["id"]: (schema, q) for name, schema in {**SETS, **_human()}.items() for q in _issues(name)}
     rows = [json.loads(x) for x in run.read_text(encoding="utf-8").splitlines() if x.strip()]
     dsn = os.environ.get("DATABASE_URL", "host=127.0.0.1 port=25432 dbname=std user=vera")
     totals: dict[str, list[int]] = {}
-    any_hit = 0
+    any_hit = whole = 0
     with psycopg.connect(dsn) as conn, conn.cursor() as cur:
         for row in rows:
             if row["id"] not in labels:
@@ -94,12 +106,21 @@ def score(run: Path) -> None:
             t[2] += 1 if got else 0
             t[3] += 1
             any_hit += 1 if got else 0
-            print(f"  {row['id']:8} {got}/{of} provisions cited · {len(row.get('cited', []))} ids")
+            whole += 1 if of and got == of else 0
+            effort = "".join(f" · {k} {row[k]}" for k in ("searches", "reads") if k in row)
+            print(f"  {row['id']:8} {got}/{of} provisions cited · {len(row.get('cited', []))} ids{effort}")
     print(f"{run.name}: {len(rows)} scenarios")
     for schema, (got, of, hit, n) in totals.items():
         print(f"  {schema:16} provisions cited {got}/{of} ({100 * got / max(of, 1):.1f}%) · "
               f"scenarios with one or more {hit}/{n}")
-    print(f"  all              scenarios with one or more {any_hit}/{len(rows)}")
+    got = sum(t[0] for t in totals.values())
+    of = sum(t[1] for t in totals.values())
+    print(f"  all              provisions cited {got}/{of} ({100 * got / max(of, 1):.1f}%) · "
+          f"scenarios with one or more {any_hit}/{len(rows)} · whole answer {whole}/{len(rows)}")
+    for k in ("searches", "reads"):
+        xs = [row[k] for row in rows if k in row]
+        if xs:
+            print(f"  {k:16} mean {sum(xs) / len(xs):.1f} · max {max(xs)}")
 
 
 def main() -> None:
@@ -107,11 +128,12 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("scenarios")
     s.add_argument("--per-set", type=int, default=12)
+    s.add_argument("--human", action="store_true", help="draw from the human sets")
     r = sub.add_parser("score")
     r.add_argument("run", type=Path)
     a = p.parse_args()
     if a.cmd == "scenarios":
-        scenarios(a.per_set)
+        scenarios(a.per_set, a.human)
     else:
         score(a.run)
 
