@@ -279,3 +279,40 @@ incomplete labels. Level 1, the citizen in their own words, is now the lowest: 4
 The right domain 137/174 (125). Bench, warm: 1 client p50 696 ms, 4 clients p50 980 ms.
 Of the 61 citizen questions still missed at @25 before this change, 30 had the right domain
 and no labelled provision in the pool at all: the citizen's words are not the law's.
+
+**The agent through Vera, pilot** (2026-12-17, run `advisory/runs/human-1217-pilot.jsonl`, 13
+questions, one per corpus, `advisory.py scenarios --human --per-set 1`). An agent session in
+this repository, Vera its only tool, got each person's question as written, with one fixed
+line: research with the vera tools only, search and read as often as needed, end with the
+chunk ids relied on. Scored with `advisory.py score`, against Vera alone on the same questions
+(`h4base`, one search, top 25):
+
+| | provisions | whole answers |
+|---|---|---|
+| Vera alone, @25 | 12 / 28 (42.9%) | 2 / 13 |
+| the agent, cited | **25 / 28 (89.3%)** | **11 / 13** |
+
+It searched about 10 times and read about 13 chunks per question (counted from its
+transcript for the first three), rewording the person's question into the statute's terms
+and following one provision to the next. Of the three provisions it did not cite, two are a
+label gap: for parents sponsored to Canada (`ca_w01`) it cited the Regulations that decide
+it (IRPR ss. 117, 130), the label the Act's general sections (IRPA ss. 12, 13).
+! One session ran all 13, told each was a new client: what it learned on one could carry to
+the next. Thirteen questions, one run; the full 181 is to follow.
+
+What the agent found wrong with Vera, each to be measured before it is changed:
+
+- `read_chunk` stops at ~4k characters with no way to page on (§ 105 ArbVG Abs. 4, IRPR
+  s. 2, Cap. 112 s. 12, s. 64, Schedule 13): the deciding sentence is often past the cut.
+- Repealed or superseded text ranks beside the current one (LGSS 1994 beside 2015; gazette
+  copies of codified French articles beside LEGI; UU 1/1974 art. 7 at its 1974 wording).
+- A section the hybrid search does not return is found by `mode=keyword` first (DPA 2018
+  s. 196, 20 CFR 404.933).
+- A query naming a provision can be refused by the gate (listing 1.15, 0.383 and 0.490 < 0.52)
+  or return 41 results of which one is relevant.
+- `expand: siblings` reports more results than candidates ("returning 200 of 39").
+- Some German-law questions reach Austria first; some French procedural questions reach the
+  collective agreements (`fr_kali`) until worded as the statute.
+- Absent from the corpora: the UK GDPR and Trade Secrets Regulations, Indonesia's KHI and
+  PP 9/1975.
+
