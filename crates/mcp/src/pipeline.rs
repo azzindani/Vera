@@ -2490,26 +2490,27 @@ impl Pipeline {
         resp
     }
 
-    /// Bounded read of one chunk · `read_chunk`.
+    /// Bounded read of one chunk · `read_chunk`: at most `max_chars` characters from
+    /// character `offset`, and the chunk's length, so a reader can page on.
+    ///
+    /// ! A page, ✗ a raised cap. An agent read § 105 `ArbVG`, IRPR s. 2 and Cap. 112 s. 12
+    /// up to the cap and no further, and the deciding sentence lay past it (the advisory
+    /// pilot, 2026-12-17, `HUMAN.md` §6). Each call is still bounded; the agent asks for
+    /// the next page only when it needs it.
     ///
     /// # Errors
     /// Database failure.
     pub async fn read_chunk(
         &self,
         id: &str,
+        offset: usize,
         max_chars: usize,
-    ) -> Result<Option<(store::ChunkRow, String, bool)>, PipelineError> {
+    ) -> Result<Option<ChunkPage>, PipelineError> {
         let rows = self.ops.chunks_by_id(&[id.to_owned()]).await?;
-        Ok(rows.into_iter().next().map(|row| {
-            let full = row.body.chars().count();
-            let truncated = full > max_chars;
-            let body = if truncated {
-                row.body.chars().take(max_chars).collect()
-            } else {
-                row.body.clone()
-            };
-            (row, body, truncated)
-        }))
+        Ok(rows
+            .into_iter()
+            .next()
+            .map(|row| page(row, offset, max_chars)))
     }
 
     /// Provenance bundle for result ids · `get_provenance`.
@@ -2518,6 +2519,35 @@ impl Pipeline {
     /// Database failure.
     pub async fn provenance(&self, ids: &[String]) -> Result<Vec<store::ChunkRow>, PipelineError> {
         Ok(self.ops.chunks_by_id(ids).await?)
+    }
+}
+
+/// One page of a chunk's text (`Pipeline::read_chunk`).
+#[derive(Debug, Clone)]
+pub struct ChunkPage {
+    pub row: store::ChunkRow,
+    /// The page: at most the cap, from `offset`.
+    pub body: String,
+    /// The character the page starts at.
+    pub offset: usize,
+    /// The chunk's whole length, in characters.
+    pub total_chars: usize,
+    /// Where the next page starts; `None` when this page reaches the end.
+    pub next_offset: Option<usize>,
+}
+
+/// `max_chars` characters of `row.body` from character `offset`.
+fn page(row: store::ChunkRow, offset: usize, max_chars: usize) -> ChunkPage {
+    let total_chars = row.body.chars().count();
+    let offset = offset.min(total_chars);
+    let body: String = row.body.chars().skip(offset).take(max_chars).collect();
+    let end = offset + body.chars().count();
+    ChunkPage {
+        row,
+        body,
+        offset,
+        total_chars,
+        next_offset: (end < total_chars).then_some(end),
     }
 }
 
@@ -2933,6 +2963,28 @@ mod tests {
         let mut ranked = vec![mk("a"), mk("b"), mk("c")];
         Pipeline::lift_revokers(&mut ranked, &cycle, &mut progress);
         assert_eq!(ranked.len(), 3);
+    }
+
+    #[test]
+    fn a_long_chunk_reads_in_pages_that_join_back_to_the_whole() {
+        let mut r = row(None, None);
+        r.body = "abcdefghij".repeat(3) + "ü";
+        let first = page(r.clone(), 0, 12);
+        assert_eq!(
+            (first.body.as_str(), first.next_offset),
+            ("abcdefghijab", Some(12))
+        );
+        assert_eq!(first.total_chars, 31);
+        let second = page(r.clone(), 12, 12);
+        let last = page(r.clone(), 24, 12);
+        assert_eq!(last.next_offset, None, "the last page says it is the last");
+        assert_eq!(first.body + &second.body + &last.body, r.body);
+        // ! Past the end is an empty page, ✗ an error: an agent may ask once too often.
+        let past = page(r, 99, 12);
+        assert_eq!(
+            (past.body.as_str(), past.offset, past.next_offset),
+            ("", 31, None)
+        );
     }
 
     fn row(chapter: Option<&str>, article: Option<&str>) -> store::ChunkRow {

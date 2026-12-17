@@ -139,7 +139,7 @@ pub fn definitions(registry: &contract::Registry) -> Vec<Value> {
         }),
         json!({
             "name": "read_chunk",
-            "description": "Read one chunk in full, size-capped.",
+            "description": "Read one chunk, size-capped; page on with `offset` = `next_offset`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -147,6 +147,10 @@ pub fn definitions(registry: &contract::Registry) -> Vec<Value> {
                     "max_chars": {
                         "type": "integer",
                         "description": "Cap on characters. The server's own cap still applies."
+                    },
+                    "offset": {
+                        "type": "integer",
+                        "description": "Character to start from: the `next_offset` of the previous page. Default 0."
                     }
                 },
                 "required": ["id"],

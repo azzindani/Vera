@@ -62,11 +62,14 @@ and `detected_domain: null`, which is an answer, not an error.
 
 ### `read_chunk`
 ```
-read_chunk(id: str, max_chars: int = <server cap>) -> dict
+read_chunk(id: str, max_chars: int = <server cap>, offset: int = 0) -> dict
 ```
 `search_knowledge` returns snippets and ids; the agent reads full text only for what
-it actually needs. `max_chars` may lower the server's cap, never raise it. Sets
-`truncated` when it bites.
+it actually needs. `max_chars` may lower the server's cap, never raise it. A chunk longer
+than the cap comes in pages: the reply carries `offset`, `total_chars` and `next_offset`
+(`null` at the end), and `truncated` is true while a page remains. Each page is bounded;
+paging was added after an agent could not read past the cap of § 105 ArbVG, IRPR s. 2
+and Cap. 112 s. 12, where the deciding sentence lay (`HUMAN.md` §6, 2026-12-17).
 
 ### `get_provenance`
 ```

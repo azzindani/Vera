@@ -1573,18 +1573,39 @@ async fn read_chunk(pipe: &Pipeline, args: &Value, limits: Limits) -> Value {
         .and_then(Value::as_u64)
         .and_then(|v| usize::try_from(v).ok())
         .map_or(limits.read_chunk_chars, |n| n.min(limits.read_chunk_chars));
-    match pipe.read_chunk(id, cap).await {
-        Ok(Some((row, body, truncated))) => tools::sized(json!({
-            "success": true,
-            "op": "read_chunk",
-            "id": row.id,
-            "body": body,
-            "truncated": truncated,
-            "truncated_at_source": row.truncated_at_source,
-            "source": { "title": row.source_title, "url": row.source_url },
-            "progress": ["read 1 chunk"],
-            "token_estimate": 0,
-        })),
+    let offset = args
+        .get("offset")
+        .and_then(Value::as_u64)
+        .and_then(|v| usize::try_from(v).ok())
+        .unwrap_or(0);
+    match pipe.read_chunk(id, offset, cap).await {
+        Ok(Some(p)) => {
+            let progress = match p.next_offset {
+                Some(next) => format!(
+                    "read characters {}-{} of {} · pass offset {next} for the rest",
+                    p.offset, next, p.total_chars
+                ),
+                None if p.offset > 0 => format!(
+                    "read characters {}-{} of {} · the end",
+                    p.offset, p.total_chars, p.total_chars
+                ),
+                None => "read 1 chunk".to_owned(),
+            };
+            tools::sized(json!({
+                "success": true,
+                "op": "read_chunk",
+                "id": p.row.id,
+                "body": p.body,
+                "offset": p.offset,
+                "total_chars": p.total_chars,
+                "next_offset": p.next_offset,
+                "truncated": p.next_offset.is_some(),
+                "truncated_at_source": p.row.truncated_at_source,
+                "source": { "title": p.row.source_title, "url": p.row.source_url },
+                "progress": [progress],
+                "token_estimate": 0,
+            }))
+        }
         Ok(None) => tools::error(
             "read_chunk",
             &format!("no chunk {id}"),
