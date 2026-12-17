@@ -1,6 +1,6 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 48.6% Recall@25 as `vera-std` serves, 14.9% of answers whole, p50 0.62 s (§6, 2026-12-15, labels completed).** The sets in `EVAL.md` §2 mostly ask
+**Status: 181 questions in 13 corpora, 260 provisions, one situation each (§4); 50.3% Recall@25 as `vera-std` serves, 16.4% of answers whole, p50 0.70 s (§6, 2026-12-17).** The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
 own words, a lawyer naming the statute, a company comparing countries. This is the eval
 for that range, in every language Vera serves, scored so that Vera's part and the
@@ -263,3 +263,19 @@ questions, 284 provisions.
 
 These are the human sets' numbers from here; `h3` and `h3lang` were measured on the
 incomplete labels. Level 1, the citizen in their own words, is now the lowest: 43.4% at @25.
+
+**With `DOMAIN_BASELINE_WEIGHT=0.75`** (`--label h4base`, `vera-std` since 2026-12-17,
+`EVAL.md` §3): a big corpus no longer outranks the right one on size alone.
+
+| | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|
+| Recall | 29.8 | 39.2 | 44.2 | 48.1 | **50.3** |
+| coverage (n=67) | 16.6 | 24.9 | 30.8 | 33.1 | 35.0 |
+| every provision | 3.0 | 9.0 | 13.4 | 13.4 | 16.4 |
+| level 1 (106) | 27.4 | 37.7 | 40.6 | 42.5 | 45.3 |
+| level 3 (64) | 34.4 | 42.2 | 50.0 | 57.8 | 59.4 |
+| level 4 (11) | 27.3 | 36.4 | 45.5 | 45.5 | 45.5 |
+
+The right domain 137/174 (125). Bench, warm: 1 client p50 696 ms, 4 clients p50 980 ms.
+Of the 61 citizen questions still missed at @25 before this change, 30 had the right domain
+and no labelled provision in the pool at all: the citizen's words are not the law's.

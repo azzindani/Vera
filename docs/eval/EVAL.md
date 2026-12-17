@@ -134,6 +134,50 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-17 · `DOMAIN_BASELINE_WEIGHT=0.75`
+
+The settings of 2026-12-15 plus one. A domain's standing was its nearest chunk, a maximum,
+and a maximum over 2.6M chunks lies higher than one over 47k for the same unrelated
+question: a Norwegian question on hiring a welder (`no_w04`) lay 0.661 from the French
+gazette and 0.575 from Norway's own law, a gap no language bonus closes. Each domain now
+declares `baseline`, the 99th percentile of its nearest chunk on questions drafted from the
+other corpora, and 0.75 × it comes off its standing (`domains::gates`). `vera-std` serves it
+since 2026-12-17.
+
+The baselines are fitted on the calibration train sets (1,640 questions, none of them in a
+scored set; `harness/domain_verdicts.py`, then `studies/domain_baselines.py --write
+config/domains.std.json`): fr_jorf 0.826 highest, fi_finlex 0.583 lowest. Replayed on the
+recorded verdicts first, the right domain answered first in 2,257 of 2,480 article questions
+(2,097) and 142 of 181 human ones (129); the weight was flat from 0.5 to 1.0, 0.75 the middle.
+
+```bash
+EVAL_DB_PASSWORD=... python -X utf8 dev_tools/eval/eval_corpus.py std_all --label base1217   --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3   --set DOMAIN_LEXICAL_WEIGHT=0.05 --set DOMAIN_RANK=evidence --set DOMAIN_LANGUAGE_BONUS=0.05   --set DOMAIN_BASELINE_WEIGHT=0.75
+```
+
+| set | n | @5 | @10 | @15 | @20 | @25 | @25 on 2026-12-15 |
+|---|---|---|---|---|---|---|---|
+| Taiwan | 143 | 93.0 | 97.2 | 97.9 | 99.3 | 99.3 | 99.3 |
+| Germany | 121 | 80.2 | 89.3 | 91.7 | 93.4 | 95.0 | 95.0 |
+| Norway | 123 | 76.4 | 87.8 | 89.4 | 89.4 | 93.5 | 92.7 |
+| Austria | 130 | 84.6 | 87.7 | 88.5 | 90.0 | 93.1 | 93.1 |
+| UK | 117 | 69.2 | 85.5 | 91.5 | 91.5 | 92.3 | 92.3 |
+| Canada | 114 | 75.4 | 83.3 | 88.6 | 90.4 | 92.1 | 92.1 |
+| Hong Kong | 131 | 77.1 | 87.8 | 88.5 | 90.1 | 91.6 | 91.6 |
+| Japan | 135 | 65.9 | 79.3 | 83.0 | 85.2 | 90.4 | 90.4 |
+| Indonesia (fresh) | 468 | 69.4 | 77.1 | 82.1 | 84.2 | 88.5 | 88.5 |
+| US CFR | 115 | 73.0 | 81.7 | 84.3 | 86.1 | 87.8 | 87.0 |
+| Spain | 87 | 60.9 | 74.7 | 81.6 | 81.6 | 87.4 | 87.4 |
+| EU | 88 | 58.0 | 73.9 | 80.7 | 81.8 | 84.1 | 85.2 |
+| France (`fr_legi`) | 125 | 52.0 | 59.2 | 60.8 | 62.4 | 67.2 | 57.6 |
+| **thirteen sets, pooled** | **1,897** | **72.2** | **81.4** | **84.9** | **86.4** | **89.5** | **88.8** |
+
+The right domain answered 1,804 of 1,889 (1,735); France's codes 118 of 125 (57), which the
+gazette had taken. Off-topic refusals the same in every set. One loss: EU at @25, one
+question (`eu018`) now routed to the right domain first and ranked 27 instead of 25. The
+human sets: 29.8 / 39.2 / 44.2 / 48.1 / 50.3 (48.6), the right domain 137/174 (125), the whole
+answer 16.4% (14.9) (`HUMAN.md` §6). Bench, warm, human sets: 1 client p50 696 ms, 4 clients
+p50 980 ms, 3.95 queries/s, all served (with the fr_juri embed and a backup running).
+
 ### 2026-12-15 · `DOMAIN_LANGUAGE_BONUS=0.05`
 
 The settings of 2026-12-14 plus one: a domain that declares the question's language
