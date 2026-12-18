@@ -348,10 +348,10 @@ its ranked ids as the run, then `score`; the cut-offs truncate the same lists):
 | L2 (36) | 22.2 | 33.3 | 36.1 | 41.7 | 50.0 |
 | L3 (51) | 17.6 | 21.6 | 27.5 | 27.5 | 31.4 |
 | L4 (49) | 30.6 | 40.8 | 42.9 | 44.9 | 51.0 |
-| L5 (49) | 12.2 | 20.4 | 26.5 | 30.6 | 32.7 |
-| **all (207)** | 24.2 | 31.4 | 36.2 | 38.6 | **43.0** |
+| L5 (46) | 13.0 | 19.6 | 26.1 | 30.4 | 32.6 |
+| **all (204)** | 24.5 | 31.4 | 36.3 | 38.7 | **43.1** |
 
-Whole answers at @25: 36 of 100; a provision of any kind for 61. Four questions are refused
+Whole answers at @25: 36 of 100; a provision of any kind for 61. (Labels as corrected below.) Four questions are refused
 by the gate outright (`adv_l1_20`, `adv_l2_05`, `adv_l5_03`, `adv_l5_18`): one search cannot
 answer them at all. L1 at 63.6 is low for one fact because an English question about German,
 Japanese or Norwegian law must cross a language to reach it. That is the agent's work to
@@ -363,4 +363,40 @@ labelled with Directive 2019/771; a purchase in Germany is decided by the BGB th
 it (§ 477, the burden of proof reversed for a year, and § 437). `adv_l2_10`, a French CDD, was
 labelled L1242-8 and L1243-13, which let a branch agreement set the limits; the default limits
 (18 months, two renewals) are L1242-8-1 and L1243-13-1. The baseline above is after the fix.
+
+Three more corrected after the full run, one mistake three times: a choice-of-law article was
+labelled where the facts exclude a choice (`adv_l5_01` Regulation 650/2012 Art. 22, no will;
+`adv_l5_06` Rome I Art. 3 and `adv_l5_20` 通則法 第七条, no clause). 207 provisions became 204.
+
+**The agent through Vera, the full set** (2026-12-18/19, run `advisory/runs/levels-1218-agent.jsonl`,
+harvested by `advisory.py harvest` from the agent session's transcript, scored by `score`).
+One session, Vera its only tool. Questions 1-47 went one per turn with a fixed footer;
+48-100 in tagged batches of 10-12 (`ANSWER <id>` … `CITED:`), since one per 15-minute check
+left the session idle two thirds of the time. Searches and reads are counted for the first.
+
+| provisions cited | Vera alone, @25 | the agent |
+|---|---|---|
+| L1 (22) | 63.6 | **100.0** |
+| L2 (36) | 50.0 | **91.7** |
+| L3 (51) | 31.4 | **76.5** |
+| L4 (49) | 51.0 | **93.9** |
+| L5 (46) | 32.6 | **78.3** |
+| **all (204)** | 43.1 | **86.3** |
+| whole answers | 36 / 100 | **77 / 100** |
+
+1.7 searches and 2.1 reads per question (unbatched), max 4 and 5. It answers what one search
+refuses: all four questions the gate refuses outright got an answer with cited provisions.
+The 28 provisions it did not cite are mostly the general rule beside the specific one it
+cited (§ 19 InsO for § 17, Art. 13 of Regulation 883/2004 without Art. 11, ERA s. 23 without
+s. 13). Two are Vera's to fix, both the superseded-text finding of the pilot:
+
+- `adv_l2_04`: the Workers' Statute of **1995** (RDL 1/1995 art. 51), repealed, cited beside
+  the 2015 text: a repealed act still ranks.
+- `adv_l5_14`: Directive **2008/8/EC** Art. 2, the act that inserted Art. 44 into the VAT
+  Directive, cited ✗ Art. 44 of the consolidated 2006/112/EC: an amending act ranks beside
+  the text it amends.
+
+! L3 and L5 are where it loses: applying several provisions, and following a choice-of-law
+rule to the national rule it points to. ! One session for all 100, and 53 of them seen in
+batches: what it read for one could carry to the next.
 

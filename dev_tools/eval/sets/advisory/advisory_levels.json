@@ -1710,16 +1710,13 @@
      "identifier": "Regulation (EU) No 650/2012, Article 21"
     },
     {
-     "corpus": "eu_lex",
-     "identifier": "Regulation (EU) No 650/2012, Article 22"
-    },
-    {
      "corpus": "fr_legi",
      "identifier": "Code civil, art. 757"
     }
    ],
-   "label_provisions": 3,
-   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert",
+   "label_corrected": "2026-12-19: Art. 22 (a choice of law) dropped; the father died without a will, so no choice was made and Art. 21 decides"
   },
   {
    "id": "adv_l5_02",
@@ -1830,14 +1827,11 @@
     {
      "corpus": "eu_lex",
      "identifier": "Regulation (EC) No 593/2008, Article 4"
-    },
-    {
-     "corpus": "eu_lex",
-     "identifier": "Regulation (EC) No 593/2008, Article 3"
     }
    ],
-   "label_provisions": 2,
-   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert",
+   "label_corrected": "2026-12-19: Art. 3 (a choice of law) dropped; the contract chooses none, so Art. 4 decides"
   },
   {
    "id": "adv_l5_07",
@@ -2145,15 +2139,12 @@
     },
     {
      "corpus": "jp_egov",
-     "identifier": "法の適用に関する通則法第七条"
-    },
-    {
-     "corpus": "jp_egov",
      "identifier": "法の適用に関する通則法第八条"
     }
    ],
-   "label_provisions": 3,
-   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert",
+   "label_corrected": "2026-12-19: 第七条 (a choice of law) dropped; the contract chooses none, so 第八条 decides"
   }
  ]
 }
