@@ -33,7 +33,9 @@ user turn carrying a scenario's question opens it, and the next answer with a `C
 closes it, with the searches and reads between counted from the tool calls. It appends only
 questions the run does not hold yet. ! A turn holding two questions is not guessed at: the
 agent may answer them in any order or skip one (it did, 2026-12-18, ten queued at once),
-so such questions are reported and left out. Send one question at a time.
+so such questions are reported and left out. Send one question at a time, or a batch whose
+answers are tagged: a line `ANSWER <id>` opens each, and it is paired by its tag (searches and
+reads are not counted, since a batch shares them).
 
 ! Cited, ✗ retrieved: the agent may search ten times and cite two chunks, and what it
 cites is what its client reads. A provision it found and did not cite is not counted.
@@ -128,6 +130,20 @@ def vera(scenario_file: Path, run: Path, url: str, top_k: int) -> None:
 
 
 CITED = re.compile(r"\b[0-9a-f]{32}\b")
+TAGGED = re.compile(r"^\W*ANSWER\s+([\w-]+)", re.M)
+
+
+def tagged(text: str) -> list[tuple[str, str, list[str]]]:
+    """(id, first line, cited ids) per `ANSWER <id>` section that ends in a `CITED:` line."""
+    marks = list(TAGGED.finditer(text))
+    out = []
+    for m, end in zip(marks, [*marks[1:], None], strict=True):
+        body = text[m.end() : end.start() if end else len(text)].partition("\n")[2]  # past the tag's line
+        cited = [x for x in body.splitlines() if x.strip().startswith("CITED:")]
+        if cited:
+            first = next((x.strip() for x in body.splitlines() if x.strip()), "")
+            out.append((m[1], first[:200], CITED.findall(cited[-1])))
+    return out
 
 
 def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
@@ -150,6 +166,14 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
                 name = part["name"].rsplit("__", 1)[-1]
                 searches += name == "search_knowledge"
                 reads += name == "read_chunk"
+            elif entry.get("type") == "assistant" and part.get("type") == "text" and TAGGED.search(part["text"]):
+                ids = set(questions.values())
+                for qid, first, cited in tagged(part["text"]):
+                    if qid in ids and qid not in done:
+                        rows.append({"id": qid, "answer": first, "cited": cited, "batched": True})
+                        done.add(qid)
+                pending = [i for i in pending if i not in done]
+                searches = reads = 0
             elif entry.get("type") == "assistant" and part.get("type") == "text" and "CITED:" in part["text"]:
                 line_ = next(x for x in part["text"].splitlines() if x.startswith("CITED:"))
                 if len(pending) == 1 and pending[0] not in done:

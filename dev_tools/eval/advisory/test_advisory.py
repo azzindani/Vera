@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from advisory import LEVELS, SETS, _issues, coverage, harvest, pick, provisions  # noqa: E402
+from advisory import LEVELS, SETS, _issues, coverage, harvest, pick, provisions, tagged  # noqa: E402
 
 
 def test_pick_is_even_deterministic_and_holdout_first() -> None:
@@ -84,6 +84,12 @@ def test_harvest_pairs_one_question_per_turn_and_refuses_to_guess_two() -> None:
         assert rows == [{"id": "q1", "answer": "one", "cited": [a], "searches": 2, "reads": 1}]
         harvest(d / "t.jsonl", d / "s.json", d / "run.jsonl")  # appends only what the run lacks
         assert len((d / "run.jsonl").read_text(encoding="utf-8").splitlines()) == 1
+
+
+def test_tagged_answers_split_by_their_tag_and_need_a_cited_line() -> None:
+    a, b = "a" * 32, "b" * 32
+    text = f"intro\n**ANSWER q1**\nFirst.\nCITED: {a}\n\nANSWER q2\nSecond, no ids yet.\nANSWER q3\nThird.\nCITED: {b}, {a}"
+    assert tagged(text) == [("q1", "First.", [a]), ("q3", "Third.", [b, a])]
 
 
 if __name__ == "__main__":
