@@ -549,15 +549,16 @@
    "answer_provisions": [
     {
      "corpus": "fr_legi",
-     "identifier": "Code du travail, art. L1242-8"
+     "identifier": "Code du travail, art. L1242-8-1"
     },
     {
      "corpus": "fr_legi",
-     "identifier": "Code du travail, art. L1243-13"
+     "identifier": "Code du travail, art. L1243-13-1"
     }
    ],
    "label_provisions": 2,
-   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert",
+   "label_corrected": "2026-12-19: was L1242-8, L1243-13, the articles letting a branch agreement set the limits; the default limits (18 months, two renewals) are L1242-8-1 and L1243-13-1"
   },
   {
    "id": "adv_l2_11",
@@ -737,21 +738,22 @@
    "type": "advisory",
    "level": 2,
    "corpora": [
-    "eu_lex"
+    "de_gii"
    ],
    "query": "A laptop I bought in Germany broke after eight months. The shop says I have to prove it was faulty when I bought it. Who has to prove what?",
    "answer_provisions": [
     {
-     "corpus": "eu_lex",
-     "identifier": "Directive (EU) 2019/771, Article 10"
+     "corpus": "de_gii",
+     "identifier": "§ 477 BGB"
     },
     {
-     "corpus": "eu_lex",
-     "identifier": "Directive (EU) 2019/771, Article 11"
+     "corpus": "de_gii",
+     "identifier": "§ 437 BGB"
     }
    ],
    "label_provisions": 2,
-   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert",
+   "label_corrected": "2026-12-19: was Directive (EU) 2019/771 Art. 10, 11; a purchase in Germany is decided by the BGB that transposes it (§ 477 reverses the burden of proof for a year)"
   },
   {
    "id": "adv_l3_01",

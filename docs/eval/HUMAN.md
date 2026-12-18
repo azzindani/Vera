@@ -345,14 +345,22 @@ its ranked ids as the run, then `score`; the cut-offs truncate the same lists):
 | provisions | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|
 | L1 (22) | 54.5 | 54.5 | 63.6 | 63.6 | 63.6 |
-| L2 (36) | 22.2 | 33.3 | 36.1 | 44.4 | 50.0 |
+| L2 (36) | 22.2 | 33.3 | 36.1 | 41.7 | 50.0 |
 | L3 (51) | 17.6 | 21.6 | 27.5 | 27.5 | 31.4 |
 | L4 (49) | 30.6 | 40.8 | 42.9 | 44.9 | 51.0 |
 | L5 (49) | 12.2 | 20.4 | 26.5 | 30.6 | 32.7 |
-| **all (207)** | 24.2 | 31.4 | 36.2 | 39.1 | **43.0** |
+| **all (207)** | 24.2 | 31.4 | 36.2 | 38.6 | **43.0** |
 
 Whole answers at @25: 36 of 100; a provision of any kind for 61. Four questions are refused
 by the gate outright (`adv_l1_20`, `adv_l2_05`, `adv_l5_03`, `adv_l5_18`): one search cannot
 answer them at all. L1 at 63.6 is low for one fact because an English question about German,
 Japanese or Norwegian law must cross a language to reach it. That is the agent's work to
 measure: rewording, following one provision to the next, and the second jurisdiction.
+
+**Two labels corrected** (2026-12-19, `label_corrected` on each, both runs rescored): the agent's
+citations showed the labels wrong, ✗ the agent. `adv_l2_20`, a laptop bought in Germany, was
+labelled with Directive 2019/771; a purchase in Germany is decided by the BGB that transposes
+it (§ 477, the burden of proof reversed for a year, and § 437). `adv_l2_10`, a French CDD, was
+labelled L1242-8 and L1243-13, which let a branch agreement set the limits; the default limits
+(18 months, two renewals) are L1242-8-1 and L1243-13-1. The baseline above is after the fix.
+
