@@ -24,6 +24,62 @@
   "question": "I knocked a company laptop off my desk and my boss says he'll take HK$3,000 out of this month's salary to pay for it. Can he do that?"
  },
  {
+  "id": "adv_l1_07",
+  "question": "My son is 15 and wants a part-time job at a fast-food restaurant during the school year. How many hours a week is he allowed to work under US federal rules?"
+ },
+ {
+  "id": "adv_l1_08",
+  "question": "I work full-time, five days a week, in Germany. What is the minimum paid holiday my employer has to give me each year?"
+ },
+ {
+  "id": "adv_l1_09",
+  "question": "My wife is due in March and I work in France. How long is the paternity leave I can take?"
+ },
+ {
+  "id": "adv_l1_10",
+  "question": "I'm about to become a father and work in Spain. How many weeks of leave do I get after the birth?"
+ },
+ {
+  "id": "adv_l1_11",
+  "question": "I work for a bank in Canada and I'm pregnant. How many weeks of maternity leave am I entitled to?"
+ },
+ {
+  "id": "adv_l1_12",
+  "question": "I'm pregnant and work in an office in Hong Kong. How many weeks of maternity leave does the law give me?"
+ },
+ {
+  "id": "adv_l1_13",
+  "question": "I've just started a job in Oslo. How many days of holiday am I entitled to each year?"
+ },
+ {
+  "id": "adv_l1_14",
+  "question": "I've worked for a company in Taipei for one full year. How many days of paid annual leave should I get now?"
+ },
+ {
+  "id": "adv_l1_15",
+  "question": "My flight from Paris to Rome, about 1,100 km, was cancelled at the gate with no warning. How much compensation can I claim from the airline?"
+ },
+ {
+  "id": "adv_l1_16",
+  "question": "I'm starting a job in Vienna. How many weeks of paid holiday do I get per year, and does it go up later?"
+ },
+ {
+  "id": "adv_l1_17",
+  "question": "I was dismissed in England five weeks ago and think it was unfair. How long do I have to bring a claim?"
+ },
+ {
+  "id": "adv_l1_18",
+  "question": "We run a small shop in Jakarta. Can we hire a 14-year-old to help out after school?"
+ },
+ {
+  "id": "adv_l1_19",
+  "question": "Our restaurant in Osaka wants to hire a 14-year-old for weekend shifts. Is that allowed?"
+ },
+ {
+  "id": "adv_l1_20",
+  "question": "I bought a washing machine in Belgium 18 months ago and it has stopped working. The shop says the warranty was one year. Is the seller still liable?"
+ },
+ {
   "id": "adv_l2_01",
   "question": "Je viens d'être embauchée en CDI comme cadre. Mon contrat prévoit une période d'essai de quatre mois, renouvelable. Est-ce légal, et combien de temps peut-elle durer au total ?"
  },
@@ -46,6 +102,62 @@
  {
   "id": "adv_l2_06",
   "question": "We want to treat our new store managers as exempt from overtime. What salary and duties do they need to meet under the federal rules?"
+ },
+ {
+  "id": "adv_l2_07",
+  "question": "I've only worked at my company in England for 18 months. I was sacked a week after I reported a serious safety hazard. Can I still claim unfair dismissal?"
+ },
+ {
+  "id": "adv_l2_08",
+  "question": "One of our employees has worked for us for 10 months and wants FMLA leave to care for her father after surgery. Is she eligible, and how much leave could she get?"
+ },
+ {
+  "id": "adv_l2_09",
+  "question": "My German employer wants to give me a two-year fixed-term contract with no reason given, but I already worked there on a fixed-term contract last year. Is that allowed?"
+ },
+ {
+  "id": "adv_l2_10",
+  "question": "I'm on a fixed-term contract (CDD) in France. How many times can it be renewed, and how long can it last in total?"
+ },
+ {
+  "id": "adv_l2_11",
+  "question": "My temporary contract in Spain has been renewed again and again for almost three years. Do I become a permanent employee at some point?"
+ },
+ {
+  "id": "adv_l2_12",
+  "question": "I've been on renewed one-year contracts with the same company in Japan for six years. Can I ask to be made permanent?"
+ },
+ {
+  "id": "adv_l2_13",
+  "question": "I worked for a federally regulated trucking company in Canada for two years and was fired without any reason given. Can I complain, and what severance am I owed?"
+ },
+ {
+  "id": "adv_l2_14",
+  "question": "I've been laid off in Hong Kong after four years because the company is downsizing. Am I entitled to severance pay, and how is it worked out?"
+ },
+ {
+  "id": "adv_l2_15",
+  "question": "We're a company in the EU and just discovered a breach of our customer database. How quickly must we notify the regulator, and do we have to tell the customers?"
+ },
+ {
+  "id": "adv_l2_16",
+  "question": "I want to ask my employer in England to let me work from home three days a week. Do I have a right to ask, and on what grounds can they say no?"
+ },
+ {
+  "id": "adv_l2_17",
+  "question": "A company in Norway wants to hire me on a one-year temporary contract. When is temporary employment actually allowed there?"
+ },
+ {
+  "id": "adv_l2_18",
+  "question": "Our company in Indonesia wants to hire factory workers on fixed-term contracts (PKWT). For what kinds of work is that allowed, and for how long?"
+ },
+ {
+  "id": "adv_l2_19",
+  "question": "My employer in Taiwan wants to dismiss me, saying I'm not competent for the job. Can they, and how much notice must they give after three years?"
+ },
+ {
+  "id": "adv_l2_20",
+  "question": "A laptop I bought in Germany broke after eight months. The shop says I have to prove it was faulty when I bought it. Who has to prove what?"
  },
  {
   "id": "adv_l3_01",
@@ -72,6 +184,62 @@
   "question": "Soy socio minoritario de una SL que tiene beneficios desde hace años, pero la junta nunca reparte dividendos. ¿Tengo alguna forma de salir de la sociedad y recuperar lo invertido?"
  },
  {
+  "id": "adv_l3_07",
+  "question": "We have 80 employees in Ohio. An employee with three years' service needs 12 weeks off for her own surgery and then wants to come back on a reduced schedule for a while. What are our obligations?"
+ },
+ {
+  "id": "adv_l3_08",
+  "question": "We're a SaaS company in Ireland and host customer data with a US cloud provider. What do we need for the transfer to be lawful, and what must our contract with the provider contain?"
+ },
+ {
+  "id": "adv_l3_09",
+  "question": "I'm managing director of a German GmbH. We can no longer pay our suppliers. When do I have to file for insolvency, and am I personally liable for payments made after that point?"
+ },
+ {
+  "id": "adv_l3_10",
+  "question": "Our French subsidiary is restructuring and wants to include a pregnant employee in the economic layoffs. Is that possible, and what protection does she have?"
+ },
+ {
+  "id": "adv_l3_11",
+  "question": "One of our employees in Tokyo was injured on her way to work. Is that covered by workers' accident insurance, and do we have to pay her for the first days off?"
+ },
+ {
+  "id": "adv_l3_12",
+  "question": "We're a federally regulated employer in Canada restructuring a department. An employee with four years' service will be let go. What notice and severance do we owe?"
+ },
+ {
+  "id": "adv_l3_13",
+  "question": "We're ending the contract of our domestic helper in Hong Kong after three years, without notice. What do we have to pay her?"
+ },
+ {
+  "id": "adv_l3_14",
+  "question": "My employer in England cut my pay by 10% without asking me and says it's because business is slow. Is that lawful, and how long do I have to claim it back?"
+ },
+ {
+  "id": "adv_l3_15",
+  "question": "We run a restaurant in Texas and want to pay servers less than minimum wage using a tip credit. What conditions do we have to meet?"
+ },
+ {
+  "id": "adv_l3_16",
+  "question": "We're downsizing in Norway and need to let 12 people go. What consultation and notification duties do we have, and what notice does someone with six years' service get?"
+ },
+ {
+  "id": "adv_l3_17",
+  "question": "My employer in France and I both want to end my contract by mutual agreement (rupture conventionnelle). How does the procedure work, what minimum payment do I get, and can I change my mind?"
+ },
+ {
+  "id": "adv_l3_18",
+  "question": "Our Taiwan branch is shrinking and will lay off an employee with five years' service under the new pension system. What notice and severance are due?"
+ },
+ {
+  "id": "adv_l3_19",
+  "question": "Our Spanish company has 200 employees and plans to dismiss 35 of them for economic reasons over the next two months. Is that a collective dismissal, and what procedure applies?"
+ },
+ {
+  "id": "adv_l3_20",
+  "question": "I'm a landlord in England and want my tenant to leave at the end of the fixed term. I never gave him a gas safety certificate. Can I still use a section 21 notice?"
+ },
+ {
   "id": "adv_l4_01",
   "question": "Wir überlegen, eine GmbH entweder in München oder in Wien zu gründen. Wie hoch ist jeweils das Mindeststammkapital, und braucht der Gesellschaftsvertrag in beiden Ländern einen Notar?"
  },
@@ -88,6 +256,70 @@
   "question": "An employee with six years' service is being let go. How much notice does the employer owe in England, and how much if the employer is a federally regulated bank in Canada?"
  },
  {
+  "id": "adv_l4_05",
+  "question": "We have staff in both Germany and France. How does the statutory minimum annual leave compare between the two countries?"
+ },
+ {
+  "id": "adv_l4_06",
+  "question": "We employ people in Tokyo and Taipei. After one year of service, how many days of paid annual leave does each country require?"
+ },
+ {
+  "id": "adv_l4_07",
+  "question": "How long does a dismissed employee have to bring an unfair dismissal claim in England, compared with an unjust dismissal complaint at a federally regulated employer in Canada?"
+ },
+ {
+  "id": "adv_l4_08",
+  "question": "If a dismissal is found unfair, what compensation does a court award in Spain compared with France?"
+ },
+ {
+  "id": "adv_l4_09",
+  "question": "How is statutory severance or redundancy pay calculated in Hong Kong compared with the UK?"
+ },
+ {
+  "id": "adv_l4_10",
+  "question": "When does overtime pay start, and at what rate, under US federal rules compared with the Canada Labour Code?"
+ },
+ {
+  "id": "adv_l4_11",
+  "question": "We're dismissing an employee with ten years' service. What notice period applies in Norway, and what would it be in Germany?"
+ },
+ {
+  "id": "adv_l4_12",
+  "question": "What is the minimum age for employing someone in Indonesia compared with Japan?"
+ },
+ {
+  "id": "adv_l4_13",
+  "question": "A consumer signs a contract with a salesperson who came to their home. How long do they have to cancel in the EU, and under the US federal cooling-off rule?"
+ },
+ {
+  "id": "adv_l4_14",
+  "question": "What is the maximum probation period for a new employee in France compared with Spain?"
+ },
+ {
+  "id": "adv_l4_15",
+  "question": "We're deciding where to incorporate a stock corporation (AG): Germany or Austria. What is the minimum share capital in each?"
+ },
+ {
+  "id": "adv_l4_16",
+  "question": "How much job-protected maternity and parental leave does federal law give a new mother in Canada compared with the US?"
+ },
+ {
+  "id": "adv_l4_17",
+  "question": "What are the maximum daily working hours in Japan compared with Germany?"
+ },
+ {
+  "id": "adv_l4_18",
+  "question": "How many days of statutory annual leave does an employee get in Germany compared with Austria?"
+ },
+ {
+  "id": "adv_l4_19",
+  "question": "How much maternity leave does an employee get in Taiwan compared with Hong Kong, and is it paid?"
+ },
+ {
+  "id": "adv_l4_20",
+  "question": "An employee with four years' service is being dismissed. What minimum notice applies in England, and what in Norway?"
+ },
+ {
   "id": "adv_l5_01",
   "question": "Mein Vater, deutscher Staatsbürger, hat die letzten zehn Jahre in Frankreich gelebt und ist dort ohne Testament gestorben. Welches Erbrecht gilt, und was bekommt meine Mutter neben uns zwei gemeinsamen Kindern?"
  },
@@ -98,5 +330,73 @@
  {
   "id": "adv_l5_03",
   "question": "We're a US startup selling a subscription app to consumers in Germany, with no office in the EU. Does the GDPR apply to us, do we need someone in the EU, and what cancellation rights do German customers have?"
+ },
+ {
+  "id": "adv_l5_04",
+  "question": "Our Polish company is sending a worker to a building site in Germany for 18 months. Which country's social security covers him during that time?"
+ },
+ {
+  "id": "adv_l5_05",
+  "question": "Our French company is sending an employee to work in Spain for two years. Which country's labour law applies, and do Spanish minimum pay rules apply to him?"
+ },
+ {
+  "id": "adv_l5_06",
+  "question": "We're a German machinery maker selling to a buyer in France. The contract says nothing about which law applies. Which law governs it?"
+ },
+ {
+  "id": "adv_l5_07",
+  "question": "A Dutch consumer bought furniture online from a Spanish shop whose terms choose Spanish law. Can the consumer still rely on Dutch consumer protection?"
+ },
+ {
+  "id": "adv_l5_08",
+  "question": "Two German residents had a car accident while on holiday in Austria. Which country's law decides the compensation?"
+ },
+ {
+  "id": "adv_l5_09",
+  "question": "Our German company wants to sue a French supplier for delivering defective parts to our plant in Germany. Which courts can we sue in?"
+ },
+ {
+  "id": "adv_l5_10",
+  "question": "I'm Spanish and live in Germany; my Spanish husband lives in Spain. Where can I file for divorce, and which country's divorce law will apply?"
+ },
+ {
+  "id": "adv_l5_11",
+  "question": "Our Japanese company is hiring an engineer who will work remotely from Taiwan. The contract chooses Japanese law. Which law governs the employment relationship?"
+ },
+ {
+  "id": "adv_l5_12",
+  "question": "My uncle is Austrian, has lived in Spain for 15 years and owns a flat in Vienna. Which succession law will govern his estate, including the Vienna flat, and can he choose Austrian law in his will?"
+ },
+ {
+  "id": "adv_l5_13",
+  "question": "We're a Danish online shop starting to sell to consumers in Germany. What information must we give, how long can customers withdraw, and does German law apply to those sales?"
+ },
+ {
+  "id": "adv_l5_14",
+  "question": "I'm a freelance designer in Germany invoicing a business client in Austria. Do I charge German VAT, or where is the service taxed?"
+ },
+ {
+  "id": "adv_l5_15",
+  "question": "I lost my job in Italy and want to move to France to look for work. Can I keep getting my Italian unemployment benefit while I search there, and for how long?"
+ },
+ {
+  "id": "adv_l5_16",
+  "question": "Our US parent company wants the HR records of employees at our French subsidiary sent to its servers in the US. Does the GDPR apply, and on what basis can the data be transferred?"
+ },
+ {
+  "id": "adv_l5_17",
+  "question": "I live in Austria and bought a course online from an Irish company. Its terms say disputes go to the Irish courts under Irish law. Can I sue at home, and which law protects me?"
+ },
+ {
+  "id": "adv_l5_18",
+  "question": "I'm a sales rep employed by a Dutch company but I work from home in Belgium and cover the Belgian market. If I'm dismissed, where can I sue and which law applies?"
+ },
+ {
+  "id": "adv_l5_19",
+  "question": "I live in Spain and work four days a week for a Spanish employer and one day a week for a Portuguese employer. Which country's social security applies to me?"
+ },
+ {
+  "id": "adv_l5_20",
+  "question": "A Taiwanese importer and a Japanese supplier signed a supply contract with no choice-of-law clause. Under each country's conflict rules, how is the governing law decided?"
  }
 ]

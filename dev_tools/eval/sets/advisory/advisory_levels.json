@@ -1,5 +1,5 @@
 {
- "_README": "Advisory questions by complexity (HUMAN.md §7): L1 one fact, one provision · L2 a rule with its condition or exception · L3 several provisions applied to the facts · L4 one question in two jurisdictions, compared · L5 cross-border, which law applies and what it says. Labels name their corpus, since L4-L5 span several. written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert.",
+ "_README": "Advisory questions by complexity (HUMAN.md §7): L1 one fact, one provision · L2 a rule with its condition or exception · L3 several provisions applied to the facts · L4 one question in two jurisdictions, compared · L5 cross-border, which law applies and what it says. 25 questions in the asker's language, 75 in English (a client asking about any country's law). Labels name their corpus, since L4-L5 span several. written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert.",
  "queries": [
   {
    "id": "adv_l1_01",
@@ -102,6 +102,248 @@
     {
      "corpus": "hk_elegislation",
      "identifier": "Cap. 57 s. 32"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_07",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "us_cfr"
+   ],
+   "query": "My son is 15 and wants a part-time job at a fast-food restaurant during the school year. How many hours a week is he allowed to work under US federal rules?",
+   "answer_provisions": [
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 570.35"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_08",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "de_gii"
+   ],
+   "query": "I work full-time, five days a week, in Germany. What is the minimum paid holiday my employer has to give me each year?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 3 BUrlG"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_09",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "fr_legi"
+   ],
+   "query": "My wife is due in March and I work in France. How long is the paternity leave I can take?",
+   "answer_provisions": [
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1225-35"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_10",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "es_boe"
+   ],
+   "query": "I'm about to become a father and work in Spain. How many weeks of leave do I get after the birth?",
+   "answer_provisions": [
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 2/2015, Artículo 48"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_11",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "ca_laws"
+   ],
+   "query": "I work for a bank in Canada and I'm pregnant. How many weeks of maternity leave am I entitled to?",
+   "answer_provisions": [
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 206"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_12",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "hk_elegislation"
+   ],
+   "query": "I'm pregnant and work in an office in Hong Kong. How many weeks of maternity leave does the law give me?",
+   "answer_provisions": [
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 12"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_13",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "no_lovdata"
+   ],
+   "query": "I've just started a job in Oslo. How many days of holiday am I entitled to each year?",
+   "answer_provisions": [
+    {
+     "corpus": "no_lovdata",
+     "identifier": "LOV-1988-04-29-21 § 5"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_14",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "tw_law"
+   ],
+   "query": "I've worked for a company in Taipei for one full year. How many days of paid annual leave should I get now?",
+   "answer_provisions": [
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第38條"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_15",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "My flight from Paris to Rome, about 1,100 km, was cancelled at the gate with no warning. How much compensation can I claim from the airline?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 261/2004, Article 7"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_16",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "at_ris"
+   ],
+   "query": "I'm starting a job in Vienna. How many weeks of paid holiday do I get per year, and does it go up later?",
+   "answer_provisions": [
+    {
+     "corpus": "at_ris",
+     "identifier": "§ 2 Urlaubsgesetz"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_17",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "uk_legislation"
+   ],
+   "query": "I was dismissed in England five weeks ago and think it was unfair. How long do I have to bring a claim?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 111"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_18",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "id_reg_markdown"
+   ],
+   "query": "We run a small shop in Jakarta. Can we hire a 14-year-old to help out after school?",
+   "answer_provisions": [
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 13/2003 Pasal 68"
+    },
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 13/2003 Pasal 69"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_19",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "jp_egov"
+   ],
+   "query": "Our restaurant in Osaka wants to hire a 14-year-old for weekend shifts. Is that allowed?",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第五十六条"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_20",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "I bought a washing machine in Belgium 18 months ago and it has stopped working. The shop says the warranty was one year. Is the seller still liable?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive (EU) 2019/771, Article 10"
     }
    ],
    "label_provisions": 1,
@@ -232,6 +474,280 @@
     {
      "corpus": "us_cfr",
      "identifier": "29 CFR 541.600"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_07",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "uk_legislation"
+   ],
+   "query": "I've only worked at my company in England for 18 months. I was sacked a week after I reported a serious safety hazard. Can I still claim unfair dismissal?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 108"
+    },
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 100"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_08",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "us_cfr"
+   ],
+   "query": "One of our employees has worked for us for 10 months and wants FMLA leave to care for her father after surgery. Is she eligible, and how much leave could she get?",
+   "answer_provisions": [
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 825.110"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 825.200"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_09",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "de_gii"
+   ],
+   "query": "My German employer wants to give me a two-year fixed-term contract with no reason given, but I already worked there on a fixed-term contract last year. Is that allowed?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 14 TzBfG"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_10",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "fr_legi"
+   ],
+   "query": "I'm on a fixed-term contract (CDD) in France. How many times can it be renewed, and how long can it last in total?",
+   "answer_provisions": [
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1242-8"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1243-13"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_11",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "es_boe"
+   ],
+   "query": "My temporary contract in Spain has been renewed again and again for almost three years. Do I become a permanent employee at some point?",
+   "answer_provisions": [
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 2/2015, Artículo 15"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_12",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "jp_egov"
+   ],
+   "query": "I've been on renewed one-year contracts with the same company in Japan for six years. Can I ask to be made permanent?",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働契約法第十八条"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_13",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "ca_laws"
+   ],
+   "query": "I worked for a federally regulated trucking company in Canada for two years and was fired without any reason given. Can I complain, and what severance am I owed?",
+   "answer_provisions": [
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 240"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 235"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_14",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "hk_elegislation"
+   ],
+   "query": "I've been laid off in Hong Kong after four years because the company is downsizing. Am I entitled to severance pay, and how is it worked out?",
+   "answer_provisions": [
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 31B"
+    },
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 31G"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_15",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "We're a company in the EU and just discovered a breach of our customer database. How quickly must we notify the regulator, and do we have to tell the customers?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 33"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 34"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_16",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "uk_legislation"
+   ],
+   "query": "I want to ask my employer in England to let me work from home three days a week. Do I have a right to ask, and on what grounds can they say no?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 80F"
+    },
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 80G"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_17",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "no_lovdata"
+   ],
+   "query": "A company in Norway wants to hire me on a one-year temporary contract. When is temporary employment actually allowed there?",
+   "answer_provisions": [
+    {
+     "corpus": "no_lovdata",
+     "identifier": "LOV-2005-06-17-62 § 14-9"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_18",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "id_reg_markdown"
+   ],
+   "query": "Our company in Indonesia wants to hire factory workers on fixed-term contracts (PKWT). For what kinds of work is that allowed, and for how long?",
+   "answer_provisions": [
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 13/2003 Pasal 59"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_19",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "tw_law"
+   ],
+   "query": "My employer in Taiwan wants to dismiss me, saying I'm not competent for the job. Can they, and how much notice must they give after three years?",
+   "answer_provisions": [
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第11條"
+    },
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第16條"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_20",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "A laptop I bought in Germany broke after eight months. The shop says I have to prove it was faulty when I bought it. Who has to prove what?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive (EU) 2019/771, Article 10"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive (EU) 2019/771, Article 11"
     }
    ],
    "label_provisions": 2,
@@ -380,6 +896,328 @@
    "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
   },
   {
+   "id": "adv_l3_07",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "us_cfr"
+   ],
+   "query": "We have 80 employees in Ohio. An employee with three years' service needs 12 weeks off for her own surgery and then wants to come back on a reduced schedule for a while. What are our obligations?",
+   "answer_provisions": [
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 825.110"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 825.112"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 825.202"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 825.214"
+    }
+   ],
+   "label_provisions": 4,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_08",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "We're a SaaS company in Ireland and host customer data with a US cloud provider. What do we need for the transfer to be lawful, and what must our contract with the provider contain?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 28"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 44"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 46"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_09",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "de_gii"
+   ],
+   "query": "I'm managing director of a German GmbH. We can no longer pay our suppliers. When do I have to file for insolvency, and am I personally liable for payments made after that point?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 15a InsO"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 15b InsO"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 17 InsO"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_10",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "fr_legi"
+   ],
+   "query": "Our French subsidiary is restructuring and wants to include a pregnant employee in the economic layoffs. Is that possible, and what protection does she have?",
+   "answer_provisions": [
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1225-4"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1233-3"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_11",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "jp_egov"
+   ],
+   "query": "One of our employees in Tokyo was injured on her way to work. Is that covered by workers' accident insurance, and do we have to pay her for the first days off?",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働者災害補償保険法第七条"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第七十六条"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_12",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "ca_laws"
+   ],
+   "query": "We're a federally regulated employer in Canada restructuring a department. An employee with four years' service will be let go. What notice and severance do we owe?",
+   "answer_provisions": [
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 230"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 235"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_13",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "hk_elegislation"
+   ],
+   "query": "We're ending the contract of our domestic helper in Hong Kong after three years, without notice. What do we have to pay her?",
+   "answer_provisions": [
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 6"
+    },
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 7"
+    },
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 31B"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_14",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "uk_legislation"
+   ],
+   "query": "My employer in England cut my pay by 10% without asking me and says it's because business is slow. Is that lawful, and how long do I have to claim it back?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 13"
+    },
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 23"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_15",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "us_cfr"
+   ],
+   "query": "We run a restaurant in Texas and want to pay servers less than minimum wage using a tip credit. What conditions do we have to meet?",
+   "answer_provisions": [
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 531.50"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 531.59"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_16",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "no_lovdata"
+   ],
+   "query": "We're downsizing in Norway and need to let 12 people go. What consultation and notification duties do we have, and what notice does someone with six years' service get?",
+   "answer_provisions": [
+    {
+     "corpus": "no_lovdata",
+     "identifier": "LOV-2005-06-17-62 § 15-2"
+    },
+    {
+     "corpus": "no_lovdata",
+     "identifier": "LOV-2005-06-17-62 § 15-3"
+    },
+    {
+     "corpus": "no_lovdata",
+     "identifier": "LOV-2005-06-17-62 § 15-7"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_17",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "fr_legi"
+   ],
+   "query": "My employer in France and I both want to end my contract by mutual agreement (rupture conventionnelle). How does the procedure work, what minimum payment do I get, and can I change my mind?",
+   "answer_provisions": [
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1237-11"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1237-13"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1237-14"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_18",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "tw_law"
+   ],
+   "query": "Our Taiwan branch is shrinking and will lay off an employee with five years' service under the new pension system. What notice and severance are due?",
+   "answer_provisions": [
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第11條"
+    },
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第16條"
+    },
+    {
+     "corpus": "tw_law",
+     "identifier": "勞工退休金條例第12條"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_19",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "es_boe"
+   ],
+   "query": "Our Spanish company has 200 employees and plans to dismiss 35 of them for economic reasons over the next two months. Is that a collective dismissal, and what procedure applies?",
+   "answer_provisions": [
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 2/2015, Artículo 51"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_20",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "uk_legislation"
+   ],
+   "query": "I'm a landlord in England and want my tenant to leave at the end of the fixed term. I never gave him a gas safety certificate. Can I still use a section 21 notice?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Housing Act 1988 s. 21"
+    },
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Housing Act 1988 s. 21A"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
    "id": "adv_l4_01",
    "type": "advisory",
    "level": 4,
@@ -488,6 +1326,374 @@
    "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
   },
   {
+   "id": "adv_l4_05",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "de_gii",
+    "fr_legi"
+   ],
+   "query": "We have staff in both Germany and France. How does the statutory minimum annual leave compare between the two countries?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 3 BUrlG"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L3141-3"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_06",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "jp_egov",
+    "tw_law"
+   ],
+   "query": "We employ people in Tokyo and Taipei. After one year of service, how many days of paid annual leave does each country require?",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第三十九条"
+    },
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第38條"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_07",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "ca_laws",
+    "uk_legislation"
+   ],
+   "query": "How long does a dismissed employee have to bring an unfair dismissal claim in England, compared with an unjust dismissal complaint at a federally regulated employer in Canada?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 111"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 240"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_08",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "es_boe",
+    "fr_legi"
+   ],
+   "query": "If a dismissal is found unfair, what compensation does a court award in Spain compared with France?",
+   "answer_provisions": [
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 2/2015, Artículo 56"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1235-3"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_09",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "hk_elegislation",
+    "uk_legislation"
+   ],
+   "query": "How is statutory severance or redundancy pay calculated in Hong Kong compared with the UK?",
+   "answer_provisions": [
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 31G"
+    },
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 162"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_10",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "ca_laws",
+    "us_cfr"
+   ],
+   "query": "When does overtime pay start, and at what rate, under US federal rules compared with the Canada Labour Code?",
+   "answer_provisions": [
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 778.101"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 169"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 174"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_11",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "de_gii",
+    "no_lovdata"
+   ],
+   "query": "We're dismissing an employee with ten years' service. What notice period applies in Norway, and what would it be in Germany?",
+   "answer_provisions": [
+    {
+     "corpus": "no_lovdata",
+     "identifier": "LOV-2005-06-17-62 § 15-3"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 622 BGB"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_12",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "id_reg_markdown",
+    "jp_egov"
+   ],
+   "query": "What is the minimum age for employing someone in Indonesia compared with Japan?",
+   "answer_provisions": [
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 13/2003 Pasal 68"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第五十六条"
+    },
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 13/2003 Pasal 69"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_13",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "eu_lex",
+    "us_cfr"
+   ],
+   "query": "A consumer signs a contract with a salesperson who came to their home. How long do they have to cancel in the EU, and under the US federal cooling-off rule?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive 2011/83/EU, Article 9"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "16 CFR 429.1"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_14",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "es_boe",
+    "fr_legi"
+   ],
+   "query": "What is the maximum probation period for a new employee in France compared with Spain?",
+   "answer_provisions": [
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1221-19"
+    },
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 2/2015, Artículo 14"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_15",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "at_ris",
+    "de_gii"
+   ],
+   "query": "We're deciding where to incorporate a stock corporation (AG): Germany or Austria. What is the minimum share capital in each?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 7 AktG"
+    },
+    {
+     "corpus": "at_ris",
+     "identifier": "§ 7 Aktiengesetz"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_16",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "ca_laws",
+    "us_cfr"
+   ],
+   "query": "How much job-protected maternity and parental leave does federal law give a new mother in Canada compared with the US?",
+   "answer_provisions": [
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 206"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 206.1"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 825.112"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 825.200"
+    }
+   ],
+   "label_provisions": 4,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_17",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "de_gii",
+    "jp_egov"
+   ],
+   "query": "What are the maximum daily working hours in Japan compared with Germany?",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第三十二条"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 3 ArbZG"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_18",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "at_ris",
+    "de_gii"
+   ],
+   "query": "How many days of statutory annual leave does an employee get in Germany compared with Austria?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 3 BUrlG"
+    },
+    {
+     "corpus": "at_ris",
+     "identifier": "§ 2 Urlaubsgesetz"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_19",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "hk_elegislation",
+    "tw_law"
+   ],
+   "query": "How much maternity leave does an employee get in Taiwan compared with Hong Kong, and is it paid?",
+   "answer_provisions": [
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第50條"
+    },
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 12"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_20",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "no_lovdata",
+    "uk_legislation"
+   ],
+   "query": "An employee with four years' service is being dismissed. What minimum notice applies in England, and what in Norway?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 86"
+    },
+    {
+     "corpus": "no_lovdata",
+     "identifier": "LOV-2005-06-17-62 § 15-3"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
    "id": "adv_l5_01",
    "type": "advisory",
    "level": 5,
@@ -566,6 +1772,385 @@
     }
    ],
    "label_provisions": 5,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_04",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "Our Polish company is sending a worker to a building site in Germany for 18 months. Which country's social security covers him during that time?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 883/2004, Article 12"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 987/2009, Article 14"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_05",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "Our French company is sending an employee to work in Spain for two years. Which country's labour law applies, and do Spanish minimum pay rules apply to him?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 593/2008, Article 8"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive 96/71/EC, Article 3"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_06",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "We're a German machinery maker selling to a buyer in France. The contract says nothing about which law applies. Which law governs it?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 593/2008, Article 4"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 593/2008, Article 3"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_07",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "A Dutch consumer bought furniture online from a Spanish shop whose terms choose Spanish law. Can the consumer still rely on Dutch consumer protection?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 593/2008, Article 6"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_08",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "Two German residents had a car accident while on holiday in Austria. Which country's law decides the compensation?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 864/2007, Article 4"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_09",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "Our German company wants to sue a French supplier for delivering defective parts to our plant in Germany. Which courts can we sue in?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 1215/2012, Article 4"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 1215/2012, Article 7"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_10",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "I'm Spanish and live in Germany; my Spanish husband lives in Spain. Where can I file for divorce, and which country's divorce law will apply?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2019/1111, Article 3"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 1259/2010, Article 8"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_11",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "jp_egov"
+   ],
+   "query": "Our Japanese company is hiring an engineer who will work remotely from Taiwan. The contract chooses Japanese law. Which law governs the employment relationship?",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "法の適用に関する通則法第七条"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "法の適用に関する通則法第八条"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "法の適用に関する通則法第十二条"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_12",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "My uncle is Austrian, has lived in Spain for 15 years and owns a flat in Vienna. Which succession law will govern his estate, including the Vienna flat, and can he choose Austrian law in his will?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 650/2012, Article 21"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 650/2012, Article 22"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 650/2012, Article 23"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_13",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "de_gii",
+    "eu_lex"
+   ],
+   "query": "We're a Danish online shop starting to sell to consumers in Germany. What information must we give, how long can customers withdraw, and does German law apply to those sales?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive 2011/83/EU, Article 6"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive 2011/83/EU, Article 9"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 593/2008, Article 6"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 312g BGB"
+    }
+   ],
+   "label_provisions": 4,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_14",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "I'm a freelance designer in Germany invoicing a business client in Austria. Do I charge German VAT, or where is the service taxed?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive 2006/112/EC, Article 44"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive 2006/112/EC, Article 196"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_15",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "I lost my job in Italy and want to move to France to look for work. Can I keep getting my Italian unemployment benefit while I search there, and for how long?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 883/2004, Article 64"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_16",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "Our US parent company wants the HR records of employees at our French subsidiary sent to its servers in the US. Does the GDPR apply, and on what basis can the data be transferred?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 3"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 44"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 46"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 49"
+    }
+   ],
+   "label_provisions": 4,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_17",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "I live in Austria and bought a course online from an Irish company. Its terms say disputes go to the Irish courts under Irish law. Can I sue at home, and which law protects me?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 1215/2012, Article 17"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 1215/2012, Article 18"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 593/2008, Article 6"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_18",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "I'm a sales rep employed by a Dutch company but I work from home in Belgium and cover the Belgian market. If I'm dismissed, where can I sue and which law applies?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 1215/2012, Article 21"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 593/2008, Article 8"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_19",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "I live in Spain and work four days a week for a Spanish employer and one day a week for a Portuguese employer. Which country's social security applies to me?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 883/2004, Article 11"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 883/2004, Article 13"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_20",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "jp_egov",
+    "tw_law"
+   ],
+   "query": "A Taiwanese importer and a Japanese supplier signed a supply contract with no choice-of-law clause. Under each country's conflict rules, how is the governing law decided?",
+   "answer_provisions": [
+    {
+     "corpus": "tw_law",
+     "identifier": "涉外民事法律適用法第20條"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "法の適用に関する通則法第七条"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "法の適用に関する通則法第八条"
+    }
+   ],
+   "label_provisions": 3,
    "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
   }
  ]

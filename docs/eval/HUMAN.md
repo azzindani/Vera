@@ -320,19 +320,23 @@ What the agent found wrong with Vera, each to be measured before it is changed:
 
 The human sets climb by **who** asks (citizen to enterprise). The advisory set climbs by
 **what the answer takes**, for the agent through Vera, where one search is never the whole
-work. `dev_tools/eval/sets/advisory/advisory_levels.json`, 25 questions written 2026-12-18
-question first, each label read in the `std` corpus, ✗ reviewed by a domain expert:
+work. `dev_tools/eval/sets/advisory/advisory_levels.json`, 100 questions written 2026-12-18
+question first, 20 per level, 207 labelled provisions, each read in the `std` corpus, ✗
+reviewed by a domain expert. 25 are in the asker's language; 75 are in English, as a client
+asks a consultant about any country's law, so most of them also cross a language:
 
-| level | what the answer takes | n | example |
-|---|---|---|---|
-| L1 | one fact, one provision | 6 | paid leave after six months in Japan (労働基準法第三十九条) |
-| L2 | a rule with its condition or exception | 6 | a French executive's trial period and its renewal (L1221-19, L1221-21) |
-| L3 | several provisions applied to the facts | 6 | a 60-driver closure, federal Canada: group notice, joint committee, individual notice |
-| L4 | one question in two jurisdictions, compared | 4 | minimum capital and notary for a GmbH, Munich or Vienna |
-| L5 | cross-border: which law applies, then what it says | 3 | a German national dying in France intestate: Regulation 650/2012, then the Code civil |
+| level | what the answer takes | example |
+|---|---|---|
+| L1 | one fact, one provision | paid leave after six months in Japan (労働基準法第三十九条) |
+| L2 | a rule with its condition or exception | a French executive's trial period and its renewal (L1221-19, L1221-21) |
+| L3 | several provisions applied to the facts | a 60-driver closure, federal Canada: group notice, joint committee, individual notice |
+| L4 | one question in two jurisdictions, compared | minimum capital for an AG, Germany or Austria (§ 7 AktG, § 7 Aktiengesetz) |
+| L5 | cross-border: which law applies, then what it says | a German national dying in France intestate: Regulation 650/2012, then the Code civil |
 
 Labels name their corpus (`answer_provisions`), since L4 and L5 span several. Drawn by
-`advisory.py scenarios --levels`, scored by `advisory.py score`, per level.
+`advisory.py scenarios --levels`, scored by `advisory.py score`, per level. Left out for
+want of the law in `std`: the UK's statutory instruments (Working Time Regulations, TUPE),
+Indonesia's PP 35/2021, and Taiwan's Minimum Wage Act (its 勞基法 §21 text predates it).
 
 **Vera alone, the baseline** (2026-12-18, served `vera-std`, `advisory.py vera
 scenarios_levels.json runs/levels-1218-vera.jsonl`: each question searched once, as written,
@@ -340,15 +344,15 @@ its ranked ids as the run, then `score`; the cut-offs truncate the same lists):
 
 | provisions | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|
-| L1 (7) | 71.4 | 71.4 | 85.7 | 85.7 | 85.7 |
-| L2 (13) | 23.1 | 30.8 | 38.5 | 38.5 | 46.2 |
-| L3 (16) | 25.0 | 25.0 | 31.2 | 31.2 | 43.8 |
-| L4 (13) | 38.5 | 53.8 | 53.8 | 53.8 | 61.5 |
-| L5 (10) | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| **all (59)** | 28.8 | 33.9 | 39.0 | 39.0 | **45.8** |
+| L1 (22) | 54.5 | 54.5 | 63.6 | 63.6 | 63.6 |
+| L2 (36) | 22.2 | 33.3 | 36.1 | 44.4 | 50.0 |
+| L3 (51) | 17.6 | 21.6 | 27.5 | 27.5 | 31.4 |
+| L4 (49) | 30.6 | 40.8 | 42.9 | 44.9 | 51.0 |
+| L5 (49) | 12.2 | 20.4 | 26.5 | 30.6 | 32.7 |
+| **all (207)** | 24.2 | 31.4 | 36.2 | 39.1 | **43.0** |
 
-Whole answers at @25: 10 of 25. Two questions are refused by the gate outright, a German
-online return (L2) and a US app selling to German consumers (L5): one search cannot answer
-them at all. No L5 provision is found by one search: the choice-of-law rule and the national
-rule it points to are never in the same result list. That is the agent's work to measure.
-
+Whole answers at @25: 36 of 100; a provision of any kind for 61. Four questions are refused
+by the gate outright (`adv_l1_20`, `adv_l2_05`, `adv_l5_03`, `adv_l5_18`): one search cannot
+answer them at all. L1 at 63.6 is low for one fact because an English question about German,
+Japanese or Norwegian law must cross a language to reach it. That is the agent's work to
+measure: rewording, following one provision to the next, and the second jurisdiction.
