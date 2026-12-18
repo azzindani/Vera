@@ -1,0 +1,572 @@
+{
+ "_README": "Advisory questions by complexity (HUMAN.md §7): L1 one fact, one provision · L2 a rule with its condition or exception · L3 several provisions applied to the facts · L4 one question in two jurisdictions, compared · L5 cross-border, which law applies and what it says. Labels name their corpus, since L4-L5 span several. written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert.",
+ "queries": [
+  {
+   "id": "adv_l1_01",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "jp_egov"
+   ],
+   "query": "4月に入社して、10月でちょうど半年になります。ほぼ毎日出勤していますが、有給休暇はいつから何日もらえるのでしょうか。",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第三十九条"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_02",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "tw_law"
+   ],
+   "query": "我要租台北的一間公寓，房東要求押金三個月房租。這樣合法嗎？如果我已經付了，可以怎麼辦？",
+   "answer_provisions": [
+    {
+     "corpus": "tw_law",
+     "identifier": "土地法第99條"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_03",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "id_reg_markdown"
+   ],
+   "query": "Saya karyawati pabrik garmen dan sedang hamil tujuh bulan. Berapa lama cuti melahirkan yang boleh saya ambil, dan apakah gaji saya tetap dibayar selama cuti?",
+   "answer_provisions": [
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 13/2003 Pasal 82"
+    },
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 13/2003 Pasal 84"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_04",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "de_gii"
+   ],
+   "query": "Ich wohne seit sechs Jahren in meiner Mietwohnung, jetzt hat mir der Vermieter gekündigt. Wie lange habe ich Zeit, bis ich ausziehen muss?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 573c BGB"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_05",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "no_lovdata"
+   ],
+   "query": "Jeg har fått et nytt jobbtilbud og vil si opp. Arbeidskontrakten min sier ingenting om oppsigelsestid. Hvor lenge må jeg jobbe etter at jeg har sagt opp?",
+   "answer_provisions": [
+    {
+     "corpus": "no_lovdata",
+     "identifier": "LOV-2005-06-17-62 § 15-3"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l1_06",
+   "type": "advisory",
+   "level": 1,
+   "corpora": [
+    "hk_elegislation"
+   ],
+   "query": "I knocked a company laptop off my desk and my boss says he'll take HK$3,000 out of this month's salary to pay for it. Can he do that?",
+   "answer_provisions": [
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 57 s. 32"
+    }
+   ],
+   "label_provisions": 1,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_01",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "fr_legi"
+   ],
+   "query": "Je viens d'être embauchée en CDI comme cadre. Mon contrat prévoit une période d'essai de quatre mois, renouvelable. Est-ce légal, et combien de temps peut-elle durer au total ?",
+   "answer_provisions": [
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1221-19"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code du travail, art. L1221-21"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_02",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "jp_egov"
+   ],
+   "query": "毎月60時間以上残業していますが、会社と労働組合や従業員代表との協定はないと思います。そもそも残業させてよいのでしょうか。残業代の割増率はどうなっていますか。",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第三十二条"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第三十六条"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第三十七条"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_03",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "uk_legislation"
+   ],
+   "query": "I moved out after two years and my landlord is refusing to return my £1,500 deposit. I've just found out it was never put in a protection scheme. What can I do?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Housing Act 2004 s. 213"
+    },
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Housing Act 2004 s. 214"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_04",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "es_boe"
+   ],
+   "query": "La empresa me ha despedido por causas económicas después de cinco años. Me lo dijeron de palabra y no me han pagado nada. ¿Qué tenían que hacer y cuánto me corresponde?",
+   "answer_provisions": [
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 2/2015, Artículo 52"
+    },
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 2/2015, Artículo 53"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_05",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "de_gii"
+   ],
+   "query": "Ich habe vor zehn Tagen online einen Fernseher gekauft und möchte ihn zurückgeben, obwohl er nicht kaputt ist. Geht das noch, und bis wann?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 312g BGB"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 355 BGB"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l2_06",
+   "type": "advisory",
+   "level": 2,
+   "corpora": [
+    "us_cfr"
+   ],
+   "query": "We want to treat our new store managers as exempt from overtime. What salary and duties do they need to meet under the federal rules?",
+   "answer_provisions": [
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 541.100"
+    },
+    {
+     "corpus": "us_cfr",
+     "identifier": "29 CFR 541.600"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_01",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "de_gii"
+   ],
+   "query": "Der Vermieter hat meinem Vater (82, Parkinson, seit 30 Jahren in der Wohnung) wegen Eigenbedarf gekündigt, weil sein Sohn einziehen will. Ist das zulässig, welche Frist gilt, und kann mein Vater sich wegen seiner Krankheit dagegen wehren?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 573 BGB"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 573c BGB"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 574 BGB"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_02",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "fr_legi"
+   ],
+   "query": "Mon mari est décédé sans testament. Nous avons deux enfants ensemble et la maison était à son nom. Qu'est-ce qui me revient, et qu'est-ce qui revient aux enfants ?",
+   "answer_provisions": [
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code civil, art. 734"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code civil, art. 757"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_03",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "ca_laws"
+   ],
+   "query": "We run a federally regulated trucking company and plan to close our Winnipeg terminal, letting 60 drivers go next month. What notice do we owe the government and the drivers, and what else do we have to set up?",
+   "answer_provisions": [
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 212"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 214"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 230"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_04",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "uk_legislation"
+   ],
+   "query": "We're closing a warehouse in Leeds and expect to make 120 staff redundant there over the next two months. What consultation and notifications are required, and how much notice does someone with seven years' service get?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Trade Union and Labour Relations (Consolidation) Act 1992 s. 188"
+    },
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Trade Union and Labour Relations (Consolidation) Act 1992 s. 193"
+    },
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 86"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_05",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "id_reg_markdown"
+   ],
+   "query": "Saya dan seorang teman mau mendirikan PT. Berapa modal dasar minimalnya, apakah aktanya harus dibuat notaris, dan kapan kami wajib mengadakan RUPS tahunan?",
+   "answer_provisions": [
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 40/2007 Pasal 7"
+    },
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 40/2007 Pasal 32"
+    },
+    {
+     "corpus": "id_reg_markdown",
+     "identifier": "UU 40/2007 Pasal 78"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l3_06",
+   "type": "advisory",
+   "level": 3,
+   "corpora": [
+    "es_boe"
+   ],
+   "query": "Soy socio minoritario de una SL que tiene beneficios desde hace años, pero la junta nunca reparte dividendos. ¿Tengo alguna forma de salir de la sociedad y recuperar lo invertido?",
+   "answer_provisions": [
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 1/2010, Artículo 273"
+    },
+    {
+     "corpus": "es_boe",
+     "identifier": "Real Decreto Legislativo 1/2010, Artículo 348 bis"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_01",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "at_ris",
+    "de_gii"
+   ],
+   "query": "Wir überlegen, eine GmbH entweder in München oder in Wien zu gründen. Wie hoch ist jeweils das Mindeststammkapital, und braucht der Gesellschaftsvertrag in beiden Ländern einen Notar?",
+   "answer_provisions": [
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 5 GmbHG"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 2 GmbHG"
+    },
+    {
+     "corpus": "at_ris",
+     "identifier": "§ 6 GmbH-Gesetz"
+    },
+    {
+     "corpus": "at_ris",
+     "identifier": "§ 4 GmbH-Gesetz"
+    }
+   ],
+   "label_provisions": 4,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_02",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "jp_egov",
+    "tw_law"
+   ],
+   "query": "我們公司在東京和台北都有員工。兩地法定的正常工時各是多少？加班要怎麼約定，上限是多少？",
+   "answer_provisions": [
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第三十二条"
+    },
+    {
+     "corpus": "jp_egov",
+     "identifier": "労働基準法第三十六条"
+    },
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第30條"
+    },
+    {
+     "corpus": "tw_law",
+     "identifier": "勞動基準法第32條"
+    }
+   ],
+   "label_provisions": 4,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_03",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "hk_elegislation",
+    "tw_law"
+   ],
+   "query": "We're choosing between Hong Kong and Taipei for a small regional trading company expecting about HK$1.5 million in profit a year. What corporate income tax rate would we pay in each?",
+   "answer_provisions": [
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 112 s. 14"
+    },
+    {
+     "corpus": "hk_elegislation",
+     "identifier": "Cap. 112 Sch. 8B s. 2"
+    },
+    {
+     "corpus": "tw_law",
+     "identifier": "所得稅法第5條"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l4_04",
+   "type": "advisory",
+   "level": 4,
+   "corpora": [
+    "ca_laws",
+    "uk_legislation"
+   ],
+   "query": "An employee with six years' service is being let go. How much notice does the employer owe in England, and how much if the employer is a federally regulated bank in Canada?",
+   "answer_provisions": [
+    {
+     "corpus": "uk_legislation",
+     "identifier": "Employment Rights Act 1996 s. 86"
+    },
+    {
+     "corpus": "ca_laws",
+     "identifier": "L-2, s. 230"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_01",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex",
+    "fr_legi"
+   ],
+   "query": "Mein Vater, deutscher Staatsbürger, hat die letzten zehn Jahre in Frankreich gelebt und ist dort ohne Testament gestorben. Welches Erbrecht gilt, und was bekommt meine Mutter neben uns zwei gemeinsamen Kindern?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 650/2012, Article 21"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) No 650/2012, Article 22"
+    },
+    {
+     "corpus": "fr_legi",
+     "identifier": "Code civil, art. 757"
+    }
+   ],
+   "label_provisions": 3,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_02",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "eu_lex"
+   ],
+   "query": "I live in Austria and work for a German company: three days a week in the Munich office, two from home in Salzburg. Which country's social security do I pay into, and how is that decided?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 883/2004, Article 13"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EC) No 987/2009, Article 14"
+    }
+   ],
+   "label_provisions": 2,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  },
+  {
+   "id": "adv_l5_03",
+   "type": "advisory",
+   "level": 5,
+   "corpora": [
+    "de_gii",
+    "eu_lex"
+   ],
+   "query": "We're a US startup selling a subscription app to consumers in Germany, with no office in the EU. Does the GDPR apply to us, do we need someone in the EU, and what cancellation rights do German customers have?",
+   "answer_provisions": [
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 3"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Regulation (EU) 2016/679, Article 27"
+    },
+    {
+     "corpus": "eu_lex",
+     "identifier": "Directive 2011/83/EU, Article 9"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 312g BGB"
+    },
+    {
+     "corpus": "de_gii",
+     "identifier": "§ 355 BGB"
+    }
+   ],
+   "label_provisions": 5,
+   "provenance": "written 2026-12-18 question first, as a person or firm in that situation asks; labels are the provisions an expert answer rests on, each read in the std corpus; NOT reviewed by a domain expert"
+  }
+ ]
+}

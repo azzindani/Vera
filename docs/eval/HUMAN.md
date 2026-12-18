@@ -316,3 +316,39 @@ What the agent found wrong with Vera, each to be measured before it is changed:
 - Absent from the corpora: the UK GDPR and Trade Secrets Regulations, Indonesia's KHI and
   PP 9/1975.
 
+## 7. The advisory set, by complexity
+
+The human sets climb by **who** asks (citizen to enterprise). The advisory set climbs by
+**what the answer takes**, for the agent through Vera, where one search is never the whole
+work. `dev_tools/eval/sets/advisory/advisory_levels.json`, 25 questions written 2026-12-18
+question first, each label read in the `std` corpus, ✗ reviewed by a domain expert:
+
+| level | what the answer takes | n | example |
+|---|---|---|---|
+| L1 | one fact, one provision | 6 | paid leave after six months in Japan (労働基準法第三十九条) |
+| L2 | a rule with its condition or exception | 6 | a French executive's trial period and its renewal (L1221-19, L1221-21) |
+| L3 | several provisions applied to the facts | 6 | a 60-driver closure, federal Canada: group notice, joint committee, individual notice |
+| L4 | one question in two jurisdictions, compared | 4 | minimum capital and notary for a GmbH, Munich or Vienna |
+| L5 | cross-border: which law applies, then what it says | 3 | a German national dying in France intestate: Regulation 650/2012, then the Code civil |
+
+Labels name their corpus (`answer_provisions`), since L4 and L5 span several. Drawn by
+`advisory.py scenarios --levels`, scored by `advisory.py score`, per level.
+
+**Vera alone, the baseline** (2026-12-18, served `vera-std`, `advisory.py vera
+scenarios_levels.json runs/levels-1218-vera.jsonl`: each question searched once, as written,
+its ranked ids as the run, then `score`; the cut-offs truncate the same lists):
+
+| provisions | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|
+| L1 (7) | 71.4 | 71.4 | 85.7 | 85.7 | 85.7 |
+| L2 (13) | 23.1 | 30.8 | 38.5 | 38.5 | 46.2 |
+| L3 (16) | 25.0 | 25.0 | 31.2 | 31.2 | 43.8 |
+| L4 (13) | 38.5 | 53.8 | 53.8 | 53.8 | 61.5 |
+| L5 (10) | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| **all (59)** | 28.8 | 33.9 | 39.0 | 39.0 | **45.8** |
+
+Whole answers at @25: 10 of 25. Two questions are refused by the gate outright, a German
+online return (L2) and a US app selling to German consumers (L5): one search cannot answer
+them at all. No L5 provision is found by one search: the choice-of-law rule and the national
+rule it points to are never in the same result list. That is the agent's work to measure.
+

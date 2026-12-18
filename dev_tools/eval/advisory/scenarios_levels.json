@@ -1,0 +1,102 @@
+[
+ {
+  "id": "adv_l1_01",
+  "question": "4月に入社して、10月でちょうど半年になります。ほぼ毎日出勤していますが、有給休暇はいつから何日もらえるのでしょうか。"
+ },
+ {
+  "id": "adv_l1_02",
+  "question": "我要租台北的一間公寓，房東要求押金三個月房租。這樣合法嗎？如果我已經付了，可以怎麼辦？"
+ },
+ {
+  "id": "adv_l1_03",
+  "question": "Saya karyawati pabrik garmen dan sedang hamil tujuh bulan. Berapa lama cuti melahirkan yang boleh saya ambil, dan apakah gaji saya tetap dibayar selama cuti?"
+ },
+ {
+  "id": "adv_l1_04",
+  "question": "Ich wohne seit sechs Jahren in meiner Mietwohnung, jetzt hat mir der Vermieter gekündigt. Wie lange habe ich Zeit, bis ich ausziehen muss?"
+ },
+ {
+  "id": "adv_l1_05",
+  "question": "Jeg har fått et nytt jobbtilbud og vil si opp. Arbeidskontrakten min sier ingenting om oppsigelsestid. Hvor lenge må jeg jobbe etter at jeg har sagt opp?"
+ },
+ {
+  "id": "adv_l1_06",
+  "question": "I knocked a company laptop off my desk and my boss says he'll take HK$3,000 out of this month's salary to pay for it. Can he do that?"
+ },
+ {
+  "id": "adv_l2_01",
+  "question": "Je viens d'être embauchée en CDI comme cadre. Mon contrat prévoit une période d'essai de quatre mois, renouvelable. Est-ce légal, et combien de temps peut-elle durer au total ?"
+ },
+ {
+  "id": "adv_l2_02",
+  "question": "毎月60時間以上残業していますが、会社と労働組合や従業員代表との協定はないと思います。そもそも残業させてよいのでしょうか。残業代の割増率はどうなっていますか。"
+ },
+ {
+  "id": "adv_l2_03",
+  "question": "I moved out after two years and my landlord is refusing to return my £1,500 deposit. I've just found out it was never put in a protection scheme. What can I do?"
+ },
+ {
+  "id": "adv_l2_04",
+  "question": "La empresa me ha despedido por causas económicas después de cinco años. Me lo dijeron de palabra y no me han pagado nada. ¿Qué tenían que hacer y cuánto me corresponde?"
+ },
+ {
+  "id": "adv_l2_05",
+  "question": "Ich habe vor zehn Tagen online einen Fernseher gekauft und möchte ihn zurückgeben, obwohl er nicht kaputt ist. Geht das noch, und bis wann?"
+ },
+ {
+  "id": "adv_l2_06",
+  "question": "We want to treat our new store managers as exempt from overtime. What salary and duties do they need to meet under the federal rules?"
+ },
+ {
+  "id": "adv_l3_01",
+  "question": "Der Vermieter hat meinem Vater (82, Parkinson, seit 30 Jahren in der Wohnung) wegen Eigenbedarf gekündigt, weil sein Sohn einziehen will. Ist das zulässig, welche Frist gilt, und kann mein Vater sich wegen seiner Krankheit dagegen wehren?"
+ },
+ {
+  "id": "adv_l3_02",
+  "question": "Mon mari est décédé sans testament. Nous avons deux enfants ensemble et la maison était à son nom. Qu'est-ce qui me revient, et qu'est-ce qui revient aux enfants ?"
+ },
+ {
+  "id": "adv_l3_03",
+  "question": "We run a federally regulated trucking company and plan to close our Winnipeg terminal, letting 60 drivers go next month. What notice do we owe the government and the drivers, and what else do we have to set up?"
+ },
+ {
+  "id": "adv_l3_04",
+  "question": "We're closing a warehouse in Leeds and expect to make 120 staff redundant there over the next two months. What consultation and notifications are required, and how much notice does someone with seven years' service get?"
+ },
+ {
+  "id": "adv_l3_05",
+  "question": "Saya dan seorang teman mau mendirikan PT. Berapa modal dasar minimalnya, apakah aktanya harus dibuat notaris, dan kapan kami wajib mengadakan RUPS tahunan?"
+ },
+ {
+  "id": "adv_l3_06",
+  "question": "Soy socio minoritario de una SL que tiene beneficios desde hace años, pero la junta nunca reparte dividendos. ¿Tengo alguna forma de salir de la sociedad y recuperar lo invertido?"
+ },
+ {
+  "id": "adv_l4_01",
+  "question": "Wir überlegen, eine GmbH entweder in München oder in Wien zu gründen. Wie hoch ist jeweils das Mindeststammkapital, und braucht der Gesellschaftsvertrag in beiden Ländern einen Notar?"
+ },
+ {
+  "id": "adv_l4_02",
+  "question": "我們公司在東京和台北都有員工。兩地法定的正常工時各是多少？加班要怎麼約定，上限是多少？"
+ },
+ {
+  "id": "adv_l4_03",
+  "question": "We're choosing between Hong Kong and Taipei for a small regional trading company expecting about HK$1.5 million in profit a year. What corporate income tax rate would we pay in each?"
+ },
+ {
+  "id": "adv_l4_04",
+  "question": "An employee with six years' service is being let go. How much notice does the employer owe in England, and how much if the employer is a federally regulated bank in Canada?"
+ },
+ {
+  "id": "adv_l5_01",
+  "question": "Mein Vater, deutscher Staatsbürger, hat die letzten zehn Jahre in Frankreich gelebt und ist dort ohne Testament gestorben. Welches Erbrecht gilt, und was bekommt meine Mutter neben uns zwei gemeinsamen Kindern?"
+ },
+ {
+  "id": "adv_l5_02",
+  "question": "I live in Austria and work for a German company: three days a week in the Munich office, two from home in Salzburg. Which country's social security do I pay into, and how is that decided?"
+ },
+ {
+  "id": "adv_l5_03",
+  "question": "We're a US startup selling a subscription app to consumers in Germany, with no office in the EU. Does the GDPR apply to us, do we need someone in the EU, and what cancellation rights do German customers have?"
+ }
+]

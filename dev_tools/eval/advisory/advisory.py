@@ -3,6 +3,8 @@ provisions it cites are scored against the issue sets' labels. stdlib + psycopg.
 
     python dev_tools/eval/advisory/advisory.py scenarios [--per-set 12]
     python dev_tools/eval/advisory/advisory.py scenarios --human [--per-set 1]
+    python dev_tools/eval/advisory/advisory.py scenarios --levels
+    python dev_tools/eval/advisory/advisory.py vera scenarios_levels.json runs/<label>.jsonl [--top-k 25]
     python dev_tools/eval/advisory/advisory.py score runs/<label>.jsonl
 
 `--human` draws from the human sets (`sets/human/human_<corpus>.json`, `HUMAN.md`): a
@@ -10,12 +12,20 @@ person's situation in their own words, citizen to enterprise, every language. A 
 may carry `searches` and `reads`, counted from the agent's transcript (✗ its own account),
 and the score reports them beside the provisions.
 
+`--levels` draws the whole levelled set (`sets/advisory/advisory_levels.json`), L1 one
+fact to L5 cross-border. Its labels name their corpus (`answer_provisions`), since a
+comparison or a choice of law spans several, and its score is reported per level.
+
 `scenarios` writes `scenarios.json`: id and question only, ✗ the labels, so the agent
 sees what a client would ask and nothing the scorer knows. `score` reads the agent's
 run (one JSON line per scenario: `id`, `answer`, `cited`, a list of chunk ids) and, per
 scenario, resolves each labelled provision to its chunks in the set's schema
 (`chunks.identifier`, as `e2e.py` does) and counts the provisions the agent cited a chunk
 of. The brief the agent follows is `BRIEF.md`.
+
+`vera` is the baseline: each question searched once, as written, through a served engine's
+`search_knowledge`, and its top k ids written as a run, so `score` reads Vera alone and the
+agent the same way.
 
 ! Cited, ✗ retrieved: the agent may search ten times and cite two chunks, and what it
 cites is what its client reads. A provision it found and did not cite is not counted.
@@ -44,8 +54,11 @@ def _human() -> dict[str, str]:
     return {f.name: f.stem.removeprefix("human_") for f in sorted((EVAL / "sets" / "human").glob("human_*.json"))}
 
 
+LEVELS = "advisory_levels.json"
+
+
 def _issues(name: str) -> list[dict]:
-    kind = "human" if name.startswith("human_") else "issues"
+    kind = "human" if name.startswith("human_") else "advisory" if name.startswith("advisory_") else "issues"
     data = json.loads((EVAL / "sets" / kind / name).read_text(encoding="utf-8"))
     return data["queries"] if isinstance(data, dict) else data
 
@@ -70,20 +83,46 @@ def coverage(cited: set[str], labels: list[set[str]]) -> tuple[int, int]:
     return sum(1 for s in resolved if s & cited), len(resolved)
 
 
-def scenarios(per_set: int, human: bool = False) -> None:
+def provisions(q: dict, schema: str | None) -> list[tuple[str, str]]:
+    """(corpus, identifier) per labelled provision: a levelled question names each one's
+    corpus, a single-corpus set's labels live in the set's schema."""
+    if "answer_provisions" in q:
+        return [(p["corpus"], p["identifier"]) for p in q["answer_provisions"]]
+    return [(schema, i) for i in q.get("answer_identifiers", [])]
+
+
+def scenarios(per_set: int, human: bool = False, levels: bool = False) -> None:
     out = []
-    for name in _human() if human else SETS:
+    if levels:
+        out = [{"id": q["id"], "question": q["query"]} for q in _issues(LEVELS)]
+    for name in [] if levels else _human() if human else SETS:
         for q in pick(_issues(name), per_set):
             out.append({"id": q["id"], "question": q["query"]})
-    target = HERE / ("scenarios_human.json" if human else "scenarios.json")
+    target = HERE / ("scenarios_levels.json" if levels else "scenarios_human.json" if human else "scenarios.json")
     target.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(out)} scenarios -> {target}")
+
+
+def vera(scenario_file: Path, run: Path, url: str, top_k: int) -> None:
+    import urllib.request
+
+    rows = []
+    for s in json.loads(scenario_file.read_text(encoding="utf-8")):
+        body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                "params": {"name": "search_knowledge", "arguments": {"query": s["question"], "top_k": top_k}}}  # fmt: skip
+        req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+        out = json.loads(urllib.request.urlopen(req, timeout=300).read())
+        res = json.loads(out["result"]["content"][0]["text"])
+        rows.append({"id": s["id"], "answer": "", "cited": [r["id"] for r in res.get("results") or []]})
+    run.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    print(f"{len(rows)} questions, top {top_k} each -> {run}")
 
 
 def score(run: Path) -> None:
     import psycopg
 
     labels = {q["id"]: (schema, q) for name, schema in {**SETS, **_human()}.items() for q in _issues(name)}
+    labels |= {q["id"]: (None, q) for q in _issues(LEVELS)}
     rows = [json.loads(x) for x in run.read_text(encoding="utf-8").splitlines() if x.strip()]
     dsn = os.environ.get("DATABASE_URL", "host=127.0.0.1 port=25432 dbname=std user=vera")
     totals: dict[str, list[int]] = {}
@@ -94,13 +133,13 @@ def score(run: Path) -> None:
                 sys.exit(f"{row['id']}: not a scenario of any issue set")
             schema, q = labels[row["id"]]
             sets = []
-            for ident in q.get("answer_identifiers", []):
+            for corpus, ident in provisions(q, schema):
                 cur.execute(
-                    f'SELECT id FROM "{schema}".chunks WHERE identifier = %s', (ident,)
+                    f'SELECT id FROM "{corpus}".chunks WHERE identifier = %s', (ident,)
                 )
                 sets.append({r[0] for r in cur.fetchall()})
             got, of = coverage(set(row.get("cited", [])), sets)
-            t = totals.setdefault(schema, [0, 0, 0, 0])
+            t = totals.setdefault(schema or f"level {q['level']}", [0, 0, 0, 0])
             t[0] += got
             t[1] += of
             t[2] += 1 if got else 0
@@ -129,11 +168,19 @@ def main() -> None:
     s = sub.add_parser("scenarios")
     s.add_argument("--per-set", type=int, default=12)
     s.add_argument("--human", action="store_true", help="draw from the human sets")
+    s.add_argument("--levels", action="store_true", help="the whole levelled set, L1-L5")
+    v = sub.add_parser("vera", help="Vera alone: one search per question, its top k as the run")
+    v.add_argument("scenarios", type=Path)
+    v.add_argument("run", type=Path)
+    v.add_argument("--url", default="http://127.0.0.1:8082/mcp")
+    v.add_argument("--top-k", type=int, default=25)
     r = sub.add_parser("score")
     r.add_argument("run", type=Path)
     a = p.parse_args()
     if a.cmd == "scenarios":
-        scenarios(a.per_set, a.human)
+        scenarios(a.per_set, a.human, a.levels)
+    elif a.cmd == "vera":
+        vera(a.scenarios, a.run, a.url, a.top_k)
     else:
         score(a.run)
 
