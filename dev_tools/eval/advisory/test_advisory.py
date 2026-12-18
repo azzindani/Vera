@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from advisory import LEVELS, SETS, _issues, coverage, pick, provisions  # noqa: E402
+from advisory import LEVELS, SETS, _issues, coverage, harvest, pick, provisions  # noqa: E402
 
 
 def test_pick_is_even_deterministic_and_holdout_first() -> None:
@@ -54,6 +54,36 @@ def test_the_levelled_set_names_each_label_corpus_and_climbs_one_to_five() -> No
         if q["level"] == 4:
             assert len(q["corpora"]) > 1, q["id"]
     assert provisions({"answer_identifiers": ["s. 1"]}, "uk") == [("uk", "s. 1")]
+
+
+def test_harvest_pairs_one_question_per_turn_and_refuses_to_guess_two() -> None:
+    import json
+    import tempfile
+
+    a, b, c = "a" * 32, "b" * 32, "c" * 32
+
+    def user(text):
+        return {"type": "user", "message": {"content": text}}
+
+    def tool(name):
+        return {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": f"mcp__vera__{name}"}]}}
+
+    def says(text):
+        return {"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}}
+
+    queued = {"attachment": {"type": "queued_command", "prompt": "Q3 footer"}}
+    lines = [user("Q1 footer"), tool("search_knowledge"), tool("read_chunk"), tool("search_knowledge"),
+             says(f"one\nCITED: {a}"), user("Q2 footer"), queued, tool("search_knowledge"),
+             says(f"two\nCITED: {b}, {c}")]  # fmt: skip
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        (d / "t.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+        (d / "s.json").write_text(json.dumps([{"id": f"q{i}", "question": f"Q{i}"} for i in (1, 2, 3)]))
+        harvest(d / "t.jsonl", d / "s.json", d / "run.jsonl")
+        rows = [json.loads(x) for x in (d / "run.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert rows == [{"id": "q1", "answer": "one", "cited": [a], "searches": 2, "reads": 1}]
+        harvest(d / "t.jsonl", d / "s.json", d / "run.jsonl")  # appends only what the run lacks
+        assert len((d / "run.jsonl").read_text(encoding="utf-8").splitlines()) == 1
 
 
 if __name__ == "__main__":

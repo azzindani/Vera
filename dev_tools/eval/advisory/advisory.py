@@ -5,6 +5,7 @@ provisions it cites are scored against the issue sets' labels. stdlib + psycopg.
     python dev_tools/eval/advisory/advisory.py scenarios --human [--per-set 1]
     python dev_tools/eval/advisory/advisory.py scenarios --levels
     python dev_tools/eval/advisory/advisory.py vera scenarios_levels.json runs/<label>.jsonl [--top-k 25]
+    python dev_tools/eval/advisory/advisory.py harvest SESSION.jsonl scenarios_levels.json runs/<label>.jsonl
     python dev_tools/eval/advisory/advisory.py score runs/<label>.jsonl
 
 `--human` draws from the human sets (`sets/human/human_<corpus>.json`, `HUMAN.md`): a
@@ -27,6 +28,13 @@ of. The brief the agent follows is `BRIEF.md`.
 `search_knowledge`, and its top k ids written as a run, so `score` reads Vera alone and the
 agent the same way.
 
+`harvest` reads the agent's session transcript (Claude Code's `<session>.jsonl`): each
+user turn carrying a scenario's question opens it, and the next answer with a `CITED:` line
+closes it, with the searches and reads between counted from the tool calls. It appends only
+questions the run does not hold yet. ! A turn holding two questions is not guessed at: the
+agent may answer them in any order or skip one (it did, 2026-12-18, ten queued at once),
+so such questions are reported and left out. Send one question at a time.
+
 ! Cited, ✗ retrieved: the agent may search ten times and cite two chunks, and what it
 cites is what its client reads. A provision it found and did not cite is not counted.
 """
@@ -36,6 +44,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -118,6 +127,45 @@ def vera(scenario_file: Path, run: Path, url: str, top_k: int) -> None:
     print(f"{len(rows)} questions, top {top_k} each -> {run}")
 
 
+CITED = re.compile(r"\b[0-9a-f]{32}\b")
+
+
+def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
+    questions = {s["question"]: s["id"] for s in json.loads(scenario_file.read_text(encoding="utf-8"))}
+    done = {json.loads(x)["id"] for x in run.read_text(encoding="utf-8").splitlines() if x.strip()} if run.exists() else set()
+    pending: list[str] = []
+    searches = reads = 0
+    rows, skipped = [], []
+    for line in transcript.read_text(encoding="utf-8").splitlines():
+        entry = json.loads(line)
+        content = (entry.get("message") or {}).get("content")
+        parts = content if isinstance(content, list) else [{"type": "text", "text": content or ""}]
+        queued = (entry.get("attachment") or {}).get("type") == "queued_command"
+        if queued:  # a question sent while a turn ran joins that turn
+            entry, parts = {"type": "user"}, [{"type": "text", "text": entry["attachment"].get("prompt", "")}]
+        for part in parts:
+            if entry.get("type") == "user" and part.get("type") == "text":
+                pending += [i for q, i in questions.items() if q in part["text"] and i not in pending]
+            elif entry.get("type") == "assistant" and part.get("type") == "tool_use":
+                name = part["name"].rsplit("__", 1)[-1]
+                searches += name == "search_knowledge"
+                reads += name == "read_chunk"
+            elif entry.get("type") == "assistant" and part.get("type") == "text" and "CITED:" in part["text"]:
+                line_ = next(x for x in part["text"].splitlines() if x.startswith("CITED:"))
+                if len(pending) == 1 and pending[0] not in done:
+                    rows.append({"id": pending[0], "answer": part["text"].split("\n", 1)[0][:200],
+                                 "cited": CITED.findall(line_), "searches": searches, "reads": reads})  # fmt: skip
+                    done.add(pending[0])
+                elif len(pending) > 1:
+                    skipped += pending
+                pending, searches, reads = [], 0, 0
+    with run.open("a", encoding="utf-8", newline="\n") as f:
+        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    print(f"{len(rows)} answers appended -> {run}")
+    if skipped:
+        print(f"  left out, several questions in one turn: {' '.join(dict.fromkeys(skipped))}")
+
+
 def score(run: Path) -> None:
     import psycopg
 
@@ -174,11 +222,17 @@ def main() -> None:
     v.add_argument("run", type=Path)
     v.add_argument("--url", default="http://127.0.0.1:8082/mcp")
     v.add_argument("--top-k", type=int, default=25)
+    h = sub.add_parser("harvest", help="the agent's answers from its session transcript, as a run")
+    h.add_argument("transcript", type=Path)
+    h.add_argument("scenarios", type=Path)
+    h.add_argument("run", type=Path)
     r = sub.add_parser("score")
     r.add_argument("run", type=Path)
     a = p.parse_args()
     if a.cmd == "scenarios":
         scenarios(a.per_set, a.human, a.levels)
+    elif a.cmd == "harvest":
+        harvest(a.transcript, a.scenarios, a.run)
     elif a.cmd == "vera":
         vera(a.scenarios, a.run, a.url, a.top_k)
     else:
