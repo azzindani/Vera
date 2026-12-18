@@ -413,3 +413,21 @@ are no longer in force:
 | human (13 served) | 13 (10.0%) | 8 | 3 |
 | articles (88 served) | 120 (13.6%) | 46 | **19 (22%)** |
 
+**Would the engine's lift rule fix it, given the data?** Simulated before building anything
+(2026-12-19). The BOE records each repeal itself (`/legislacion-consolidada/id/<id>/analisis`,
+`SE DEROGA … por <law>` with both ids). Over the 162 spent laws in these results, 107 name a
+whole-law repealer. `lift_revokers` applied to each question's top 25 (`--dump`; the engine
+lifts from the whole pool, so this is a floor):
+
+| es_boe set | reordered | first hit up / down | spent above the first hit | hit@5 | hit@10 |
+|---|---|---|---|---|---|
+| human (13) | 5 | 2 / 0 | 3 → 2 | 3 → 4 | 4 → 5 |
+| articles (88) | 32 | 3 / 9 | 19 → 16 | 53 → 53 | 65 → 65 |
+
+! In 10 article questions the labelled provision is itself in a repealed law (the set was drawn
+from the corpus text, which keeps repealed laws), so lifting the repealer moves those down, as
+the rule intends. The ordering is a small gain. The larger one is the **label**: a result marked
+`revoked by RDL 2/2015` is what would have kept the agent from citing RDL 1/1995 (`adv_l2_04`).
+Building it is a Ravel stage that reads the publisher's repeal records into `doc_status` and
+`doc_relations`, ✗ the verb parser, then a reload of those two tables only.
+

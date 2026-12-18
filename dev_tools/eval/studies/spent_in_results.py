@@ -37,6 +37,7 @@ def main() -> None:
     p.add_argument("spent", type=Path)
     p.add_argument("--url", default="http://127.0.0.1:8082/mcp")
     p.add_argument("--top-k", type=int, default=25)
+    p.add_argument("--dump", type=Path, help="write each question's results here (JSON lines) for --simulate")
     a = p.parse_args()
 
     import psycopg
@@ -47,6 +48,7 @@ def main() -> None:
     source_id = re.compile(r"[A-Z]+-[A-Za-z]-\d{4}-\d+")
     dsn = os.environ.get("DATABASE_URL", "host=127.0.0.1 port=25432 dbname=std user=vera")
     n = in10 = in25 = above = questions_with = 0
+    dump = a.dump.open("w", encoding="utf-8") if a.dump else None
     with psycopg.connect(dsn) as conn, conn.cursor() as cur:
         for q in queries:
             ids = search(a.url, q["query"], a.top_k)
@@ -58,6 +60,10 @@ def main() -> None:
             dead = [i in meta and (m := source_id.search(meta[i][1] or "")) and m[0] in spent for i in ids]
             labels = set(q.get("answer_identifiers", []))
             first_hit = next((k for k, i in enumerate(ids) if i in meta and meta[i][0] in labels), None)
+            if dump:
+                sources = [(m := source_id.search(meta.get(i, ("", ""))[1] or "")) and m[0] for i in ids]
+                hits = [i in meta and meta[i][0] in labels for i in ids]
+                dump.write(json.dumps({"id": q.get("id"), "source": sources, "hit": hits, "labels": len(labels)}) + "\n")
             in10 += sum(dead[:10])
             in25 += sum(dead)
             questions_with += any(dead[:10])
