@@ -400,3 +400,16 @@ s. 13). Two are Vera's to fix, both the superseded-text finding of the pilot:
 rule to the national rule it points to. ! One session for all 100, and 53 of them seen in
 batches: what it read for one could carry to the next.
 
+**Repealed law in the results, measured** (2026-12-19, `studies/spent_in_results.py`, the BOE
+open-data listing's `vigencia_agotada = S` as the list of laws no longer in force). No corpus in
+`std` records currency: `doc_status` and `doc_relations` are empty in all 17, because Ravel
+builds them only in `tools/build_relations.py`, an Indonesian one-off, ✗ a stage of `build`;
+the engine's revoked-below-revoker ordering (`currency.rs`) has had nothing to order since
+`unified` was dropped. For Spain, 2,415 of 12,498 es_boe laws (19.3%, 85.6k of 526k chunks)
+are no longer in force:
+
+| es_boe set | top-10 results from a spent law | questions with one in the top 10 | one above the first labelled provision |
+|---|---|---|---|
+| human (13 served) | 13 (10.0%) | 8 | 3 |
+| articles (88 served) | 120 (13.6%) | 46 | **19 (22%)** |
+

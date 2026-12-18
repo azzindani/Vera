@@ -97,6 +97,7 @@ the harness (`harness/run.py`) and read `sets/articles/queries.json` unless told
 | `studies/citizen_miss.py` | why a human question misses its provision though its own corpus answered: routing, too deep for the arm, vocabulary, or far |
 | `studies/miss_diag.py` | where a missed answer ranks against the whole corpus, per signal |
 | `studies/miss_map.py` | where the top-5 misses are, through the deployed engine |
+| `studies/spent_in_results.py` | how often a law no longer in force ranks in the results, and above the first labelled provision (`HUMAN.md` §7) |
 | `studies/domain_baselines.py` | each domain's off-topic nearest chunk (99th percentile), fitted from recorded verdicts and written into a `DOMAINS_FILE` |
 | `studies/provision_map.py` | where each provision of a whole answer lands: top 25, ranked too low, its law returned without it, its country searched without it, or its country not searched |
 | `studies/article_diag.py` | right law, wrong article: what outranks the right one |
