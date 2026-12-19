@@ -533,6 +533,7 @@ adv_l1_17, l2_03, l2_06, l2_14, l3_04, l3_12, l3_14, l3_15, l3_20, l4_10; `advis
 | `levels-1219-agent10c` (a client-facing advisor: an empty folder, Vera only, one question per message) | **21 / 21 (100%)** | **10 / 10** | 3.8 | 5.9 |
 | `levels-1219-plain10` (a **plain** agent: an empty folder, Vera only, no briefing at all, the guide Vera sends as `instructions`) | **20 / 21 (95.2%)** | **9 / 10** | 2.5 | 6.5 |
 | `levels-1219-sonnet10` (the same plain agent on **Sonnet**, with `collections` and `source.document`) | 17 / 21 (81.0%) | 8 / 10 | 1.9 | 6.1 |
+| `levels-1219-sonnet10b` (Sonnet, plain, the guide tightened: link only what Vera returned, name the document, check a dated edition, nothing from memory) | **21 / 21 (100%)** | **10 / 10** | 2.6 | 5.4 |
 
 The blind agent reached five provisions through `refers_to`, each one its answer needed (ERA
 1996 s. 207B and s. 13, Housing Act 2004 s. 213, 29 CFR 541.600 and 541.700). Its misses:
@@ -570,6 +571,14 @@ guide now says: link only what Vera returned, put the document's title before a 
 does not name it, search once for a later change to a dated edition's rule the answer turns on,
 and add nothing from memory, even marked. `harvest` also resolves a bare section number
 (a link reading only `531.50`), which raised this run 16 → 17.
+
+With the guide tightened (`sonnet10b`) the same Sonnet agent cited all 21: Canada's
+provisions linked to the URL Vera returned under "Canada Labour Code, L-2, s. 230", and it
+added nothing from memory, saying instead what it could not confirm. What the score does not
+see, and is still wrong: it again applied 29 CFR 531.56(f) as in force (the guide's "search
+for a later change" did not fire for it), so the CFR passage should carry the Federal
+Register's removal as `currency`; it again left Cap. 57 Sch. 11 (the end of MPF offsetting)
+unread; and one search for English contract variation went to Hong Kong.
 
 Two faults seen in the batch run: the agent fired all ten questions' searches at once (three refused
 "at capacity") and wrote its answers from a script, so its reasoning could not be followed;
