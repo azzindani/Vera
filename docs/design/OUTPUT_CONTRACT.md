@@ -60,6 +60,9 @@ one.
         // The current one has no page column, so every locator is section-only.
         "locator": { "section": "Pasal 9 ayat (3)" }
       },
+      // Articles of the same law this result names, resolved by Ravel (`chunk_refs`): what
+      // the agent may `read_chunk` next. Pointers, ✗ results (`HUMAN.md` §7). Omitted if none.
+      "refers_to": [{ "id": "b1c2…", "citation": "§ 17 InsO" }],
       // ! Present only when another regulation is KNOWN to have ended or changed this
       // one (`docs/design/SCORING.md` §11). Its absence means no revocation was found, ✗ that
       // the regulation is in force: the revoker may not be in the corpus.

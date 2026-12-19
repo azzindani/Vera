@@ -514,3 +514,11 @@ Decreto Legislativo 2/2015, Artículo 53`, was the edition timestamp `20261126T0
 Bench after, `harness/load_test.py` on the human sets, 60 requests, warm: 1 client p50 652 ms,
 p95 1,046; 4 clients p50 1,023 ms, 3.89 queries/s (before: 664 / 962 / 4.06).
 
+**`refers_to`, references as pointers** (2026-12-19). Ravel `ravel references` (Ravel
+`REFERENCES.md`) resolved the articles each chunk names in its own law for 15 corpora, 2.2M
+rows in `chunk_refs`; each result lists up to `REFERS_TO_MAX` (5) as ids with their citation
+(`§ 69 Insolvenzordnung → § 66, § 67`). Ranking unchanged: `advisory.py vera` gives the same
+100 of 100 top-25 lists (`runs/levels-1219-refs.jsonl`). Bench, warm, 60 requests: 1 client
+p50 615 ms, p95 810; 4 clients p50 984 ms, 3.98 queries/s (before: 652 / 1,023 / 3.89). What it
+gives the agent is not measured: the next agent run reads it.
+

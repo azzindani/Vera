@@ -164,6 +164,22 @@ pub struct SearchResult {
     /// country's law a passage is.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub domain: Option<String>,
+    /// Articles of the same law this result names (`§ 17`, `section 13`), resolved in its
+    /// document by Ravel (`chunk_refs`, Ravel `REFERENCES.md`): what the agent may
+    /// `read_chunk` next.
+    ///
+    /// ! Pointers, ✗ results. Ranked in, they were zero-sum (`HUMAN.md` §7, 2026-12-19): a
+    /// result names about three and one in a hundred is a missing answer.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub refers_to: Vec<Reference>,
+}
+
+/// An article a result names, by id, and how its publisher cites it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Reference {
+    pub id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub citation: Option<String>,
 }
 
 /// A hit from the global exact-identifier path that bypasses routing.
@@ -370,6 +386,7 @@ mod tests {
             expanded_from: None,
             currency: None,
             domain: None,
+            refers_to: Vec::new(),
         }
     }
 

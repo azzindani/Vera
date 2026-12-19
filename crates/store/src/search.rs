@@ -155,6 +155,8 @@ pub struct SearchOps {
     identifier: std::sync::OnceLock<bool>,
     /// Whether `doc_pages` exists. Probed once, cached.
     pages: std::sync::OnceLock<bool>,
+    /// Whether `chunk_refs` exists. Probed once, cached.
+    refs: std::sync::OnceLock<bool>,
     /// Whether this corpus carries `chunk_vectors`, the dense column stored again
     /// in cluster order. Same contract: probed once, cached, absence costs latency.
     vectors: std::sync::OnceLock<bool>,
@@ -174,6 +176,7 @@ impl SearchOps {
             currency: std::sync::OnceLock::new(),
             identifier: std::sync::OnceLock::new(),
             pages: std::sync::OnceLock::new(),
+            refs: std::sync::OnceLock::new(),
             vectors: std::sync::OnceLock::new(),
             path: None,
         }
@@ -273,6 +276,52 @@ impl SearchOps {
         let found: bool = row.get(0);
         let _ = self.pages.set(found);
         Ok(found)
+    }
+
+    async fn has_refs(&self) -> Result<bool, StoreError> {
+        if let Some(v) = self.refs.get() {
+            return Ok(*v);
+        }
+        let c = self.client().await?;
+        let row = c
+            .query_one("SELECT to_regclass('chunk_refs') IS NOT NULL", &[])
+            .await?;
+        let found: bool = row.get(0);
+        let _ = self.refs.set(found);
+        Ok(found)
+    }
+
+    /// The articles of its own law each of `ids` names, in its order, at most `per` each:
+    /// `id → [(target id, target citation)]`. Empty for a corpus without `chunk_refs`.
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn references(
+        &self,
+        ids: &[String],
+        per: i64,
+    ) -> Result<HashMap<String, Vec<(String, Option<String>)>>, StoreError> {
+        let mut out: HashMap<String, Vec<(String, Option<String>)>> = HashMap::new();
+        if ids.is_empty() || per <= 0 || !self.has_refs().await? {
+            return Ok(out);
+        }
+        let ident = self.identifier_column().await?;
+        let c = self.client().await?;
+        let rows = c
+            .query(
+                &format!(
+                    "SELECT r.chunk_id, r.target_id, {ident}
+                     FROM chunk_refs r JOIN chunks c ON c.id = r.target_id
+                     WHERE r.chunk_id = ANY($1) AND r.ord < $2
+                     ORDER BY r.chunk_id, r.ord"
+                ),
+                &[&ids, &i16::try_from(per).unwrap_or(i16::MAX)],
+            )
+            .await?;
+        for r in &rows {
+            out.entry(r.get(0)).or_default().push((r.get(1), r.get(2)));
+        }
+        Ok(out)
     }
 
     async fn has_currency(&self) -> Result<bool, StoreError> {

@@ -121,6 +121,8 @@ pub struct Config {
     pub expand_seeds: usize,
     /// Sibling rows read per seed, before admission.
     pub expand_per_seed: i64,
+    /// Articles of its own law listed beside each result (`refers_to`). `0` is off.
+    pub refers_to_max: i64,
     /// Below this rank, the ranking is ordered by dense distance to the question. `0`
     /// is off: the order every number before 2026-11-19 was measured with.
     ///
@@ -239,6 +241,9 @@ impl Default for Config {
             // largest regulations — is 11,750 rows in 24 ms (`SCORING.md` §7).
             expand_seeds: 5,
             expand_per_seed: 40,
+            // ! A chunk names about three of its law's articles (`references_sim.py`, 1,553
+            // from 455 results): five keeps the common case whole, at a few ids per result.
+            refers_to_max: 5,
             dense_tail_from: 0,
             rounds: 1,
             // ! Chosen on train in `rounds_sim.py` (3 of 3/5/8, 2 of 2/3/5), holdout read
@@ -1153,7 +1158,8 @@ impl Pipeline {
         // ! Of `scored`, ✗ the pool: `expand: siblings` adds candidates after the pool is
         // built, and the line read "returning 200 of 39 candidates" (agent pilot, 2026-12-17).
         progress.push(format!("returning {} of {scored} candidates", ranked.len()));
-        let results = self.to_results(&ranked, &dense, &sparse, &currency);
+        let refs = self.references_of(&ranked).await?;
+        let results = self.to_results(&ranked, &dense, &sparse, &currency, &refs);
 
         Ok(self.assemble(Assembly {
             query,
@@ -2333,6 +2339,16 @@ impl Pipeline {
         Ok(())
     }
 
+    /// The articles of its own law each ranked chunk names (`refers_to`), up to the knob.
+    async fn references_of(
+        &self,
+        ranked: &[Candidate<'_>],
+    ) -> Result<std::collections::HashMap<String, Vec<(String, Option<String>)>>, PipelineError>
+    {
+        let ids: Vec<String> = ranked.iter().map(|c| c.row.id.clone()).collect();
+        Ok(self.ops.references(&ids, self.cfg.refers_to_max).await?)
+    }
+
     /// Render the surviving candidates as the wire contract.
     ///
     /// ! Takes candidates already paired with their metadata and already cut
@@ -2344,6 +2360,7 @@ impl Pipeline {
         dense: &[store::Scored],
         sparse: &[store::Scored],
         currency: &std::collections::HashMap<String, store::Currency>,
+        refs: &std::collections::HashMap<String, Vec<(String, Option<String>)>>,
     ) -> Vec<SearchResult> {
         let score_in = |arm: &[store::Scored], id: &str| {
             arm.iter().find(|s| s.id == id).map_or(0.0, |s| s.score)
@@ -2384,6 +2401,17 @@ impl Pipeline {
                         }),
                     // Set by the multi-domain merge (`domains::merge`), ✗ here.
                     domain: None,
+                    refers_to: refs
+                        .get(&row.id)
+                        .map(|v| {
+                            v.iter()
+                                .map(|(id, citation)| contract::Reference {
+                                    id: id.clone(),
+                                    citation: citation.clone(),
+                                })
+                                .collect()
+                        })
+                        .unwrap_or_default(),
                 }
             })
             .collect()
@@ -2927,6 +2955,7 @@ mod tests {
             expanded_from: None,
             currency: None,
             domain: None,
+            refers_to: Vec::new(),
         };
         // `b` is second in both lists and first nowhere; agreement puts it first.
         let original = vec![r("a", "from the original"), r("b", "b"), r("c", "c")];

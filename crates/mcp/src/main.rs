@@ -363,6 +363,8 @@ impl Settings {
                 // bound how much a single `expand` walk may read.
                 expand_seeds: parsed("EXPAND_SEEDS", "positive integer", d.expand_seeds)?,
                 expand_per_seed: parsed("EXPAND_PER_SEED", "positive integer", d.expand_per_seed)?,
+                // ! 0 is valid and means off: no `refers_to` on any result.
+                refers_to_max: parsed("REFERS_TO_MAX", "integer", d.refers_to_max)?,
                 // ! 0 is valid and means off: the order every number before 2026-11-19
                 // was measured with.
                 dense_tail_from: parsed("DENSE_TAIL_FROM", "integer", d.dense_tail_from)?,

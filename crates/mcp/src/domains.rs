@@ -1025,6 +1025,7 @@ mod tests {
                 expanded_from: None,
                 currency: None,
                 domain: None,
+                refers_to: Vec::new(),
             })
             .collect();
         r
