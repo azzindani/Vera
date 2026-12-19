@@ -534,6 +534,7 @@ adv_l1_17, l2_03, l2_06, l2_14, l3_04, l3_12, l3_14, l3_15, l3_20, l4_10; `advis
 | `levels-1219-plain10` (a **plain** agent: an empty folder, Vera only, no briefing at all, the guide Vera sends as `instructions`) | **20 / 21 (95.2%)** | **9 / 10** | 2.5 | 6.5 |
 | `levels-1219-sonnet10` (the same plain agent on **Sonnet**, with `collections` and `source.document`) | 17 / 21 (81.0%) | 8 / 10 | 1.9 | 6.1 |
 | `levels-1219-sonnet10b` (Sonnet, plain, the guide tightened: link only what Vera returned, name the document, check a dated edition, nothing from memory) | **21 / 21 (100%)** | **10 / 10** | 2.6 | 5.4 |
+| `levels-1219-sonnet10c` (the same, again, after CFR results carry the Federal Register's later rules in `currency`) | 19 / 21 (90.5%) | 8 / 10 | 2.4 | 5.7 |
 
 The blind agent reached five provisions through `refers_to`, each one its answer needed (ERA
 1996 s. 207B and s. 13, Housing Act 2004 s. 213, 29 CFR 541.600 and 541.700). Its misses:
@@ -579,6 +580,17 @@ see, and is still wrong: it again applied 29 CFR 531.56(f) as in force (the guid
 for a later change" did not fire for it), so the CFR passage should carry the Federal
 Register's removal as `currency`; it again left Cap. 57 Sch. 11 (the end of MPF offsetting)
 unread; and one search for English contract variation went to Hong Kong.
+
+A second Sonnet run (`sonnet10c`) after the CFR results carry the Federal Register's later
+rules in `currency`: the agent saw the label on 29 CFR 531.56 ("a later technical amendment
+exists") but did not read 89 FR 101884, and again applied the removed 20%/30-minute limits.
+The label names the rule but gives no id to read it by. It linked the words it quoted
+("before the end of six months") and wrote the section after the link, where the last run
+linked the citation: the
+harvest now also reads the section written after a link, and a result's `url` as well as its
+`page` (Canada's has no page); the last run re-harvested still scores 21 / 21. Its two misses
+are real: 29 CFR 531.50, the credit itself, not cited, and one provision of the overtime
+comparison.
 
 Two faults seen in the batch run: the agent fired all ten questions' searches at once (three refused
 "at capacity") and wrote its answers from a script, so its reasoning could not be followed;

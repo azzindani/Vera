@@ -137,6 +137,19 @@ def test_a_shortened_link_resolves_by_its_page_and_section() -> None:
     on = {c: "https://g/cfr" for c in cfr}
     assert linked("[531.50](https://g/cfr), [531.54(b)](https://g/cfr)", cfr, on) == ["e", "f"]
 
+
+def test_a_quoted_link_resolves_by_the_section_written_after_it() -> None:
+    from advisory import linked
+
+    cites = {"Housing Act 2004 s. 213": "a", "Housing Act 2004 s. 214": "b", "29 CFR 531.56": "c"}
+    pages = {"Housing Act 2004 s. 213": "https://l/2004/34", "Housing Act 2004 s. 214": "https://l/2004/34",
+             "29 CFR 531.56": "https://g/cfr"}  # fmt: skip
+    text = ("- A deposit must be [dealt with by a scheme](https://l/2004/34) (s. 213(1)), and see s. 214.\n"
+            "- A tenant can [apply to the county court](https://l/2004/34) if not (s. 214(1)(a)).\n"
+            "- Only [more than $30 a month](https://g/cfr) (§ 531.56(a)); [no section](https://l/2004/34) here.\n"
+            "- [s. 56](https://g/cfr) is not 531.56.")  # fmt: skip
+    assert linked(text, cites, pages) == ["a", "b", "c"]
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

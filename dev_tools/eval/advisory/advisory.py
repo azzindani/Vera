@@ -154,13 +154,18 @@ PERSISTED = re.compile(r"Full output saved to: (.+?\.txt)")
 LINK = re.compile(r"\[([^\]]{2,200})\]\((https?://[^)\s]+)\)")
 
 
-def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, str]]:
+def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
     """`citation -> chunk id` for every result, `refers_to` and read the tool results in
-    `entry` hold, the ids reached through `refers_to`, and `citation -> page`. A large result
-    Claude Code keeps in a file beside the transcript is read from there."""
+    `entry` hold, the ids reached through `refers_to`, and `citation -> the links Vera gave
+    for it`: its `page` and its `url` (a page behind a bot check has none, and the agent links
+    the url), and a `refers_to` target, the same law's, its result's. A large result Claude
+    Code keeps in a file beside the transcript is read from there."""
     out: dict[str, str] = {}
     pointed: set[str] = set()
-    pages: dict[str, str] = {}
+    pages: dict[str, set[str]] = {}
+
+    def links(source: dict) -> set[str]:
+        return {u for u in (source.get("page"), source.get("url")) if u}
     content = (entry.get("message") or {}).get("content")
     for part in content if isinstance(content, list) else []:
         if part.get("type") != "tool_result":
@@ -180,18 +185,18 @@ def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, str]]:
             cite = (body.get("source") or {}).get("citation")  # a read_chunk
             if cite and body.get("id"):
                 out.setdefault(cite, body["id"])
-                if (body.get("source") or {}).get("page"):
-                    pages.setdefault(cite, body["source"]["page"])
+                pages.setdefault(cite, set()).update(links(body.get("source") or {}))
             for r in body.get("results", []):
                 cite = (r.get("source") or {}).get("citation")
+                law = links(r.get("source") or {})
                 if cite:
                     out.setdefault(cite, r["id"])
-                    if (r.get("source") or {}).get("page"):
-                        pages.setdefault(cite, r["source"]["page"])
+                    pages.setdefault(cite, set()).update(law)
                 for ref in r.get("refers_to", []):
                     pointed.add(ref["id"])
                     if ref.get("citation"):
                         out.setdefault(ref["citation"], ref["id"])
+                        pages.setdefault(ref["citation"], set()).update(law)
     return out, pointed, pages
 
 
@@ -202,27 +207,41 @@ def _plain(s: str) -> str:
     return " ".join(s.replace("\u2019", "'").replace("\u2018", "'").split())
 
 
-def linked(text: str, citations: dict[str, str], pages: dict[str, str] | None = None) -> list[str]:
+def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]] | None = None) -> list[str]:
     """The chunk ids of the provisions `text` links, in order: each link's text is a citation
     Vera returned (`[Employment Rights Act 1996 s. 111](https://…)`), matched exactly (quotes
     and spaces aside), else the longest citation the link text contains, else the one
     citation of the linked page that ends in the link's section (`[TULRCA 1992 s. 188]`,
-    `[s. 23(3A)]`: an agent shortens what it cites)."""
+    `[s. 23(3A)]`: an agent shortens what it cites), else the same for the first section
+    written after the link on its line (`[must not be given](https://…) (s. 215)`: an agent
+    that links the words it quotes cites beside them)."""
     plain = {_plain(c): i for c, i in citations.items()}
+
+    def on_page(written: str, url: str) -> str | None:
+        bare = re.sub(r"\([^)]*\)", "", written)
+        loc = LOCATOR.findall(bare) or re.findall(r"(?<![\w.])\d+(?:\.\d+)*[A-Z]?$", bare.strip())
+        if not loc or not pages:
+            return None
+        number = re.search(r"\d[0-9A-Za-z.]*", loc[-1])
+        end = number.group(0).rstrip(".") if number else ""
+        same = {citations[c] for c, pg in pages.items() if url in ({pg} if isinstance(pg, str) else pg) and re.search(rf"\s{re.escape(end)}$", _plain(c))}
+        return same.pop() if len(same) == 1 else None
+
     ids: list[str] = []
-    for name, url in LINK.findall(text):
-        name = _plain(name)
+    found = list(LINK.finditer(text))
+    for k, m in enumerate(found):
+        name, url = _plain(m.group(1)), m.group(2)
         hit = plain.get(name)
         if hit is None:
             inside = [c for c in plain if c in name]
             hit = plain[max(inside, key=len)] if inside else None
-        if hit is None and pages:
-            bare = re.sub(r"\([^)]*\)", "", name)
-            loc = LOCATOR.findall(bare) or re.findall(r"(?<![\w.])\d+(?:\.\d+)*[A-Z]?$", bare.strip())
-            if loc:
-                end = _plain(loc[-1])
-                same = {citations[c] for c, pg in pages.items() if pg == url and _plain(c).endswith(" " + end)}
-                hit = same.pop() if len(same) == 1 else None
+        if hit is None:
+            hit = on_page(name, url)
+        if hit is None:
+            stop = found[k + 1].start() if k + 1 < len(found) else len(text)
+            tail = text[m.end():stop].split("\n", 1)[0]
+            first = LOCATOR.search(tail)
+            hit = on_page(first.group(0), url) if first else None
         if hit and hit not in ids:
             ids.append(hit)
     return ids
@@ -235,7 +254,7 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
     searches = reads = refs = 0
     rows, skipped = [], []
     citations: dict[str, str] = {}
-    pages: dict[str, str] = {}
+    pages: dict[str, set[str]] = {}
     answer: str | None = None  # the linked answer to the one pending question
     refers: set[str] = set()
 
@@ -258,7 +277,8 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
             entry, parts = {"type": "user"}, [{"type": "text", "text": entry["attachment"].get("prompt", "")}]
         found, pointed, paged = _seen(entry)
         citations.update({k: v for k, v in found.items() if k not in citations})
-        pages.update({k: v for k, v in paged.items() if k not in pages})
+        for k, v in paged.items():
+            pages.setdefault(k, set()).update(v)
         refers |= pointed
         for part in parts:
             if entry.get("type") == "user" and part.get("type") == "text":
