@@ -57,7 +57,7 @@ pub struct Source {
 /// The document a passage belongs to, as ingested: in law, the instrument ("which regulation").
 ///
 /// ! Each field as the publisher gave it, ✗ normalised across corpora: `title` is an Act's
-/// name in one corpus and a CFR part's heading in another, `effective_date` an ISO date in
+/// name in one corpus and a CFR part's heading in another, `date` an ISO date in
 /// one and `29 Agustus 1947` in another. Absent fields were not recorded.
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct Document {
@@ -65,20 +65,21 @@ pub struct Document {
     /// Canada Regulations`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    /// Its kind: `Public General Act`, `Real Decreto`, `SOR`, `UNDANG-UNDANG`.
+    /// Its kind within the collection: `Public General Act`, `Real Decreto`, `SOR`.
     #[serde(default, rename = "type", skip_serializing_if = "Option::is_none")]
     pub kind: Option<String>,
-    /// Its number as the publisher writes it: `2010 c. 4`, `377/2003`, `SOR/2019-183`.
+    /// Its number or reference as the publisher writes it: `2010 c. 4`, `377/2003`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub number: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub year: Option<i32>,
-    /// The body that made it: `Ministerio de Sanidad y Consumo`, `DEPARTMENT OF LABOR`.
+    /// Who issued or wrote it: `Ministerio de Sanidad y Consumo`, `DEPARTMENT OF LABOR`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issuer: Option<String>,
-    /// The date this text is in force from, or the edition's date.
+    /// Its date as the publisher gives it: the version in force, the edition, or the
+    /// publication date, whichever the collection records.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub effective_date: Option<String>,
+    pub date: Option<String>,
 }
 
 impl Document {
@@ -204,11 +205,11 @@ pub struct SearchResult {
     /// that revoked it when both are present.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<Currency>,
-    /// The domain this result was searched in · `docs/operations/SCALING.md` §5.
+    /// The domain (collection) this result was searched in · `docs/operations/SCALING.md` §5.
     ///
-    /// ! Present only when one query searched several domains. A comparison across
-    /// jurisdictions is read by grouping on it, and an id alone does not say which
-    /// country's law a passage is.
+    /// ! On every result the server returns, filled in after the search: the reply's
+    /// `collections` describes each once (name, publisher, kind, jurisdiction). A comparison
+    /// across collections is read by grouping on it; an id alone does not say whose a passage is.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub domain: Option<String>,
     /// Articles of the same law this result names (`§ 17`, `section 13`), resolved in its

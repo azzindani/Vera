@@ -48,10 +48,15 @@ pub(crate) struct Entry {
     /// `jurisdiction` name.
     #[serde(default)]
     pub(crate) country: Option<String>,
-    /// What the corpus holds and where it was taken from: `UK Acts of Parliament
-    /// (legislation.gov.uk)`. Listed by `list_domains`. Absent: none.
+    /// What the collection is, as a person names it: `UK Acts of Parliament`. Absent: none.
     #[serde(default)]
     pub(crate) collection: Option<String>,
+    /// Who publishes the documents, where a person finds them: `legislation.gov.uk`.
+    #[serde(default)]
+    pub(crate) publisher: Option<String>,
+    /// What kind of documents they are: `legislation`, `case law`, `papers`, `manuals`.
+    #[serde(default)]
+    pub(crate) kind: Option<String>,
     /// The languages its documents are written in, as `LANGUAGES_FILE` names them (`de`,
     /// `ja`). A query detected in one of them adds `DOMAIN_LANGUAGE_BONUS` to this domain's
     /// standing (`gates`). Absent: no language, never the bonus.
@@ -165,6 +170,66 @@ pub(crate) struct Domain {
     pub(crate) languages: Vec<String>,
     /// Its off-topic nearest chunk (`Entry::baseline`), 0 when undeclared.
     pub(crate) baseline: f32,
+    /// What the collection is and where it comes from, as a reply's `collections` gives it.
+    pub(crate) about: About,
+}
+
+/// A collection described for a person: what it is, who publishes it, what kind of
+/// documents, and whose they are. Each field as the registry declares it, omitted if not.
+///
+/// ! Once per reply (`collections`), ✗ on every result: the same on every result of a
+/// domain, it cost 778 tokens a query (2026-12-19).
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
+pub(crate) struct About {
+    pub(crate) domain: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) publisher: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) kind: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) jurisdiction: Option<String>,
+}
+
+/// Name every result's domain, and describe once each collection the results come from.
+///
+/// ! `alone`: the domain a single-domain search ran in, whose results carry no `domain`.
+pub(crate) fn attribute(out: &mut serde_json::Value, domains: &[Domain], alone: Option<&str>) {
+    let about: Vec<&About> = domains.iter().map(|d| &d.about).collect();
+    attribute_with(out, &about, alone);
+}
+
+fn attribute_with(out: &mut serde_json::Value, described: &[&About], alone: Option<&str>) {
+    let Some(results) = out
+        .get_mut("results")
+        .and_then(serde_json::Value::as_array_mut)
+    else {
+        return;
+    };
+    let mut used: Vec<String> = Vec::new();
+    for r in results.iter_mut() {
+        let name = r
+            .get("domain")
+            .and_then(serde_json::Value::as_str)
+            .map(str::to_owned)
+            .or_else(|| alone.map(str::to_owned));
+        if let Some(n) = name {
+            if r.get("domain").is_none() {
+                r["domain"] = serde_json::Value::String(n.clone());
+            }
+            if !used.contains(&n) {
+                used.push(n);
+            }
+        }
+    }
+    let about: Vec<&About> = used
+        .iter()
+        .filter_map(|n| described.iter().find(|a| &a.domain == n).copied())
+        .collect();
+    if !about.is_empty() {
+        out["collections"] = serde_json::json!(about);
+    }
 }
 
 /// What a domain's standing is made of besides its nearest chunk (`gates`).
@@ -803,7 +868,28 @@ mod tests {
     }
 
     #[test]
-    fn every_std_domain_declares_its_country_and_collection() {
+    fn every_result_names_its_domain_and_each_collection_is_described_once() {
+        let about = |n: &str| About {
+            domain: n.into(),
+            name: Some(format!("{n} docs")),
+            ..About::default()
+        };
+        let mut out =
+            serde_json::json!({"results": [{"id": "1"}, {"id": "2"}, {"id": "3", "domain": "b"}]});
+        let table = [about("a"), about("b"), about("c")];
+        let described: Vec<&About> = table.iter().collect();
+        attribute_with(&mut out, &described, Some("a"));
+        let r = &out["results"];
+        assert_eq!(r[0]["domain"], "a");
+        assert_eq!(r[2]["domain"], "b");
+        assert_eq!(
+            out["collections"],
+            serde_json::json!([{"domain": "a", "name": "a docs"}, {"domain": "b", "name": "b docs"}])
+        );
+    }
+
+    #[test]
+    fn every_std_domain_declares_its_country_and_what_it_holds() {
         let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../config/");
         let body = std::fs::read_to_string(format!("{root}domains.std.json")).expect("file");
         for e in parse(&body).expect("parses") {
@@ -812,13 +898,13 @@ mod tests {
                 "{}",
                 e.name
             );
-            assert!(
-                e.collection
-                    .as_deref()
-                    .is_some_and(|c| !c.trim().is_empty()),
-                "{}",
-                e.name
-            );
+            for f in [&e.collection, &e.publisher, &e.kind] {
+                assert!(
+                    f.as_deref().is_some_and(|c| !c.trim().is_empty()),
+                    "{}",
+                    e.name
+                );
+            }
         }
     }
 

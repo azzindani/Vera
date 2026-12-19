@@ -408,7 +408,6 @@ impl Settings {
                 gate_served: d.gate_served,
                 // ! Per domain, from DOMAINS_FILE (`build_domain`).
                 country: None,
-                collection: None,
                 // ! Fitted against the eval set, never chosen by hand
                 // (`docs/design/SCORING.md` §4) -- and env-driven for the same reason
                 // the arm weights are: they are properties of the CORPUS, and
@@ -756,6 +755,8 @@ async fn open_domains(
             jurisdiction: Vec::new(),
             country: None,
             collection: None,
+            publisher: None,
+            kind: None,
             languages: Vec::new(),
             baseline: None,
         }],
@@ -979,7 +980,6 @@ async fn open_domain(
         .clone()
         .or_else(|| entry.jurisdiction.first().cloned())
         .filter(|c| !c.trim().is_empty());
-    cfg.collection = entry.collection.clone().filter(|c| !c.trim().is_empty());
     if entry.algorithms.is_some() {
         cfg.algorithms = load_algorithms_from(entry.algorithms.as_deref(), &cfg.factor_weights)?;
     }
@@ -1006,12 +1006,20 @@ async fn open_domain(
         .iter()
         .map(|n| n.trim().to_lowercase())
         .collect();
+    let about = domains::About {
+        domain: name.clone(),
+        name: entry.collection.clone().filter(|c| !c.trim().is_empty()),
+        publisher: entry.publisher.clone().filter(|c| !c.trim().is_empty()),
+        kind: entry.kind.clone().filter(|c| !c.trim().is_empty()),
+        jurisdiction: pipe.country().map(str::to_owned),
+    };
     Ok(domains::Domain {
         name,
         pipe,
         names,
         languages,
         baseline: entry.baseline.unwrap_or(0.0),
+        about,
     })
 }
 async fn serve_stdio(server: &Server) -> Result<(), Box<dyn std::error::Error>> {
@@ -1185,9 +1193,13 @@ async fn dispatch(
     if let [only] = domains {
         let pipe = &only.pipe;
         return match name {
-            "list_domains" => list_domains(pipe),
+            "list_domains" => list_domains(only),
             "list_algorithms" => list_algorithms(pipe.algorithms()),
-            "search_knowledge" => search_knowledge(pipe, &args).await,
+            "search_knowledge" => {
+                let mut out = search_knowledge(pipe, &args).await;
+                domains::attribute(&mut out, domains, Some(&only.name));
+                out
+            }
             "read_chunk" => read_chunk(pipe, &args, limits).await,
             "get_provenance" => get_provenance(pipe, &args, limits).await,
             "explain_routing" => explain_routing(pipe, &args).await,
@@ -1205,9 +1217,11 @@ async fn dispatch(
             let chosen = domains::select(&verdicts, q, limits.selection);
             // ! A query no domain serves is refused by the winner's own gate, as before.
             let legal = verdicts.iter().any(|v| v.serves && !v.failed);
+            let mut alone = None;
             let mut out = if let [only] = chosen.as_slice()
                 && (only.serves || !legal)
             {
+                alone = Some(only.domain.name.as_str());
                 search_knowledge(&only.domain.pipe, &args).await
             } else {
                 // ! A domain chosen though its gate refuses was named by the query, or
@@ -1219,6 +1233,7 @@ async fn dispatch(
                     .collect();
                 search_many(pipes, &args, limits).await
             };
+            domains::attribute(&mut out, domains, alone);
             note(&mut out, &verdicts);
             out
         }
@@ -1325,8 +1340,7 @@ fn list_all_domains(domains: &[domains::Domain]) -> Value {
             let m = d.pipe.corpus();
             json!({
                 "id": d.name,
-                "jurisdiction": d.pipe.country(),
-                "collection": d.pipe.collection(),
+                "about": d.about,
                 "description": format!(
                     "{} embedded with {} at {} dims · {} clusters",
                     m.id, m.dense_model, m.dense_dim, d.pipe.cluster_count()
@@ -1371,15 +1385,15 @@ async fn get_provenance_all(domains: &[domains::Domain], args: &Value, limits: L
     provenance_reply(&rows)
 }
 
-fn list_domains(pipe: &Pipeline) -> Value {
+fn list_domains(d: &domains::Domain) -> Value {
+    let pipe = &d.pipe;
     let m = pipe.corpus();
     tools::sized(json!({
         "success": true,
         "op": "list_domains",
         "domains": [{
             "id": m.id,
-            "jurisdiction": pipe.country(),
-            "collection": pipe.collection(),
+            "about": d.about,
             "description": format!(
                 "{} embedded with {} at {} dims · {} clusters",
                 m.id, m.dense_model, m.dense_dim, pipe.cluster_count()

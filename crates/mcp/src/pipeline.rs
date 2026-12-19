@@ -116,8 +116,6 @@ pub struct Config {
     /// The country this corpus's law is, as the domain registry declares it (`DOMAINS_FILE`
     /// `country`): stamped on every result as `source.jurisdiction`. `None`: unstated.
     pub country: Option<String>,
-    /// What the corpus holds and where from (`collection`): listed by `list_domains`.
-    pub collection: Option<String>,
     /// How many top-ranked candidates sibling expansion walks from.
     ///
     /// ! Seeds, ✗ the whole pool. Expanding 60 candidates at up to 1,313
@@ -241,7 +239,6 @@ impl Default for Config {
             gate_foreign: Vec::new(),
             gate_served: Vec::new(),
             country: None,
-            collection: None,
             // ! p50 is 22 chunks per regulation and p95 is 210, so 5 seeds x 40
             // is the common case whole and the tail bounded. Measured cost of
             // the widest possible walk — siblings of 10 seeds drawn from the 10
@@ -817,12 +814,6 @@ impl Pipeline {
     #[must_use]
     pub fn country(&self) -> Option<&str> {
         self.cfg.country.as_deref()
-    }
-
-    /// What this corpus holds and where from (`Config::collection`).
-    #[must_use]
-    pub fn collection(&self) -> Option<&str> {
-        self.cfg.collection.as_deref()
     }
 
     #[must_use]
@@ -2788,7 +2779,7 @@ fn document_of(row: &store::ChunkRow) -> Option<contract::Document> {
         number: text(&row.regulation_number),
         year: row.year,
         issuer: text(&row.issuer),
-        effective_date: text(&row.effective_date),
+        date: text(&row.effective_date),
     }
     .or_none()
 }

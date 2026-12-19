@@ -48,14 +48,14 @@ one.
       "scores": { "dense": 0.83, "bm25": 0.61 },
       "source": {
         "title": "UU No. 28 Tahun 2007 — Ketentuan Umum Perpajakan",
-        // The country whose law this is, as the domain registry declares it (`DOMAINS_FILE`
-        // `country`): which jurisdiction an answer is in, read here, ✗ guessed from a domain
-        // id. What the domain holds (`collection`) is in `list_domains`. Omitted if undeclared.
+        // The country (or union) whose documents these are, as the domain registry declares
+        // it (`DOMAINS_FILE` `country`): read here, ✗ guessed from a domain id. Omitted for a
+        // collection that belongs to no place.
         "jurisdiction": "Indonesia",
         // The document the passage belongs to (in law, the instrument), on the first result of each document in the list
         // (a later result of the same law omits it), each field as the publisher gave it (✗
         // normalised: `title` is an Act's name in one corpus, a CFR part's heading in another;
-        // `effective_date` ISO in one, `29 Agustus 1947` in another). Fields not recorded,
+        // `date` ISO in one, `29 Agustus 1947` in another). Fields not recorded,
         // and the object when none was, are omitted.
         "document": {
           "title": "Ketentuan Umum dan Tata Cara Perpajakan",
@@ -63,7 +63,8 @@ one.
           "number": "28",
           "year": 2007,
           "issuer": "Pemerintah Pusat",
-          "effective_date": "2007-07-17"
+          // The version in force, the edition or the publication date, as recorded.
+          "date": "2007-07-17"
         },
         // How the publisher cites the provision, as Ravel built it (`chunks.identifier`):
         // what an answer names, and what `citation_block` prints. Omitted if none.
@@ -89,6 +90,14 @@ one.
         "amended_total": 41   // only when a list was cut to its first 3 names
       }
     }
+  ],
+
+  // Each collection the results come from, once: what it is, who publishes it, what kind of
+  // documents, whose (`DOMAINS_FILE` `collection`, `publisher`, `kind`, `country`). Every
+  // result names its own in `domain`. Fields not declared are omitted.
+  "collections": [
+    { "domain": "id_reg_markdown", "name": "Indonesian national regulations",
+      "publisher": "JDIH / peraturan.go.id", "kind": "legislation", "jurisdiction": "Indonesia" }
   ],
 
   "citation_block": [
