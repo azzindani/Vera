@@ -133,6 +133,9 @@ def test_a_shortened_link_resolves_by_its_page_and_section() -> None:
             "[s. 23(3A)](https://l/1996/18), [Renters' Rights Act 2025 s. 2](https://l/2025/26), "
             "[s. 99](https://l/1996/18)")  # fmt: skip
     assert linked(text, cites, pages) == ["a", "b", "c", "d"]
+    cfr = {"29 CFR 531.50": "e", "29 CFR 531.54": "f"}
+    on = {c: "https://g/cfr" for c in cfr}
+    assert linked("[531.50](https://g/cfr), [531.54(b)](https://g/cfr)", cfr, on) == ["e", "f"]
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

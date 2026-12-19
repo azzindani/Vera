@@ -217,7 +217,8 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str] | None = 
             inside = [c for c in plain if c in name]
             hit = plain[max(inside, key=len)] if inside else None
         if hit is None and pages:
-            loc = LOCATOR.findall(re.sub(r"\([^)]*\)", "", name))
+            bare = re.sub(r"\([^)]*\)", "", name)
+            loc = LOCATOR.findall(bare) or re.findall(r"(?<![\w.])\d+(?:\.\d+)*[A-Z]?$", bare.strip())
             if loc:
                 end = _plain(loc[-1])
                 same = {citations[c] for c, pg in pages.items() if pg == url and _plain(c).endswith(" " + end)}

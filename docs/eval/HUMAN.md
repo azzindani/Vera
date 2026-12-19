@@ -532,6 +532,7 @@ adv_l1_17, l2_03, l2_06, l2_14, l3_04, l3_12, l3_14, l3_15, l3_20, l4_10; `advis
 | `levels-1219-agent10` (this session: had seen labels; reference only) | 20 / 21 (95.2%) | 9 / 10 | 1.5 | 1.7 |
 | `levels-1219-agent10c` (a client-facing advisor: an empty folder, Vera only, one question per message) | **21 / 21 (100%)** | **10 / 10** | 3.8 | 5.9 |
 | `levels-1219-plain10` (a **plain** agent: an empty folder, Vera only, no briefing at all, the guide Vera sends as `instructions`) | **20 / 21 (95.2%)** | **9 / 10** | 2.5 | 6.5 |
+| `levels-1219-sonnet10` (the same plain agent on **Sonnet**, with `collections` and `source.document`) | 17 / 21 (81.0%) | 8 / 10 | 1.9 | 6.1 |
 
 The blind agent reached five provisions through `refers_to`, each one its answer needed (ERA
 1996 s. 207B and s. 13, Housing Act 2004 s. 213, 29 CFR 541.600 and 541.700). Its misses:
@@ -559,6 +560,16 @@ provision less: for the US 40-hour rule it cited 29 CFR 778.100, 778.602 and 10.
 state it, ✗ the labelled 778.101. 26 of its 65 reads were of a `refers_to` target (an upper
 bound). `harvest` now also resolves a shortened link (`[TULRCA 1992 s. 188]`, `[s. 23(3A)]`)
 by its page and section, which raised the advisor run nothing and the plain run 18 → 20.
+
+On Sonnet (`sonnet10`) every provision missed was Canada's, and the agent had cited them: it
+linked `L-2, s. 230` to laws-lois.justice.gc.ca as "Canada Labour Code s. 230", a page Vera
+never returned (ca_laws has none: the page check met a bot wall) under a name the citation does
+not give. It also applied 29 CFR 531.56(f) as in force, though a Federal Register notice in Vera
+(89 FR 101884) records its removal, and once added a figure "from my own recollection". The
+guide now says: link only what Vera returned, put the document's title before a citation that
+does not name it, search once for a later change to a dated edition's rule the answer turns on,
+and add nothing from memory, even marked. `harvest` also resolves a bare section number
+(a link reading only `531.50`), which raised this run 16 → 17.
 
 Two faults seen in the batch run: the agent fired all ten questions' searches at once (three refused
 "at capacity") and wrote its answers from a script, so its reasoning could not be followed;
