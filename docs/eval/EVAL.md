@@ -134,6 +134,34 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-20 · `DOMAIN_NAMED=only`, measured and NOT served
+
+Found by the plain agent on the 181 human questions (`HUMAN.md` §8). "Under Canadian law, how
+many cannabis plants may an adult grow at home?" was refused, though Canada's Cannabis Act
+(C-24.5) holds the answer, because no gate served it. "…I live in Canada" was answered from
+Germany's KCanG. `DOMAIN_NAMED=only` (`domains::named_alone`) searches only the jurisdictions a
+query names, and makes the query legal when one of them holds it. It is the settings of
+2026-12-17 plus that one knob:
+
+| set | @25 off | @25 only | right domain off → only |
+|---|---|---|---|
+| Austria | 93.1 | **86.2** | 117 → 108 |
+| UK | 92.3 | 90.6 | 105 → 103 |
+| Germany | 95.0 | 94.2 | 115 → 114 |
+| Canada | 92.1 | 91.2 | 105 → 104 |
+| Norway | 93.5 | 92.7 | 120 → 119 |
+| EU | 84.1 | 83.0 | 82 → 81 |
+| Hong Kong | 91.6 | **92.4** | 114 → 116 |
+| US CFR | 87.8 | **88.7** | 97 → 98 |
+| **thirteen sets** (`all1220off`, `all1220named`) | 72.2/81.4/84.9/86.4/**89.4** | 71.6/80.8/84.2/85.7/**88.7** | 1802 → 1790 |
+
+Off-topic refused 182 → 179 of 236. On the human set it was 30.4/39.2/44.2/48.1/50.3 (`h1220named`),
+against 30.4/39.8/44.8/48.6/50.8 off (`h1219cov`). It loses because a question often names a
+place whose law it does not ask about: an Austrian question that mentions the EU or Germany is
+then searched there alone. The knob stays, off by default. Still open: a named domain ranked
+first while the others are still searched, and a gate that serves a named domain that holds
+the question.
+
 ### 2026-12-17 · `DOMAIN_BASELINE_WEIGHT=0.75`
 
 The settings of 2026-12-15 plus one. A domain's standing was its nearest chunk, a maximum,

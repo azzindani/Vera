@@ -89,7 +89,26 @@ fn domain_selection() -> Result<domains::Selection, ConfigError> {
         max: parsed("DOMAINS_PER_QUERY", "positive integer", 1usize)?,
         margin: parsed("DOMAIN_MARGIN", "number", 0.0f32)?,
         by_evidence: domain_rank()?,
+        named_only: domain_named()?,
     })
+}
+
+/// `DOMAIN_NAMED`: `off`, or `only` (a query naming served jurisdictions searches those alone,
+/// `domains::named_alone`); empty is unset.
+fn domain_named() -> Result<bool, ConfigError> {
+    let raw = std::env::var("DOMAIN_NAMED")
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| "off".to_owned());
+    match raw.trim() {
+        "off" => Ok(false),
+        "only" => Ok(true),
+        _ => Err(ConfigError::Invalid {
+            key: "DOMAIN_NAMED",
+            value: raw.clone(),
+            kind: "`off` or `only`",
+        }),
+    }
 }
 
 /// `DOMAIN_RANK`: `serves` (a domain whose own gate serves ranks first, as measured before
@@ -1217,8 +1236,9 @@ async fn dispatch(
             };
             let verdicts = verdicts_for(domains, q, limits, languages).await;
             let chosen = domains::select(&verdicts, q, limits.selection);
-            // ! A query no domain serves is refused by the winner's own gate, as before.
-            let legal = verdicts.iter().any(|v| v.serves && !v.failed);
+            // ! A query no domain serves is refused by the winner's own gate, as before,
+            // unless `DOMAIN_NAMED=only` and a domain it names holds it.
+            let legal = domains::legal(&verdicts, q, limits.selection);
             let mut alone = None;
             let mut out = if let [only] = chosen.as_slice()
                 && (only.serves || !legal)
@@ -1802,6 +1822,7 @@ mod tests {
                 max: 1,
                 margin: 0.0,
                 by_evidence: false,
+                named_only: false,
             },
             domain_merge: domains::Merge::Dense,
             domain_concurrency: 1,

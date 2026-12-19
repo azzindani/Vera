@@ -381,6 +381,10 @@ pub(crate) struct Selection {
     /// domain's own gate decide only whether the query is legal at all (`pick_by_evidence`).
     /// `false` (`serves`) is the engine every number before 2026-12-14 was measured on.
     pub(crate) by_evidence: bool,
+    /// `DOMAIN_NAMED=only`: a query that names served jurisdictions searches those alone, and
+    /// is legal when one of them holds it (`named_alone`). `false` (`off`) is the engine every
+    /// number before 2026-12-20 was measured on.
+    pub(crate) named_only: bool,
 }
 
 /// Whether `query` names this jurisdiction. A Latin name is a whole word (`Japan` ✗ in
@@ -442,6 +446,11 @@ struct Seen {
 
 /// `select` over verdicts as `gates` ranked them: the indices searched, in order.
 fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
+    if sel.named_only
+        && let Some(named) = named_alone(seen, sel)
+    {
+        return named;
+    }
     if sel.by_evidence {
         return pick_by_evidence(seen, sel);
     }
@@ -461,6 +470,50 @@ fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
         .collect();
     out.extend(named.into_iter().chain(close).take(sel.max - 1));
     out
+}
+
+/// `pick` under `DOMAIN_NAMED=only`: the domains the query names, those that hold it first,
+/// then by standing, at most `max`; `None` when it names none, or none of those named holds it
+/// or serves it.
+///
+/// ! Found by the plain agent on the 181 human questions (`HUMAN.md` §8): "Under Canadian law,
+/// how many cannabis plants may an adult grow at home?" was refused, though Canada's Cannabis
+/// Act holds the answer, because no gate served; "…I live in Canada" was answered from
+/// Germany's `KCanG`, ranked above the named domain by its nearer chunk. A person who names the
+/// country has said whose law they want.
+/// ! Holding the question, ✗ only naming the country: "what is the capital of Canada" names
+/// it too, and stays refused unless Canada's own documents hold it.
+fn named_alone(seen: &[Seen], sel: Selection) -> Option<Vec<usize>> {
+    let mut named: Vec<usize> = (0..seen.len())
+        .filter(|&i| seen[i].named && !seen[i].failed)
+        .collect();
+    if !named.iter().any(|&i| seen[i].holds || seen[i].serves) {
+        return None;
+    }
+    // ! Stable: ties keep the order `gates` ranked them in.
+    named.sort_by(|&a, &b| {
+        seen[b]
+            .holds
+            .cmp(&seen[a].holds)
+            .then(seen[b].standing.total_cmp(&seen[a].standing))
+    });
+    named.truncate(sel.max.max(1));
+    Some(named)
+}
+
+/// Whether a query is searched at all: some domain's gate serves it, or, under
+/// `DOMAIN_NAMED=only`, a domain it names holds it (`named_alone`).
+pub(crate) fn legal(verdicts: &[Verdict<'_>], query: &str, sel: Selection) -> bool {
+    if verdicts.iter().any(|v| v.serves && !v.failed) {
+        return true;
+    }
+    if !sel.named_only {
+        return false;
+    }
+    let lower = query.to_lowercase();
+    verdicts
+        .iter()
+        .any(|v| !v.failed && v.holds && v.domain.names.iter().any(|n| names(&lower, n)))
 }
 
 /// `pick` under `DOMAIN_RANK=evidence`.
@@ -847,6 +900,7 @@ mod tests {
                     max: 1,
                     margin: 1.0,
                     by_evidence: false,
+                    named_only: false,
                 }
             ),
             vec![0]
@@ -1018,6 +1072,7 @@ mod tests {
             max: 3,
             margin: 0.02,
             by_evidence: false,
+            named_only: false,
         };
         assert_eq!(pick(&v, sel), vec![0, 2, 1]);
         // A margin of 1 takes every domain that serves; a refusing one only when named.
@@ -1028,9 +1083,59 @@ mod tests {
                     max: 9,
                     margin: 1.0,
                     by_evidence: false,
+                    named_only: false,
                 }
             ),
             vec![0, 2, 1, 3]
+        );
+    }
+
+    #[test]
+    fn a_named_jurisdiction_that_holds_the_question_is_searched_alone() {
+        let sel = |max| Selection {
+            max,
+            margin: 1.0,
+            by_evidence: true,
+            named_only: true,
+        };
+        let at = |serves, standing, named, holds| Seen {
+            holds,
+            ..seen(serves, standing, named)
+        };
+        // Germany serves and lies nearer; the query names Canada, whose gate refuses but
+        // whose documents hold it: Canada alone.
+        let v = [at(true, 0.70, false, true), at(false, 0.50, true, true)];
+        assert_eq!(pick(&v, sel(3)), vec![1]);
+        // Two named: the one that holds first, then by standing, up to the cap.
+        let two = [
+            at(true, 0.70, false, true),
+            at(true, 0.65, true, false),
+            at(false, 0.50, true, true),
+        ];
+        assert_eq!(pick(&two, sel(3)), vec![2, 1]);
+        assert_eq!(pick(&two, sel(1)), vec![2]);
+        // Named but holding nothing and serving nothing: selection as before.
+        let idle = [at(true, 0.70, false, true), at(false, 0.50, true, false)];
+        assert_eq!(
+            pick(&idle, sel(3)),
+            pick(
+                &idle,
+                Selection {
+                    named_only: false,
+                    ..sel(3)
+                }
+            )
+        );
+        // Off: the named domain is searched after the winner, as measured before.
+        assert_eq!(
+            pick(
+                &v,
+                Selection {
+                    named_only: false,
+                    ..sel(3)
+                }
+            ),
+            vec![0, 1]
         );
     }
 
@@ -1044,6 +1149,7 @@ mod tests {
                     max: 5,
                     margin: 1.0,
                     by_evidence: false,
+                    named_only: false,
                 }
             ),
             vec![0]
@@ -1058,6 +1164,7 @@ mod tests {
                     max: 5,
                     margin: 1.0,
                     by_evidence: false,
+                    named_only: false,
                 }
             ),
             vec![0]
@@ -1069,6 +1176,7 @@ mod tests {
             max,
             margin,
             by_evidence: true,
+            named_only: false,
         }
     }
 
@@ -1084,6 +1192,7 @@ mod tests {
             max: 1,
             margin: 0.05,
             by_evidence: false,
+            named_only: false,
         };
         assert_eq!(pick(&v, old), vec![0]);
     }
