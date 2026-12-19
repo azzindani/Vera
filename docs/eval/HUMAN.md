@@ -473,3 +473,10 @@ keeps 3 names and its total: the 1995 Workers' Statute now reads `revoked`, `rev
 ! The 1-client run embedded cold (`vera-embed` 554% CPU, one request 7.4 s), so it is not the
 earlier 951 ms search cost; at 4 clients, warm, 1119 vs 1072 ms is within noise.
 
+**What the label changed for the agent** (2026-12-19). `adv_l2_04` asked again of the same
+session (as `adv_l2_04r`, told the corpus had changed). Before: it cited the repealed RDL
+1/1995 art. 51 beside the 2015 text and missed art. 52. After: the answer opens on "texto
+refundido de 2015" and cites RDL 2/2015 arts. 52, 53, 56, its 11th transitional provision and
+Ley 36/2011 arts. 103, 108, 121, 122: nothing repealed, and the missed article found. One
+question, one session that had seen it before: an anecdote, ✗ a measurement.
+
