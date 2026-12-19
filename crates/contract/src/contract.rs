@@ -24,6 +24,10 @@ pub enum Confidence {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Source {
     pub title: String,
+    /// How the publisher cites the provision (`Real Decreto Legislativo 2/2015, Artículo
+    /// 53`), as ingested: what an answer should name. Absent for a corpus that has none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub citation: Option<String>,
     /// ! The **original** source a human clicks · ✗ an internal path.
     ///
     /// `None` when ingestion recorded no URL. That is an honest admission,
@@ -318,9 +322,17 @@ pub fn citation_block(results: &[SearchResult]) -> Vec<Citation> {
                 .url
                 .as_ref()
                 .map_or_else(String::new, |u| format!(" — {u}"));
+            // ! The publisher's citation, when ingested, names law and provision both:
+            // `Real Decreto Legislativo 2/2015, Artículo 53` where the title was the
+            // edition timestamp `20261126T094539Z` (es_boe, 2026-12-19).
+            let named = r
+                .source
+                .citation
+                .as_ref()
+                .map_or_else(|| format!("{}{middle}", r.source.title), Clone::clone);
             Citation {
                 index: i + 1,
-                text: format!("[{}] {}{}{}", i + 1, r.source.title, middle, tail),
+                text: format!("[{}] {named}{tail}", i + 1),
             }
         })
         .collect()
@@ -341,6 +353,7 @@ mod tests {
             },
             source: Source {
                 title: title.into(),
+                citation: None,
                 url: Some("https://peraturan.example/uu-28-2007.pdf".into()),
                 locator: Locator {
                     page,
@@ -410,6 +423,18 @@ mod tests {
         );
         assert_eq!(block[1].index, 2);
         assert!(block[1].text.contains("[2] PP No. 74 Tahun 2011, p.3 — "));
+    }
+
+    #[test]
+    fn the_publishers_citation_names_the_result_when_ingested() {
+        // ! es_boe's title is the edition timestamp: the citation is what a person reads.
+        let mut r = result("20261126T094539Z", None, Some("Artículo 53"));
+        r.source.citation = Some("Real Decreto Legislativo 2/2015, Artículo 53".into());
+        let block = citation_block(&[r]);
+        assert_eq!(
+            block[0].text,
+            "[1] Real Decreto Legislativo 2/2015, Artículo 53 — https://peraturan.example/uu-28-2007.pdf"
+        );
     }
 
     #[test]

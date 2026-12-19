@@ -2361,7 +2361,8 @@ impl Pipeline {
                         bm25: score_in(sparse, &row.id),
                     },
                     source: Source {
-                        title: row.source_title.clone(),
+                        title: title_of(row),
+                        citation: row.identifier.clone().filter(|i| !i.trim().is_empty()),
                         // ! Straight from ingest. Never synthesised (invariant 8).
                         url: row.source_url.clone(),
                         locator: Locator {
@@ -2685,6 +2686,36 @@ fn fuse_results(lists: &[Vec<SearchResult>], k: f32) -> Vec<SearchResult> {
     idx.into_iter().map(|i| order[i].clone()).collect()
 }
 
+/// A result's title: `source_title` when it is one, else the law's own citation.
+///
+/// ! A `source_title` with no word in it is a file name or an edition timestamp
+/// (`20261126T094539Z`, `es_boe`), ✗ a title; the same rule names a currency label's acts
+/// (`store::SearchOps::currency`).
+fn title_of(row: &store::ChunkRow) -> String {
+    let wordy = row
+        .source_title
+        .chars()
+        .collect::<Vec<_>>()
+        .windows(3)
+        .any(|w| w.iter().all(|c| c.is_alphabetic()));
+    if wordy {
+        return row.source_title.clone();
+    }
+    let cite = [
+        row.regulation_type.as_deref(),
+        row.regulation_number.as_deref(),
+    ]
+    .into_iter()
+    .flatten()
+    .collect::<Vec<_>>()
+    .join(" ");
+    if cite.trim().is_empty() {
+        row.source_title.clone()
+    } else {
+        cite
+    }
+}
+
 fn snippet(body: &str, max_chars: usize) -> String {
     let flat = body.split_whitespace().collect::<Vec<_>>().join(" ");
     if flat.chars().count() <= max_chars {
@@ -2884,6 +2915,7 @@ mod tests {
             },
             source: Source {
                 title: "t".into(),
+                citation: None,
                 url: None,
                 locator: Locator {
                     page: None,
@@ -3002,6 +3034,7 @@ mod tests {
             truncated_at_source: false,
             cluster_id: None,
             doc_id: "d".into(),
+            identifier: None,
         }
     }
 

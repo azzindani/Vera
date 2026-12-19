@@ -1014,6 +1014,7 @@ mod tests {
                 },
                 source: contract::Source {
                     title: (*id).to_owned(),
+                    citation: None,
                     url: None,
                     locator: contract::Locator {
                         page: None,

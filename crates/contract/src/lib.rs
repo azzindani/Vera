@@ -49,6 +49,7 @@ impl Chunk {
     pub fn source(&self) -> Source {
         Source {
             title: self.source_title.clone(),
+            citation: None,
             url: self.source_url.clone(),
             locator: Locator {
                 page: self.locator_page,

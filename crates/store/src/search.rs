@@ -151,6 +151,8 @@ pub struct SearchOps {
     /// Whether this corpus carries Ravel's `doc_status` sidecar and `chunks.doc_id`.
     /// Probed once, cached; a corpus loaded before they existed serves as it always did.
     currency: std::sync::OnceLock<bool>,
+    /// Whether `chunks.identifier` exists (Ravel's standard). Probed once, cached.
+    identifier: std::sync::OnceLock<bool>,
     /// Whether this corpus carries `chunk_vectors`, the dense column stored again
     /// in cluster order. Same contract: probed once, cached, absence costs latency.
     vectors: std::sync::OnceLock<bool>,
@@ -168,6 +170,7 @@ impl SearchOps {
             rum: std::sync::OnceLock::new(),
             bm25: std::sync::OnceLock::new(),
             currency: std::sync::OnceLock::new(),
+            identifier: std::sync::OnceLock::new(),
             vectors: std::sync::OnceLock::new(),
             path: None,
         }
@@ -231,6 +234,31 @@ impl SearchOps {
     ///
     /// ! Probed, ✗ assumed, and its absence costs a label, ✗ an answer: every corpus built
     /// before Ravel wrote relations has neither, and must keep serving.
+    /// `identifier` or a NULL in its place, for a SELECT list.
+    async fn identifier_column(&self) -> Result<&'static str, StoreError> {
+        let found = if let Some(v) = self.identifier.get() {
+            *v
+        } else {
+            let c = self.client().await?;
+            let row = c
+                .query_one(
+                    "SELECT EXISTS (SELECT 1 FROM information_schema.columns
+                                    WHERE table_schema = current_schema()
+                                      AND table_name = 'chunks' AND column_name = 'identifier')",
+                    &[],
+                )
+                .await?;
+            let found: bool = row.get(0);
+            let _ = self.identifier.set(found);
+            found
+        };
+        Ok(if found {
+            "identifier"
+        } else {
+            "NULL::text AS identifier"
+        })
+    }
+
     async fn has_currency(&self) -> Result<bool, StoreError> {
         if let Some(v) = self.currency.get() {
             return Ok(*v);
@@ -1171,6 +1199,7 @@ impl SearchOps {
         if ids.is_empty() {
             return Ok(Vec::new());
         }
+        let ident = self.identifier_column().await?;
         let c = self.client().await?;
         let rows = c
             .query(
@@ -1178,10 +1207,12 @@ impl SearchOps {
                 // (`docs/design/SCORING.md` §2) and ships at weight 0.25. Omitting it
                 // made that weight silently inert: the factor was fitted
                 // against real subject lines and evaluated against NULL.
-                "SELECT id, body, source_title, source_url, chapter, article,
-                        regulation_type, regulation_number, year, about,
-                        truncated_at_source, cluster_id, doc_id
-                 FROM chunks WHERE id = ANY($1)",
+                &format!(
+                    "SELECT id, body, source_title, source_url, chapter, article,
+                            regulation_type, regulation_number, year, about,
+                            truncated_at_source, cluster_id, doc_id, {ident}
+                     FROM chunks WHERE id = ANY($1)"
+                ),
                 &[&ids],
             )
             .await?;
@@ -1303,6 +1334,11 @@ pub struct ChunkRow {
     /// about 2,100 regulations of different regions (`Perda_No._5_Tahun_2016` names
     /// six). Grouping by title mixed one region's law into another's slots.
     pub doc_id: String,
+    /// How the publisher cites this provision, as Ravel built it (`Real Decreto Legislativo
+    /// 2/2015, Artículo 53`, `§ 573 BGB`, `33 CFR 154.2023`). `None` for a corpus loaded
+    /// before Ravel wrote the column. What a person reads, ✗ the file name in
+    /// `source_title`.
+    pub identifier: Option<String>,
 }
 
 impl ChunkRow {
@@ -1321,6 +1357,8 @@ impl ChunkRow {
             truncated_at_source: r.get(10),
             cluster_id: r.get(11),
             doc_id: r.get(12),
+            // By name: `same_article` puts another column at 13.
+            identifier: r.try_get::<_, Option<String>>("identifier").ok().flatten(),
         }
     }
 
@@ -1429,6 +1467,7 @@ mod tests {
             truncated_at_source: false,
             cluster_id: Some(3),
             doc_id: "d".to_owned(),
+            identifier: None,
         };
         assert!(!row.provenance_complete());
         let with_url = ChunkRow {
