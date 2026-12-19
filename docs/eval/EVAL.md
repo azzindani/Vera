@@ -534,3 +534,23 @@ variant (lexical ≥ 0.7 and nearest chunk ≥ 0.65) serves 3 of the 7 refused r
 by serving 3 more off-topic ones (108 → 111 of 248). The gate stays; the agent answers both by
 searching again.
 
+### 2026-12-19 · `eu_curia` loaded, measured, ✗ served
+
+The EU courts' judgments in English (210,871 chunks) loaded into `std` (schema `eu_curia`) and
+declared with their own names only (`CJEU`, `Court of Justice`, ...), baseline by the fr_cnil
+rule: the larger of its noise over all off-topic questions (0.722) and over English ones
+(**0.742**); replayed, it then answered first none of the 1,392 calibration questions (518 at
+0). Measured (`curia1219`, against `cnil1219` with fr_cnil at 0.749):
+
+| | without | with eu_curia |
+|---|---|---|
+| 13 sets pooled @5/10/15/20/25 | 72.2/81.4/84.9/86.4/89.4 | 72.1/81.4/84.8/86.2/89.4 |
+| EU (`eu_lex`) | 58.0/73.9/80.7/81.8/84.1 | **55.7/72.7/77.3/78.4/83.0** |
+| human sets | 30.4/39.8/44.8/48.6/50.8 | **28.7/39.2/44.2/47.0/49.7** |
+| human, right domain | 137/175 | 132/175 |
+
+It rarely answers first, but as one of `DOMAINS_PER_QUERY=3` its judgments, which quote the
+acts they interpret, are merged beside the legislation and push articles down. No set asks a
+case-law question, so its gain is unmeasured and its cost is not: it is out of
+`config/domains.std.json`, still loaded, until a set of questions a judgment answers exists.
+
