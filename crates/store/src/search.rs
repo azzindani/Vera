@@ -153,6 +153,8 @@ pub struct SearchOps {
     currency: std::sync::OnceLock<bool>,
     /// Whether `chunks.identifier` exists (Ravel's standard). Probed once, cached.
     identifier: std::sync::OnceLock<bool>,
+    /// Whether `chunks` has `enacting_body` and `effective_date` (`document_columns`).
+    document: std::sync::OnceLock<bool>,
     /// Whether `doc_pages` exists. Probed once, cached.
     pages: std::sync::OnceLock<bool>,
     /// Whether `chunk_refs` exists. Probed once, cached.
@@ -175,6 +177,7 @@ impl SearchOps {
             bm25: std::sync::OnceLock::new(),
             currency: std::sync::OnceLock::new(),
             identifier: std::sync::OnceLock::new(),
+            document: std::sync::OnceLock::new(),
             pages: std::sync::OnceLock::new(),
             refs: std::sync::OnceLock::new(),
             vectors: std::sync::OnceLock::new(),
@@ -262,6 +265,34 @@ impl SearchOps {
             "identifier"
         } else {
             "NULL::text AS identifier"
+        })
+    }
+
+    /// `enacting_body, effective_date`, or NULLs in their place, for a SELECT list.
+    ///
+    /// ! Probed like `identifier`: a corpus loaded before Ravel wrote them must keep serving
+    /// (the CI fixture has neither, 2026-12-19).
+    async fn document_columns(&self) -> Result<&'static str, StoreError> {
+        let found = if let Some(v) = self.document.get() {
+            *v
+        } else {
+            let c = self.client().await?;
+            let row = c
+                .query_one(
+                    "SELECT count(*) = 2 FROM information_schema.columns
+                     WHERE table_schema = current_schema() AND table_name = 'chunks'
+                       AND column_name IN ('enacting_body', 'effective_date')",
+                    &[],
+                )
+                .await?;
+            let found: bool = row.get(0);
+            let _ = self.document.set(found);
+            found
+        };
+        Ok(if found {
+            "c.enacting_body, c.effective_date"
+        } else {
+            "NULL::text AS enacting_body, NULL::text AS effective_date"
         })
     }
 
@@ -1265,6 +1296,7 @@ impl SearchOps {
             return Ok(Vec::new());
         }
         let ident = self.identifier_column().await?;
+        let document = self.document_columns().await?;
         // ! Joined only where Ravel built pages; a corpus without them selects a NULL.
         let (page, join) = if self.has_pages().await? {
             (
@@ -1285,7 +1317,7 @@ impl SearchOps {
                     "SELECT c.id, c.body, c.source_title, c.source_url, c.chapter, c.article,
                             c.regulation_type, c.regulation_number, c.year, c.about,
                             c.truncated_at_source, c.cluster_id, c.doc_id, {ident},
-                            {page} AS page_url, c.enacting_body, c.effective_date
+                            {page} AS page_url, {document}
                      FROM chunks c {join} WHERE c.id = ANY($1)"
                 ),
                 &[&ids],
