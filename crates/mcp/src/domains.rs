@@ -381,10 +381,29 @@ pub(crate) struct Selection {
     /// domain's own gate decide only whether the query is legal at all (`pick_by_evidence`).
     /// `false` (`serves`) is the engine every number before 2026-12-14 was measured on.
     pub(crate) by_evidence: bool,
-    /// `DOMAIN_NAMED=only`: a query that names served jurisdictions searches those alone, and
-    /// is legal when one of them holds it (`named_alone`). `false` (`off`) is the engine every
-    /// number before 2026-12-20 was measured on.
-    pub(crate) named_only: bool,
+    /// `DOMAIN_NAMED` (`Named`).
+    pub(crate) named: Named,
+    /// `DOMAIN_NAMED_FLOOR`: under `Named::Legal`, how near the named domain's nearest chunk
+    /// must lie for a query no gate serves to be searched there.
+    pub(crate) named_floor: f32,
+}
+
+/// What naming a served jurisdiction does (`DOMAIN_NAMED`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Named {
+    /// The named domain is searched after the winner, as every number before 2026-12-20 was
+    /// measured on.
+    Off,
+    /// The named domains alone, and the query legal when one of them holds it
+    /// (`named_alone`). Measured 2026-12-20: 89.4 → 88.7 @25 on 13 sets (`EVAL.md` §3).
+    Only,
+    /// Only a query no gate serves changes: legal when a named domain holds it and its
+    /// nearest chunk reaches `named_floor`, and then searched in the named domains
+    /// (`named_alone`). Every query a gate serves is selected as under `Off`.
+    /// ! The floor, ✗ holding alone: "Who won the Tour de France in 2019?" names France and
+    /// French law holds 0.68 of its words; its nearest chunk lies at 0.553, the cannabis
+    /// question's in Canada's law at 0.674 (2026-12-20, `EVAL.md` §3).
+    Legal,
 }
 
 /// Whether `query` names this jurisdiction. A Latin name is a whole word (`Japan` ✗ in
@@ -427,6 +446,7 @@ pub(crate) fn select<'a, 'v>(
             failed: v.failed,
             standing: v.standing,
             named: v.domain.names.iter().any(|n| names(&lower, n)),
+            nearest_chunk: v.nearest_chunk,
         })
         .collect();
     pick(&seen, sel).into_iter().map(|i| &verdicts[i]).collect()
@@ -442,11 +462,16 @@ struct Seen {
     failed: bool,
     standing: f32,
     named: bool,
+    nearest_chunk: f32,
 }
 
 /// `select` over verdicts as `gates` ranked them: the indices searched, in order.
 fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
-    if sel.named_only
+    let refused = !seen.iter().any(|v| v.serves && !v.failed);
+    let near = seen
+        .iter()
+        .any(|v| v.named && v.holds && !v.failed && v.nearest_chunk >= sel.named_floor);
+    if (sel.named == Named::Only || (sel.named == Named::Legal && refused && near))
         && let Some(named) = named_alone(seen, sel)
     {
         return named;
@@ -507,13 +532,21 @@ pub(crate) fn legal(verdicts: &[Verdict<'_>], query: &str, sel: Selection) -> bo
     if verdicts.iter().any(|v| v.serves && !v.failed) {
         return true;
     }
-    if !sel.named_only {
+    if sel.named == Named::Off {
         return false;
     }
     let lower = query.to_lowercase();
-    verdicts
-        .iter()
-        .any(|v| !v.failed && v.holds && v.domain.names.iter().any(|n| names(&lower, n)))
+    let floor = if sel.named == Named::Legal {
+        sel.named_floor
+    } else {
+        f32::NEG_INFINITY
+    };
+    verdicts.iter().any(|v| {
+        !v.failed
+            && v.holds
+            && v.nearest_chunk >= floor
+            && v.domain.names.iter().any(|n| names(&lower, n))
+    })
 }
 
 /// `pick` under `DOMAIN_RANK=evidence`.
@@ -887,6 +920,7 @@ mod tests {
             failed: false,
             standing,
             named,
+            nearest_chunk: standing,
         }
     }
 
@@ -900,7 +934,8 @@ mod tests {
                     max: 1,
                     margin: 1.0,
                     by_evidence: false,
-                    named_only: false,
+                    named: Named::Off,
+                    named_floor: 0.62,
                 }
             ),
             vec![0]
@@ -1072,7 +1107,8 @@ mod tests {
             max: 3,
             margin: 0.02,
             by_evidence: false,
-            named_only: false,
+            named: Named::Off,
+            named_floor: 0.62,
         };
         assert_eq!(pick(&v, sel), vec![0, 2, 1]);
         // A margin of 1 takes every domain that serves; a refusing one only when named.
@@ -1083,7 +1119,8 @@ mod tests {
                     max: 9,
                     margin: 1.0,
                     by_evidence: false,
-                    named_only: false,
+                    named: Named::Off,
+                    named_floor: 0.62,
                 }
             ),
             vec![0, 2, 1, 3]
@@ -1096,7 +1133,8 @@ mod tests {
             max,
             margin: 1.0,
             by_evidence: true,
-            named_only: true,
+            named: Named::Only,
+            named_floor: 0.62,
         };
         let at = |serves, standing, named, holds| Seen {
             holds,
@@ -1121,7 +1159,8 @@ mod tests {
             pick(
                 &idle,
                 Selection {
-                    named_only: false,
+                    named: Named::Off,
+                    named_floor: 0.62,
                     ..sel(3)
                 }
             )
@@ -1131,12 +1170,45 @@ mod tests {
             pick(
                 &v,
                 Selection {
-                    named_only: false,
+                    named: Named::Off,
+                    named_floor: 0.62,
                     ..sel(3)
                 }
             ),
             vec![0, 1]
         );
+    }
+
+    #[test]
+    fn legal_changes_only_a_query_no_gate_serves() {
+        let sel = |named| Selection {
+            max: 3,
+            margin: 1.0,
+            by_evidence: true,
+            named,
+            named_floor: 0.62,
+        };
+        let at = |serves, standing, named, holds| Seen {
+            holds,
+            ..seen(serves, standing, named)
+        };
+        // A gate serves: the selection is Off's, the named domain after the winner.
+        let served = [at(true, 0.70, false, true), at(false, 0.50, true, true)];
+        assert_eq!(
+            pick(&served, sel(Named::Legal)),
+            pick(&served, sel(Named::Off))
+        );
+        // No gate serves; Canada is named, holds it, and its nearest chunk reaches the floor
+        // (`seen` sets it to the standing): Canada.
+        let refused = [at(false, 0.45, false, true), at(false, 0.67, true, true)];
+        assert_eq!(pick(&refused, sel(Named::Legal)), vec![1]);
+        // Named and holding, but its nearest chunk below the floor (the Tour de France):
+        // refused as before.
+        let far = [at(false, 0.45, false, true), at(false, 0.55, true, true)];
+        assert_eq!(pick(&far, sel(Named::Legal)), vec![0]);
+        // Named but holding nothing: refused as before.
+        let idle = [at(false, 0.45, false, true), at(false, 0.42, true, false)];
+        assert_eq!(pick(&idle, sel(Named::Legal)), vec![0]);
     }
 
     #[test]
@@ -1149,7 +1221,8 @@ mod tests {
                     max: 5,
                     margin: 1.0,
                     by_evidence: false,
-                    named_only: false,
+                    named: Named::Off,
+                    named_floor: 0.62,
                 }
             ),
             vec![0]
@@ -1164,7 +1237,8 @@ mod tests {
                     max: 5,
                     margin: 1.0,
                     by_evidence: false,
-                    named_only: false,
+                    named: Named::Off,
+                    named_floor: 0.62,
                 }
             ),
             vec![0]
@@ -1176,7 +1250,8 @@ mod tests {
             max,
             margin,
             by_evidence: true,
-            named_only: false,
+            named: Named::Off,
+            named_floor: 0.62,
         }
     }
 
@@ -1192,7 +1267,8 @@ mod tests {
             max: 1,
             margin: 0.05,
             by_evidence: false,
-            named_only: false,
+            named: Named::Off,
+            named_floor: 0.62,
         };
         assert_eq!(pick(&v, old), vec![0]);
     }

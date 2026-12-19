@@ -85,28 +85,39 @@ fn required(key: &'static str) -> Result<String, ConfigError> {
 /// ! 1 by default: one query, one domain, as every number before 2026-12-05 was measured.
 /// More is a deployment's choice, and each domain is a full search.
 fn domain_selection() -> Result<domains::Selection, ConfigError> {
+    let named_floor = parsed("DOMAIN_NAMED_FLOOR", "number", 0.62f32)?;
+    // ! A cosine: outside -1..1 it admits every query, or none, without saying so.
+    if !(-1.0..=1.0).contains(&named_floor) {
+        return Err(ConfigError::Invalid {
+            key: "DOMAIN_NAMED_FLOOR",
+            value: named_floor.to_string(),
+            kind: "cosine from -1 to 1",
+        });
+    }
     Ok(domains::Selection {
         max: parsed("DOMAINS_PER_QUERY", "positive integer", 1usize)?,
         margin: parsed("DOMAIN_MARGIN", "number", 0.0f32)?,
         by_evidence: domain_rank()?,
-        named_only: domain_named()?,
+        named: domain_named()?,
+        named_floor,
     })
 }
 
 /// `DOMAIN_NAMED`: `off`, or `only` (a query naming served jurisdictions searches those alone,
 /// `domains::named_alone`); empty is unset.
-fn domain_named() -> Result<bool, ConfigError> {
+fn domain_named() -> Result<domains::Named, ConfigError> {
     let raw = std::env::var("DOMAIN_NAMED")
         .ok()
         .filter(|v| !v.trim().is_empty())
         .unwrap_or_else(|| "off".to_owned());
     match raw.trim() {
-        "off" => Ok(false),
-        "only" => Ok(true),
+        "off" => Ok(domains::Named::Off),
+        "only" => Ok(domains::Named::Only),
+        "legal" => Ok(domains::Named::Legal),
         _ => Err(ConfigError::Invalid {
             key: "DOMAIN_NAMED",
             value: raw.clone(),
-            kind: "`off` or `only`",
+            kind: "`off`, `only` or `legal`",
         }),
     }
 }
@@ -1822,7 +1833,8 @@ mod tests {
                 max: 1,
                 margin: 0.0,
                 by_evidence: false,
-                named_only: false,
+                named: domains::Named::Off,
+                named_floor: 0.62,
             },
             domain_merge: domains::Merge::Dense,
             domain_concurrency: 1,
