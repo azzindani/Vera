@@ -531,6 +531,7 @@ adv_l1_17, l2_03, l2_06, l2_14, l3_04, l3_12, l3_14, l3_15, l3_20, l4_10; `advis
 | `levels-1219-agent10b` (session `eval`, blind) | 19 / 21 (90.5%) | 8 / 10 | 1.5 | 2.5 |
 | `levels-1219-agent10` (this session: had seen labels; reference only) | 20 / 21 (95.2%) | 9 / 10 | 1.5 | 1.7 |
 | `levels-1219-agent10c` (a client-facing advisor: an empty folder, Vera only, one question per message) | **21 / 21 (100%)** | **10 / 10** | 3.8 | 5.9 |
+| `levels-1219-plain10` (a **plain** agent: an empty folder, Vera only, no briefing at all, the guide Vera sends as `instructions`) | **20 / 21 (95.2%)** | **9 / 10** | 2.5 | 6.5 |
 
 The blind agent reached five provisions through `refers_to`, each one its answer needed (ERA
 1996 s. 207B and s. 13, Housing Act 2004 s. 213, 29 CFR 541.600 and 541.700). Its misses:
@@ -547,6 +548,17 @@ Housing Act 1988 s. 21A by reading on from s. 21. 30 of its 59 reads were of a p
 result's `refers_to` named (an upper bound: a result may also have been found by search). It
 said what Vera did not hold: the Renters' Rights Act 2025 commencement date, the s. 21A
 regulations, Texas law, common-law notice.
+
+The plain agent (`plain10`, 2026-12-19) is the test that matters for an MCP server: a
+Claude Code session in an empty folder holding only Vera's `.mcp.json`, sent the clients'
+questions and nothing else. All it knew of how to work came from Vera: the guide it sends on
+connect (`GUIDE_FILE`, `config/guide.md`, written for any domain) and its tool descriptions.
+It worked as the briefed advisor did (issues, a line per search and read, the sources' rule
+linked to the publisher's page, the rule applied, what is not covered), and scored one
+provision less: for the US 40-hour rule it cited 29 CFR 778.100, 778.602 and 10.24, which
+state it, ✗ the labelled 778.101. 26 of its 65 reads were of a `refers_to` target (an upper
+bound). `harvest` now also resolves a shortened link (`[TULRCA 1992 s. 188]`, `[s. 23(3A)]`)
+by its page and section, which raised the advisor run nothing and the plain run 18 → 20.
 
 Two faults seen in the batch run: the agent fired all ten questions' searches at once (three refused
 "at capacity") and wrote its answers from a script, so its reasoning could not be followed;

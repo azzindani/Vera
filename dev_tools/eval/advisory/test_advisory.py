@@ -119,6 +119,21 @@ def test_harvest_reads_an_answer_by_its_linked_citations() -> None:
                          "searches": 1, "reads": 1, "refers_to_reads": 1}]  # fmt: skip
 
 
+
+def test_a_shortened_link_resolves_by_its_page_and_section() -> None:
+    from advisory import linked
+
+    cites = {"Trade Union and Labour Relations (Consolidation) Act 1992 s. 188": "a",
+             "Trade Union and Labour Relations (Consolidation) Act 1992 s. 188A": "b",
+             "Employment Rights Act 1996 s. 23": "c", "Renters\u2019 Rights Act 2025 s. 2": "d"}  # fmt: skip
+    pages = {"Trade Union and Labour Relations (Consolidation) Act 1992 s. 188": "https://l/1992/52",
+             "Trade Union and Labour Relations (Consolidation) Act 1992 s. 188A": "https://l/1992/52",
+             "Employment Rights Act 1996 s. 23": "https://l/1996/18"}  # fmt: skip
+    text = ("[TULRCA 1992 s. 188](https://l/1992/52), [s. 188A](https://l/1992/52), "
+            "[s. 23(3A)](https://l/1996/18), [Renters' Rights Act 2025 s. 2](https://l/2025/26), "
+            "[s. 99](https://l/1996/18)")  # fmt: skip
+    assert linked(text, cites, pages) == ["a", "b", "c", "d"]
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -154,12 +154,13 @@ PERSISTED = re.compile(r"Full output saved to: (.+?\.txt)")
 LINK = re.compile(r"\[([^\]]{2,200})\]\((https?://[^)\s]+)\)")
 
 
-def _seen(entry: dict) -> tuple[dict[str, str], set[str]]:
+def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, str]]:
     """`citation -> chunk id` for every result, `refers_to` and read the tool results in
-    `entry` hold, and the ids reached through `refers_to`. A large result Claude Code keeps
-    in a file beside the transcript is read from there."""
+    `entry` hold, the ids reached through `refers_to`, and `citation -> page`. A large result
+    Claude Code keeps in a file beside the transcript is read from there."""
     out: dict[str, str] = {}
     pointed: set[str] = set()
+    pages: dict[str, str] = {}
     content = (entry.get("message") or {}).get("content")
     for part in content if isinstance(content, list) else []:
         if part.get("type") != "tool_result":
@@ -179,28 +180,48 @@ def _seen(entry: dict) -> tuple[dict[str, str], set[str]]:
             cite = (body.get("source") or {}).get("citation")  # a read_chunk
             if cite and body.get("id"):
                 out.setdefault(cite, body["id"])
+                if (body.get("source") or {}).get("page"):
+                    pages.setdefault(cite, body["source"]["page"])
             for r in body.get("results", []):
                 cite = (r.get("source") or {}).get("citation")
                 if cite:
                     out.setdefault(cite, r["id"])
+                    if (r.get("source") or {}).get("page"):
+                        pages.setdefault(cite, r["source"]["page"])
                 for ref in r.get("refers_to", []):
                     pointed.add(ref["id"])
                     if ref.get("citation"):
                         out.setdefault(ref["citation"], ref["id"])
-    return out, pointed
+    return out, pointed, pages
 
 
-def linked(text: str, citations: dict[str, str]) -> list[str]:
+LOCATOR = re.compile(r"(?:ss?\.|§|Art(?:icle|\.)?|art\.|para\.|Sch\.|Pasal|Artículo)\s*[0-9][0-9A-Za-z.]*")
+
+
+def _plain(s: str) -> str:
+    return " ".join(s.replace("\u2019", "'").replace("\u2018", "'").split())
+
+
+def linked(text: str, citations: dict[str, str], pages: dict[str, str] | None = None) -> list[str]:
     """The chunk ids of the provisions `text` links, in order: each link's text is a citation
-    Vera returned (`[Employment Rights Act 1996 s. 111](https://…)`), matched exactly, else
-    the longest citation the link text contains."""
+    Vera returned (`[Employment Rights Act 1996 s. 111](https://…)`), matched exactly (quotes
+    and spaces aside), else the longest citation the link text contains, else the one
+    citation of the linked page that ends in the link's section (`[TULRCA 1992 s. 188]`,
+    `[s. 23(3A)]`: an agent shortens what it cites)."""
+    plain = {_plain(c): i for c, i in citations.items()}
     ids: list[str] = []
-    for name, _url in LINK.findall(text):
-        name = name.strip()
-        hit = citations.get(name)
+    for name, url in LINK.findall(text):
+        name = _plain(name)
+        hit = plain.get(name)
         if hit is None:
-            inside = [c for c in citations if c in name]
-            hit = citations[max(inside, key=len)] if inside else None
+            inside = [c for c in plain if c in name]
+            hit = plain[max(inside, key=len)] if inside else None
+        if hit is None and pages:
+            loc = LOCATOR.findall(re.sub(r"\([^)]*\)", "", name))
+            if loc:
+                end = _plain(loc[-1])
+                same = {citations[c] for c, pg in pages.items() if pg == url and _plain(c).endswith(" " + end)}
+                hit = same.pop() if len(same) == 1 else None
         if hit and hit not in ids:
             ids.append(hit)
     return ids
@@ -213,6 +234,7 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
     searches = reads = refs = 0
     rows, skipped = [], []
     citations: dict[str, str] = {}
+    pages: dict[str, str] = {}
     answer: str | None = None  # the linked answer to the one pending question
     refers: set[str] = set()
 
@@ -220,7 +242,7 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
         nonlocal answer, pending, searches, reads, refs
         if answer is not None and len(pending) == 1 and pending[0] not in done:
             rows.append({"id": pending[0], "answer": answer.strip().split("\n", 1)[0][:200],
-                         "cited": linked(answer, citations), "searches": searches, "reads": reads,
+                         "cited": linked(answer, citations, pages), "searches": searches, "reads": reads,
                          "refers_to_reads": refs})  # fmt: skip
             done.add(pending[0])
             pending, searches, reads, refs = [], 0, 0, 0
@@ -233,8 +255,9 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
         queued = (entry.get("attachment") or {}).get("type") == "queued_command"
         if queued:  # a question sent while a turn ran joins that turn
             entry, parts = {"type": "user"}, [{"type": "text", "text": entry["attachment"].get("prompt", "")}]
-        found, pointed = _seen(entry)
+        found, pointed, paged = _seen(entry)
         citations.update({k: v for k, v in found.items() if k not in citations})
+        pages.update({k: v for k, v in paged.items() if k not in pages})
         refers |= pointed
         for part in parts:
             if entry.get("type") == "user" and part.get("type") == "text":
