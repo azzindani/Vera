@@ -153,6 +153,8 @@ pub struct SearchOps {
     currency: std::sync::OnceLock<bool>,
     /// Whether `chunks.identifier` exists (Ravel's standard). Probed once, cached.
     identifier: std::sync::OnceLock<bool>,
+    /// Whether `doc_pages` exists. Probed once, cached.
+    pages: std::sync::OnceLock<bool>,
     /// Whether this corpus carries `chunk_vectors`, the dense column stored again
     /// in cluster order. Same contract: probed once, cached, absence costs latency.
     vectors: std::sync::OnceLock<bool>,
@@ -171,6 +173,7 @@ impl SearchOps {
             bm25: std::sync::OnceLock::new(),
             currency: std::sync::OnceLock::new(),
             identifier: std::sync::OnceLock::new(),
+            pages: std::sync::OnceLock::new(),
             vectors: std::sync::OnceLock::new(),
             path: None,
         }
@@ -257,6 +260,19 @@ impl SearchOps {
         } else {
             "NULL::text AS identifier"
         })
+    }
+
+    async fn has_pages(&self) -> Result<bool, StoreError> {
+        if let Some(v) = self.pages.get() {
+            return Ok(*v);
+        }
+        let c = self.client().await?;
+        let row = c
+            .query_one("SELECT to_regclass('doc_pages') IS NOT NULL", &[])
+            .await?;
+        let found: bool = row.get(0);
+        let _ = self.pages.set(found);
+        Ok(found)
     }
 
     async fn has_currency(&self) -> Result<bool, StoreError> {
@@ -1200,6 +1216,15 @@ impl SearchOps {
             return Ok(Vec::new());
         }
         let ident = self.identifier_column().await?;
+        // ! Joined only where Ravel built pages; a corpus without them selects a NULL.
+        let (page, join) = if self.has_pages().await? {
+            (
+                "p.page_url",
+                "LEFT JOIN doc_pages p ON p.corpus_id = c.corpus_id AND p.doc_id = c.doc_id",
+            )
+        } else {
+            ("NULL::text", "")
+        };
         let c = self.client().await?;
         let rows = c
             .query(
@@ -1208,10 +1233,11 @@ impl SearchOps {
                 // made that weight silently inert: the factor was fitted
                 // against real subject lines and evaluated against NULL.
                 &format!(
-                    "SELECT id, body, source_title, source_url, chapter, article,
-                            regulation_type, regulation_number, year, about,
-                            truncated_at_source, cluster_id, doc_id, {ident}
-                     FROM chunks WHERE id = ANY($1)"
+                    "SELECT c.id, c.body, c.source_title, c.source_url, c.chapter, c.article,
+                            c.regulation_type, c.regulation_number, c.year, c.about,
+                            c.truncated_at_source, c.cluster_id, c.doc_id, {ident},
+                            {page} AS page_url
+                     FROM chunks c {join} WHERE c.id = ANY($1)"
                 ),
                 &[&ids],
             )
@@ -1339,6 +1365,9 @@ pub struct ChunkRow {
     /// before Ravel wrote the column. What a person reads, ✗ the file name in
     /// `source_title`.
     pub identifier: Option<String>,
+    /// The publisher's own page for the document (`doc_pages`, Ravel `PAGES.md`): where a
+    /// person reads it. ✗ provenance, which stays `source_url`. `None` where none was built.
+    pub page: Option<String>,
 }
 
 impl ChunkRow {
@@ -1359,6 +1388,7 @@ impl ChunkRow {
             doc_id: r.get(12),
             // By name: `same_article` puts another column at 13.
             identifier: r.try_get::<_, Option<String>>("identifier").ok().flatten(),
+            page: r.try_get::<_, Option<String>>("page_url").ok().flatten(),
         }
     }
 
@@ -1468,6 +1498,7 @@ mod tests {
             cluster_id: Some(3),
             doc_id: "d".to_owned(),
             identifier: None,
+            page: None,
         };
         assert!(!row.provenance_complete());
         let with_url = ChunkRow {

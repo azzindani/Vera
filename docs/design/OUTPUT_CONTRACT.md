@@ -51,6 +51,10 @@ one.
         // How the publisher cites the provision, as Ravel built it (`chunks.identifier`):
         // what an answer names, and what `citation_block` prints. Omitted if none.
         "citation": "UU 28/2007 Pasal 9",
+        // The publisher's own page for the document (Ravel `ravel pages`, table `doc_pages`),
+        // checked on a sample at build time: what an answer links. `url` stays provenance,
+        // where the bytes came from (an archive member, an API). Omitted where none was built.
+        "page": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
         "url": "https://...",                         // omitted if ingest recorded none
         // ! page is reachable only for a corpus ingested with page numbers.
         // The current one has no page column, so every locator is section-only.

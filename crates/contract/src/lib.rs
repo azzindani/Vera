@@ -50,6 +50,7 @@ impl Chunk {
         Source {
             title: self.source_title.clone(),
             citation: None,
+            page: None,
             url: self.source_url.clone(),
             locator: Locator {
                 page: self.locator_page,

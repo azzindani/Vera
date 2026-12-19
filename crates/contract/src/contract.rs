@@ -28,6 +28,10 @@ pub struct Source {
     /// 53`), as ingested: what an answer should name. Absent for a corpus that has none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub citation: Option<String>,
+    /// The publisher's own page for the document, where a person reads it (`doc_pages`):
+    /// what an answer links. `url` stays the provenance. Absent where none was built.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<String>,
     /// ! The **original** source a human clicks · ✗ an internal path.
     ///
     /// `None` when ingestion recorded no URL. That is an honest admission,
@@ -317,10 +321,12 @@ pub fn citation_block(results: &[SearchResult]) -> Vec<Citation> {
             };
             // A citation with no URL still names the document precisely enough
             // for a human to find it; it simply does not pretend to be a link.
+            // The page a person reads before the provenance a machine checks.
             let tail = r
                 .source
-                .url
+                .page
                 .as_ref()
+                .or(r.source.url.as_ref())
                 .map_or_else(String::new, |u| format!(" — {u}"));
             // ! The publisher's citation, when ingested, names law and provision both:
             // `Real Decreto Legislativo 2/2015, Artículo 53` where the title was the
@@ -354,6 +360,7 @@ mod tests {
             source: Source {
                 title: title.into(),
                 citation: None,
+                page: None,
                 url: Some("https://peraturan.example/uu-28-2007.pdf".into()),
                 locator: Locator {
                     page,
@@ -434,6 +441,18 @@ mod tests {
         assert_eq!(
             block[0].text,
             "[1] Real Decreto Legislativo 2/2015, Artículo 53 — https://peraturan.example/uu-28-2007.pdf"
+        );
+    }
+
+    #[test]
+    fn the_publishers_page_is_linked_before_the_provenance_url() {
+        let mut r = result("x", None, None);
+        r.source.citation = Some("§ 573 BGB".into());
+        r.source.page = Some("https://www.gesetze-im-internet.de/bgb/".into());
+        let block = citation_block(&[r]);
+        assert_eq!(
+            block[0].text,
+            "[1] § 573 BGB — https://www.gesetze-im-internet.de/bgb/"
         );
     }
 

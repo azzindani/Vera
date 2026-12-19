@@ -2363,6 +2363,7 @@ impl Pipeline {
                     source: Source {
                         title: title_of(row),
                         citation: row.identifier.clone().filter(|i| !i.trim().is_empty()),
+                        page: row.page.clone(),
                         // ! Straight from ingest. Never synthesised (invariant 8).
                         url: row.source_url.clone(),
                         locator: Locator {
@@ -2916,6 +2917,7 @@ mod tests {
             source: Source {
                 title: "t".into(),
                 citation: None,
+                page: None,
                 url: None,
                 locator: Locator {
                     page: None,
@@ -3035,6 +3037,7 @@ mod tests {
             cluster_id: None,
             doc_id: "d".into(),
             identifier: None,
+            page: None,
         }
     }
 
