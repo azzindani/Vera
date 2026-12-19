@@ -652,8 +652,15 @@ The gate and the router are Vera's to fix; the agent cannot reach law that no se
 - **`id_reg_markdown` holds no statute newer than 2017** (UU per year 2007-2017, none after;
   checked in `std`). UU 6/2023, UU 7/2021, UU 1/2022 and UU 16/2019 are absent. On `id_w13` the
   agent told a 16-year-old she could marry, citing the 1974 age that UU 16/2019 raised to 19.
-  It did caveat that the text may be stale. A domain description stating the coverage end
-  would let the agent warn instead.
+  It did caveat that the text may be stale. **Done:** a domain in `domains.std.json` may declare a
+  `coverage`, which is served in `list_domains` and in every reply's `collections`. Indonesia's
+  reads "laws and regulations enacted to 2017 (a few in 2018), none later". The guide tells the
+  agent to say so first when its answer rests on such a collection. Checked in `std`: every
+  document type's latest `Tahun` is 2017 or 2018. Eval `h1219cov` with the served settings:
+  30.4/39.8/44.8/48.6/50.8 (`h4base` 29.8/39.2/44.2/48.1/50.3). Bench, 60 requests:
+  1 client p50 833 ms, p95 999; 4 clients p50 1213, p95 1425. The change ranks nothing, and
+  ranking work landed since 12-17 accounts for the difference.
+  Not yet measured: whether the agent now warns.
 - **Norway's editions look old:** a Criminal Code dated 2015-10-01, the Companies Act last
   changed in 2014. This is to check against Lovdata.
 - **Links that are not pages:** French results link the DILA bulk `.tar.gz`, and Indonesian

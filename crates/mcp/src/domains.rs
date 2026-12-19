@@ -57,6 +57,10 @@ pub(crate) struct Entry {
     /// What kind of documents they are: `legislation`, `case law`, `papers`, `manuals`.
     #[serde(default)]
     pub(crate) kind: Option<String>,
+    /// What the collection does NOT hold, measured in the database, so an agent can warn
+    /// rather than present an old rule as current: `national laws to 2017; none later`.
+    #[serde(default)]
+    pub(crate) coverage: Option<String>,
     /// The languages its documents are written in, as `LANGUAGES_FILE` names them (`de`,
     /// `ja`). A query detected in one of them adds `DOMAIN_LANGUAGE_BONUS` to this domain's
     /// standing (`gates`). Absent: no language, never the bonus.
@@ -190,6 +194,8 @@ pub(crate) struct About {
     pub(crate) kind: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) jurisdiction: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) coverage: Option<String>,
 }
 
 /// Name every result's domain, and describe once each collection the results come from.
@@ -865,6 +871,29 @@ mod tests {
         assert!(foreign(r#"{"jurisdictions": [[]]}"#, &served).is_err());
         assert!(foreign(r#"{"jurisdictions": [[" "]]}"#, &served).is_err());
         assert!(foreign(r#"{"countries": []}"#, &served).is_err());
+    }
+
+    #[test]
+    fn a_collection_that_stops_short_says_so_and_one_that_does_not_says_nothing() {
+        let body = r#"{"domains": [{"name": "id", "schema": "id", "vocab": "v", "coverage": "laws to 2017"}, {"name": "jp", "schema": "jp", "vocab": "v"}]}"#;
+        let e = parse(body).unwrap();
+        assert_eq!(e[0].coverage.as_deref(), Some("laws to 2017"));
+        let about = |c: Option<&str>| About {
+            domain: "x".into(),
+            coverage: c.map(str::to_owned),
+            ..About::default()
+        };
+        assert_eq!(
+            serde_json::to_value(about(Some("laws to 2017"))).unwrap()["coverage"],
+            "laws to 2017"
+        );
+        assert!(
+            serde_json::to_value(about(None))
+                .unwrap()
+                .get("coverage")
+                .is_none()
+        );
+        assert!(e[1].coverage.is_none());
     }
 
     #[test]

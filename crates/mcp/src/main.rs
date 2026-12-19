@@ -757,6 +757,7 @@ async fn open_domains(
             collection: None,
             publisher: None,
             kind: None,
+            coverage: None,
             languages: Vec::new(),
             baseline: None,
         }],
@@ -1012,6 +1013,7 @@ async fn open_domain(
         publisher: entry.publisher.clone().filter(|c| !c.trim().is_empty()),
         kind: entry.kind.clone().filter(|c| !c.trim().is_empty()),
         jurisdiction: pipe.country().map(str::to_owned),
+        coverage: entry.coverage.clone().filter(|c| !c.trim().is_empty()),
     };
     Ok(domains::Domain {
         name,

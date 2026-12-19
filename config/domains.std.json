@@ -1,5 +1,5 @@
 {
-  "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database `std`, one schema each. Vocabularies are each bundle's own, mounted read-only at /bundles from Ravel's work/. `jurisdiction`: the names a query gives each domain's country; a query naming one searches it too when DOMAINS_PER_QUERY > 1 (SCALING.md §6). `country`: the country (or union) whose documents these are, on every result as `source.jurisdiction`; omit it for a collection that belongs to no place. `collection`, `publisher`, `kind`: what the collection is, who publishes it, what kind of documents: once per reply in `collections`, and in `list_domains`. `languages`: the languages its documents are written in, as config/languages.json names them; a query detected in one adds DOMAIN_LANGUAGE_BONUS to the domain's standing.",
+  "_doc": "The corpora rebuilt to the Ravel 1.0 standard (2026-11-29, work/std), in database `std`, one schema each. Vocabularies are each bundle's own, mounted read-only at /bundles from Ravel's work/. `jurisdiction`: the names a query gives each domain's country; a query naming one searches it too when DOMAINS_PER_QUERY > 1 (SCALING.md §6). `country`: the country (or union) whose documents these are, on every result as `source.jurisdiction`; omit it for a collection that belongs to no place. `collection`, `publisher`, `kind`: what the collection is, who publishes it, what kind of documents: once per reply in `collections`, and in `list_domains`. `coverage`: what it does not hold, measured in `std`, so an agent warns rather than presents an old rule as current. `languages`: the languages its documents are written in, as config/languages.json names them; a query detected in one adds DOMAIN_LANGUAGE_BONUS to the domain's standing.",
   "domains": [
     {
       "name": "ca_laws",
@@ -213,6 +213,7 @@
       "collection": "Indonesian national regulations",
       "publisher": "JDIH / peraturan.go.id",
       "kind": "legislation",
+      "coverage": "laws and regulations enacted to 2017 (a few in 2018), none later: a law amended or replaced since then appears in its older text or not at all",
       "schema": "id_reg_markdown",
       "vocab": "/bundles/std/bundles/id_reg_markdown/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.no_prior.json",
