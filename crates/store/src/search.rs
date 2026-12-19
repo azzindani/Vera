@@ -159,6 +159,8 @@ pub struct SearchOps {
     pages: std::sync::OnceLock<bool>,
     /// Whether `chunk_refs` exists. Probed once, cached.
     refs: std::sync::OnceLock<bool>,
+    /// Whether `later_changes` exists (Ravel `CHANGES.md`). Probed once, cached.
+    changes: std::sync::OnceLock<bool>,
     /// Whether this corpus carries `chunk_vectors`, the dense column stored again
     /// in cluster order. Same contract: probed once, cached, absence costs latency.
     vectors: std::sync::OnceLock<bool>,
@@ -180,6 +182,7 @@ impl SearchOps {
             document: std::sync::OnceLock::new(),
             pages: std::sync::OnceLock::new(),
             refs: std::sync::OnceLock::new(),
+            changes: std::sync::OnceLock::new(),
             vectors: std::sync::OnceLock::new(),
             path: None,
         }
@@ -306,6 +309,19 @@ impl SearchOps {
             .await?;
         let found: bool = row.get(0);
         let _ = self.pages.set(found);
+        Ok(found)
+    }
+
+    async fn has_changes(&self) -> Result<bool, StoreError> {
+        if let Some(v) = self.changes.get() {
+            return Ok(*v);
+        }
+        let c = self.client().await?;
+        let row = c
+            .query_one("SELECT to_regclass('later_changes') IS NOT NULL", &[])
+            .await?;
+        let found: bool = row.get(0);
+        let _ = self.changes.set(found);
         Ok(found)
     }
 
@@ -1201,6 +1217,80 @@ impl SearchOps {
     /// # Errors
     /// Database failure.
     pub async fn currency(&self, ids: &[String]) -> Result<HashMap<String, Currency>, StoreError> {
+        let mut out = self.doc_currency(ids).await?;
+        if !ids.is_empty() && self.has_changes().await? {
+            self.later_changes(ids, &mut out).await?;
+        }
+        Ok(out)
+    }
+
+    /// The later documents of another corpus that changed the part each of `ids` is from
+    /// (`later_changes`, Ravel `CHANGES.md`): the Federal Register's final rules after a CFR
+    /// part's edition. Each names one in `amended_by`, newest first; a chunk with no stronger
+    /// status becomes `amended`.
+    ///
+    /// ! Read per part, ✗ per chunk: one part can have hundreds (14 CFR Part 39's
+    /// airworthiness directives), and a list's chunks share their parts. The label caps the
+    /// names it shows (`CURRENCY_NAMES`).
+    async fn later_changes(
+        &self,
+        ids: &[String],
+        out: &mut HashMap<String, Currency>,
+    ) -> Result<(), StoreError> {
+        let c = self.client().await?;
+        let parts: Vec<(String, String, String)> = c
+            .query(
+                "SELECT id, doc_id, regulation_number FROM chunks
+                  WHERE id = ANY($1) AND regulation_number IS NOT NULL",
+                &[&ids],
+            )
+            .await?
+            .iter()
+            .map(|r| (r.get(0), r.get(1), r.get(2)))
+            .collect();
+        let mut keys: Vec<String> = parts.iter().map(|p| p.2.clone()).collect();
+        keys.sort();
+        keys.dedup();
+        if keys.is_empty() {
+            return Ok(());
+        }
+        let mut by_part: HashMap<String, Vec<Cited>> = HashMap::new();
+        for r in c
+            .query(
+                "SELECT key, citation, date, title, action FROM later_changes
+                  WHERE key = ANY($1) ORDER BY key, date DESC, citation DESC",
+                &[&keys],
+            )
+            .await?
+        {
+            let (citation, date, title, action): (String, String, String, String) =
+                (r.get(1), r.get(2), r.get(3), r.get(4));
+            by_part.entry(r.get(0)).or_default().push(Cited {
+                title: format!("{citation} ({date}): {title} \u{2014} {action}"),
+                doc_id: citation,
+            });
+        }
+        for (id, doc_id, key) in parts {
+            let Some(changes) = by_part.get(&key) else {
+                continue;
+            };
+            let cur = out.entry(id).or_insert_with(|| Currency {
+                doc_id,
+                status: "none_known".to_owned(),
+                revoked_by: Vec::new(),
+                amended_by: Vec::new(),
+            });
+            if cur.status == "none_known" {
+                "amended".clone_into(&mut cur.status);
+            }
+            cur.amended_by.extend(changes.iter().cloned());
+        }
+        Ok(())
+    }
+
+    /// The documents that revoked or amended the document each of `ids` belongs to
+    /// (`doc_status`). Empty when the corpus has none.
+    async fn doc_currency(&self, ids: &[String]) -> Result<HashMap<String, Currency>, StoreError> {
         if ids.is_empty() || !self.has_currency().await? {
             return Ok(HashMap::new());
         }

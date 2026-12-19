@@ -588,6 +588,20 @@ map otherwise, so every corpus loaded before Ravel wrote relations serves as it 
      67.2 → 68.5% [64.9 → 65.5%], Recall@10 75.8 → 78.5% [72.0 → 75.6%], 23 wins and 7
      losses at 10.
 
+**A later rule from another collection: labelled, ✗ ordered.** A CFR part is the text as of
+its edition; the Federal Register publishes each final rule that changes it afterwards.
+Ravel reads which parts each rule's header names and keeps those dated after the part's
+edition (`Ravel/docs/pipeline/CHANGES.md`), loaded as `later_changes` keyed by
+`regulation_number`. `SearchOps::currency` probes it once and merges each part's rules,
+newest first, into `amended_by` (a chunk with no stronger status becomes `amended`), each
+named `89 FR 101884 (2024-12-17): <title> — <action>`. It labels only: the part is not
+revoked, and which section the rule touched is in the rule, which the agent reads.
+
+Why: a plain agent applied 29 CFR 531.56(f), the 2021 "dual jobs" limits, as in force, though
+89 FR 101884 had removed it and both were in Vera (`HUMAN.md`, 2026-12-19). Measured: 2,037
+rules on 660 of 8,443 parts (75,432 of 275,628 chunks); 100 of 100 advisory scenarios keep
+their top 25 (`advisory.py vera scenarios_levels.json`).
+
 **Why it is an ordering rule and not a weight.** A multiplier on revoked documents would be
 a number nobody has measured, in a ranking whose weights the grid could not improve
 (§9). This moves nothing unless both documents are candidates and one has revoked the
