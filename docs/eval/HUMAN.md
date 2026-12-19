@@ -431,3 +431,31 @@ the rule intends. The ordering is a small gain. The larger one is the **label**:
 Building it is a Ravel stage that reads the publisher's repeal records into `doc_status` and
 `doc_relations`, ✗ the verb parser, then a reload of those two tables only.
 
+**Loaded, measured, and taken out again** (2026-12-19). `ravel currency es_boe` read all
+12,498 BOE records: 1,676 laws repealed whole, 2,246 in part, 3,254 amended; 13,413 edges
+resolve inside the corpus. `ravel db currency` loaded them; es_boe before → after, the
+`vera-std` settings (`cur0` → `cur1`): Recall@5/10/15/20/25 60.9/74.7/81.6/81.6/87.4 →
+**identical**, MRR 0.421 → 0.421; spent law above the first labelled provision 19/88 → 19/88.
+! The ordering never ran: every `std` domain ranks with `algorithms.no_prior.json`, whose
+zeroed factor weights switch the currency rule off with the rest (`SCORING.md` §11). In `std`
+currency can only **label**, and the labels were wrong twice, so the rows were deleted the
+same hour: a repealer is titled by `chunks.source_title`, which for es_boe is the edition
+timestamp (`20261126T094539Z`), and a partly repealed law listed up to 41 amenders on every
+result. To do before a reload: title from the law's own citation, and cap the lists.
+
+**Gate: EU member states without a corpus of their own** (2026-12-19). Belgium and the
+Netherlands were `foreign` (no national corpus), so a question naming one was refused unless
+the retrieved text named it, though EU law applies there and `eu_lex` holds it. Their names
+(every name group `jurisdictions.json` holds for an EU member state no domain serves) are now
+`eu_lex`'s in `config/domains.std.json`, which also routes such a question to it first.
+
+| | before | after |
+|---|---|---|
+| advisory, Vera alone, refused | 4 / 100 | **2 / 100** (`adv_l2_05`, `adv_l5_03`: below the centroid floor) |
+| advisory @5/10/15/20/25 | 24.5/31.4/36.3/38.7/43.1 | **25.0/31.9/37.7/40.2/44.6** |
+| advisory whole answers | 36 | **38** |
+| eu_lex @5/10/15/20/25 (`gate0` → `gate1`) | 58.0/73.9/80.7/81.8/84.1 | identical |
+| eu_lex out-of-domain refused | 16/16 | 16/16 |
+
+Run `advisory/runs/levels-1219-vera.jsonl`.
+
