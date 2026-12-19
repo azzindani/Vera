@@ -80,6 +80,40 @@ pub struct Currency {
     /// Titles of the regulations that amended this one.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub amended_by: Vec<String>,
+    /// How many revoked it, when `revoked_by` names only the first `CURRENCY_NAMES`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revoked_total: Option<usize>,
+    /// How many amended it, when `amended_by` names only the first `CURRENCY_NAMES`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub amended_total: Option<usize>,
+}
+
+/// Names a currency label carries per list. ! A consolidated law amended 41 times listed all
+/// 41 on every result from it (`es_boe`, 2026-12-19): the label is a warning, ✗ the history,
+/// which `get_provenance` and the publisher hold.
+pub const CURRENCY_NAMES: usize = 3;
+
+impl Currency {
+    /// The label for `status` and the full lists, each cut to `CURRENCY_NAMES` with its
+    /// total kept when it was cut.
+    #[must_use]
+    pub fn capped(status: String, revoked_by: Vec<String>, amended_by: Vec<String>) -> Self {
+        let cut = |mut v: Vec<String>| {
+            let n = v.len();
+            v.truncate(CURRENCY_NAMES);
+            let total = (n > CURRENCY_NAMES).then_some(n);
+            (v, total)
+        };
+        let (revoked_by, revoked_total) = cut(revoked_by);
+        let (amended_by, amended_total) = cut(amended_by);
+        Self {
+            status,
+            revoked_by,
+            amended_by,
+            revoked_total,
+            amended_total,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -439,5 +473,26 @@ mod tests {
         for banned in ["\"summary\":", "\"answer\":", "\"completion\":"] {
             assert!(!json.contains(banned), "{banned} must never be serialized");
         }
+    }
+}
+
+#[cfg(test)]
+mod currency_label {
+    use super::*;
+
+    #[test]
+    fn a_long_history_is_cut_to_a_few_names_and_its_total() {
+        let names = |n: usize| (0..n).map(|i| format!("Ley {i}/2020")).collect::<Vec<_>>();
+        let c = Currency::capped("partially_revoked".into(), names(1), names(41));
+        assert_eq!(c.revoked_by.len(), 1);
+        assert_eq!(
+            c.revoked_total, None,
+            "a list that was not cut carries no total"
+        );
+        assert_eq!(c.amended_by.len(), CURRENCY_NAMES);
+        assert_eq!(c.amended_total, Some(41));
+        let json = serde_json::to_value(&c).expect("serializes");
+        assert!(json.get("revoked_total").is_none());
+        assert_eq!(json["amended_total"], 41);
     }
 }

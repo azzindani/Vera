@@ -1113,11 +1113,18 @@ impl SearchOps {
             //
             // ! No ORDER BY. Any chunk carries the title, and ordering by `seq` named a
             // column that corpora loaded before Ravel's schema do not have.
+            //
+            // ! A `source_title` with no word in it is not a title: es_boe's is the edition
+            // timestamp (`20261126T094539Z`), so a repealer was named by its fetch date
+            // (2026-12-19). Then the law's own citation, `Real Decreto Legislativo 2/2015`.
             c.query(
-                "SELECT d.doc_id, t.source_title
+                "SELECT d.doc_id,
+                        CASE WHEN t.source_title ~ '[[:alpha:]]{3}' THEN t.source_title
+                             ELSE COALESCE(NULLIF(btrim(concat_ws(' ', t.regulation_type,
+                                  t.regulation_number)), ''), t.source_title) END
                  FROM unnest($1::text[]) AS d(doc_id)
                  CROSS JOIN LATERAL (
-                     SELECT source_title FROM chunks c
+                     SELECT source_title, regulation_type, regulation_number FROM chunks c
                       WHERE c.doc_id = d.doc_id LIMIT 1
                  ) t",
                 &[&named],

@@ -599,7 +599,8 @@ still the right answer to "what did the 2008 rule say".
 
 - *A named regulation is not reordered.* "UU 22 tahun 2009" asked for that instrument, so
   when the query is an identifier match nothing moves. The label still shows.
-- *Factors off means off.* With the factor weights zeroed the order is exactly fusion's
+- *Factors off means off.* ! Every `std` domain ranks with `algorithms.no_prior.json`, so there
+  the rule never runs and currency only labels (es_boe, `HUMAN.md` §7). With the factor weights zeroed the order is exactly fusion's
   (`zeroed_factor_weights_are_the_identity_on_the_fused_order`); the ordering rule is part of
   ranking and honours the switch. Labels stay.
 - *A partially revoked regulation is not demoted.* It is partly in force, and its amender

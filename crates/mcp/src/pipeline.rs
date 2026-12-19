@@ -2373,10 +2373,12 @@ impl Pipeline {
                     currency: currency
                         .get(&row.id)
                         .filter(|x| x.is_noteworthy())
-                        .map(|x| contract::Currency {
-                            status: x.status.clone(),
-                            revoked_by: x.revoked_by.iter().map(|d| d.title.clone()).collect(),
-                            amended_by: x.amended_by.iter().map(|d| d.title.clone()).collect(),
+                        .map(|x| {
+                            contract::Currency::capped(
+                                x.status.clone(),
+                                x.revoked_by.iter().map(|d| d.title.clone()).collect(),
+                                x.amended_by.iter().map(|d| d.title.clone()).collect(),
+                            )
                         }),
                     // Set by the multi-domain merge (`domains::merge`), ✗ here.
                     domain: None,
