@@ -113,6 +113,11 @@ pub struct Config {
     /// query naming one is not refused for naming a foreign one too: a comparison of the
     /// United Kingdom and Australia is half answerable, and half is the caller's to judge.
     pub gate_served: Vec<String>,
+    /// The country this corpus's law is, as the domain registry declares it (`DOMAINS_FILE`
+    /// `country`): stamped on every result as `source.jurisdiction`. `None`: unstated.
+    pub country: Option<String>,
+    /// What the corpus holds and where from (`collection`): listed by `list_domains`.
+    pub collection: Option<String>,
     /// How many top-ranked candidates sibling expansion walks from.
     ///
     /// ! Seeds, ✗ the whole pool. Expanding 60 candidates at up to 1,313
@@ -235,6 +240,8 @@ impl Default for Config {
             gate_sample: 5,
             gate_foreign: Vec::new(),
             gate_served: Vec::new(),
+            country: None,
+            collection: None,
             // ! p50 is 22 chunks per regulation and p95 is 210, so 5 seeds x 40
             // is the common case whole and the tail bounded. Measured cost of
             // the widest possible walk — siblings of 10 seeds drawn from the 10
@@ -804,6 +811,18 @@ impl Pipeline {
     #[must_use]
     pub fn corpus(&self) -> &CorpusMeta {
         &self.meta
+    }
+
+    /// The country this corpus's law is (`Config::country`).
+    #[must_use]
+    pub fn country(&self) -> Option<&str> {
+        self.cfg.country.as_deref()
+    }
+
+    /// What this corpus holds and where from (`Config::collection`).
+    #[must_use]
+    pub fn collection(&self) -> Option<&str> {
+        self.cfg.collection.as_deref()
     }
 
     #[must_use]
@@ -2365,10 +2384,14 @@ impl Pipeline {
         let score_in = |arm: &[store::Scored], id: &str| {
             arm.iter().find(|s| s.id == id).map_or(0.0, |s| s.score)
         };
+        // ! The document once, on its first result: 51 results to a query
+        // repeated it for 1,250 of its 2,600 tokens (2026-12-19, 30 advisory questions).
+        let mut described = std::collections::HashSet::new();
         ranked
             .iter()
             .map(|c| {
                 let row = &c.row;
+                let first_of_its_law = described.insert(row.doc_id.as_str());
                 SearchResult {
                     id: row.id.clone(),
                     snippet: snippet(&row.body, self.cfg.snippet_chars),
@@ -2379,6 +2402,12 @@ impl Pipeline {
                     },
                     source: Source {
                         title: title_of(row),
+                        jurisdiction: self.cfg.country.clone(),
+                        document: if first_of_its_law {
+                            document_of(row)
+                        } else {
+                            None
+                        },
                         citation: row.identifier.clone().filter(|i| !i.trim().is_empty()),
                         page: row.page.clone(),
                         // ! Straight from ingest. Never synthesised (invariant 8).
@@ -2745,6 +2774,25 @@ fn title_of(row: &store::ChunkRow) -> String {
     }
 }
 
+/// The document a row belongs to, each field as ingested; `None` when none was recorded.
+fn document_of(row: &store::ChunkRow) -> Option<contract::Document> {
+    let text = |v: &Option<String>| {
+        v.as_ref()
+            .map(|x| x.trim())
+            .filter(|x| !x.is_empty())
+            .map(str::to_owned)
+    };
+    contract::Document {
+        title: text(&row.about),
+        kind: text(&row.regulation_type),
+        number: text(&row.regulation_number),
+        year: row.year,
+        issuer: text(&row.issuer),
+        effective_date: text(&row.effective_date),
+    }
+    .or_none()
+}
+
 fn snippet(body: &str, max_chars: usize) -> String {
     let flat = body.split_whitespace().collect::<Vec<_>>().join(" ");
     if flat.chars().count() <= max_chars {
@@ -2945,6 +2993,8 @@ mod tests {
             source: Source {
                 title: "t".into(),
                 citation: None,
+                jurisdiction: None,
+                document: None,
                 page: None,
                 url: None,
                 locator: Locator {
@@ -3067,6 +3117,8 @@ mod tests {
             doc_id: "d".into(),
             identifier: None,
             page: None,
+            issuer: None,
+            effective_date: None,
         }
     }
 

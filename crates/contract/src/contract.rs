@@ -24,6 +24,18 @@ pub enum Confidence {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Source {
     pub title: String,
+    /// The country (or union) whose law this is, as the domain registry declares it
+    /// (`DOMAINS_FILE` `country`): `United Kingdom`, `European Union`. An answer comparing
+    /// or naming jurisdictions reads it here, ✗ from a domain id.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub jurisdiction: Option<String>,
+    /// The document the passage belongs to (in law, the instrument), from its own metadata.
+    ///
+    /// ! Given on the first result of each document in a list; a later result of the same
+    /// law omits it (its citation names the same law). The domain's `collection` is in
+    /// `list_domains`, ✗ here: the same on every result, it cost 778 tokens a query.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub document: Option<Document>,
     /// How the publisher cites the provision (`Real Decreto Legislativo 2/2015, Artículo
     /// 53`), as ingested: what an answer should name. Absent for a corpus that has none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -40,6 +52,41 @@ pub struct Source {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     pub locator: Locator,
+}
+
+/// The document a passage belongs to, as ingested: in law, the instrument ("which regulation").
+///
+/// ! Each field as the publisher gave it, ✗ normalised across corpora: `title` is an Act's
+/// name in one corpus and a CFR part's heading in another, `effective_date` an ISO date in
+/// one and `29 Agustus 1947` in another. Absent fields were not recorded.
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct Document {
+    /// Its title or subject line (`about`): `Corporation Tax Act 2010`, `Preclearance in
+    /// Canada Regulations`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// Its kind: `Public General Act`, `Real Decreto`, `SOR`, `UNDANG-UNDANG`.
+    #[serde(default, rename = "type", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    /// Its number as the publisher writes it: `2010 c. 4`, `377/2003`, `SOR/2019-183`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub number: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub year: Option<i32>,
+    /// The body that made it: `Ministerio de Sanidad y Consumo`, `DEPARTMENT OF LABOR`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub issuer: Option<String>,
+    /// The date this text is in force from, or the edition's date.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub effective_date: Option<String>,
+}
+
+impl Document {
+    /// `None` when nothing was recorded, so an empty object never reaches the wire.
+    #[must_use]
+    pub fn or_none(self) -> Option<Self> {
+        (self != Self::default()).then_some(self)
+    }
 }
 
 /// The most precise address available · clause > section > page.
@@ -352,9 +399,15 @@ pub fn citation_block(results: &[SearchResult]) -> Vec<Citation> {
                 .citation
                 .as_ref()
                 .map_or_else(|| format!("{}{middle}", r.source.title), Clone::clone);
+            // The country first: a list mixing jurisdictions reads as one otherwise.
+            let place = r
+                .source
+                .jurisdiction
+                .as_ref()
+                .map_or_else(String::new, |j| format!("{j} \u{b7} "));
             Citation {
                 index: i + 1,
-                text: format!("[{}] {named}{tail}", i + 1),
+                text: format!("[{}] {place}{named}{tail}", i + 1),
             }
         })
         .collect()
@@ -376,6 +429,8 @@ mod tests {
             source: Source {
                 title: title.into(),
                 citation: None,
+                jurisdiction: None,
+                document: None,
                 page: None,
                 url: Some("https://peraturan.example/uu-28-2007.pdf".into()),
                 locator: Locator {
@@ -388,6 +443,28 @@ mod tests {
             domain: None,
             refers_to: Vec::new(),
         }
+    }
+
+    #[test]
+    fn the_citation_line_names_the_country_and_the_document_its_parts() {
+        let mut r = result("data", None, None);
+        r.source.citation = Some("Employment Rights Act 1996 s. 111".into());
+        r.source.jurisdiction = Some("United Kingdom".into());
+        r.source.document = Document {
+            title: Some("Employment Rights Act 1996".into()),
+            kind: Some("Public General Act".into()),
+            number: Some("1996 c. 18".into()),
+            year: Some(1996),
+            ..Document::default()
+        }
+        .or_none();
+        let line = &citation_block(&[r.clone()])[0].text;
+        assert!(line.starts_with("[1] United Kingdom \u{b7} Employment Rights Act 1996 s. 111"));
+        let v = serde_json::to_value(&r.source).expect("json");
+        assert_eq!(v["document"]["type"], "Public General Act");
+        assert_eq!(v["document"]["year"], 1996);
+        assert!(v["document"].get("issuer").is_none());
+        assert!(Document::default().or_none().is_none());
     }
 
     #[test]

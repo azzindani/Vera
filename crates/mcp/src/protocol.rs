@@ -48,13 +48,20 @@ pub(crate) fn route(req: &Value) -> Route {
     }
 }
 
-/// The `initialize` result.
-pub(crate) fn initialize_result() -> Value {
-    json!({
+/// The `initialize` result, with the guide (`GUIDE_FILE`) as `instructions` when there is one.
+///
+/// ! `instructions` is how a plain agent, given nothing but this server, learns how to use
+/// what it returns: a client puts it in the agent's context on connect.
+pub(crate) fn initialize_result(guide: Option<&str>) -> Value {
+    let mut r = json!({
         "protocolVersion": PROTOCOL_VERSION,
         "serverInfo": { "name": "vera", "version": env!("CARGO_PKG_VERSION") },
         "capabilities": { "tools": {} }
-    })
+    });
+    if let Some(g) = guide {
+        r["instructions"] = json!(g);
+    }
+    r
 }
 
 /// A successful envelope.
@@ -248,7 +255,12 @@ mod tests {
 
     #[test]
     fn initialize_announces_the_pinned_protocol_version() {
-        let r = initialize_result();
+        assert!(initialize_result(None).get("instructions").is_none());
+        assert_eq!(
+            initialize_result(Some("read first"))["instructions"],
+            json!("read first")
+        );
+        let r = initialize_result(None);
         assert_eq!(r["protocolVersion"], json!(PROTOCOL_VERSION));
         assert_eq!(r["serverInfo"]["name"], json!("vera"));
         // Tools are the only capability. Declaring resources or prompts we do
@@ -261,7 +273,7 @@ mod tests {
     #[test]
     fn initialize_reports_the_crate_version_not_a_literal() {
         assert_eq!(
-            initialize_result()["serverInfo"]["version"],
+            initialize_result(None)["serverInfo"]["version"],
             json!(env!("CARGO_PKG_VERSION"))
         );
     }
@@ -282,7 +294,7 @@ mod tests {
         // newline would split into two frames and desynchronise the stream for
         // the rest of the session.
         let envelopes = [
-            ok(Some(&json!(1)), &initialize_result()),
+            ok(Some(&json!(1)), &initialize_result(None)),
             tool_content(&json!({ "hint": "line one\nline two" })),
             method_not_found(Some(&json!(1)), "a\nb"),
         ];

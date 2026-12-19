@@ -28,7 +28,7 @@ pub fn definitions(registry: &contract::Registry) -> Vec<Value> {
     vec![
         json!({
             "name": "list_domains",
-            "description": "List knowledge bases this engine serves. No content.",
+            "description": "What each collection holds, and its jurisdiction. No content.",
             "inputSchema": {
                 "type": "object",
                 "properties": {},
@@ -44,13 +44,13 @@ pub fn definitions(registry: &contract::Registry) -> Vec<Value> {
         }),
         json!({
             "name": "search_knowledge",
-            "description": "Routed hybrid search. Returns ranked, cited evidence.",
+            "description": "Search with the whole question; cite results as [citation](page).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "query": {
                         "type": "string",
-                        "description": "Natural-language question or regulation reference."
+                        "description": "The whole question in natural language, as the person asked it, or a document's identifier. ✗ keywords: the whole question picks the collection."
                     },
                     "rewordings": {
                         "type": "array",
@@ -139,7 +139,7 @@ pub fn definitions(registry: &contract::Registry) -> Vec<Value> {
         }),
         json!({
             "name": "read_chunk",
-            "description": "Read one chunk, size-capped; page on with `offset` = `next_offset`.",
+            "description": "Read a passage in full before relying on it; page via next_offset.",
             "inputSchema": {
                 "type": "object",
                 "properties": {

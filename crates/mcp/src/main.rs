@@ -264,6 +264,10 @@ struct Settings {
     jurisdictions_file: Option<std::path::PathBuf>,
     /// `LANGUAGES_FILE`: how a query's language is told (`domains::Languages`).
     languages_file: Option<std::path::PathBuf>,
+    /// `GUIDE_FILE`: how to work with what the engine returns, sent to every client as MCP
+    /// `instructions` (`config/guide.md`). Read once at startup; a file that cannot be read
+    /// or is empty fails startup. `None`: no instructions.
+    guide_file: Option<std::path::PathBuf>,
     /// `DOMAIN_LANGUAGE_BONUS`: added to a domain's standing when it declares the query's
     /// language (`domains::gates`). 0: languages ignored, as before 2026-12-15.
     domain_language_bonus: f32,
@@ -310,6 +314,7 @@ impl Settings {
             domains_file: optional_path("DOMAINS_FILE"),
             jurisdictions_file: optional_path("JURISDICTIONS_FILE"),
             languages_file: optional_path("LANGUAGES_FILE"),
+            guide_file: optional_path("GUIDE_FILE"),
             domain_language_bonus: parsed("DOMAIN_LANGUAGE_BONUS", "number", 0.0f32)?,
             domain_baseline_weight: parsed("DOMAIN_BASELINE_WEIGHT", "number", 0.0f32)?,
 
@@ -401,6 +406,9 @@ impl Settings {
                 gate_foreign: d.gate_foreign,
                 // ! Read from DOMAINS_FILE and JURISDICTIONS_FILE (`foreign_gate`).
                 gate_served: d.gate_served,
+                // ! Per domain, from DOMAINS_FILE (`build_domain`).
+                country: None,
+                collection: None,
                 // ! Fitted against the eval set, never chosen by hand
                 // (`docs/design/SCORING.md` §4) -- and env-driven for the same reason
                 // the arm weights are: they are properties of the CORPUS, and
@@ -658,6 +666,21 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         domain_language_bonus: s.domain_language_bonus,
         domain_baseline_weight: s.domain_baseline_weight,
     };
+    let guide: Option<Arc<str>> = match &s.guide_file {
+        None => None,
+        Some(path) => {
+            let body = std::fs::read_to_string(path)
+                .map_err(|e| format!("GUIDE_FILE={} \u{b7} {e}", path.display()))?;
+            if body.trim().is_empty() {
+                return Err(format!("GUIDE_FILE={} is empty", path.display()).into());
+            }
+            log!(
+                "guide \u{b7} {} chars sent as instructions",
+                body.trim().chars().count()
+            );
+            Some(Arc::from(body.trim()))
+        }
+    };
     let languages = Arc::new(match &s.languages_file {
         None => domains::Languages::default(),
         Some(path) => {
@@ -687,6 +710,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
                 queue_wait: Some(s.queue_wait),
                 limits,
                 languages: languages.clone(),
+                guide: guide.clone(),
             });
             log!(
                 "transport http \u{b7} {} \u{b7} queue wait {}ms",
@@ -708,6 +732,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
                 queue_wait: None,
                 limits,
                 languages: languages.clone(),
+                guide: guide.clone(),
             });
             serve_stdio(&server).await
         }
@@ -729,6 +754,8 @@ async fn open_domains(
             algorithms: None,
             dsn_env: "DATABASE_URL".to_owned(),
             jurisdiction: Vec::new(),
+            country: None,
+            collection: None,
             languages: Vec::new(),
             baseline: None,
         }],
@@ -947,6 +974,12 @@ async fn open_domain(
     let mut cfg = s.pipeline.clone();
     cfg.gate_foreign.clone_from(foreign);
     cfg.gate_served.clone_from(served);
+    cfg.country = entry
+        .country
+        .clone()
+        .or_else(|| entry.jurisdiction.first().cloned())
+        .filter(|c| !c.trim().is_empty());
+    cfg.collection = entry.collection.clone().filter(|c| !c.trim().is_empty());
     if entry.algorithms.is_some() {
         cfg.algorithms = load_algorithms_from(entry.algorithms.as_deref(), &cfg.factor_weights)?;
     }
@@ -1023,6 +1056,8 @@ pub(crate) struct Server {
     pub(crate) limits: Limits,
     /// How a query's language is told (`LANGUAGES_FILE`); empty tells none.
     pub(crate) languages: Arc<domains::Languages>,
+    /// What `initialize` sends as `instructions` (`GUIDE_FILE`).
+    pub(crate) guide: Option<Arc<str>>,
 }
 
 /// Caps on what one response may contain.
@@ -1055,9 +1090,10 @@ impl Server {
     pub(crate) async fn handle(&self, req: &Value) -> Option<Value> {
         let id = req.get("id").cloned();
         match protocol::route(req) {
-            protocol::Route::Initialize => {
-                Some(protocol::ok(id.as_ref(), &protocol::initialize_result()))
-            }
+            protocol::Route::Initialize => Some(protocol::ok(
+                id.as_ref(),
+                &protocol::initialize_result(self.guide.as_deref()),
+            )),
             protocol::Route::ToolsList => Some(protocol::ok(
                 id.as_ref(),
                 &json!({ "tools": tools::definitions(&self.registry) }),
@@ -1289,6 +1325,8 @@ fn list_all_domains(domains: &[domains::Domain]) -> Value {
             let m = d.pipe.corpus();
             json!({
                 "id": d.name,
+                "jurisdiction": d.pipe.country(),
+                "collection": d.pipe.collection(),
                 "description": format!(
                     "{} embedded with {} at {} dims · {} clusters",
                     m.id, m.dense_model, m.dense_dim, d.pipe.cluster_count()
@@ -1340,6 +1378,8 @@ fn list_domains(pipe: &Pipeline) -> Value {
         "op": "list_domains",
         "domains": [{
             "id": m.id,
+            "jurisdiction": pipe.country(),
+            "collection": pipe.collection(),
             "description": format!(
                 "{} embedded with {} at {} dims · {} clusters",
                 m.id, m.dense_model, m.dense_dim, pipe.cluster_count()
@@ -1731,6 +1771,7 @@ mod tests {
             domains_file: None,
             jurisdictions_file: None,
             languages_file: None,
+            guide_file: None,
             domain_language_bonus: 0.0,
             domain_baseline_weight: 0.0,
             max_concurrency: 4,

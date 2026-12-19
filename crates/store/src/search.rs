@@ -1285,7 +1285,7 @@ impl SearchOps {
                     "SELECT c.id, c.body, c.source_title, c.source_url, c.chapter, c.article,
                             c.regulation_type, c.regulation_number, c.year, c.about,
                             c.truncated_at_source, c.cluster_id, c.doc_id, {ident},
-                            {page} AS page_url
+                            {page} AS page_url, c.enacting_body, c.effective_date
                      FROM chunks c {join} WHERE c.id = ANY($1)"
                 ),
                 &[&ids],
@@ -1417,6 +1417,10 @@ pub struct ChunkRow {
     /// The publisher's own page for the document (`doc_pages`, Ravel `PAGES.md`): where a
     /// person reads it. ✗ provenance, which stays `source_url`. `None` where none was built.
     pub page: Option<String>,
+    /// The body that made the instrument (`enacting_body`), as ingested.
+    pub issuer: Option<String>,
+    /// The date its text is in force from, or the edition's (`effective_date`), as ingested.
+    pub effective_date: Option<String>,
 }
 
 impl ChunkRow {
@@ -1438,6 +1442,15 @@ impl ChunkRow {
             // By name: `same_article` puts another column at 13.
             identifier: r.try_get::<_, Option<String>>("identifier").ok().flatten(),
             page: r.try_get::<_, Option<String>>("page_url").ok().flatten(),
+            // By name, like `identifier`: only `chunks_by_id` selects them.
+            issuer: r
+                .try_get::<_, Option<String>>("enacting_body")
+                .ok()
+                .flatten(),
+            effective_date: r
+                .try_get::<_, Option<String>>("effective_date")
+                .ok()
+                .flatten(),
         }
     }
 
@@ -1548,6 +1561,8 @@ mod tests {
             doc_id: "d".to_owned(),
             identifier: None,
             page: None,
+            issuer: None,
+            effective_date: None,
         };
         assert!(!row.provenance_complete());
         let with_url = ChunkRow {

@@ -43,6 +43,15 @@ pub(crate) struct Entry {
     /// (`select`), up to `DOMAINS_PER_QUERY`. Absent: never named.
     #[serde(default)]
     pub(crate) jurisdiction: Vec<String>,
+    /// The country (or union) whose law the corpus is, as a person names it: `United
+    /// Kingdom`. Stamped on every result (`source.jurisdiction`). Absent: the first
+    /// `jurisdiction` name.
+    #[serde(default)]
+    pub(crate) country: Option<String>,
+    /// What the corpus holds and where it was taken from: `UK Acts of Parliament
+    /// (legislation.gov.uk)`. Listed by `list_domains`. Absent: none.
+    #[serde(default)]
+    pub(crate) collection: Option<String>,
     /// The languages its documents are written in, as `LANGUAGES_FILE` names them (`de`,
     /// `ja`). A query detected in one of them adds `DOMAIN_LANGUAGE_BONUS` to this domain's
     /// standing (`gates`). Absent: no language, never the bonus.
@@ -794,6 +803,26 @@ mod tests {
     }
 
     #[test]
+    fn every_std_domain_declares_its_country_and_collection() {
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../config/");
+        let body = std::fs::read_to_string(format!("{root}domains.std.json")).expect("file");
+        for e in parse(&body).expect("parses") {
+            assert!(
+                e.country.as_deref().is_some_and(|c| !c.trim().is_empty()),
+                "{}",
+                e.name
+            );
+            assert!(
+                e.collection
+                    .as_deref()
+                    .is_some_and(|c| !c.trim().is_empty()),
+                "{}",
+                e.name
+            );
+        }
+    }
+
+    #[test]
     fn the_shipped_jurisdictions_file_parses_and_serves_what_the_std_domains_name() {
         let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../config/");
         let world = std::fs::read_to_string(format!("{root}jurisdictions.json")).expect("file");
@@ -1015,6 +1044,8 @@ mod tests {
                 source: contract::Source {
                     title: (*id).to_owned(),
                     citation: None,
+                    jurisdiction: None,
+                    document: None,
                     page: None,
                     url: None,
                     locator: contract::Locator {

@@ -224,6 +224,8 @@ services:
       # The world's jurisdictions (config/jurisdictions.json, FAILURE_MODES.md §4).
       JURISDICTIONS_FILE: ${JURISDICTIONS_FILE:-}
       LANGUAGES_FILE: ${LANGUAGES_FILE:-}
+      # How an agent should work with the results, sent as MCP `instructions` (config/guide.md).
+      GUIDE_FILE: ${GUIDE_FILE:-}
       DOMAIN_LANGUAGE_BONUS: ${DOMAIN_LANGUAGE_BONUS:-}
       DOMAIN_BASELINE_WEIGHT: ${DOMAIN_BASELINE_WEIGHT:-}
       DOMAIN_SELECT_LEXICAL: ${DOMAIN_SELECT_LEXICAL:-}

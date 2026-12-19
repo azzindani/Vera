@@ -48,6 +48,23 @@ one.
       "scores": { "dense": 0.83, "bm25": 0.61 },
       "source": {
         "title": "UU No. 28 Tahun 2007 — Ketentuan Umum Perpajakan",
+        // The country whose law this is, as the domain registry declares it (`DOMAINS_FILE`
+        // `country`): which jurisdiction an answer is in, read here, ✗ guessed from a domain
+        // id. What the domain holds (`collection`) is in `list_domains`. Omitted if undeclared.
+        "jurisdiction": "Indonesia",
+        // The document the passage belongs to (in law, the instrument), on the first result of each document in the list
+        // (a later result of the same law omits it), each field as the publisher gave it (✗
+        // normalised: `title` is an Act's name in one corpus, a CFR part's heading in another;
+        // `effective_date` ISO in one, `29 Agustus 1947` in another). Fields not recorded,
+        // and the object when none was, are omitted.
+        "document": {
+          "title": "Ketentuan Umum dan Tata Cara Perpajakan",
+          "type": "UNDANG-UNDANG",
+          "number": "28",
+          "year": 2007,
+          "issuer": "Pemerintah Pusat",
+          "effective_date": "2007-07-17"
+        },
         // How the publisher cites the provision, as Ravel built it (`chunks.identifier`):
         // what an answer names, and what `citation_block` prints. Omitted if none.
         "citation": "UU 28/2007 Pasal 9",
@@ -75,7 +92,8 @@ one.
   ],
 
   "citation_block": [
-    { "index": 1, "text": "UU No. 28 Tahun 2007, Pasal 9 ayat (3) — https://..." }
+    // The country first, then the publisher's citation, then the page to open.
+    { "index": 1, "text": "[1] Indonesia · UU 28/2007 Pasal 9 — https://..." }
   ],
 
   "summary_payload": {

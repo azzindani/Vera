@@ -18,7 +18,7 @@ pub use algorithms::{
     TransformSpec, classic_composition,
 };
 pub use contract::{
-    Citation, ComponentScores, Confidence, Currency, ExactMatch, Locator, Reference,
+    Citation, ComponentScores, Confidence, Currency, Document, ExactMatch, Locator, Reference,
     SearchResponse, SearchResult, Source, SummaryPayload, citation_block,
 };
 pub use options::{
@@ -50,6 +50,8 @@ impl Chunk {
         Source {
             title: self.source_title.clone(),
             citation: None,
+            jurisdiction: None,
+            document: None,
             page: None,
             url: self.source_url.clone(),
             locator: Locator {
