@@ -114,13 +114,15 @@ def scenarios(per_set: int, human: bool = False, levels: bool = False) -> None:
     print(f"{len(out)} scenarios -> {target}")
 
 
-def vera(scenario_file: Path, run: Path, url: str, top_k: int) -> None:
+def vera(scenario_file: Path, run: Path, url: str, top_k: int, args: dict | None = None) -> None:
+    """One search per question, its top k as the run. `args` adds per-request arguments
+    (`{"expand": ["siblings"]}`, `TOOL_SURFACE.md`)."""
     import urllib.request
 
     rows = []
     for s in json.loads(scenario_file.read_text(encoding="utf-8")):
         body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                "params": {"name": "search_knowledge", "arguments": {"query": s["question"], "top_k": top_k}}}  # fmt: skip
+                "params": {"name": "search_knowledge", "arguments": {"query": s["question"], "top_k": top_k, **(args or {})}}}  # fmt: skip
         req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
         out = json.loads(urllib.request.urlopen(req, timeout=300).read())
         res = json.loads(out["result"]["content"][0]["text"])
@@ -246,6 +248,7 @@ def main() -> None:
     v.add_argument("run", type=Path)
     v.add_argument("--url", default="http://127.0.0.1:8082/mcp")
     v.add_argument("--top-k", type=int, default=25)
+    v.add_argument("--args", type=json.loads, default=None, help='per-request arguments, JSON')
     h = sub.add_parser("harvest", help="the agent's answers from its session transcript, as a run")
     h.add_argument("transcript", type=Path)
     h.add_argument("scenarios", type=Path)
@@ -258,7 +261,7 @@ def main() -> None:
     elif a.cmd == "harvest":
         harvest(a.transcript, a.scenarios, a.run)
     elif a.cmd == "vera":
-        vera(a.scenarios, a.run, a.url, a.top_k)
+        vera(a.scenarios, a.run, a.url, a.top_k, a.args)
     else:
         score(a.run)
 

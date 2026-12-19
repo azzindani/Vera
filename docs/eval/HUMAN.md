@@ -480,3 +480,19 @@ refundido de 2015" and cites RDL 2/2015 arts. 52, 53, 56, its 11th transitional 
 Ley 36/2011 arts. 103, 108, 121, 122: nothing repealed, and the missed article found. One
 question, one session that had seen it before: an anecdote, ✗ a measurement.
 
+**Where the general rule beside the specific one is lost** (2026-12-19, Vera alone, run
+`levels-1219-vera`). Of the 113 labelled provisions not in a question's top 25, **67** are
+from a law not in the top 25 at all: one query does not reach every law a several-part
+question needs, which the agent's second and third searches do. **46** are from a law that is
+there, the wrong article of it; in **22** of those a result from the same law names the
+missed article's number (`§ 573 BGB`, `ERA s. 108`, `L-2, s. 240`): an upper bound of about
++10 points @25 for following a result's own cross-references.
+
+`expand: ["siblings"]` (`advisory.py vera --args '{"expand":["siblings"]}'`, run
+`levels-1219-siblings`) changes nothing, every number identical: siblings are admitted at
+their seed's relevance scaled by their share of the query's terms, so they rank below it
+(es_boe: 160 admitted, none in the top 25), and a corpus whose chunks carry no
+`regulation_type` (de_gii, id_reg_markdown) walks no regulation at all ("read 0 siblings of 0
+regulations"). The lever is a chunk's references to other articles of its own law, which
+Ravel can read at build time as it reads Indonesia's citations, ✗ the whole law around it.
+
