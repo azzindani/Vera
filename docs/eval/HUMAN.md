@@ -496,3 +496,21 @@ their seed's relevance scaled by their share of the query's terms, so they rank 
 regulations"). The lever is a chunk's references to other articles of its own law, which
 Ravel can read at build time as it reads Indonesia's citations, ✗ the whole law around it.
 
+**Following a result's references to its own law** (2026-12-19,
+`studies/references_sim.py ../sets/advisory/advisory_levels.json
+../advisory/runs/levels-1219-vera.jsonl --seeds 5 --gate 0 0.5 0.75 1.0 1.25`). The top 5
+results of the 100 questions name 1,553 articles of their own law; 775 resolve to a chunk of
+the same document. Inserted into the ranking they are zero-sum at every setting: directly
+after their seed or after the seeds' block, blind or gated by the share of the query's terms
+they hold against their seed's, @25 gains 1–7 provisions and loses as many (44.6 every time),
+whole answers 38 → 39–41. Ten seeds or 25 lose more than they gain (@25 42.2–44.6). A seed
+names about three articles of its law and one in a hundred is a missing answer: as ranking,
+✗ taken. As a pointer the agent can follow (`read_chunk`), it costs no slot.
+
+**Citations** (2026-12-19). A result carries `source.citation`, the publisher's own (`Real
+Decreto Legislativo 2/2015, Artículo 53`, was the edition timestamp `20261126T094539Z`), and
+`source.page`, the publisher's page for its document where Ravel verified one (`ravel pages`,
+9 corpora; Légifrance, Canada and RIS are behind bot checks). The citation block prints both.
+Bench after, `harness/load_test.py` on the human sets, 60 requests, warm: 1 client p50 652 ms,
+p95 1,046; 4 clients p50 1,023 ms, 3.89 queries/s (before: 664 / 962 / 4.06).
+
