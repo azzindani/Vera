@@ -459,3 +459,17 @@ the retrieved text named it, though EU law applies there and `eu_lex` holds it. 
 
 Run `advisory/runs/levels-1219-vera.jsonl`.
 
+**Reloaded with the label fixed** (2026-12-19, Vera 2841a3a, `vera-std` recreated on the new
+image). A repealer is titled by its citation when `source_title` holds no word, and each list
+keeps 3 names and its total: the 1995 Workers' Statute now reads `revoked`, `revoked_by:
+["Real Decreto Legislativo 2/2015"]`, `amended_total: 41`. es_boe `cur2`: 60.9/74.7/81.6/81.6/
+87.4, identical (ranking untouched under `no_prior`). The bench, human sets, 60 requests:
+
+| clients | p50 ms | p90 | p95 | max | queries/s |
+|---|---|---|---|---|---|
+| 1 | 1232 | 1589 | 1724 | 7391 | 0.77 |
+| 4 | 1119 | 1351 | 1370 | 1544 | 3.47 |
+
+! The 1-client run embedded cold (`vera-embed` 554% CPU, one request 7.4 s), so it is not the
+earlier 951 ms search cost; at 4 clients, warm, 1119 vs 1072 ms is within noise.
+
