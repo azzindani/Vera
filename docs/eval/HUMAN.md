@@ -522,3 +522,25 @@ rows in `chunk_refs`; each result lists up to `REFERS_TO_MAX` (5) as ids with th
 p50 615 ms, p95 810; 4 clients p50 984 ms, 3.98 queries/s (before: 652 / 1,023 / 3.89). What it
 gives the agent is not measured: the next agent run reads it.
 
+**The agent with citations and `refers_to`** (2026-12-19, 10 English advisory questions:
+adv_l1_17, l2_03, l2_06, l2_14, l3_04, l3_12, l3_14, l3_15, l3_20, l4_10; `advisory.py score`).
+
+| run | provisions cited | whole answers | searches | reads |
+|---|---|---|---|---|
+| `levels-1218-agent.10` (before: no page, no `refers_to`) | 18 / 21 (85.7%) | 7 / 10 | 1.8 | 3.0 |
+| `levels-1219-agent10b` (session `eval`, blind) | 19 / 21 (90.5%) | 8 / 10 | 1.5 | 2.5 |
+| `levels-1219-agent10` (this session: had seen labels; reference only) | 20 / 21 (95.2%) | 9 / 10 | 1.5 | 1.7 |
+
+The blind agent reached five provisions through `refers_to`, each one its answer needed (ERA
+1996 s. 207B and s. 13, Housing Act 2004 s. 213, 29 CFR 541.600 and 541.700). Its misses:
+the gas safety rule behind Housing Act 1988 s. 21A is a statutory instrument, which
+`uk_legislation` does not hold; the FLSA 40-hour rule (29 CFR 778.101) was not reached by
+any wording, only by naming it. Ten questions: a direction, ✗ a measurement.
+
+Two faults seen in it: the agent fired all ten questions' searches at once (three refused
+"at capacity") and wrote its answers from a script, so its reasoning could not be followed;
+`BRIEF.md` now asks for one client at a time, in the open (issues, research, rule with linked
+citations, applied to the facts, what is not covered). And `refers_to` pointed amending acts
+at their own sections (Localism Act 2011 s. 184 → its own s. 213, for the Housing Act 2004's):
+fixed in Ravel (`amending`, `instrument`, `this_law`, `REFERENCES.md`).
+
