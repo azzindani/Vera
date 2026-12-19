@@ -151,7 +151,19 @@ def tagged(text: str) -> list[tuple[str, str, list[str]]]:
 
 
 PERSISTED = re.compile(r"Full output saved to: (.+?\.txt)")
-LINK = re.compile(r"\[([^\]]{2,200})\]\((https?://[^)\s]+)\)")
+PRINTED_SEEN: dict[str, str] = {}  # citation -> id from reprinted results: an exact-match fallback only
+PRINTED = re.compile(r"^\s*\|?\s*([0-9a-f]{32})\s+\|?\s*(.{3,200}?)\s*\|", re.M)
+STATUS = re.compile(r"\s+(?:None|[a-z]+(?:_[a-z]+)+|in_force|revoked|repealed)$")
+LINK = re.compile(r"\[([^\]]{2,200})\]\(([a-z][a-z0-9+.-]*://[^)\s]+)\)")  # any scheme: a corpus may cite `hf://`
+REF_DEF = re.compile(r"^\s*\[([^\]]+)\]:\s*(\S+)", re.M)
+REF_USE = re.compile(r"\[([^\]]{2,200})\]\[([^\]]+)\]")
+
+
+def inline_refs(text: str) -> str:
+    """`[Code du travail, art. L1226-7][legi]` with `[legi]: https://…` defined below, as the
+    inline link `[Code du travail, art. L1226-7](https://…)`: an agent may write either."""
+    defs = {k.lower(): v for k, v in REF_DEF.findall(text)}
+    return REF_USE.sub(lambda m: f"[{m.group(1)}]({defs[m.group(2).lower()]})" if m.group(2).lower() in defs else m.group(0), text)
 
 
 def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
@@ -163,6 +175,7 @@ def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
     out: dict[str, str] = {}
     pointed: set[str] = set()
     pages: dict[str, set[str]] = {}
+    printed = PRINTED_SEEN
 
     def links(source: dict) -> set[str]:
         return {u for u in (source.get("page"), source.get("url")) if u}
@@ -178,7 +191,9 @@ def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
                 text = Path(saved.group(1)).read_text(encoding="utf-8")
             try:
                 body = json.loads(text)
-            except (TypeError, ValueError):
+            except (TypeError, ValueError):  # a result the agent reprinted (`<id> <citation> <status> | …`)
+                for cid, cite in PRINTED.findall(text or ""):
+                    printed.setdefault(_plain(STATUS.sub("", cite)), cid)
                 continue
             if not isinstance(body, dict):
                 continue
@@ -200,14 +215,64 @@ def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
     return out, pointed, pages
 
 
-LOCATOR = re.compile(r"(?:ss?\.|§|Art(?:icle|\.)?|art\.|para\.|Sch\.|Pasal|Artículo)\s*[0-9][0-9A-Za-z.]*")
+LOCATOR = re.compile(r"(?:ss?\.|§|Art(?:icle|\.)?|art\.|para\.|Sch\.|Pasal|Artículo)\s*[0-9][0-9A-Za-z.-]*|第\s*[0-9〇一二三四五六七八九十百千]+\s*[条條]")
 
 
 def _plain(s: str) -> str:
     return " ".join(s.replace("\u2019", "'").replace("\u2018", "'").split())
 
 
-def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]] | None = None) -> list[str]:
+_KANJI = dict(zip("\u3007\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d", range(10)))
+_UNIT = {"\u5341": 10, "\u767e": 100, "\u5343": 1000}
+
+
+def _kanji(s: str) -> str:
+    """`\u4e09\u767e\u5341\u56db` as `314`: Japanese statutes number articles in kanji, an agent in digits."""
+    total = digit = 0
+    for ch in s:
+        if ch in _KANJI:
+            digit = _KANJI[ch]
+        else:
+            total += (digit or 1) * _UNIT[ch]
+            digit = 0
+    return str(total + digit)
+
+
+_CJK = re.compile(r"(\u9644\u5247)?\u7b2c\s*([0-9\u3007\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343]+)((?:\s*[-\u4e4b]\s*[0-9]+)*)\s*[\u6761\u689d]((?:\s*[\u306e\u4e4b-]\s*[0-9\u3007\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343]+)*)")
+_MARK = re.compile(r"(?:\u00a7|\bArt(?:icle|\u00edculo|\.)?|\bart\.|\bss?\.|\bPasal|\bpara\.|\bSch\.)\s*([A-Z]{0,2}\d+[A-Za-z]*(?:[-.]\d+[A-Za-z]*)*)")
+
+
+_ES = {w: n for n, ws in enumerate([
+    "", "primero uno", "segundo dos", "tercero tres", "cuarto cuatro", "quinto cinco", "sexto seis",
+    "séptimo siete", "octavo ocho", "noveno nueve", "décimo diez", "once undécimo", "doce duodécimo",
+    "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte",
+    "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco"]) for w in ws.split()}  # fmt: skip
+
+
+def section(text: str) -> str | None:
+    """The section a citation or a link names, in one spelling across languages: `\u7b2c\u4e09\u5341\u4e03\u6761\u306e\u4e8c`
+    and `\u7b2c37\u6761\u306e2` are `37-2`, `\u7b2c 73-1 \u689d` is `73-1`, `Art. 1 \u00a7 20 Abs. 2` is `20` (the last
+    marker; `Abs.` is a paragraph), `art. 438.5` is `438.5`, `s. 23(3A)` is `23`."""
+    text = re.sub(r"\([^)]*\)", "", text)
+    cjk = _CJK.findall(text)
+    if cjk:
+        sup, num, mid, rest = cjk[-1]
+        rest = mid + rest  # Taiwan: `第73-1條`; Japan: `第三十七条の二`
+        num = num if num.isdigit() else _kanji(num)
+        parts = [p if p.isdigit() else _kanji(p) for p in re.findall(r"[0-9\u3007\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343]+", rest)]
+        return sup + "-".join([num, *parts])
+    word = re.search(r"\bArt[íi]culo\s+(\w+)\s*$", text)  # Ley 49/1960: `Artículo diecisiete`
+    if word and word.group(1).lower() in _ES:
+        return str(_ES[word.group(1).lower()])
+    marks = _MARK.findall(text)
+    if marks:
+        return marks[-1].rstrip(".")
+    bare = re.findall(r"(?<![\w.])\d+(?:\.\d+)*[A-Z]?$", text.strip())
+    return bare[-1] if bare else None
+
+
+def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]] | None = None,
+           printed: dict[str, str] | None = None) -> list[str]:
     """The chunk ids of the provisions `text` links, in order: each link's text is a citation
     Vera returned (`[Employment Rights Act 1996 s. 111](https://…)`), matched exactly (quotes
     and spaces aside), else the longest citation the link text contains, else the one
@@ -218,16 +283,19 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
     plain = {_plain(c): i for c, i in citations.items()}
 
     def on_page(written: str, url: str) -> str | None:
-        bare = re.sub(r"\([^)]*\)", "", written)
-        loc = LOCATOR.findall(bare) or re.findall(r"(?<![\w.])\d+(?:\.\d+)*[A-Z]?$", bare.strip())
-        if not loc or not pages:
+        want = section(written)
+        if not want or not pages:
             return None
-        number = re.search(r"\d[0-9A-Za-z.]*", loc[-1])
-        end = number.group(0).rstrip(".") if number else ""
-        same = {citations[c] for c, pg in pages.items() if url in ({pg} if isinstance(pg, str) else pg) and re.search(rf"\s{re.escape(end)}$", _plain(c))}
-        return same.pop() if len(same) == 1 else None
+        here = {c: section(c) for c, pg in pages.items() if url in ({pg} if isinstance(pg, str) else pg)}
+        while want:  # `art. 438.5` is apartado 5 of `Artículo 438`, if nothing on the page is 438.5
+            same = {citations[c] for c, s in here.items() if s == want}
+            if same:
+                return same.pop() if len(same) == 1 else None
+            want = want.rsplit(".", 1)[0] if "." in want else ""
+        return None
 
     ids: list[str] = []
+    text = inline_refs(text)
     found = list(LINK.finditer(text))
     for k, m in enumerate(found):
         name, url = _plain(m.group(1)), m.group(2)
@@ -237,6 +305,8 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
             hit = plain[max(inside, key=len)] if inside else None
         if hit is None:
             hit = on_page(name, url)
+        if hit is None:
+            hit = (printed or {}).get(name) or (printed or {}).get(re.sub(r"[^\x00-\x7f]", "?", name))  # a cp1252 console
         if hit is None:
             stop = found[k + 1].start() if k + 1 < len(found) else len(text)
             tail = text[m.end():stop].split("\n", 1)[0]
@@ -249,28 +319,42 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
 
 def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
     questions = {s["question"]: s["id"] for s in json.loads(scenario_file.read_text(encoding="utf-8"))}
+    PRINTED_SEEN.clear()
     done = {json.loads(x)["id"] for x in run.read_text(encoding="utf-8").splitlines() if x.strip()} if run.exists() else set()
     pending: list[str] = []
     searches = reads = refs = 0
-    rows, skipped = [], []
+    rows, skipped, unlinked = [], [], []
     citations: dict[str, str] = {}
     pages: dict[str, set[str]] = {}
     answer: str | None = None  # the linked answer to the one pending question
+    last: str | None = None  # the turn's last text, its answer when nothing in it is linked
     refers: set[str] = set()
 
     def close() -> None:
-        nonlocal answer, pending, searches, reads, refs
+        """End the turn: its one pending question takes the linked answer. A turn that ends
+        with no linked answer is reported and dropped, ✗ carried into the next question (a
+        session asked one question at a time would otherwise pile them all onto one turn)."""
+        nonlocal answer, last, pending, searches, reads, refs
         if answer is not None and len(pending) == 1 and pending[0] not in done:
             rows.append({"id": pending[0], "answer": answer.strip().split("\n", 1)[0][:200],
-                         "cited": linked(answer, citations, pages), "searches": searches, "reads": reads,
+                         "cited": linked(answer, citations, pages, PRINTED_SEEN), "searches": searches, "reads": reads,
                          "refers_to_reads": refs})  # fmt: skip
             done.add(pending[0])
-            pending, searches, reads, refs = [], 0, 0, 0
-        answer = None
+        elif len(pending) > 1:
+            skipped.extend(pending)
+        elif len(pending) == 1 and pending[0] not in done and last:  # answered, citing nothing (a refusal)
+            rows.append({"id": pending[0], "answer": last.strip().split("\n", 1)[0][:200], "cited": [],
+                         "searches": searches, "reads": reads, "refers_to_reads": refs})  # fmt: skip
+            done.add(pending[0])
+            unlinked.append(pending[0])
+        pending, searches, reads, refs = [], 0, 0, 0
+        answer = last = None
 
     for line in transcript.read_text(encoding="utf-8").splitlines():
         entry = json.loads(line)
-        content = (entry.get("message") or {}).get("content")
+        if entry.get("isCompactSummary"):  # a recap of earlier turns, quoting their questions
+            continue
+        content =(entry.get("message") or {}).get("content")
         parts = content if isinstance(content, list) else [{"type": "text", "text": content or ""}]
         queued = (entry.get("attachment") or {}).get("type") == "queued_command"
         if queued:  # a question sent while a turn ran joins that turn
@@ -282,11 +366,11 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
         refers |= pointed
         for part in parts:
             if entry.get("type") == "user" and part.get("type") == "text":
-                opened = [i for q, i in questions.items() if q in part["text"] and i not in pending]
-                if opened:
+                asked = [i for q, i in questions.items() if q in part["text"]]
+                if asked and not queued and not set(asked) <= set(pending):  # a new turn; a queued one joins this
                     close()
                     refers = set()
-                pending += opened
+                pending += [i for i in asked if i not in pending and i not in done]
             elif entry.get("type") == "assistant" and part.get("type") == "tool_use":
                 name = part["name"].rsplit("__", 1)[-1]
                 searches += name == "search_knowledge"
@@ -309,17 +393,19 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
                 elif len(pending) > 1:
                     skipped += pending
                 pending, searches, reads = [], 0, 0
-            elif entry.get("type") == "assistant" and part.get("type") == "text" and LINK.search(part["text"]):
+            elif entry.get("type") == "assistant" and part.get("type") == "text" and LINK.search(inline_refs(part["text"])):
                 if len(part["text"]) > 400:  # the answer, perhaps in parts; ✗ a one-line research note
                     answer = (answer or "") + "\n" + part["text"]
+            elif entry.get("type") == "assistant" and part.get("type") == "text" and len(part["text"]) > 400:
+                last = part["text"]
     close()
-    if len(pending) > 1:
-        skipped += pending
     with run.open("a", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     print(f"{len(rows)} answers appended -> {run}")
     if skipped:
         print(f"  left out, several questions in one turn: {' '.join(dict.fromkeys(skipped))}")
+    if unlinked:
+        print(f"  answered with no link, cited nothing: {' '.join(dict.fromkeys(unlinked))}")
 
 
 def score(run: Path) -> None:

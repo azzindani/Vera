@@ -606,3 +606,81 @@ citations, applied to the facts, what is not covered). And `refers_to` pointed a
 at their own sections (Localism Act 2011 s. 184 → its own s. 213, for the Housing Act 2004's):
 fixed in Ravel (`amending`, `instrument`, `this_law`, `REFERENCES.md`).
 
+
+## 8. The plain agent on the 181 human questions
+
+2026-12-19, `vera-std` as served. Five plain Sonnet sessions (`claude-sonnet-5-5`), each in an empty
+folder whose only tool is Vera (`.mcp.json`, the guide Vera sends as `instructions`, no briefing).
+Each session was sent 36-37 of the 181 questions verbatim, one per message, in turn.
+Run `advisory/runs/human181-sonnet.jsonl`, harvested from the five transcripts with
+`scenarios_human181.json` and scored by `advisory.py score`. The baseline is
+`runs/human181-vera.jsonl` (`advisory.py vera`, each question searched once as written, its
+top 25 truncated for each cut-off), scored the same way, on the same day:
+
+| Vera alone | @5 | @10 | @15 | @20 | @25 | the agent |
+|---|---|---|---|---|---|---|
+| provisions cited (283) | 20.8 | 29.7 | 35.0 | 37.5 | 39.6 | **75.6** |
+| questions with one or more | 55 | 72 | 81 | 88 | 92 | **155** |
+| whole answers | 35 | 50 | 57 | 61 | 66 | **131** |
+
+| corpus | Vera @25 | the agent | corpus | Vera @25 | the agent |
+|---|---|---|---|---|---|
+| jp_egov (23) | 47.8 | **100.0** | de_gii (35) | 42.9 | **77.1** |
+| no_lovdata (17) | 58.8 | **94.1** | fr_legi (23) | 21.7 | **73.9** |
+| id_reg_markdown (29) | 34.5 | **89.7** | at_ris (22) | 50.0 | **72.7** |
+| tw_law (19) | 68.4 | **89.5** | es_boe (29) | 37.9 | **65.5** |
+| us_cfr (15) | 46.7 | **80.0** | eu_lex (20) | 40.0 | **65.0** |
+| ca_laws (15) | 26.7 | **60.0** | uk_legislation (22) | 22.7 | **54.5** |
+| hk_elegislation (14) | 14.3 | **50.0** | | | |
+
+The agent made 2.3 searches and 4.8 reads per question (max 6 and 13). Vera alone refuses 6 of the
+181 at the gate. The agent answered all but one of those 181 with a linked citation.
+
+**Where it loses: the wrong jurisdiction.** Only Hong Kong, the UK and Canada are below 60%.
+- **Hong Kong:** a question with no place named reaches other law. Minimum prices for a
+  driving school (`hk_w03`) got EU and UK competition law. A bankruptcy question (`hk_w09`)
+  got the UK Insolvency Act. Insider dealing (`hk_w08`) was refused until the agent named
+  the EU.
+- **UK:** crypto tips (`uk_w10`) got only EU MiCA, and capital gains (`uk_w02`) got US rules first.
+- **Canada:** the cannabis question (`ca_w11`) was refused even with Canada named. It is the
+  one question answered with no citation at all. Several other Canadian questions came
+  back with US results.
+
+The gate and the router are Vera's to fix; the agent cannot reach law that no search returns.
+
+**Findings on the corpus, ✗ the ranking:**
+- **`id_reg_markdown` holds no statute newer than 2017** (UU per year 2007-2017, none after;
+  checked in `std`). UU 6/2023, UU 7/2021, UU 1/2022 and UU 16/2019 are absent. On `id_w13` the
+  agent told a 16-year-old she could marry, citing the 1974 age that UU 16/2019 raised to 19.
+  It did caveat that the text may be stale. A domain description stating the coverage end
+  would let the agent warn instead.
+- **Norway's editions look old:** a Criminal Code dated 2015-10-01, the Companies Act last
+  changed in 2014. This is to check against Lovdata.
+- **Links that are not pages:** French results link the DILA bulk `.tar.gz`, and Indonesian
+  results link `hf://` dataset paths. The agent cited them because it had nothing else.
+
+**Caveats.** Each session answered 36-37 questions in a row, and context carried over between them:
+- `uk_w01` was answered with Canadian law after a run of Canadian questions.
+- The US emotional-support-dog question (`us_w08`) was answered with UK law.
+- Answers switched language mid-session.
+
+A run that measures the agent alone opens a fresh session per question. On Sonnet this run
+used a large share of the user's rate limit. The next 181 run is on Haiku, at most 4 sessions,
+and is not comparable to this one.
+
+**The harvest, made to read this run** (`test_advisory.py`, 12 tests):
+- **One question per turn:** a turn with no linked answer no longer swallows the next question.
+- **Session recaps:** a compaction recap is skipped.
+- **Refusals:** a refusal is an answer that cites nothing.
+- **Link forms:** `hf://` links and `[text][ref]` reference links are read.
+- **Sections in any language** (`section()`):
+  - kanji article numbers;
+  - `第73-1條`;
+  - Norwegian `§ 8-34`;
+  - the last `§` before `Abs.`;
+  - Spanish article numbers written as words;
+  - `art. 438.5` read as `Artículo 438` when only that is on the page.
+- **Reprinted results:** a result the agent reprinted through a shell (`<id> <citation> | …`,
+  `í` printed as `?`) is used as an exact-match fallback only.
+
+Before these fixes the same transcripts scored 47.0%: most of the gap was the harvest, ✗ the agent.

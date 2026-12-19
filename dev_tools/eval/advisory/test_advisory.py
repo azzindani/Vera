@@ -118,6 +118,55 @@ def test_harvest_reads_an_answer_by_its_linked_citations() -> None:
         assert rows == [{"id": "q1", "answer": rows[0]["answer"], "cited": [a, b],
                          "searches": 1, "reads": 1, "refers_to_reads": 1}]  # fmt: skip
 
+def test_a_session_asked_in_turns_survives_a_recap_a_refusal_and_any_link_form() -> None:
+    """One question per turn in a long session: a compaction recap quotes earlier questions
+    and must not end the live turn; a refusal is an answer citing nothing, ✗ a turn that
+    swallows the next question; `hf://` and `[text][ref]` links are links."""
+    import json
+    import tempfile
+
+    a, b = "a" * 32, "b" * 32
+    result = {"results": [{"id": a, "source": {"citation": "UU 1/1974 Pasal 7", "url": "hf://d/UU_1_1974.md"}},
+                          {"id": b, "source": {"citation": "Code civil, art. 9", "url": "https://legi/cc"}}]}  # fmt: skip
+    pad = " Applied." * 60
+    lines = [
+        {"type": "user", "message": {"content": "Q1"}},
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": "I cannot answer this from Vera." + pad}]}},
+        {"type": "user", "message": {"content": "Q2"}},
+        {"type": "user", "message": {"content": [{"type": "tool_result", "content": [{"type": "text", "text": json.dumps(result)}]}]}},
+        {"type": "user", "isCompactSummary": True, "message": {"content": "Earlier: Q1, then Q2."}},
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": "Age 16 ([UU 1/1974 Pasal 7](hf://d/UU_1_1974.md))." + pad}]}},
+        {"type": "user", "message": {"content": "Q3"}},
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": "Privacy ([Code civil, art. 9][legi])." + pad + "\n\n[legi]: https://legi/cc"}]}},
+    ]  # fmt: skip
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        (d / "t.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+        (d / "s.json").write_text(json.dumps([{"id": f"q{i}", "question": f"Q{i}"} for i in (1, 2, 3)]))
+        harvest(d / "t.jsonl", d / "s.json", d / "run.jsonl")
+        rows = {r["id"]: r["cited"] for r in map(json.loads, (d / "run.jsonl").read_text(encoding="utf-8").splitlines())}
+        assert rows == {"q1": [], "q2": [a], "q3": [b]}
+
+
+def test_a_section_reads_the_same_across_languages() -> None:
+    from advisory import section
+
+    pairs = [("地方税法第三十七条の二", "第37条の2"), ("土地法第73-1條", "土地法第 73-1 條"), ("§ 850c ZPO", "ZPO § 850c Abs. 3"),
+             ("Art. 1 § 20 Angestelltengesetz", "Angestelltengesetz Art. 1 § 20 Abs. 2"),
+             ("LOV-1997-02-28-19 § 8-34", "folketrygdloven § 8-34"), ("Ley 49/1960, Artículo diecisiete", "art. 17"),
+             ("Code du travail, art. L1237-11", "art. L1237-11"), ("E-15, s. 240", "E-15, s. 240(2.1)")]  # fmt: skip
+    for cite, link in pairs:
+        assert section(cite) == section(link) is not None, (cite, link)
+    assert section("地方税法附則第七条") != section("地方税法第七条")
+    assert section("art. 438.5 LEC") == "438.5"  # on_page falls back to 438 when only it is on the page
+
+
+def test_a_result_the_agent_reprinted_is_an_exact_fallback_only() -> None:
+    from advisory import linked
+
+    printed = {"Ley 35/2006, Art?culo 38": "a", "§ 1": "b"}
+    assert linked("[Ley 35/2006, Artículo 38](https://boe/x)", {}, {}, printed) == ["a"]
+    assert linked("[§ 1 Abs. 2 BGB](https://g/bgb)", {}, {}, printed) == []  # ✗ contained in a longer link
 
 
 def test_a_shortened_link_resolves_by_its_page_and_section() -> None:
