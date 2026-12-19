@@ -142,6 +142,12 @@ pub struct Currency {
     /// How many amended it, when `amended_by` names only the first `CURRENCY_NAMES`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub amended_total: Option<usize>,
+    /// The changing documents the agent can `read_chunk`, newest first, at most
+    /// `CURRENCY_NAMES`: a later Federal Register rule on a CFR part. ! A name alone was not
+    /// read: an agent saw 29 CFR 531.56 labelled amended by 89 FR 101884 and still applied the
+    /// text that rule removed (`HUMAN.md`, 2026-12-19).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub read: Vec<Reference>,
 }
 
 /// Names a currency label carries per list. ! A consolidated law amended 41 times listed all
@@ -168,7 +174,16 @@ impl Currency {
             amended_by,
             revoked_total,
             amended_total,
+            read: Vec::new(),
         }
+    }
+
+    /// With the documents a reader can open, cut to `CURRENCY_NAMES` like the names.
+    #[must_use]
+    pub fn with_read(mut self, mut read: Vec<Reference>) -> Self {
+        read.truncate(CURRENCY_NAMES);
+        self.read = read;
+        self
     }
 }
 
@@ -633,5 +648,22 @@ mod currency_label {
         let json = serde_json::to_value(&c).expect("serializes");
         assert!(json.get("revoked_total").is_none());
         assert_eq!(json["amended_total"], 41);
+        assert!(json.get("read").is_none(), "nothing to read is not sent");
+    }
+
+    #[test]
+    fn a_changing_document_to_read_is_sent_by_id_and_cut_like_the_names() {
+        let read = (0..5)
+            .map(|i| Reference {
+                id: format!("fr{i}"),
+                citation: Some(format!("89 FR {i}")),
+            })
+            .collect();
+        let c =
+            Currency::capped("amended".into(), Vec::new(), vec!["89 FR 0".into()]).with_read(read);
+        assert_eq!(c.read.len(), CURRENCY_NAMES);
+        let json = serde_json::to_value(&c).expect("serializes");
+        assert_eq!(json["read"][0]["id"], "fr0");
+        assert_eq!(json["read"][0]["citation"], "89 FR 0");
     }
 }

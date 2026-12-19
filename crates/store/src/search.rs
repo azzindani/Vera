@@ -115,6 +115,8 @@ pub struct NamedRef<'a> {
 pub struct Cited {
     pub doc_id: String,
     pub title: String,
+    /// A chunk of it the agent can `read_chunk`, where one is known (`later_changes`).
+    pub read: Option<String>,
 }
 
 /// What Ravel's sidecars say about the document a chunk belongs to (`RELATIONS.md`).
@@ -1257,7 +1259,7 @@ impl SearchOps {
         let mut by_part: HashMap<String, Vec<Cited>> = HashMap::new();
         for r in c
             .query(
-                "SELECT key, citation, date, title, action FROM later_changes
+                "SELECT key, citation, date, title, action, source_id FROM later_changes
                   WHERE key = ANY($1) ORDER BY key, date DESC, citation DESC",
                 &[&keys],
             )
@@ -1268,6 +1270,7 @@ impl SearchOps {
             by_part.entry(r.get(0)).or_default().push(Cited {
                 title: format!("{citation} ({date}): {title} \u{2014} {action}"),
                 doc_id: citation,
+                read: Some(r.get(5)),
             });
         }
         for (id, doc_id, key) in parts {
@@ -1358,6 +1361,7 @@ impl SearchOps {
                         .cloned()
                         .unwrap_or_else(|| doc_id.clone()),
                     doc_id,
+                    read: None,
                 })
                 .collect()
         };

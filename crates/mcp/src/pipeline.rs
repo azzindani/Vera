@@ -2418,6 +2418,18 @@ impl Pipeline {
                                 x.revoked_by.iter().map(|d| d.title.clone()).collect(),
                                 x.amended_by.iter().map(|d| d.title.clone()).collect(),
                             )
+                            .with_read(
+                                x.revoked_by
+                                    .iter()
+                                    .chain(&x.amended_by)
+                                    .filter_map(|d| {
+                                        d.read.as_ref().map(|id| contract::Reference {
+                                            id: id.clone(),
+                                            citation: Some(d.doc_id.clone()),
+                                        })
+                                    })
+                                    .collect(),
+                            )
                         }),
                     // Set by the multi-domain merge (`domains::merge`), ✗ here.
                     domain: None,
@@ -3033,6 +3045,7 @@ mod tests {
                 .map(|d| store::Cited {
                     doc_id: (*d).into(),
                     title: String::new(),
+                    read: None,
                 })
                 .collect(),
             amended_by: Vec::new(),

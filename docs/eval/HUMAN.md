@@ -535,6 +535,7 @@ adv_l1_17, l2_03, l2_06, l2_14, l3_04, l3_12, l3_14, l3_15, l3_20, l4_10; `advis
 | `levels-1219-sonnet10` (the same plain agent on **Sonnet**, with `collections` and `source.document`) | 17 / 21 (81.0%) | 8 / 10 | 1.9 | 6.1 |
 | `levels-1219-sonnet10b` (Sonnet, plain, the guide tightened: link only what Vera returned, name the document, check a dated edition, nothing from memory) | **21 / 21 (100%)** | **10 / 10** | 2.6 | 5.4 |
 | `levels-1219-sonnet10c` (the same, again, after CFR results carry the Federal Register's later rules in `currency`) | 19 / 21 (90.5%) | 8 / 10 | 2.4 | 5.7 |
+| `levels-1219-sonnet10d` (the same, with `currency.read`: the later rule's id, and the guide's "read it before you rely on the result") | **21 / 21 (100%)** | **10 / 10** | 2.0 | 4.6 |
 
 The blind agent reached five provisions through `refers_to`, each one its answer needed (ERA
 1996 s. 207B and s. 13, Housing Act 2004 s. 213, 29 CFR 541.600 and 541.700). Its misses:
@@ -591,6 +592,12 @@ harvest now also reads the section written after a link, and a result's `url` as
 `page` (Canada's has no page); the last run re-harvested still scores 21 / 21. Its two misses
 are real: 29 CFR 531.50, the credit itself, not cited, and one provision of the overtime
 comparison.
+
+With `currency.read` (`sonnet10d`) the agent read 89 FR 101884 from 29 CFR 531.56's label,
+said the amendment "restores the dual jobs regulation", and no longer applied the removed
+20%/30-minute limits; it cited 29 CFR 531.50, the credit, which the run before missed. Still
+open: ERA 1996 s. 111 as at 30 October 2026 already reads six months, and the agent found no
+commencement for the 2025 Act's change; and the Canada Labour Code's results carry no date.
 
 Two faults seen in the batch run: the agent fired all ten questions' searches at once (three refused
 "at capacity") and wrote its answers from a script, so its reasoning could not be followed;

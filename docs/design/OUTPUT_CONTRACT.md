@@ -90,6 +90,8 @@ one.
         "amended_total": 41   // only when a list was cut to its first 3 names
         // A CFR part changed after its edition names the Federal Register rule instead:
         // "89 FR 101884 (2024-12-17): Tip Regulations … — Final rule; technical amendment."
+        // and gives its id to read, newest first, at most 3:
+        // "read": [{ "id": "06076b9d…", "citation": "89 FR 101884" }]
       }
     }
   ],
