@@ -379,6 +379,20 @@
         "fr"
       ],
       "baseline": 0.8264
+    },
+    {
+      "name": "fr_cnil",
+      "schema": "fr_cnil",
+      "vocab": "/bundles/std/bundles/fr_cnil/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.no_prior.json",
+      "jurisdiction": [
+        "CNIL",
+        "Commission nationale de l'informatique et des libertés"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "baseline": 0.749
     }
   ]
 }

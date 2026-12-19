@@ -503,3 +503,34 @@ Rejected, each measured:
   per-case wins and losses, ✗ only the difference of two means.
 - **Everything is in git** (principle 11): the sets, `corpora.json`, `eval.env`, the
   calibration splits, the rewordings a run used.
+
+### 2026-12-19 · `fr_cnil` served (18 domains)
+
+The CNIL's deliberations (14,675 chunks) loaded into `std` and declared in
+`config/domains.std.json`, its names `CNIL` and the Commission's own: ✗ `France`, which would
+send every question naming France to a fourth French domain. Baselines refit on the
+calibration train sets (`harness/domain_verdicts.py` 1,640 questions, then
+`studies/domain_baselines.py --write`): the 17 others unchanged, fr_cnil 0.660.
+
+At 0.660 it took French questions on evidence: `std_all --label cnil1219` pooled
+72.2/81.4/84.9/86.4/**89.4** (89.5), right domain 1,796 (1,804), every loss in France
+(`fr_legi` 67.2 → 65.6 @25, 9 of its questions answered first by fr_cnil); human sets
+30.4/39.8/44.8/48.6/50.8 (50.3). The cause is the baseline's sample: 0.660 is the 99th
+percentile over questions in every language, and a French corpus lies far nearer French
+questions that are not its own (p99 **0.749** over them). Replayed on the recorded verdicts,
+fr_cnil took 6 questions at 0.660, 1 at 0.749. The same rule for every domain was a wash
+(1,313 → 1,316 own first, fr_legi +9 but de_gii −5), so only fr_cnil, which has no question
+set of its own, takes it. At 0.749 (`cnil1219c`): `fr_legi` 52.0/59.2/60.8/62.4/**66.4**,
+2 questions to fr_cnil first; its human set unchanged (33.3 @25).
+! One fr_legi question is still the cost of serving fr_cnil, whose own gain is unmeasured:
+no set asks it anything.
+
+**The gate, a lexical "or" rule, measured and not taken.** The two advisory questions still
+refused (`adv_l2_05` German, `adv_l5_03` US/GDPR) lie under the centroid floor (0.49, 0.45 <
+0.52) with lexical evidence 0.70 and 0.39; the gate needs both halves, and its lexical floor
+is 0. Replayed on the 1,640 verdicts, serving a domain on high lexical evidence too does not
+separate: off-topic questions reach lexical 1.0 in domains under the floor, and the best
+variant (lexical ≥ 0.7 and nearest chunk ≥ 0.65) serves 3 of the 7 refused real questions
+by serving 3 more off-topic ones (108 → 111 of 248). The gate stays; the agent answers both by
+searching again.
+
