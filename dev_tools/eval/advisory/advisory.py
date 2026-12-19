@@ -29,8 +29,10 @@ of. The brief the agent follows is `BRIEF.md`.
 agent the same way.
 
 `harvest` reads the agent's session transcript (Claude Code's `<session>.jsonl`): each
-user turn carrying a scenario's question opens it, and the next answer with a `CITED:` line
-closes it, with the searches and reads between counted from the tool calls. It appends only
+user turn carrying a scenario's question opens it, and the advisor's answer before the next
+question closes it: the provisions it cites are its links, `[citation](publisher page)`, each
+mapped to the chunk id Vera returned with that citation in the same conversation (an older
+run's `CITED: <ids>` line is read too), with the searches and reads between counted from the tool calls. It appends only
 questions the run does not hold yet. ! A turn holding two questions is not guessed at: the
 agent may answer them in any order or skip one (it did, 2026-12-18, ten queued at once),
 so such questions are reported and left out. Send one question at a time, or a batch whose
@@ -148,12 +150,82 @@ def tagged(text: str) -> list[tuple[str, str, list[str]]]:
     return out
 
 
+PERSISTED = re.compile(r"Full output saved to: (.+?\.txt)")
+LINK = re.compile(r"\[([^\]]{2,200})\]\((https?://[^)\s]+)\)")
+
+
+def _seen(entry: dict) -> tuple[dict[str, str], set[str]]:
+    """`citation -> chunk id` for every result, `refers_to` and read the tool results in
+    `entry` hold, and the ids reached through `refers_to`. A large result Claude Code keeps
+    in a file beside the transcript is read from there."""
+    out: dict[str, str] = {}
+    pointed: set[str] = set()
+    content = (entry.get("message") or {}).get("content")
+    for part in content if isinstance(content, list) else []:
+        if part.get("type") != "tool_result":
+            continue
+        inner = part.get("content")
+        texts = [inner] if isinstance(inner, str) else [c.get("text", "") for c in inner or []]
+        for text in texts:
+            saved = PERSISTED.search(text or "")
+            if saved and Path(saved.group(1)).exists():
+                text = Path(saved.group(1)).read_text(encoding="utf-8")
+            try:
+                body = json.loads(text)
+            except (TypeError, ValueError):
+                continue
+            if not isinstance(body, dict):
+                continue
+            cite = (body.get("source") or {}).get("citation")  # a read_chunk
+            if cite and body.get("id"):
+                out.setdefault(cite, body["id"])
+            for r in body.get("results", []):
+                cite = (r.get("source") or {}).get("citation")
+                if cite:
+                    out.setdefault(cite, r["id"])
+                for ref in r.get("refers_to", []):
+                    pointed.add(ref["id"])
+                    if ref.get("citation"):
+                        out.setdefault(ref["citation"], ref["id"])
+    return out, pointed
+
+
+def linked(text: str, citations: dict[str, str]) -> list[str]:
+    """The chunk ids of the provisions `text` links, in order: each link's text is a citation
+    Vera returned (`[Employment Rights Act 1996 s. 111](https://…)`), matched exactly, else
+    the longest citation the link text contains."""
+    ids: list[str] = []
+    for name, _url in LINK.findall(text):
+        name = name.strip()
+        hit = citations.get(name)
+        if hit is None:
+            inside = [c for c in citations if c in name]
+            hit = citations[max(inside, key=len)] if inside else None
+        if hit and hit not in ids:
+            ids.append(hit)
+    return ids
+
+
 def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
     questions = {s["question"]: s["id"] for s in json.loads(scenario_file.read_text(encoding="utf-8"))}
     done = {json.loads(x)["id"] for x in run.read_text(encoding="utf-8").splitlines() if x.strip()} if run.exists() else set()
     pending: list[str] = []
-    searches = reads = 0
+    searches = reads = refs = 0
     rows, skipped = [], []
+    citations: dict[str, str] = {}
+    answer: str | None = None  # the linked answer to the one pending question
+    refers: set[str] = set()
+
+    def close() -> None:
+        nonlocal answer, pending, searches, reads, refs
+        if answer is not None and len(pending) == 1 and pending[0] not in done:
+            rows.append({"id": pending[0], "answer": answer.strip().split("\n", 1)[0][:200],
+                         "cited": linked(answer, citations), "searches": searches, "reads": reads,
+                         "refers_to_reads": refs})  # fmt: skip
+            done.add(pending[0])
+            pending, searches, reads, refs = [], 0, 0, 0
+        answer = None
+
     for line in transcript.read_text(encoding="utf-8").splitlines():
         entry = json.loads(line)
         content = (entry.get("message") or {}).get("content")
@@ -161,13 +233,21 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
         queued = (entry.get("attachment") or {}).get("type") == "queued_command"
         if queued:  # a question sent while a turn ran joins that turn
             entry, parts = {"type": "user"}, [{"type": "text", "text": entry["attachment"].get("prompt", "")}]
+        found, pointed = _seen(entry)
+        citations.update({k: v for k, v in found.items() if k not in citations})
+        refers |= pointed
         for part in parts:
             if entry.get("type") == "user" and part.get("type") == "text":
-                pending += [i for q, i in questions.items() if q in part["text"] and i not in pending]
+                opened = [i for q, i in questions.items() if q in part["text"] and i not in pending]
+                if opened:
+                    close()
+                    refers = set()
+                pending += opened
             elif entry.get("type") == "assistant" and part.get("type") == "tool_use":
                 name = part["name"].rsplit("__", 1)[-1]
                 searches += name == "search_knowledge"
                 reads += name == "read_chunk"
+                refs += name == "read_chunk" and (part.get("input") or {}).get("id") in refers
             elif entry.get("type") == "assistant" and part.get("type") == "text" and TAGGED.search(part["text"]):
                 ids = set(questions.values())
                 for qid, first, cited in tagged(part["text"]):
@@ -185,6 +265,12 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
                 elif len(pending) > 1:
                     skipped += pending
                 pending, searches, reads = [], 0, 0
+            elif entry.get("type") == "assistant" and part.get("type") == "text" and LINK.search(part["text"]):
+                if len(part["text"]) > 400:  # the answer, perhaps in parts; ✗ a one-line research note
+                    answer = (answer or "") + "\n" + part["text"]
+    close()
+    if len(pending) > 1:
+        skipped += pending
     with run.open("a", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     print(f"{len(rows)} answers appended -> {run}")

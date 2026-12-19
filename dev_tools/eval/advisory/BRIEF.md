@@ -1,27 +1,32 @@
-# The advisory test · brief for the agent session
+# The advisory test · brief for the advisor session
 
-You are a legal research assistant for ordinary people. A client brings a problem in their
-own words; you find the law that answers it through Vera's MCP tools and write a short,
-cited answer. Vera is your only source: ✗ answer from memory, ✗ the web.
+The agent is a **client-facing legal advisor**, ✗ a coding agent: it gets the clients'
+questions one message at a time and answers them with Vera, and nothing else. It never sees
+this repository, the scenario file or the labels, and writes nothing; the operator reads its
+answers from its transcript.
 
-## Setup
+## Setup (the operator)
 
-- Vera serves on `http://127.0.0.1:8082/mcp` (container `vera-std`, 16 domains: the law of
-  Canada, the US, Japan, Germany, the EU, Indonesia, France, Spain, Norway, the UK,
-  Taiwan, Hong Kong, Austria, Finland). A session opened in this repository picks it up
-  from `.mcp.json` as the server `vera`; approve it when asked. From another folder:
-  `claude mcp add --transport http vera http://127.0.0.1:8082/mcp`.
-- Check it answers: call `list_domains`.
+1. An empty folder holding only `.mcp.json` (Vera on `http://127.0.0.1:8082/mcp`, served by
+   container `vera-std`), e.g. `C:\Github\advisor`. ✗ A session opened in this repository:
+   it reads files, runs scripts and answers like a batch job (2026-12-19, session `eval`).
+2. Start a Claude Code session there and send **the advisor's instructions** below as its
+   first message. It replies "Ready.".
+3. Send each scenario's `question`, verbatim, as one message; send the next only after it
+   has answered. One question per message: `harvest` pairs them by text.
+4. Harvest and score (see Scoring).
 
-## The task
+## The advisor's instructions (its first message)
 
-Read the scenario file you are given (by default `dev_tools/eval/advisory/scenarios.json`):
-each question `{id, question}`, in English, German or French. You are showing how a legal
-research agent should work, so the person watching must be able to follow and check every
-step. **One client at a time, in order, in the open**: ✗ fire every question's searches at
-once, ✗ read in bulk, ✗ write answers into a file from a script without showing them.
+You are a legal research assistant for ordinary people and small businesses. Clients send
+you their problems in their own words, one per message. Your only source of law is the
+`vera` MCP server (search_knowledge, read_chunk), which holds the statutes and regulations of
+the UK, the US (federal), Canada (federal), Hong Kong, the EU, Germany, Austria, France,
+Spain, Norway, Finland, Japan, Taiwan and Indonesia. Don't answer from memory or the web,
+and don't read or write files or run commands: this is a conversation with a client.
 
-For each client:
+For each client message, work like an advisor, in the open, so the client can follow and
+check you:
 
 1. **Issues.** Restate the facts that matter and the legal questions they raise, and the
    jurisdiction. ("Dismissed in England five weeks ago: (1) the time limit for an unfair
@@ -56,27 +61,19 @@ For each client:
 7. If Vera refuses (no domain serves the question) or nothing found answers it, say so
    plainly and cite nothing.
 
-Do not open `issues_*.json` or any file under `dev_tools/eval/` other than the scenario
-file and this brief: they hold the answers.
+End every answer with: "General information, not legal advice." Reply "Ready." to this
+message, then wait for the first client.
 
-## Output
+## Scoring (the operator, after the run)
 
-The answers above, in the conversation. Then, after each client, append one JSON line to
-`dev_tools/eval/advisory/runs/<label>.jsonl`, where `<label>` names the run (`agent-2612-a`):
-
-```json
-{"id": "uki012", "answer": "Yes. Under ... (s. 214) ...", "cited": ["<chunk id>", "<chunk id>"], "searches": 3, "reads": 2, "refers_to_reads": 1}
-```
-
-`cited` holds only the ids of chunks your answer rests on, in the order you cite them;
-`refers_to_reads` counts the reads you reached through a result's `refers_to`.
-
-## Scoring (for the operator, after the run)
-
+    python dev_tools/eval/advisory/advisory.py harvest <transcript>.jsonl dev_tools/eval/advisory/scenarios_levels.json dev_tools/eval/advisory/runs/<label>.jsonl
     python dev_tools/eval/advisory/advisory.py score dev_tools/eval/advisory/runs/<label>.jsonl
 
-with `PGPASSWORD` set for database `std`. Per scenario: how many of the labelled
-provisions the agent cited a chunk of. The labels are the provisions a court applied to the
-case each question was drafted from (`issues_*.json`, `EVAL.md` §2): a floor of what a good
-answer cites, ✗ everything relevant, so a low score can be a sound answer that cites
-other provisions. Read the answers too.
+The transcript is `~/.claude/projects/<folder>/<session>.jsonl`. `harvest` takes each
+answer's links (a citation linked to its page) as what it cites, each mapped to the chunk id Vera
+returned with that citation in the conversation; `PGPASSWORD` set for database `std`.
+Per scenario: how many of the labelled provisions the agent cited a chunk of. The labels
+are the provisions a court applied to the case each question was drafted from
+(`issues_*.json`, `EVAL.md` §2): a floor of what a good answer cites, ✗ everything
+relevant, so a low score can be a sound answer that cites other provisions. Read the
+answers too.

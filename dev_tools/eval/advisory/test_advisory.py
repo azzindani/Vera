@@ -92,6 +92,33 @@ def test_tagged_answers_split_by_their_tag_and_need_a_cited_line() -> None:
     assert tagged(text) == [("q1", "First.", [a]), ("q3", "Third.", [b, a])]
 
 
+def test_harvest_reads_an_answer_by_its_linked_citations() -> None:
+    import json
+    import tempfile
+
+    a, b = "a" * 32, "b" * 32
+    result = {"results": [{"id": a, "source": {"citation": "Employment Rights Act 1996 s. 111"},
+                           "refers_to": [{"id": b, "citation": "Employment Rights Act 1996 s. 207B"}]}]}  # fmt: skip
+    lines = [
+        {"type": "user", "message": {"content": "You are an advisor."}},
+        {"type": "user", "message": {"content": "Q1"}},
+        {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "mcp__vera__search_knowledge"}]}},
+        {"type": "user", "message": {"content": [{"type": "tool_result", "content": [{"type": "text", "text": json.dumps(result)}]}]}},
+        {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "mcp__vera__read_chunk", "input": {"id": b}}]}},
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": "Rule: six months ([Employment Rights Act 1996 s. 111](https://x/18)), clock stopped by ACAS ([Employment Rights Act 1996 s. 207B](https://x/18))." + " Applied to you." * 30}]}},
+        {"type": "assistant", "message": {"content": [{"type": "text", "text": "Search 2 found [Housing Act 2004 s. 214](https://x/34)."}]}},
+        {"type": "user", "message": {"content": "Q2"}},
+    ]  # fmt: skip
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        (d / "t.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+        (d / "s.json").write_text(json.dumps([{"id": f"q{i}", "question": f"Q{i}"} for i in (1, 2)]))
+        harvest(d / "t.jsonl", d / "s.json", d / "run.jsonl")
+        rows = [json.loads(x) for x in (d / "run.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert rows == [{"id": "q1", "answer": rows[0]["answer"], "cited": [a, b],
+                         "searches": 1, "reads": 1, "refers_to_reads": 1}]  # fmt: skip
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

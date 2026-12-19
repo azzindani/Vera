@@ -530,6 +530,7 @@ adv_l1_17, l2_03, l2_06, l2_14, l3_04, l3_12, l3_14, l3_15, l3_20, l4_10; `advis
 | `levels-1218-agent.10` (before: no page, no `refers_to`) | 18 / 21 (85.7%) | 7 / 10 | 1.8 | 3.0 |
 | `levels-1219-agent10b` (session `eval`, blind) | 19 / 21 (90.5%) | 8 / 10 | 1.5 | 2.5 |
 | `levels-1219-agent10` (this session: had seen labels; reference only) | 20 / 21 (95.2%) | 9 / 10 | 1.5 | 1.7 |
+| `levels-1219-agent10c` (a client-facing advisor: an empty folder, Vera only, one question per message) | **21 / 21 (100%)** | **10 / 10** | 3.8 | 5.9 |
 
 The blind agent reached five provisions through `refers_to`, each one its answer needed (ERA
 1996 s. 207B and s. 13, Housing Act 2004 s. 213, 29 CFR 541.600 and 541.700). Its misses:
@@ -537,7 +538,17 @@ the gas safety rule behind Housing Act 1988 s. 21A is a statutory instrument, wh
 `uk_legislation` does not hold; the FLSA 40-hour rule (29 CFR 778.101) was not reached by
 any wording, only by naming it. Ten questions: a direction, ✗ a measurement.
 
-Two faults seen in it: the agent fired all ten questions' searches at once (three refused
+The advisor (`agent10c`, `BRIEF.md`) is the setup that counts: it saw no repository, scenario
+file or label, got each question as a client's message, and answered each under Rule (linked
+to the publisher's page), Applied to you and Not covered, harvested from its transcript by
+its links. It searched twice as often and read twice as much as the batch runs, and both of
+the blind run's misses closed: 29 CFR 778.101 by a second search on the federal half, and
+Housing Act 1988 s. 21A by reading on from s. 21. 30 of its 59 reads were of a provision a
+result's `refers_to` named (an upper bound: a result may also have been found by search). It
+said what Vera did not hold: the Renters' Rights Act 2025 commencement date, the s. 21A
+regulations, Texas law, common-law notice.
+
+Two faults seen in the batch run: the agent fired all ten questions' searches at once (three refused
 "at capacity") and wrote its answers from a script, so its reasoning could not be followed;
 `BRIEF.md` now asks for one client at a time, in the open (issues, research, rule with linked
 citations, applied to the facts, what is not covered). And `refers_to` pointed amending acts
