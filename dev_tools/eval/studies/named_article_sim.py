@@ -80,12 +80,42 @@ def questions() -> dict[str, dict]:
     return qs
 
 
+def title_words(query: str) -> tuple[list[str], list[str]]:
+    """What a law's title may share with the question: (whole words, CJK names).
+
+    Whole words: 5+ letters, an abbreviation (two capitals: `ZKG`, `InsO`), or a number
+    with a `/` or `-` (`7/2020`, `2008/48/EC`), never a bare number (that is the article). CJK: every 2+ character
+    suffix of the run just before 第, the law's name (`依行政訴訟法` gives `行政訴訟法`).
+    """
+    words: list[str] = []
+    for raw in re.split(r"[\s,;:()«»\"'¿?¡!\[\]]+", query):
+        raw = raw.strip(".-")
+        w = raw.lower()
+        if not w or w.isdigit() or any("\u3040" <= ch <= "\u9fff" for ch in w):
+            continue
+        # ! A function word ("der", "nach", "del") is in half the titles and outvotes the
+        # abbreviation that names the law ("§ 272 InsO" lost to the VAG on "die", "der").
+        abbreviation = len(raw) >= 2 and sum(ch.isupper() for ch in raw) >= 2
+        if len(w) >= 5 or abbreviation or re.search(r"\d[/-]\d", w):
+            if w not in words:
+                words.append(w)
+    cjk: list[str] = []
+    for run in re.findall(r"([\u3040-\u9fff]{2,})第", query):
+        for k in range(len(run) - 1):
+            if run[k:] not in cjk:
+                cjk.append(run[k:])
+    return words, cjk
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("label")
     p.add_argument("--k", type=int, default=5)
     p.add_argument("--cap", type=int, default=0,
                    help="skip a lookup whose designations match more chunks than this (0: never)")
+    p.add_argument("--pool", type=int, default=0,
+                   help="rank by vector only the POOL matches whose title shares most words with"
+                        " the question (0: rank every match by vector)")
     p.add_argument("--out", type=Path)
     a = p.parse_args()
     cit = json.loads((ROOT / "config/citations.json").read_text(encoding="utf-8"))
@@ -129,7 +159,23 @@ def main() -> None:
                                 f" AND {sql_key} = ANY(%s) LIMIT %s) t", (cit["strip"], keys, a.cap + 1))
                     common = cur.fetchone()[0] > a.cap
                 v = vec(embed(prefix + q["query"])) if not common else None
-            if keys and not common:
+            if keys and not common and a.pool:
+                words, cjk = title_words(q["query"])
+                cur.execute(
+                    f"WITH m AS (SELECT id, ' ' || lower(regexp_replace(coalesce(about, '') || ' ' || coalesce(identifier, ''),"
+                    " '[][(),;:\"«»]|\\.(\\s|$)', ' ', 'g')) || ' ' t"
+                    f"  FROM {s}.chunks WHERE article IS NOT NULL AND {sql_key} = ANY(%s)"
+                    "   AND dense IS NOT NULL LIMIT %s),"
+                    " s AS (SELECT id, (SELECT count(*) FROM unnest(%s::text[]) w WHERE t LIKE '%% ' || w || ' %%')"
+                    "  + (SELECT count(*) FROM unnest(%s::text[]) w WHERE t LIKE '%%' || w || '%%') sc"
+                    "  FROM m),"
+                    " p AS (SELECT id FROM s WHERE sc = (SELECT max(sc) FROM s)"
+                    "   AND (sc > 0 OR (SELECT count(*) FROM s) <= %s) LIMIT %s)"
+                    f" SELECT c.id, c.identifier FROM p JOIN {s}.chunks c USING (id)"
+                    " ORDER BY c.dense <=> %s::halfvec LIMIT %s",
+                    (cit["strip"], keys, a.cap or 20000, words, cjk, a.pool, a.pool, v, a.k))
+                hits = cur.fetchall()
+            elif keys and not common:
                 cur.execute(
                     f"SELECT id, identifier FROM {s}.chunks WHERE article IS NOT NULL"
                     f" AND {sql_key} = ANY(%s) AND dense IS NOT NULL"

@@ -52,9 +52,11 @@ pub struct Config {
     /// How this domain's questions name an article (`CITATIONS_FILE`, `articles.rs`);
     /// `None`: only the Indonesian citations `identifier.rs` reads are looked up.
     pub article_forms: Option<Arc<crate::articles::ArticleForms>>,
-    /// `NAMED_ARTICLE_CAP`: a designation more chunks carry than this names no article
-    /// and is not looked up (`SearchOps::named_articles`).
+    /// `NAMED_ARTICLE_CAP`: at most this many chunks carrying a named designation are
+    /// scored on their title (`SearchOps::named_articles`).
     pub named_article_cap: i64,
+    /// `NAMED_ARTICLE_POOL`: the best-titled of them ranked by meaning.
+    pub named_article_pool: i64,
     /// How many probed clusters go into one statement.
     ///
     /// ! A **latency** dial, ✗ a memory one. Measured engine peak RSS is flat
@@ -201,7 +203,8 @@ impl Default for Config {
             two_level_from: 8192,
             named_chunks: 5,
             article_forms: None,
-            named_article_cap: 5000,
+            named_article_cap: 20_000,
+            named_article_pool: 30,
             cluster_batch: 1,
             per_cluster_k: 20,
             per_arm_k: 20,
@@ -2326,13 +2329,31 @@ impl Pipeline {
             let keys = forms.designations(query);
             if !keys.is_empty() {
                 let k = i64::try_from(self.cfg.named_chunks).unwrap_or(5);
-                let hits = self
+                // ! A failed lookup (a statement timeout on a cold disk) drops the lookup,
+                // ✗ the search: the arms below still answer the question on its meaning.
+                let (words, cjk) = crate::articles::title_terms(query);
+                let hits = match self
                     .ops
-                    .named_articles(&keys, qvec, k, self.cfg.named_article_cap)
-                    .await?;
+                    .named_articles(
+                        &keys,
+                        &words,
+                        &cjk,
+                        qvec,
+                        k,
+                        self.cfg.named_article_pool,
+                        self.cfg.named_article_cap,
+                    )
+                    .await
+                {
+                    Ok(h) => h,
+                    Err(e) => {
+                        progress.push(format!("named article {}: skipped, {e}", keys.join(", ")));
+                        Vec::new()
+                    }
+                };
                 progress.push(if hits.is_empty() {
                     format!(
-                        "named article {}: none, or too common to look up",
+                        "named article {}: none under a matching title",
                         keys.join(", ")
                     )
                 } else {

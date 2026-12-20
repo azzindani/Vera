@@ -386,17 +386,14 @@ impl Settings {
 
             pipeline: Config {
                 clusters_probed: parsed("CLUSTERS_PROBED", "positive integer", d.clusters_probed)?,
-                // ! 0 is valid and means one level: every leaf held and scanned, the
-                // routing every number before 2026-11-14 was measured with.
+                // ! 0 is valid: one level, the routing measured before 2026-11-14.
                 parents_probed: parsed("PARENTS_PROBED", "integer", d.parents_probed)?,
                 two_level_from: parsed("TWO_LEVEL_FROM", "integer", d.two_level_from)?,
                 named_chunks: parsed("NAMED_CHUNKS", "positive integer", d.named_chunks)?,
-                article_forms: None,
-                named_article_cap: parsed("NAMED_ARTICLE_CAP", "positive integer", 5000)?,
-                // ! Config, ✗ a constant, because §7.12 forbids a hardcoded
-                // limit — not because it trades memory for speed. Measured
-                // engine RSS is flat across it; what it buys is −182 ms
-                // (ARCHITECTURE.md §4).
+                named_article_cap: parsed("NAMED_ARTICLE_CAP", "positive integer", 20_000)?,
+                named_article_pool: parsed("NAMED_ARTICLE_POOL", "positive integer", 30)?,
+                // ! Config because §7.12 forbids a hardcoded limit, ✗ to trade memory for
+                // speed: RSS is flat across it; it buys −182 ms (ARCHITECTURE.md §4).
                 cluster_batch: parsed("CLUSTER_BATCH", "positive integer", d.cluster_batch)?,
                 per_cluster_k: parsed("PER_CLUSTER_K", "positive integer", d.per_cluster_k)?,
                 per_arm_k: parsed("PER_ARM_K", "positive integer", d.per_arm_k)?,
@@ -473,8 +470,9 @@ impl Settings {
                     topical: parsed("FACTOR_TOPICAL", "number", d.factor_weights.topical)?,
                 },
                 vocabulary: load_vocabulary()?,
-                // Replaced below, once the env weights above are known.
-                algorithms: d.algorithms.clone(),
+                // `algorithms` replaced below, once the env weights above are known;
+                // `article_forms` per domain, from CITATIONS_FILE (`open_domains`).
+                ..d
             },
         };
         // ! After the struct, because the fallback registry is built FROM the
@@ -531,12 +529,17 @@ impl Settings {
             });
         }
         // ! 0 or less looks every designation up and finds it too common every time.
-        if self.pipeline.named_article_cap <= 0 {
-            return Err(ConfigError::Invalid {
-                key: "NAMED_ARTICLE_CAP",
-                value: self.pipeline.named_article_cap.to_string(),
-                kind: "positive integer",
-            });
+        for (key, v) in [
+            ("NAMED_ARTICLE_CAP", self.pipeline.named_article_cap),
+            ("NAMED_ARTICLE_POOL", self.pipeline.named_article_pool),
+        ] {
+            if v <= 0 {
+                return Err(ConfigError::Invalid {
+                    key,
+                    value: v.to_string(),
+                    kind: "positive integer",
+                });
+            }
         }
         // ! A cosine bonus past 1 puts a named domain's worst result above every other
         // domain's best: the merge would be grouped, without saying so.

@@ -1037,19 +1037,30 @@ impl SearchOps {
     }
 
     /// The chunks whose stored `article` has one of `keys` as its designation
-    /// (`public.vera_article_key`, `migrations/0008_article_key.sql`), nearest the query
-    /// first, at most `k`; none when more than `cap` chunks carry them.
+    /// (`public.vera_article_key`, `migrations/0008_article_key.sql`), best-titled first,
+    /// then nearest the query, at most `k`.
     ///
-    /// ! The cap, ✗ ranking them all: "article 3" is carried by hundreds of thousands of
-    /// chunks in a gazette, and ordering every one by distance is a scan the query path
-    /// does not do (`CLAUDE.md` §7.5). A designation that common names no article.
+    /// At most `cap` matches are scored on their title (`about` and `identifier`): one
+    /// point for each of `words` it holds whole, and for each of `cjk` it holds at all.
+    /// Only the best-scoring `pool` are ranked by meaning, and none when no match scores
+    /// and there are more than `pool`.
+    ///
+    /// ! Scored by title, ✗ all ranked by meaning: "section 7" is 2,161 chunks in `ca_laws`,
+    /// and ordering them by distance read every vector from disk, 11.8 s cold (measured
+    /// 2026-12-20), past the statement timeout. A title is read from the row; a vector
+    /// from TOAST.
+    ///
     /// # Errors
     /// Database failure.
+    #[allow(clippy::too_many_arguments)]
     pub async fn named_articles(
         &self,
         keys: &[String],
+        words: &[String],
+        cjk: &[String],
         query: &[f32],
         k: i64,
+        pool: i64,
         cap: i64,
     ) -> Result<Vec<ExactHit>, StoreError> {
         if keys.is_empty() {
@@ -1059,19 +1070,33 @@ impl SearchOps {
         let rows = c
             .query(
                 "WITH m AS (
-                     SELECT id, article, chapter, identifier, dense FROM chunks
+                     SELECT id, ' ' || lower(regexp_replace(
+                                coalesce(about, '') || ' ' || coalesce(identifier, ''),
+                                '[][(),;:\"«»]|\\.(\\s|$)', ' ', 'g')) || ' ' AS t
+                       FROM chunks
                       WHERE article IS NOT NULL AND public.vera_article_key(article) = ANY($1)
                         AND indexable AND dense IS NOT NULL
-                      LIMIT $4 + 1
+                      LIMIT $7::bigint
+                 ), s AS (
+                     SELECT id,
+                            (SELECT count(*) FROM unnest($2::text[]) w
+                              WHERE t LIKE '% ' || w || ' %')
+                          + (SELECT count(*) FROM unnest($3::text[]) w
+                              WHERE t LIKE '%' || w || '%') AS sc
+                       FROM m
+                 ), p AS (
+                     SELECT id FROM s
+                      WHERE sc = (SELECT max(sc) FROM s)
+                        AND (sc > 0 OR (SELECT count(*) FROM s) <= $6::bigint)
+                      LIMIT $6::bigint
                  )
-                 SELECT id, article, chapter, identifier, (SELECT count(*) FROM m)
-                   FROM m ORDER BY dense <=> $2::text::halfvec, id LIMIT $3",
-                &[&keys, &dense_literal(query), &k, &cap],
+                 SELECT c.id, c.article, c.chapter, c.identifier
+                   FROM p JOIN chunks c USING (id)
+                  ORDER BY c.dense <=> $4::text::halfvec, c.id
+                  LIMIT $5::bigint",
+                &[&keys, &words, &cjk, &dense_literal(query), &k, &pool, &cap],
             )
             .await?;
-        if rows.first().is_some_and(|r| r.get::<_, i64>(4) > cap) {
-            return Ok(Vec::new());
-        }
         Ok(rows
             .iter()
             .map(|r| {

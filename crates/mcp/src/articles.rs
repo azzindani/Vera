@@ -123,6 +123,56 @@ impl ArticleForms {
     }
 }
 
+/// What a law's title may share with the question, as `SearchOps::named_articles` scores
+/// the chunks carrying a designation: `(words, cjk)`.
+///
+/// ! Without it, "section 7" is two thousand chunks in one corpus and ranking them all by
+/// meaning read every vector from disk (12 s, measured): the lookup timed out. Scored by
+/// title, only the best-titled few are ranked by meaning.
+///
+/// Words, matched whole: 5+ letters, an abbreviation (two capitals: `ZKG`, `InsO`), or a
+/// number with `/` or `-` (`7/2020`, `2008/48/EC`); never a bare number, which is the
+/// article. ! A function word ("der", "nach", "del") is in half the titles and outvoted the
+/// abbreviation naming the law (`§ 272 InsO` lost to the `VAG` on "die" and "der").
+/// CJK, matched as substrings: every 2+ character suffix of the run just before 第, the
+/// law's name (`依行政訴訟法` gives `行政訴訟法`, `政訴訟法`, ...).
+pub(crate) fn title_terms(query: &str) -> (Vec<String>, Vec<String>) {
+    let is_cjk = |c: char| ('\u{3040}'..='\u{9fff}').contains(&c);
+    let mut words: Vec<String> = Vec::new();
+    for raw in query.split(|c: char| c.is_whitespace() || ",;:()«»\"'¿?¡![]".contains(c)) {
+        let raw = raw.trim_matches(|c| c == '.' || c == '-');
+        let w = raw.to_lowercase();
+        if w.is_empty() || w.chars().all(|c| c.is_ascii_digit()) || w.chars().any(is_cjk) {
+            continue;
+        }
+        let abbreviation = raw.chars().filter(|c| c.is_uppercase()).count() >= 2;
+        let numbered = w.as_bytes().windows(3).any(|t| {
+            t[0].is_ascii_digit() && (t[1] == b'/' || t[1] == b'-') && t[2].is_ascii_digit()
+        });
+        if (w.chars().count() >= 5 || abbreviation || numbered) && !words.contains(&w) {
+            words.push(w);
+        }
+    }
+    let mut cjk: Vec<String> = Vec::new();
+    let chars: Vec<char> = query.chars().collect();
+    for (i, c) in chars.iter().enumerate() {
+        if *c != '\u{7b2c}' {
+            continue;
+        }
+        let start = chars[..i]
+            .iter()
+            .rposition(|c| !is_cjk(*c))
+            .map_or(0, |p| p + 1);
+        for k in start..i.saturating_sub(1) {
+            let s: String = chars[k..i].iter().collect();
+            if !cjk.contains(&s) {
+                cjk.push(s);
+            }
+        }
+    }
+    (words, cjk)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -198,6 +248,28 @@ mod tests {
                 .designations("Combien coûte un permis ?")
                 .is_empty()
         );
+    }
+
+    #[test]
+    fn a_title_is_matched_on_the_words_that_name_the_law() {
+        let (w, c) = title_terms("Según el artículo 5 del Decreto-ley 7/2020, ¿qué ocurre?");
+        assert_eq!(w, ["según", "artículo", "decreto-ley", "7/2020", "ocurre"]);
+        assert!(c.is_empty());
+        let (w, _) = title_terms("Wann kann ein Verbraucher nach § 48 ZKG bei der BaFin");
+        assert_eq!(w, ["verbraucher", "zkg", "bafin"]);
+        let (w, _) = title_terms("under Directive 2008/48/EC, Article 4.");
+        assert_eq!(w, ["under", "directive", "2008/48/ec", "article"]);
+    }
+
+    #[test]
+    fn a_cjk_law_is_the_run_before_its_article() {
+        let (w, c) = title_terms("依行政訴訟法第43條,第三人");
+        assert!(w.is_empty());
+        assert_eq!(
+            c,
+            ["依行政訴訟法", "行政訴訟法", "政訴訟法", "訴訟法", "訟法"]
+        );
+        assert_eq!(title_terms("民法第七百一条で").1, ["民法"]);
     }
 
     #[test]
