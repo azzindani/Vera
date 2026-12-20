@@ -134,6 +134,26 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-20 · a second round inside the first law (`ROUND_DOCUMENTS=1`), served
+
+The later round of the table below, searching inside the first regulation of the ranking
+instead of the first three (`DENSE_TAIL_FROM=10 ROUNDS=2 ROUND_DOCUMENTS=1`; `all1220rd1`,
+`h1220rd1`). It finds what three did: thirteen sets **72.9/81.8/86.5/88.4/90.1** (three laws
+72.9/81.8/86.5/88.4/90.1), human **31.5/40.9/45.3/48.6/50.8** (the same). Against the layer
+alone: Japan @20 85.2 → 91.1, Norway @15 87.0 → 91.9, France @25 66.4 → 68.8, Spain @25 87.4 →
+89.7; one question fewer in Austria and Germany @20 and in the EU @25, three of 468 in Indonesia
+@25 (89.1 → 88.5). Off-topic refused 182/236, right domain 1802, as before. The bench, human
+questions, 60 requests:
+
+| | 1 client p50/p95 ms | 4 clients p50/p95 ms |
+|---|---|---|
+| layer on, no round | 1105 / 1521 | 1667 / 2584 |
+| **round in the first law** | **1417 / 1885** | **2015 / 2902** |
+| round in the first three | 4362 / 7547 | 3315 / 5310 |
+
+Served (`vera-std` recreated with the three settings). ! A deployment choice, ✗ the engine's
+default: `ROUNDS` stays 1 in `.env.example`, so a deployment opts in.
+
 ### 2026-12-20 · the ranking layer on in `std` (`algorithms.rules.json`), served
 
 Every `std` domain ranked with `algorithms.no_prior.json`, whose all-zero weights make the
