@@ -134,6 +134,49 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-20 · the ranking layer on in `std` (`algorithms.rules.json`), served
+
+Every `std` domain ranked with `algorithms.no_prior.json`, whose all-zero weights make the
+composition inert (`Composition::is_inert`), and `Pipeline::ranking_on` then switches off the
+whole ranking layer, ✗ only the metadata priors: the revoked-below-revoker order (`SCORING.md`
+§11, so Spain's loaded repeal records never reordered anything), the in-document order (an
+article above its own explanation, operative text before definitions) and the later rounds.
+`config/algorithms.rules.json` is `no_prior` with `relevance_floor` 0.01: every metadata weight
+still 0, the layer on. The settings of 2026-12-17 otherwise (`all1220rules`, `h1220rules`;
+`all1220rounds`, `h1220rounds` add `DENSE_TAIL_FROM=10 ROUNDS=2`):
+
+| set @5/10/15/20/25 | served before (`all1220off`) | layer on | + rounds |
+|---|---|---|---|
+| Austria | 84.6/87.7/88.5/90.0/93.1 | 84.6/87.7/90.0/91.5/93.8 | 84.6/87.7/90.8/90.8/93.8 |
+| Canada | 75.4/83.3/88.6/90.4/92.1 | 75.4/84.2/89.5/92.1/92.1 | 75.4/84.2/90.4/93.0/93.0 |
+| Germany | 80.2/89.3/91.7/93.4/95.0 | 83.5/90.9/92.6/95.0/95.0 | 83.5/90.9/92.6/94.2/95.9 |
+| Spain | 60.9/74.7/81.6/81.6/87.4 | 62.1/**73.6**/81.6/82.8/87.4 | 62.1/**72.4**/81.6/83.9/88.5 |
+| EU | 58.0/73.9/80.7/81.8/84.1 | 58.0/73.9/80.7/83.0/85.2 | 58.0/73.9/81.8/83.0/84.1 |
+| France | 52.0/59.2/60.8/62.4/66.4 | 52.0/**58.4/60.0**/62.4/66.4 | 52.0/**58.4**/62.4/64.0/68.8 |
+| Hong Kong | 77.1/87.8/88.5/90.1/91.6 | 77.9/87.8/88.5/90.8/91.6 | 77.9/87.8/88.5/90.8/91.6 |
+| Indonesia | 69.4/77.1/82.1/84.2/88.5 | 70.7/78.6/83.5/86.3/89.1 | 70.9/79.1/84.2/86.8/88.7 |
+| Japan | 65.9/79.3/83.0/85.2/90.4 | **65.2**/79.3/**82.2**/85.2/90.4 | **65.2**/79.3/87.4/91.1/91.9 |
+| Norway | 76.4/87.8/89.4/89.4/93.5 | 76.4/**85.4/87.0**/89.4/93.5 | 76.4/**85.4**/91.9/91.9/94.3 |
+| Taiwan | 93.0/97.2/97.9/99.3/99.3 | 93.0/97.2/97.9/99.3/99.3 | 93.0/97.2/97.9/99.3/100.0 |
+| UK | 69.2/85.5/91.5/91.5/92.3 | 70.1/85.5/91.5/92.3/92.3 | 70.1/85.5/93.2/93.2/93.2 |
+| US CFR | 73.0/81.7/84.3/86.1/87.8 | 73.0/81.7/84.3/86.1/88.7 | 73.0/81.7/84.3/87.0/88.7 |
+| **thirteen sets** | 72.2/81.4/84.9/86.4/89.4 | **72.8/81.7/85.2/87.5/89.7** | **72.9/81.8/86.5/88.4/90.1** |
+| **human, 181** | 30.4/39.8/44.8/48.6/50.8 | **31.5/40.9**/44.8/48.6/50.8 | **31.5/40.9/45.3**/48.6/50.8 |
+
+Off-topic refused 182/236 and right domain 1802 in all three. No set loses @25 either way; the
+dips (bold) are 1-3 questions at @5-@15, and Norway churns both ways (no086 2 → 24, no110 26 →
+8). The bench, human questions, 60 requests (`harness/load_test.py`):
+
+| | 1 client p50/p95 ms | 4 clients p50/p95 ms |
+|---|---|---|
+| layer on | 1105 / 1521 | 1667 / 2584 |
+| + rounds | 4362 / 7547 | 3315 / 5310 |
+
+**Served: the layer on** (`vera-std` recreated, `config/domains.std.json` names
+`algorithms.rules.json` for every domain). Rounds are +0.4-1.3 more for four times the latency,
+and `CLAUDE.md` §5.10 escalates effort on measured disagreement, ✗ by default: they stay off
+until they cost less.
+
 ### 2026-12-20 · case law as domains, and `DOMAIN_NAMED_BONUS`: measured
 
 **French and EU case law** (`fr_juri` 1,444,545 passages, `eu_curia` 210,871), loaded and
