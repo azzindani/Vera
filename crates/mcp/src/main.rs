@@ -1229,6 +1229,31 @@ async fn verdicts_for<'a>(
     .await
 }
 
+/// One chosen domain as `search_many` searches it: its name, pipeline, whether its gate
+/// served, and the merge bonus it gets when the query names it (`DOMAIN_NAMED_BONUS`).
+fn searched(
+    v: &domains::Verdict<'_>,
+    query_lower: &str,
+    limits: Limits,
+) -> (String, Arc<Pipeline>, bool, f32) {
+    let named = v
+        .domain
+        .names
+        .iter()
+        .any(|n| domains::names(query_lower, n));
+    let bonus = if named {
+        limits.domain_named_bonus
+    } else {
+        0.0
+    };
+    (
+        v.domain.name.clone(),
+        v.domain.pipe.clone(),
+        v.serves,
+        bonus,
+    )
+}
+
 async fn dispatch(
     domains: &[domains::Domain],
     registry: &contract::Registry,
@@ -1283,23 +1308,7 @@ async fn dispatch(
                 // ! A domain chosen though its gate refuses was named by the query, or
                 // ranked first by evidence while another domain's gate served
                 // (`domains::select`): searched without asking that gate again.
-                let pipes = chosen
-                    .iter()
-                    .map(|v| {
-                        let named = v.domain.names.iter().any(|n| domains::names(&lower, n));
-                        let bonus = if named {
-                            limits.domain_named_bonus
-                        } else {
-                            0.0
-                        };
-                        (
-                            v.domain.name.clone(),
-                            v.domain.pipe.clone(),
-                            v.serves,
-                            bonus,
-                        )
-                    })
-                    .collect();
+                let pipes = chosen.iter().map(|v| searched(v, &lower, limits)).collect();
                 search_many(pipes, &args, limits).await
             };
             domains::attribute(&mut out, domains, alone);
