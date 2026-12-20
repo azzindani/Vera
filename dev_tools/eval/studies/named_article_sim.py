@@ -84,8 +84,8 @@ def title_words(query: str) -> tuple[list[str], list[str]]:
     """What a law's title may share with the question: (whole words, CJK names).
 
     Whole words: 5+ letters, an abbreviation (two capitals: `ZKG`, `InsO`), or a number
-    with a `/` or `-` (`7/2020`, `2008/48/EC`), never a bare number (that is the article). CJK: every 2+ character
-    suffix of the run just before 第, the law's name (`依行政訴訟法` gives `行政訴訟法`).
+    with a `/` or `-` (`7/2020`, `2008/48/EC`), never a bare number (that is the article). CJK: every pair of
+    adjacent characters in the run before 第, which holds the law's name.
     """
     words: list[str] = []
     for raw in re.split(r"[\s,;:()«»\"'¿?¡!\[\]]+", query):
@@ -102,8 +102,8 @@ def title_words(query: str) -> tuple[list[str], list[str]]:
     cjk: list[str] = []
     for run in re.findall(r"([\u3040-\u9fff]{2,})第", query):
         for k in range(len(run) - 1):
-            if run[k:] not in cjk:
-                cjk.append(run[k:])
+            if run[k:k + 2] not in cjk:
+                cjk.append(run[k:k + 2])
     return words, cjk
 
 

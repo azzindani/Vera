@@ -134,8 +134,10 @@ impl ArticleForms {
 /// number with `/` or `-` (`7/2020`, `2008/48/EC`); never a bare number, which is the
 /// article. ! A function word ("der", "nach", "del") is in half the titles and outvoted the
 /// abbreviation naming the law (`§ 272 InsO` lost to the `VAG` on "die" and "der").
-/// CJK, matched as substrings: every 2+ character suffix of the run just before 第, the
-/// law's name (`依行政訴訟法` gives `行政訴訟法`, `政訴訟法`, ...).
+/// CJK, matched as substrings: every pair of adjacent characters in the run before 第,
+/// which holds the law's name. ! Pairs, ✗ the run's suffixes: a Japanese question says
+/// `...施行令の平成三十年改正附則第三条`, whose only suffix a title holds is `附則`, and
+/// "附則 第三条" is in hundreds of laws (3 questions lost @10, measured 2026-12-20).
 pub(crate) fn title_terms(query: &str) -> (Vec<String>, Vec<String>) {
     let is_cjk = |c: char| ('\u{3040}'..='\u{9fff}').contains(&c);
     let mut words: Vec<String> = Vec::new();
@@ -163,8 +165,8 @@ pub(crate) fn title_terms(query: &str) -> (Vec<String>, Vec<String>) {
             .iter()
             .rposition(|c| !is_cjk(*c))
             .map_or(0, |p| p + 1);
-        for k in start..i.saturating_sub(1) {
-            let s: String = chars[k..i].iter().collect();
+        for pair in chars[start..i].windows(2) {
+            let s: String = pair.iter().collect();
             if !cjk.contains(&s) {
                 cjk.push(s);
             }
@@ -265,11 +267,13 @@ mod tests {
     fn a_cjk_law_is_the_run_before_its_article() {
         let (w, c) = title_terms("依行政訴訟法第43條,第三人");
         assert!(w.is_empty());
-        assert_eq!(
-            c,
-            ["依行政訴訟法", "行政訴訟法", "政訴訟法", "訴訟法", "訟法"]
-        );
+        assert_eq!(c, ["依行", "行政", "政訴", "訴訟", "訟法"]);
         assert_eq!(title_terms("民法第七百一条で").1, ["民法"]);
+        let (_, c) = title_terms("共済組合法施行令の改正附則第三条");
+        assert!(
+            c.contains(&"施行".to_owned()) && c.contains(&"附則".to_owned()),
+            "{c:?}"
+        );
     }
 
     #[test]
