@@ -1389,7 +1389,10 @@ mod tests {
         // Japan's own order puts j2 (0.60) before j3 (0.65): the merge never reorders it.
         let jp = reply(&[("j1", 0.70), ("j2", 0.60), ("j3", 0.65)]);
         let de = reply(&[("d1", 0.68), ("d2", 0.62)]);
-        let out = merge(vec![("jp".into(), 0.0, jp), ("de".into(), 0.0, de)], Merge::Dense);
+        let out = merge(
+            vec![("jp".into(), 0.0, jp), ("de".into(), 0.0, de)],
+            Merge::Dense,
+        );
         // `top_k` is the winner's: 3 here (no `applied`, so its own list's length).
         let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
         assert_eq!(ids, ["j1", "d1", "d2"]);
@@ -1402,27 +1405,51 @@ mod tests {
         // de is ahead on every cosine; the query named Japan, and 0.05 lifts j1 over d1.
         let jp = reply(&[("j1", 0.66), ("j2", 0.60)]);
         let de = reply(&[("d1", 0.68), ("d2", 0.62)]);
-        let out = merge(vec![("de".into(), 0.0, de), ("jp".into(), 0.05, jp)], Merge::Dense);
+        let out = merge(
+            vec![("de".into(), 0.0, de), ("jp".into(), 0.05, jp)],
+            Merge::Dense,
+        );
         let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
         // top_k is the winner's 2: j1 at 0.71 over d1's 0.68, then d1 over j2's 0.65.
         assert_eq!(ids, ["j1", "d1"]);
-        assert!((out.results[0].scores.dense - 0.66).abs() < 1e-6, "the cosine, unchanged");
+        assert!(
+            (out.results[0].scores.dense - 0.66).abs() < 1e-6,
+            "the cosine, unchanged"
+        );
     }
 
     #[test]
     fn a_domain_searched_when_named_needs_its_name_in_the_query() {
         let n = vec!["cour de cassation".to_owned(), "jurisprudence".to_owned()];
-        assert!(may_search(false, &n, "délai de préavis"), "an ordinary domain always");
-        assert!(!may_search(true, &n, "délai de préavis en cas de licenciement"));
-        assert!(may_search(true, &n, "que dit la jurisprudence sur le préavis ?"));
-        assert!(may_search(true, &n, "un arrêt de la cour de cassation sur le préavis"));
+        assert!(
+            may_search(false, &n, "délai de préavis"),
+            "an ordinary domain always"
+        );
+        assert!(!may_search(
+            true,
+            &n,
+            "délai de préavis en cas de licenciement"
+        ));
+        assert!(may_search(
+            true,
+            &n,
+            "que dit la jurisprudence sur le préavis ?"
+        ));
+        assert!(may_search(
+            true,
+            &n,
+            "un arrêt de la cour de cassation sur le préavis"
+        ));
     }
 
     #[test]
     fn grouped_merge_keeps_every_domains_list_whole() {
         let jp = reply(&[("j1", 0.70), ("j2", 0.60)]);
         let de = reply(&[("d1", 0.99), ("j1", 0.98)]);
-        let out = merge(vec![("jp".into(), 0.0, jp), ("de".into(), 0.0, de)], Merge::Grouped);
+        let out = merge(
+            vec![("jp".into(), 0.0, jp), ("de".into(), 0.0, de)],
+            Merge::Grouped,
+        );
         let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
         assert_eq!(ids, ["j1", "j2", "d1"], "winner first; an id seen once");
     }

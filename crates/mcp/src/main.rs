@@ -1287,8 +1287,17 @@ async fn dispatch(
                     .iter()
                     .map(|v| {
                         let named = v.domain.names.iter().any(|n| domains::names(&lower, n));
-                        let bonus = if named { limits.domain_named_bonus } else { 0.0 };
-                        (v.domain.name.clone(), v.domain.pipe.clone(), v.serves, bonus)
+                        let bonus = if named {
+                            limits.domain_named_bonus
+                        } else {
+                            0.0
+                        };
+                        (
+                            v.domain.name.clone(),
+                            v.domain.pipe.clone(),
+                            v.serves,
+                            bonus,
+                        )
                     })
                     .collect();
                 search_many(pipes, &args, limits).await
