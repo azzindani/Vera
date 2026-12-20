@@ -20,6 +20,19 @@ use store::{CorpusMeta, SearchOps, sparse_literal};
 use crate::bm25::QueryVectorizer;
 use crate::identifier;
 
+/// ! Refused, ✗ served without it: with `CITATIONS_FILE` set, a lookup against a function
+/// the database does not have fails every query that names an article (`CLAUDE.md` §7.12).
+async fn guard_article_key(ops: &SearchOps, cfg: &Config) -> Result<(), StartupError> {
+    if cfg.article_forms.is_some() && !ops.has_article_key().await? {
+        return Err(StartupError::CorpusVocabulary {
+            why: "CITATIONS_FILE is set but this database has no public.vera_article_key: \
+                  apply migrations/0008_article_key.sql to the schema"
+                .to_owned(),
+        });
+    }
+    Ok(())
+}
+
 /// Tunables. ! Config, ✗ constants (`CLAUDE.md` §7.12) — bigger hardware and
 /// bigger corpora move these without touching code.
 #[derive(Debug, Clone)]
@@ -36,6 +49,12 @@ pub struct Config {
     /// Chunks a named reference contributes, ranked first (`exact_arm`). The named
     /// article's chunks, or the named regulation's best matches to the query.
     pub named_chunks: usize,
+    /// How this domain's questions name an article (`CITATIONS_FILE`, `articles.rs`);
+    /// `None`: only the Indonesian citations `identifier.rs` reads are looked up.
+    pub article_forms: Option<Arc<crate::articles::ArticleForms>>,
+    /// `NAMED_ARTICLE_CAP`: a designation more chunks carry than this names no article
+    /// and is not looked up (`SearchOps::named_articles`).
+    pub named_article_cap: i64,
     /// How many probed clusters go into one statement.
     ///
     /// ! A **latency** dial, ✗ a memory one. Measured engine peak RSS is flat
@@ -181,6 +200,8 @@ impl Default for Config {
             parents_probed: 8,
             two_level_from: 8192,
             named_chunks: 5,
+            article_forms: None,
+            named_article_cap: 5000,
             cluster_batch: 1,
             per_cluster_k: 20,
             per_arm_k: 20,
@@ -689,8 +710,7 @@ impl Pipeline {
                 .map_err(|e| StartupError::CorpusVocabulary { why: e.to_string() })?;
             vocab_source = "corpus_meta (declared by the corpus)";
         }
-        let cfg = cfg;
-
+        guard_article_key(&ops, &cfg).await?;
         guard_vocabulary(&cfg, vocab_source)?;
         eprintln!(
             "[vera] scoring vocabulary \u{b7} {vocab_source} \u{b7} {} authority labels, \
@@ -2297,6 +2317,38 @@ impl Pipeline {
                         id: h.id,
                         matched_on: h.matched_on,
                     });
+                }
+            }
+        }
+        // Every other language's named article (`articles.rs`): looked up by its
+        // designation, nearest the query first, after the regulations named above.
+        if let Some(forms) = &self.cfg.article_forms {
+            let keys = forms.designations(query);
+            if !keys.is_empty() {
+                let k = i64::try_from(self.cfg.named_chunks).unwrap_or(5);
+                let hits = self
+                    .ops
+                    .named_articles(&keys, qvec, k, self.cfg.named_article_cap)
+                    .await?;
+                progress.push(if hits.is_empty() {
+                    format!(
+                        "named article {}: none, or too common to look up",
+                        keys.join(", ")
+                    )
+                } else {
+                    format!(
+                        "named article {}: {} chunks (routing bypassed)",
+                        keys.join(", "),
+                        hits.len()
+                    )
+                });
+                for h in hits {
+                    if !out.iter().any(|e| e.id == h.id) {
+                        out.push(ExactMatch {
+                            id: h.id,
+                            matched_on: h.matched_on,
+                        });
+                    }
                 }
             }
         }

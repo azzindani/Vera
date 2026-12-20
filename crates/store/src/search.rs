@@ -1036,6 +1036,71 @@ impl SearchOps {
             .collect())
     }
 
+    /// The chunks whose stored `article` has one of `keys` as its designation
+    /// (`public.vera_article_key`, `migrations/0008_article_key.sql`), nearest the query
+    /// first, at most `k`; none when more than `cap` chunks carry them.
+    ///
+    /// ! The cap, ✗ ranking them all: "article 3" is carried by hundreds of thousands of
+    /// chunks in a gazette, and ordering every one by distance is a scan the query path
+    /// does not do (`CLAUDE.md` §7.5). A designation that common names no article.
+    /// # Errors
+    /// Database failure.
+    pub async fn named_articles(
+        &self,
+        keys: &[String],
+        query: &[f32],
+        k: i64,
+        cap: i64,
+    ) -> Result<Vec<ExactHit>, StoreError> {
+        if keys.is_empty() {
+            return Ok(Vec::new());
+        }
+        let c = self.client().await?;
+        let rows = c
+            .query(
+                "WITH m AS (
+                     SELECT id, article, chapter, identifier, dense FROM chunks
+                      WHERE article IS NOT NULL AND public.vera_article_key(article) = ANY($1)
+                        AND indexable AND dense IS NOT NULL
+                      LIMIT $4 + 1
+                 )
+                 SELECT id, article, chapter, identifier, (SELECT count(*) FROM m)
+                   FROM m ORDER BY dense <=> $2::text::halfvec, id LIMIT $3",
+                &[&keys, &dense_literal(query), &k, &cap],
+            )
+            .await?;
+        if rows.first().is_some_and(|r| r.get::<_, i64>(4) > cap) {
+            return Ok(Vec::new());
+        }
+        Ok(rows
+            .iter()
+            .map(|r| {
+                let ident: Option<String> = r.get(3);
+                ExactHit {
+                    id: r.get(0),
+                    matched_on: format!("article {}", ident.unwrap_or_default()),
+                    chapter: r.get(2),
+                    article: r.get(1),
+                }
+            })
+            .collect())
+    }
+
+    /// Whether `public.vera_article_key` exists: the named-article lookup needs it.
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn has_article_key(&self) -> Result<bool, StoreError> {
+        let c = self.client().await?;
+        let row = c
+            .query_one(
+                "SELECT to_regprocedure('public.vera_article_key(text)') IS NOT NULL",
+                &[],
+            )
+            .await?;
+        Ok(row.get(0))
+    }
+
     /// The chunks a query names: its regulation, and its article when it names one,
     /// best match to the query first (`ROADMAP.md` Stage 1).
     ///

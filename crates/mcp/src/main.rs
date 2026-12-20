@@ -8,6 +8,7 @@
 //! once, at startup, by [`Settings::from_env`]. See `docs/operations/CONFIGURATION.md` for
 //! the full table and `.env.example` for a working set.
 
+mod articles;
 mod bm25;
 mod domains;
 mod http;
@@ -292,6 +293,9 @@ struct Settings {
     /// retrieved for it names it too (`docs/design/FAILURE_MODES.md` §4). `None`: no rule
     /// beyond what each corpus declares.
     jurisdictions_file: Option<std::path::PathBuf>,
+    /// `CITATIONS_FILE`: how questions name an article, per language (`articles.rs`).
+    /// `None`: only Indonesian citations are looked up, as before 2026-12-20.
+    citations_file: Option<std::path::PathBuf>,
     /// `LANGUAGES_FILE`: how a query's language is told (`domains::Languages`).
     languages_file: Option<std::path::PathBuf>,
     /// `GUIDE_FILE`: how to work with what the engine returns, sent to every client as MCP
@@ -347,6 +351,7 @@ impl Settings {
             bm25_vocab: required("BM25_VOCAB")?.into(),
             domains_file: optional_path("DOMAINS_FILE"),
             jurisdictions_file: optional_path("JURISDICTIONS_FILE"),
+            citations_file: optional_path("CITATIONS_FILE"),
             languages_file: optional_path("LANGUAGES_FILE"),
             guide_file: optional_path("GUIDE_FILE"),
             domain_language_bonus: parsed("DOMAIN_LANGUAGE_BONUS", "number", 0.0f32)?,
@@ -386,6 +391,8 @@ impl Settings {
                 parents_probed: parsed("PARENTS_PROBED", "integer", d.parents_probed)?,
                 two_level_from: parsed("TWO_LEVEL_FROM", "integer", d.two_level_from)?,
                 named_chunks: parsed("NAMED_CHUNKS", "positive integer", d.named_chunks)?,
+                article_forms: None,
+                named_article_cap: parsed("NAMED_ARTICLE_CAP", "positive integer", 5000)?,
                 // ! Config, ✗ a constant, because §7.12 forbids a hardcoded
                 // limit — not because it trades memory for speed. Measured
                 // engine RSS is flat across it; what it buys is −182 ms
@@ -521,6 +528,14 @@ impl Settings {
                 key: "DOMAIN_BASELINE_WEIGHT",
                 value: self.domain_baseline_weight.to_string(),
                 kind: "number from 0 to 1",
+            });
+        }
+        // ! 0 or less looks every designation up and finds it too common every time.
+        if self.pipeline.named_article_cap <= 0 {
+            return Err(ConfigError::Invalid {
+                key: "NAMED_ARTICLE_CAP",
+                value: self.pipeline.named_article_cap.to_string(),
+                kind: "positive integer",
             });
         }
         // ! A cosine bonus past 1 puts a named domain's worst result above every other
@@ -818,8 +833,15 @@ async fn open_domains(
     let mut provider: Option<(Arc<embed::HttpProvider>, String, i32)> = None;
     let mut pools = Pools::new(s, &entries)?;
     let gate = foreign_gate(s, &entries)?;
+    let citations = match &s.citations_file {
+        Some(path) => Some(articles::Citations::load(path)?),
+        None => None,
+    };
     for entry in &entries {
-        opened.push(open_domain(s, entry, &mut provider, &mut pools, &gate).await?);
+        let forms = citations
+            .as_ref()
+            .and_then(|c| c.for_languages(&entry.languages));
+        opened.push(open_domain(s, entry, &mut provider, &mut pools, &gate, forms).await?);
     }
     let registry = domains::merged_registry(&opened);
     Ok((opened, registry))
@@ -972,6 +994,7 @@ async fn open_domain(
     provider: &mut Option<(Arc<embed::HttpProvider>, String, i32)>,
     pools: &mut Pools,
     (foreign, served): &(Vec<String>, Vec<String>),
+    article_forms: Option<Arc<articles::ArticleForms>>,
 ) -> Result<domains::Domain, Box<dyn std::error::Error>> {
     let ops = pools.ops(s, entry).await?;
 
@@ -1022,6 +1045,7 @@ async fn open_domain(
     let mut cfg = s.pipeline.clone();
     cfg.gate_foreign.clone_from(foreign);
     cfg.gate_served.clone_from(served);
+    cfg.article_forms = article_forms;
     cfg.country = entry
         .country
         .clone()
@@ -1863,6 +1887,7 @@ mod tests {
             bm25_vocab: "/vocab/corpus.bm25.json".into(),
             domains_file: None,
             jurisdictions_file: None,
+            citations_file: None,
             languages_file: None,
             guide_file: None,
             domain_language_bonus: 0.0,
@@ -1932,6 +1957,14 @@ mod tests {
         assert!(e.to_string().contains("DOMAIN_BASELINE_WEIGHT"), "{e}");
         s.domain_baseline_weight = 1.0;
         assert!(s.validate().is_ok());
+    }
+
+    #[test]
+    fn a_named_article_cap_of_zero_is_refused() {
+        let mut s = settings();
+        s.pipeline.named_article_cap = 0;
+        let e = s.validate().unwrap_err();
+        assert!(e.to_string().contains("NAMED_ARTICLE_CAP"), "{e}");
     }
 
     #[test]

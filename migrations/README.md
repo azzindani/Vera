@@ -16,6 +16,7 @@ What lives here is what a corpus needs *after* ingestion, applied by hand:
 | `0005_corpus_canary.sql` | the corpus's own canary: a sentence and its vector, from the Ravel bundle |
 | `0006_gate_foreign.sql` | the foreign jurisdictions the domain gate refuses unless retrieved text names them (`ROADMAP.md` Stage 1) |
 | `0007_region_scope.sql` | `enacting_body` as a filterable field of `chunks_bm25`, and `corpus_regions`, the region names a question is matched against: the region arm (`ROADMAP.md` Stage 3) |
+| `0008_article_key.sql` | `public.vera_article_key` and an index on it: the named-article lookup in every language (`CITATIONS_FILE`, `crates/mcp/src/articles.rs`); per schema, ✗ applied by `ravel db prepare` yet |
 
 `ravel db prepare` (Ravel) applies the same guard and indexes as part of making a database ready; these files remain the manual path for a corpus loaded some other way.
 

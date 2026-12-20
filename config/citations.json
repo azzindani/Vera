@@ -1,0 +1,19 @@
+{
+ "_comment": [
+  "How a question names an article, per language (LANGUAGES_FILE codes), and how a corpus stores it.",
+  "Each pattern is a case-insensitive regular expression whose first group is the article's designation as a question writes it ('D615-28', '55', '522.34', 'veinte', '四十三', '57').",
+  "`strip` removes the words a corpus stores around a designation ('art.', '§', 'Artículo', '第 … 條'), so a stored `article` and a question's designation compare as one normalised key: lowercased, spaces removed.",
+  "CANDIDATE, measured offline first (dev_tools/eval/studies/named_article_sim.py); no engine reads it yet."
+ ],
+ "strip": "^(?:art(?:icle|ículo|iculo|ikel|\\.)?|section|sec\\.|s\\.|§+|第)\\s*|\\s*(?:條|条|§)$",
+ "languages": {
+  "fr": ["\\bart(?:icle|\\.)s?\\s+((?:[LRDA]\\.?\\s?)?\\d+(?:[-.]\\d+)*(?:\\s?(?:bis|ter|quater))?)\\b"],
+  "de": ["§§?\\s*(\\d+[a-z]?(?:\\.\\d+)*)", "\\bart(?:ikel|\\.)\\s*(\\d+[a-z]?)\\b"],
+  "en": ["\\b(?:section|sec\\.|s\\.)\\s*(\\d+[A-Z]{0,2}(?:\\.\\d+)*)", "\\barticle\\s+(\\d+[a-z]?)\\b", "§\\s*(\\d+(?:\\.\\d+)*)", "\\b\\d+\\s+CFR\\s+(\\d+\\.\\d+)\\b"],
+  "es": ["\\bart[íi]culo\\s+(\\d+(?:\\s?bis)?|[a-záéíóúñ]+(?:\\s+y\\s+[a-záéíóúñ]+)?)\\b"],
+  "no": ["§\\s*(\\d+(?:-\\d+)?[a-z]?)"],
+  "fi": ["(\\d+[a-z]?)\\s*§"],
+  "ja": ["第([一二三四五六七八九十百千〇]+条(?:の[一二三四五六七八九十]+)?)"],
+  "zh": ["第\\s*(\\d+(?:-\\d+)?)\\s*條"]
+ }
+}
