@@ -304,6 +304,10 @@ struct Settings {
     /// `DOMAIN_BASELINE_WEIGHT`: × each domain's declared `baseline`, taken off its
     /// standing (`domains::gates`). 0: raw nearest chunks, as before 2026-12-17.
     domain_baseline_weight: f32,
+    /// `DOMAIN_NAMED_BONUS`: added to the dense cosine of a domain's results when merging,
+    /// if the query names its jurisdiction (`domains::merge`). 0: naming is ignored by the
+    /// merge, as before 2026-12-20.
+    domain_named_bonus: f32,
     max_concurrency: usize,
     transport: Transport,
     http_addr: String,
@@ -347,6 +351,7 @@ impl Settings {
             guide_file: optional_path("GUIDE_FILE"),
             domain_language_bonus: parsed("DOMAIN_LANGUAGE_BONUS", "number", 0.0f32)?,
             domain_baseline_weight: parsed("DOMAIN_BASELINE_WEIGHT", "number", 0.0f32)?,
+            domain_named_bonus: parsed("DOMAIN_NAMED_BONUS", "number", 0.0f32)?,
 
             max_concurrency: parsed("MAX_CONCURRENCY", "positive integer", 4usize)?,
             transport: parsed("TRANSPORT", "transport (stdio|http)", Transport::Stdio)?,
@@ -515,6 +520,15 @@ impl Settings {
             return Err(ConfigError::Invalid {
                 key: "DOMAIN_BASELINE_WEIGHT",
                 value: self.domain_baseline_weight.to_string(),
+                kind: "number from 0 to 1",
+            });
+        }
+        // ! A cosine bonus past 1 puts a named domain's worst result above every other
+        // domain's best: the merge would be grouped, without saying so.
+        if !(0.0..=1.0).contains(&self.domain_named_bonus) {
+            return Err(ConfigError::Invalid {
+                key: "DOMAIN_NAMED_BONUS",
+                value: self.domain_named_bonus.to_string(),
                 kind: "number from 0 to 1",
             });
         }
@@ -694,6 +708,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         domain_concurrency: s.domain_concurrency,
         domain_language_bonus: s.domain_language_bonus,
         domain_baseline_weight: s.domain_baseline_weight,
+        domain_named_bonus: s.domain_named_bonus,
     };
     let guide: Option<Arc<str>> = match &s.guide_file {
         None => None,
@@ -790,6 +805,7 @@ async fn open_domains(
             coverage: None,
             languages: Vec::new(),
             baseline: None,
+            when_named: false,
         }],
         Some(path) => {
             let body = std::fs::read_to_string(path)
@@ -1051,6 +1067,7 @@ async fn open_domain(
         names,
         languages,
         baseline: entry.baseline.unwrap_or(0.0),
+        when_named: entry.when_named,
         about,
     })
 }
@@ -1123,6 +1140,8 @@ pub(crate) struct Limits {
     pub(crate) domain_language_bonus: f32,
     /// `DOMAIN_BASELINE_WEIGHT` (`domains::gates`).
     pub(crate) domain_baseline_weight: f32,
+    /// `DOMAIN_NAMED_BONUS` (`domains::merge`).
+    pub(crate) domain_named_bonus: f32,
 }
 
 impl Server {
@@ -1245,7 +1264,11 @@ async fn dispatch(
             let Some(q) = args.get("query").and_then(Value::as_str) else {
                 return search_knowledge(&domains[0].pipe, &args).await;
             };
-            let verdicts = verdicts_for(domains, q, limits, languages).await;
+            let lower = q.to_lowercase();
+            let mut verdicts = verdicts_for(domains, q, limits, languages).await;
+            // ! Before selection and the refusal: a domain searched only when named is, for a
+            // query that does not name it, not there at all (`Entry::when_named`).
+            verdicts.retain(|v| domains::may_search(v.domain.when_named, &v.domain.names, &lower));
             let chosen = domains::select(&verdicts, q, limits.selection);
             // ! A query no domain serves is refused by the winner's own gate, as before,
             // unless `DOMAIN_NAMED=only` and a domain it names holds it.
@@ -1262,7 +1285,11 @@ async fn dispatch(
                 // (`domains::select`): searched without asking that gate again.
                 let pipes = chosen
                     .iter()
-                    .map(|v| (v.domain.name.clone(), v.domain.pipe.clone(), v.serves))
+                    .map(|v| {
+                        let named = v.domain.names.iter().any(|n| domains::names(&lower, n));
+                        let bonus = if named { limits.domain_named_bonus } else { 0.0 };
+                        (v.domain.name.clone(), v.domain.pipe.clone(), v.serves, bonus)
+                    })
                     .collect();
                 search_many(pipes, &args, limits).await
             };
@@ -1511,7 +1538,7 @@ fn parse_rewordings(args: &Value) -> Result<Vec<String>, &'static str> {
 /// and the request already holds one concurrency permit for all of them. The winner's
 /// failure fails the request; another domain's failure is reported and left out.
 async fn search_many(
-    pipes: Vec<(String, Arc<Pipeline>, bool)>,
+    pipes: Vec<(String, Arc<Pipeline>, bool, f32)>,
     args: &Value,
     limits: Limits,
 ) -> Value {
@@ -1521,7 +1548,8 @@ async fn search_many(
     };
     let permits = Arc::new(Semaphore::new(limits.domain_concurrency));
     let mut tasks = tokio::task::JoinSet::new();
-    for (i, (name, pipe, gated)) in pipes.into_iter().enumerate() {
+    let bonuses: Vec<f32> = pipes.iter().map(|p| p.3).collect();
+    for (i, (name, pipe, gated, _)) in pipes.into_iter().enumerate() {
         let (permits, q, rewordings, opts) =
             (permits.clone(), q.clone(), rewordings.clone(), opts.clone());
         tasks.spawn(async move {
@@ -1543,7 +1571,7 @@ async fn search_many(
     let mut failed = Vec::new();
     for (i, name, result) in done {
         match result {
-            Ok(r) => replies.push((name, r)),
+            Ok(r) => replies.push((name, bonuses[i], r)),
             Err(e) if i == 0 => {
                 return tools::error(
                     "search_knowledge",
@@ -1821,6 +1849,7 @@ mod tests {
             guide_file: None,
             domain_language_bonus: 0.0,
             domain_baseline_weight: 0.0,
+            domain_named_bonus: 0.0,
             max_concurrency: 4,
             transport: Transport::Http,
             http_addr: "0.0.0.0:8081".into(),
@@ -1884,6 +1913,16 @@ mod tests {
         let e = s.validate().unwrap_err();
         assert!(e.to_string().contains("DOMAIN_BASELINE_WEIGHT"), "{e}");
         s.domain_baseline_weight = 1.0;
+        assert!(s.validate().is_ok());
+    }
+
+    #[test]
+    fn a_named_bonus_past_one_is_refused() {
+        let mut s = settings();
+        s.domain_named_bonus = 1.5;
+        let e = s.validate().unwrap_err();
+        assert!(e.to_string().contains("DOMAIN_NAMED_BONUS"), "{e}");
+        s.domain_named_bonus = 0.05;
         assert!(s.validate().is_ok());
     }
 

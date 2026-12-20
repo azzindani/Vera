@@ -72,6 +72,14 @@ pub(crate) struct Entry {
     /// Absent: 0, never corrected.
     #[serde(default)]
     pub(crate) baseline: Option<f32>,
+    /// Searched only when the query names it (`jurisdiction`): `true` for a collection of
+    /// another kind than the question usually wants, which would otherwise answer it.
+    /// ! Measured 2026-12-20 (`EVAL.md` §3): French and EU case law served like any domain
+    /// took statute questions from the statutes, EU legislation 84.1 → 80.7 @25 and French
+    /// law 66.4 → 65.6, ✗ gaining anywhere. A person who wants a court's reading says so.
+    /// Absent: false, searched whenever its gate ranks it.
+    #[serde(default)]
+    pub(crate) when_named: bool,
 }
 
 fn default_dsn_env() -> String {
@@ -174,6 +182,8 @@ pub(crate) struct Domain {
     pub(crate) languages: Vec<String>,
     /// Its off-topic nearest chunk (`Entry::baseline`), 0 when undeclared.
     pub(crate) baseline: f32,
+    /// Searched only when the query names it (`Entry::when_named`).
+    pub(crate) when_named: bool,
     /// What the collection is and where it comes from, as a reply's `collections` gives it.
     pub(crate) about: About,
 }
@@ -404,6 +414,12 @@ pub(crate) enum Named {
     /// French law holds 0.68 of its words; its nearest chunk lies at 0.553, the cannabis
     /// question's in Canada's law at 0.674 (2026-12-20, `EVAL.md` §3).
     Legal,
+}
+
+/// Whether a domain may search `query_lower`: always, unless it is searched only when named
+/// (`Entry::when_named`) and the query names none of its names.
+pub(crate) fn may_search(when_named: bool, names_of: &[String], query_lower: &str) -> bool {
+    !when_named || names_of.iter().any(|n| names(query_lower, n))
 }
 
 /// Whether `query` names this jurisdiction. A Latin name is a whole word (`Japan` ✗ in
@@ -792,8 +808,13 @@ impl Merge {
 /// ! Fused and factor scores are ranks within one corpus and do not compare across
 /// corpora; only the dense cosine does. So `Dense` never reorders a domain's own list, it
 /// only decides which domain's next result comes next.
-pub(crate) fn merge(replies: Vec<(String, SearchResponse)>, how: Merge) -> SearchResponse {
-    let mut replies = replies.into_iter();
+///
+/// Each reply carries a bonus added to its results' cosines when `Dense` compares them
+/// (`DOMAIN_NAMED_BONUS`, given to the domains the query names): a person who names the
+/// place has said whose law they want. The scores reported are the cosines, unchanged.
+pub(crate) fn merge(replies: Vec<(String, f32, SearchResponse)>, how: Merge) -> SearchResponse {
+    let bonus: Vec<f32> = replies.iter().map(|r| r.1).collect();
+    let mut replies = replies.into_iter().map(|(n, _, r)| (n, r));
     let Some((first_name, mut out)) = replies.next() else {
         return SearchResponse::no_matching_domain("", Vec::new());
     };
@@ -835,8 +856,9 @@ pub(crate) fn merge(replies: Vec<(String, SearchResponse)>, how: Merge) -> Searc
                 let mut best: Option<(usize, f32)> = None;
                 for (i, h) in heads.iter().enumerate() {
                     if let Some(r) = h.front() {
-                        if best.is_none_or(|(_, d)| r.scores.dense > d) {
-                            best = Some((i, r.scores.dense));
+                        let at = r.scores.dense + bonus[i];
+                        if best.is_none_or(|(_, d)| at > d) {
+                            best = Some((i, at));
                         }
                     }
                 }
@@ -1367,7 +1389,7 @@ mod tests {
         // Japan's own order puts j2 (0.60) before j3 (0.65): the merge never reorders it.
         let jp = reply(&[("j1", 0.70), ("j2", 0.60), ("j3", 0.65)]);
         let de = reply(&[("d1", 0.68), ("d2", 0.62)]);
-        let out = merge(vec![("jp".into(), jp), ("de".into(), de)], Merge::Dense);
+        let out = merge(vec![("jp".into(), 0.0, jp), ("de".into(), 0.0, de)], Merge::Dense);
         // `top_k` is the winner's: 3 here (no `applied`, so its own list's length).
         let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
         assert_eq!(ids, ["j1", "d1", "d2"]);
@@ -1376,10 +1398,31 @@ mod tests {
     }
 
     #[test]
+    fn a_named_domain_s_bonus_decides_which_comes_next_and_reports_the_cosine() {
+        // de is ahead on every cosine; the query named Japan, and 0.05 lifts j1 over d1.
+        let jp = reply(&[("j1", 0.66), ("j2", 0.60)]);
+        let de = reply(&[("d1", 0.68), ("d2", 0.62)]);
+        let out = merge(vec![("de".into(), 0.0, de), ("jp".into(), 0.05, jp)], Merge::Dense);
+        let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
+        // top_k is the winner's 2: j1 at 0.71 over d1's 0.68, then d1 over j2's 0.65.
+        assert_eq!(ids, ["j1", "d1"]);
+        assert!((out.results[0].scores.dense - 0.66).abs() < 1e-6, "the cosine, unchanged");
+    }
+
+    #[test]
+    fn a_domain_searched_when_named_needs_its_name_in_the_query() {
+        let n = vec!["cour de cassation".to_owned(), "jurisprudence".to_owned()];
+        assert!(may_search(false, &n, "délai de préavis"), "an ordinary domain always");
+        assert!(!may_search(true, &n, "délai de préavis en cas de licenciement"));
+        assert!(may_search(true, &n, "que dit la jurisprudence sur le préavis ?"));
+        assert!(may_search(true, &n, "un arrêt de la cour de cassation sur le préavis"));
+    }
+
+    #[test]
     fn grouped_merge_keeps_every_domains_list_whole() {
         let jp = reply(&[("j1", 0.70), ("j2", 0.60)]);
         let de = reply(&[("d1", 0.99), ("j1", 0.98)]);
-        let out = merge(vec![("jp".into(), jp), ("de".into(), de)], Merge::Grouped);
+        let out = merge(vec![("jp".into(), 0.0, jp), ("de".into(), 0.0, de)], Merge::Grouped);
         let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
         assert_eq!(ids, ["j1", "j2", "d1"], "winner first; an id seen once");
     }
