@@ -134,6 +134,43 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-20 · case law as domains, and `DOMAIN_NAMED_BONUS`: measured
+
+**French and EU case law** (`fr_juri` 1,444,545 passages, `eu_curia` 210,871), loaded and
+given domains with fitted baselines (0.7759, 0.7226; `harness/domain_verdicts.py` on the 1,640
+calibration questions, then `studies/domain_baselines.py`). Served like any domain, judgments
+take statute questions from the statutes (`all1220case`, `h1220case`):
+
+| | @5/10/15/20/25 | right domain |
+|---|---|---|
+| thirteen sets, served (`all1220off`) | 72.2/81.4/84.9/86.4/89.4 | 1802/1897 |
+| thirteen sets, case law served | 71.9/81.2/84.6/86.0/89.2 (EU 84.1 → **80.7**, France 66.4 → **65.6**) | 1794/1890 |
+| human, served (`h1219cov`) | 30.4/39.8/44.8/48.6/50.8 | 138/175 |
+| human, case law served | 27.1/37.6/42.5/45.9/49.7 | 126/175 |
+
+Not served that way. A domain may now declare `when_named` (`Entry::when_named`): it is left
+out of selection unless the query names it. The case-law domains name only words that ask for
+judgments (`jurisprudence`, `Cour de cassation`, `case law`, `CJEU`, `preliminary ruling`, …),
+✗ a court as an institution: three statute questions in the sets name the Conseil
+constitutionnel, a cour d'appel or the Court of Justice, and French statutes say "décret en
+Conseil d'État" throughout. With it the human set is exactly the served one (`h1220pl0`), and
+`vera-std` serves both collections so.
+
+**`DOMAIN_NAMED_BONUS`** (added to a named domain's cosines in the dense merge), with each
+domain's jurisdiction extended by its subdivisions, capitals and largest cities (Wien, Linz,
+Calgary, 台南, …; names that are common words or other countries' places left out):
+
+| | bonus 0 | 0.05 | 0.1 |
+|---|---|---|---|
+| human @5/10/15/20/25 | 30.4/39.8/44.8/48.6/50.8 | 30.9/39.8/44.2/48.6/51.4 | 30.4/39.8/44.8/48.6/51.4 |
+| thirteen sets | (served) | | 72.1/81.2/84.8/86.2/89.4 (`all1220plb01`) |
+
+At 0.1, Austria @5/10/15/20 84.6/87.7/88.5/90.0 → **83.1/85.4/86.2/86.9**: seven Austrian
+questions that cite "die EU-Richtlinie" or "den USA" had EU or US law lifted above Austria's
+own (at005, at012, at096: 1 → 21). One human question gained (at_w02 32 → 15, ca_w08 9 → 2,
+eu_w06 1 → 9). Not served: a query names other jurisdictions as references more often than
+as the place it is about. The knob stays, 0 by default; the place names stay in the file.
+
 ### 2026-12-20 · `DOMAIN_NAMED=only`, measured and NOT served
 
 Found by the plain agent on the 181 human questions (`HUMAN.md` §8). "Under Canadian law, how
