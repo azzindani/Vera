@@ -339,6 +339,15 @@ struct Settings {
 }
 
 impl Settings {
+    /// The named-article lookup's limits (`NAMED_ARTICLE_*`, `articles.rs`), kept out of
+    /// `from_env` only for its length.
+    fn article_limits(p: &mut Config) -> Result<(), ConfigError> {
+        p.named_article_cap = parsed("NAMED_ARTICLE_CAP", "positive integer", 20_000)?;
+        p.named_article_pool = parsed("NAMED_ARTICLE_POOL", "positive integer", 30)?;
+        p.named_article_chunks = parsed("NAMED_ARTICLE_CHUNKS", "positive integer", 2)?;
+        Ok(())
+    }
+
     fn from_env() -> Result<Self, ConfigError> {
         let d = Config::default();
         let mut s = Self {
@@ -390,8 +399,6 @@ impl Settings {
                 parents_probed: parsed("PARENTS_PROBED", "integer", d.parents_probed)?,
                 two_level_from: parsed("TWO_LEVEL_FROM", "integer", d.two_level_from)?,
                 named_chunks: parsed("NAMED_CHUNKS", "positive integer", d.named_chunks)?,
-                named_article_cap: parsed("NAMED_ARTICLE_CAP", "positive integer", 20_000)?,
-                named_article_pool: parsed("NAMED_ARTICLE_POOL", "positive integer", 30)?,
                 // ! Config because §7.12 forbids a hardcoded limit, ✗ to trade memory for
                 // speed: RSS is flat across it; it buys −182 ms (ARCHITECTURE.md §4).
                 cluster_batch: parsed("CLUSTER_BATCH", "positive integer", d.cluster_batch)?,
@@ -475,6 +482,7 @@ impl Settings {
                 ..d
             },
         };
+        Self::article_limits(&mut s.pipeline)?;
         // ! After the struct, because the fallback registry is built FROM the
         // weights the environment just resolved. Reading ALGORITHMS_PATH first
         // would make `balanced` mean the compiled-in fit even where the

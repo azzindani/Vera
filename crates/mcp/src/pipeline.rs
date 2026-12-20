@@ -57,6 +57,11 @@ pub struct Config {
     pub named_article_cap: i64,
     /// `NAMED_ARTICLE_POOL`: the best-titled of them ranked by meaning.
     pub named_article_pool: i64,
+    /// `NAMED_ARTICLE_CHUNKS`: how many of those are put first. ! Fewer than
+    /// `named_chunks`: several laws carry one title score, and each chunk put first
+    /// pushes the rest down (2 vs 5, simulated: Recall@25 +7 vs +6 of 1,429, Norway's
+    /// loss gone).
+    pub named_article_chunks: usize,
     /// How many probed clusters go into one statement.
     ///
     /// ! A **latency** dial, ✗ a memory one. Measured engine peak RSS is flat
@@ -205,6 +210,7 @@ impl Default for Config {
             article_forms: None,
             named_article_cap: 20_000,
             named_article_pool: 30,
+            named_article_chunks: 2,
             cluster_batch: 1,
             per_cluster_k: 20,
             per_arm_k: 20,
@@ -2328,7 +2334,7 @@ impl Pipeline {
         if let Some(forms) = &self.cfg.article_forms {
             let keys = forms.designations(query);
             if !keys.is_empty() {
-                let k = i64::try_from(self.cfg.named_chunks).unwrap_or(5);
+                let k = i64::try_from(self.cfg.named_article_chunks).unwrap_or(2);
                 // ! A failed lookup (a statement timeout on a cold disk) drops the lookup,
                 // ✗ the search: the arms below still answer the question on its meaning.
                 let (words, cjk) = crate::articles::title_terms(query);
