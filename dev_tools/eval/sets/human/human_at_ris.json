@@ -1,11 +1,11 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "at_w01",
    "type": "human",
    "level": 3,
-   "query": "Mein Mann ist 61, hat 38 Jahre als Maurer gearbeitet und kann wegen der Bandscheiben nicht mehr auf die Baustelle. Kann er vorzeitig in Pension gehen, und wann gilt man als invalid?",
+   "query": "Mein Mann ist 61, hat 38 Jahre als Maurer im Waldviertel gearbeitet und kann wegen der Bandscheiben nicht mehr auf die Baustelle. Kann er vorzeitig in Pension gehen, und wann gilt man als invalid?",
    "answer_identifiers": [
     "§ 253 Allgemeines Sozialversicherungsgesetz",
     "§ 255 Allgemeines Sozialversicherungsgesetz"
@@ -13,7 +13,8 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Mein Mann ist 61, hat 38 Jahre als Maurer gearbeitet und kann wegen der Bandscheiben nicht mehr auf die Baustelle. Kann er vorzeitig in Pension gehen, und wann gilt man als invalid?"
   },
   {
    "id": "at_w02",
@@ -47,59 +48,63 @@
    "id": "at_w04",
    "type": "human",
    "level": 1,
-   "query": "Wir sind eine kleine Gemeinde und brauchen eine neue Software für das Bürgerservice um rund 60.000 Euro. Müssen wir ausschreiben oder dürfen wir direkt einen Anbieter beauftragen?",
+   "query": "Wir sind eine kleine Gemeinde im Mühlviertel und brauchen eine neue Software für das Bürgerservice um rund 60.000 Euro. Müssen wir ausschreiben oder dürfen wir direkt einen Anbieter beauftragen?",
    "answer_identifiers": [
     "§ 46 Bundesvergabegesetz 2018"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Wir sind eine kleine Gemeinde und brauchen eine neue Software für das Bürgerservice um rund 60.000 Euro. Müssen wir ausschreiben oder dürfen wir direkt einen Anbieter beauftragen?"
   },
   {
    "id": "at_w05",
    "type": "human",
    "level": 1,
-   "query": "Mein Lohn wird wegen alter Schulden gepfändet, mir bleibt kaum etwas zum Leben. Wie viel muss mir monatlich mindestens bleiben?",
+   "query": "Mein Lohn wird wegen alter Schulden gepfändet, ich wohne in Wels und mir bleibt kaum etwas zum Leben. Wie viel muss mir monatlich mindestens bleiben?",
    "answer_identifiers": [
     "§ 291a Exekutionsordnung"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Mein Lohn wird wegen alter Schulden gepfändet, mir bleibt kaum etwas zum Leben. Wie viel muss mir monatlich mindestens bleiben?"
   },
   {
    "id": "at_w06",
    "type": "human",
    "level": 1,
-   "query": "Ich bin Zahnärztin und möchte auf Instagram mit Vorher-Nachher-Fotos und einem Rabatt für Neukundinnen werben. Ist das erlaubt?",
+   "query": "Ich bin Zahnärztin in Klagenfurt und möchte auf Instagram mit Vorher-Nachher-Fotos und einem Rabatt für Neukundinnen werben. Ist das erlaubt?",
    "answer_identifiers": [
     "§ 53 Ärztegesetz 1998"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich bin Zahnärztin und möchte auf Instagram mit Vorher-Nachher-Fotos und einem Rabatt für Neukundinnen werben. Ist das erlaubt?"
   },
   {
    "id": "at_w07",
    "type": "human",
    "level": 1,
-   "query": "Ich bin seit 15 Jahren im Betrieb, über 50 und wurde gekündigt, der Betriebsrat hat nicht widersprochen. Kann ich die Kündigung trotzdem bekämpfen, weil ich kaum mehr einen Job finde?",
+   "query": "Ich bin seit 15 Jahren in einem Betrieb in Steyr, über 50 und wurde gekündigt, der Betriebsrat hat nicht widersprochen. Kann ich die Kündigung trotzdem bekämpfen, weil ich kaum mehr einen Job finde?",
    "answer_identifiers": [
     "§ 105 Arbeitsverfassungsgesetz"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich bin seit 15 Jahren im Betrieb, über 50 und wurde gekündigt, der Betriebsrat hat nicht widersprochen. Kann ich die Kündigung trotzdem bekämpfen, weil ich kaum mehr einen Job finde?"
   },
   {
    "id": "at_w08",
    "type": "human",
    "level": 3,
-   "query": "Ich bin Prokuristin in einer GmbH. Der Geschäftsführer ist im Urlaub, und ein Käufer will das Betriebsgrundstück. Darf ich den Kaufvertrag allein unterschreiben?",
+   "query": "Ich bin Prokuristin in einer GmbH in Dornbirn. Der Geschäftsführer ist im Urlaub, und ein Käufer will das Betriebsgrundstück. Darf ich den Kaufvertrag allein unterschreiben?",
    "answer_identifiers": [
     "§ 48 Unternehmensgesetzbuch",
     "§ 49 Unternehmensgesetzbuch"
@@ -107,13 +112,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich bin Prokuristin in einer GmbH. Der Geschäftsführer ist im Urlaub, und ein Käufer will das Betriebsgrundstück. Darf ich den Kaufvertrag allein unterschreiben?"
   },
   {
    "id": "at_w09",
    "type": "human",
    "level": 3,
-   "query": "Ich habe 45.000 Euro Schulden aus einer gescheiterten Selbstständigkeit, verdiene jetzt 1.900 netto. Kann ich mit den Gläubigern einen Zahlungsplan machen, und was, wenn die nicht zustimmen?",
+   "query": "Ich habe 45.000 Euro Schulden aus einer gescheiterten Selbstständigkeit in Innsbruck, verdiene jetzt 1.900 netto. Kann ich mit den Gläubigern einen Zahlungsplan machen, und was, wenn die nicht zustimmen?",
    "answer_identifiers": [
     "§ 193 Insolvenzordnung",
     "§ 194 Insolvenzordnung"
@@ -121,13 +127,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich habe 45.000 Euro Schulden aus einer gescheiterten Selbstständigkeit, verdiene jetzt 1.900 netto. Kann ich mit den Gläubigern einen Zahlungsplan machen, und was, wenn die nicht zustimmen?"
   },
   {
    "id": "at_w10",
    "type": "human",
    "level": 3,
-   "query": "Das Finanzamt hat meinen Einkommensteuerbescheid ganz anders festgesetzt als erklärt, Nachzahlung 3.200 Euro. Wie lange habe ich Zeit für ein Rechtsmittel und wo bringe ich es ein?",
+   "query": "Das Finanzamt in St. Pölten hat meinen Einkommensteuerbescheid ganz anders festgesetzt als erklärt, Nachzahlung 3.200 Euro. Wie lange habe ich Zeit für ein Rechtsmittel und wo bringe ich es ein?",
    "answer_identifiers": [
     "§ 243 Bundesabgabenordnung",
     "§ 245 Bundesabgabenordnung"
@@ -135,26 +142,28 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Das Finanzamt hat meinen Einkommensteuerbescheid ganz anders festgesetzt als erklärt, Nachzahlung 3.200 Euro. Wie lange habe ich Zeit für ein Rechtsmittel und wo bringe ich es ein?"
   },
   {
    "id": "at_w11",
    "type": "human",
    "level": 1,
-   "query": "Ich habe mir eine Drohne mit Kamera gekauft und möchte damit über unserem Dorf und dem Badesee filmen. Brauche ich dafür eine Bewilligung?",
+   "query": "Ich habe mir eine Drohne mit Kamera gekauft und möchte damit über unserem Dorf im Salzkammergut und dem Badesee filmen. Brauche ich dafür eine Bewilligung?",
    "answer_identifiers": [
     "§ 24f Luftfahrtgesetz"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich habe mir eine Drohne mit Kamera gekauft und möchte damit über unserem Dorf und dem Badesee filmen. Brauche ich dafür eine Bewilligung?"
   },
   {
    "id": "at_h02",
    "type": "human",
    "level": 3,
-   "query": "Ich bin Angestellte und seit acht Jahren in derselben Firma. Jetzt soll ich gekündigt werden, während ich gerade im Krankenstand bin. Welche Kündigungsfrist gilt, bekomme ich während des Krankenstands weiter mein Gehalt und habe ich Anspruch auf eine Abfertigung?",
+   "query": "Ich bin Angestellte in Villach und seit acht Jahren in derselben Firma. Jetzt soll ich gekündigt werden, während ich gerade im Krankenstand bin. Welche Kündigungsfrist gilt, bekomme ich während des Krankenstands weiter mein Gehalt und habe ich Anspruch auf eine Abfertigung?",
    "answer_identifiers": [
     "Art. 1 § 20 Angestelltengesetz",
     "Art. 1 § 8 Angestelltengesetz",
@@ -163,13 +172,14 @@
    "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich bin Angestellte und seit acht Jahren in derselben Firma. Jetzt soll ich gekündigt werden, während ich gerade im Krankenstand bin. Welche Kündigungsfrist gilt, bekomme ich während des Krankenstands weiter mein Gehalt und habe ich Anspruch auf eine Abfertigung?"
   },
   {
    "id": "at_w12",
    "type": "enterprise",
    "level": 4,
-   "query": "Wir sind ein slowenischer Hersteller von Holzfenstern und überlegen eine Produktion in Kärnten. Welche Körperschaftsteuer zahlt eine österreichische GmbH, und brauchen wir für die Fensterproduktion eine reglementierte Gewerbeberechtigung?",
+   "query": "Wir sind ein slowenischer Hersteller von Holzfenstern und überlegen eine Produktion in Kärnten. Welche Körperschaftsteuer zahlt eine GmbH mit Sitz in Wolfsberg, und brauchen wir für die Fensterproduktion eine reglementierte Gewerbeberechtigung?",
    "answer_identifiers": [
     "§ 22 Körperschaftsteuergesetz 1988",
     "§ 94 Gewerbeordnung 1994"
@@ -177,7 +187,8 @@
    "label_provisions": 2,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Wir sind ein slowenischer Hersteller von Holzfenstern und überlegen eine Produktion in Kärnten. Welche Körperschaftsteuer zahlt eine österreichische GmbH, und brauchen wir für die Fensterproduktion eine reglementierte Gewerbeberechtigung?"
   }
  ]
 }

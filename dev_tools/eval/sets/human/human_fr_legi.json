@@ -1,24 +1,25 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "fr_w01",
    "type": "human",
    "level": 3,
-   "query": "Après mon congé maternité, j'aimerais m'arrêter un an pour m'occuper de mon fils. Mon employeur peut-il refuser, et est-ce que je retrouve mon poste ensuite ?",
+   "query": "Je travaille à Rennes. Après mon congé maternité, j'aimerais m'arrêter un an pour m'occuper de mon fils. Mon employeur peut-il refuser, et est-ce que je retrouve mon poste ensuite ?",
    "answer_identifiers": [
     "Code du travail, art. L1225-47"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Après mon congé maternité, j'aimerais m'arrêter un an pour m'occuper de mon fils. Mon employeur peut-il refuser, et est-ce que je retrouve mon poste ensuite ?"
   },
   {
    "id": "fr_w02",
    "type": "human",
    "level": 3,
-   "query": "Mon employeur et moi sommes d'accord pour que je parte avec une rupture conventionnelle. Comment ça se passe concrètement, puis-je changer d'avis après avoir signé, et qui doit valider ?",
+   "query": "Mon employeur à Lille et moi sommes d'accord pour que je parte avec une rupture conventionnelle. Comment ça se passe concrètement, puis-je changer d'avis après avoir signé, et qui doit valider ?",
    "answer_identifiers": [
     "Code du travail, art. L1237-11",
     "Code du travail, art. L1237-13",
@@ -28,13 +29,14 @@
    "label_provisions": 4,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Mon employeur et moi sommes d'accord pour que je parte avec une rupture conventionnelle. Comment ça se passe concrètement, puis-je changer d'avis après avoir signé, et qui doit valider ?"
   },
   {
    "id": "fr_w03",
    "type": "human",
    "level": 3,
-   "query": "Mon père a désigné sa nouvelle compagne comme bénéficiaire de son assurance-vie de 200 000 euros. Nous, ses enfants, pouvons-nous réclamer cette somme dans la succession ?",
+   "query": "Mon père, qui vit à Perpignan, a désigné sa nouvelle compagne comme bénéficiaire de son assurance-vie de 200 000 euros. Nous, ses enfants, pouvons-nous réclamer cette somme dans la succession ?",
    "answer_identifiers": [
     "Code des assurances, art. L132-12",
     "Code des assurances, art. L132-13"
@@ -42,13 +44,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Mon père a désigné sa nouvelle compagne comme bénéficiaire de son assurance-vie de 200 000 euros. Nous, ses enfants, pouvons-nous réclamer cette somme dans la succession ?"
   },
   {
    "id": "fr_w04",
    "type": "human",
    "level": 3,
-   "query": "Dans notre copropriété, le syndic propose de ravaler la façade et d'installer des bornes de recharge pour voitures. Quelle majorité faut-il en assemblée générale pour chacun de ces travaux ?",
+   "query": "Dans notre copropriété à Nantes, le syndic propose de ravaler la façade et d'installer des bornes de recharge pour voitures. Quelle majorité faut-il en assemblée générale pour chacun de ces travaux ?",
    "answer_identifiers": [
     "Loi n° 65-557 du 10 juillet 1965, art. 24",
     "Loi n° 65-557 du 10 juillet 1965, art. 25"
@@ -56,13 +59,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Dans notre copropriété, le syndic propose de ravaler la façade et d'installer des bornes de recharge pour voitures. Quelle majorité faut-il en assemblée générale pour chacun de ces travaux ?"
   },
   {
    "id": "fr_w05",
    "type": "human",
    "level": 3,
-   "query": "Je tiens une boulangerie depuis sept ans dans un local loué. Le bailleur m'envoie un congé sans offre de renouvellement. Ai-je droit au renouvellement du bail, et comment doit-il donner congé ?",
+   "query": "Je tiens une boulangerie à Clermont-Ferrand depuis sept ans dans un local loué. Le bailleur m'envoie un congé sans offre de renouvellement. Ai-je droit au renouvellement du bail, et comment doit-il donner congé ?",
    "answer_identifiers": [
     "Code de commerce, art. L145-8",
     "Code de commerce, art. L145-9",
@@ -71,26 +75,28 @@
    "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Je tiens une boulangerie depuis sept ans dans un local loué. Le bailleur m'envoie un congé sans offre de renouvellement. Ai-je droit au renouvellement du bail, et comment doit-il donner congé ?"
   },
   {
    "id": "fr_w06",
    "type": "human",
    "level": 1,
-   "query": "Mon CDD de dix-huit mois se termine et l'employeur ne le renouvelle pas. Ai-je droit au chômage ?",
+   "query": "Mon CDD de dix-huit mois à Dijon se termine et l'employeur ne le renouvelle pas. Ai-je droit au chômage ?",
    "answer_identifiers": [
     "Code du travail, art. L5422-1"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Mon CDD de dix-huit mois se termine et l'employeur ne le renouvelle pas. Ai-je droit au chômage ?"
   },
   {
    "id": "fr_w07",
    "type": "human",
    "level": 3,
-   "query": "Ma fille a 20 ans, elle est étudiante et vit chez moi. Son père a arrêté de payer la pension en disant qu'elle est majeure. A-t-il le droit ?",
+   "query": "Ma fille a 20 ans, elle est étudiante et vit chez moi à Grenoble. Son père a arrêté de payer la pension en disant qu'elle est majeure. A-t-il le droit ?",
    "answer_identifiers": [
     "Code civil, art. 371-2",
     "Code civil, art. 373-2-5"
@@ -98,52 +104,56 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ma fille a 20 ans, elle est étudiante et vit chez moi. Son père a arrêté de payer la pension en disant qu'elle est majeure. A-t-il le droit ?"
   },
   {
    "id": "fr_w08",
    "type": "human",
    "level": 1,
-   "query": "Mon voisin a installé une caméra qui filme directement mon jardin et ma terrasse. Que puis-je faire ?",
+   "query": "Mon voisin à Saint-Malo a installé une caméra qui filme directement mon jardin et ma terrasse. Que puis-je faire ?",
    "answer_identifiers": [
     "Code civil, art. 9"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Mon voisin a installé une caméra qui filme directement mon jardin et ma terrasse. Que puis-je faire ?"
   },
   {
    "id": "fr_w09",
    "type": "human",
    "level": 1,
-   "query": "Je suis secrétaire de mairie d'une commune de 900 habitants. Pour refaire le toit de l'école, 35 000 euros, faut-il une mise en concurrence ou peut-on choisir l'artisan du village ?",
+   "query": "Je suis secrétaire de mairie d'une commune de 900 habitants dans le Cantal. Pour refaire le toit de l'école, 35 000 euros, faut-il une mise en concurrence ou peut-on choisir l'artisan du village ?",
    "answer_identifiers": [
     "Code de la commande publique, art. R2122-8"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Je suis secrétaire de mairie d'une commune de 900 habitants. Pour refaire le toit de l'école, 35 000 euros, faut-il une mise en concurrence ou peut-on choisir l'artisan du village ?"
   },
   {
    "id": "fr_w10",
    "type": "human",
    "level": 1,
-   "query": "Nous montons une association de quartier pour organiser une brocante et un jardin partagé. Que faut-il faire pour qu'elle puisse ouvrir un compte et recevoir des subventions ?",
+   "query": "Nous montons une association de quartier à Montreuil pour organiser une brocante et un jardin partagé. Que faut-il faire pour qu'elle puisse ouvrir un compte et recevoir des subventions ?",
    "answer_identifiers": [
     "Loi du 1er juillet 1901, art. 5"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Nous montons une association de quartier pour organiser une brocante et un jardin partagé. Que faut-il faire pour qu'elle puisse ouvrir un compte et recevoir des subventions ?"
   },
   {
    "id": "fr_w11",
    "type": "human",
    "level": 3,
-   "query": "Je veux construire un abri de jardin de 15 m² et agrandir ma maison de 30 m². Faut-il un permis de construire ou une simple déclaration ?",
+   "query": "Je veux construire un abri de jardin de 15 m² et agrandir ma maison de 30 m² à Angers. Faut-il un permis de construire ou une simple déclaration ?",
    "answer_identifiers": [
     "Code de l'urbanisme, art. R*421-14",
     "Code de l'urbanisme, art. R*421-17"
@@ -151,13 +161,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Je veux construire un abri de jardin de 15 m² et agrandir ma maison de 30 m². Faut-il un permis de construire ou une simple déclaration ?"
   },
   {
    "id": "fr_h01",
    "type": "human",
    "level": 3,
-   "query": "Je me suis blessé sur un chantier et je suis en arrêt depuis un mois. Mon employeur vient de me convoquer à un entretien préalable à un licenciement. A-t-il le droit de me licencier pendant mon arrêt, et que se passe-t-il s'il le fait quand même ?",
+   "query": "Je me suis blessé sur un chantier à Toulouse et je suis en arrêt depuis un mois. Mon employeur vient de me convoquer à un entretien préalable à un licenciement. A-t-il le droit de me licencier pendant mon arrêt, et que se passe-t-il s'il le fait quand même ?",
    "answer_identifiers": [
     "Code du travail, art. L1226-9",
     "Code du travail, art. L1226-7",
@@ -166,7 +177,8 @@
    "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Je me suis blessé sur un chantier et je suis en arrêt depuis un mois. Mon employeur vient de me convoquer à un entretien préalable à un licenciement. A-t-il le droit de me licencier pendant mon arrêt, et que se passe-t-il s'il le fait quand même ?"
   }
  ]
 }

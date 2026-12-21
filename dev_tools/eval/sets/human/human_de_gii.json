@@ -1,11 +1,11 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "de_w01",
    "type": "human",
    "level": 3,
-   "query": "Meine Mutter (84) kommt nach einem Sturz allein nicht mehr zurecht, sie braucht Hilfe beim Waschen und Anziehen und vergisst Medikamente. Wie wird festgestellt, wie viel Pflege sie braucht, und welche Stufen gibt es da?",
+   "query": "Meine Mutter (84) in Bad Kreuznach kommt nach einem Sturz allein nicht mehr zurecht, sie braucht Hilfe beim Waschen und Anziehen und vergisst Medikamente. Wie wird festgestellt, wie viel Pflege sie braucht, und welche Stufen gibt es da?",
    "answer_identifiers": [
     "§ 14 SGB 11",
     "§ 15 SGB 11"
@@ -13,13 +13,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Meine Mutter (84) kommt nach einem Sturz allein nicht mehr zurecht, sie braucht Hilfe beim Waschen und Anziehen und vergisst Medikamente. Wie wird festgestellt, wie viel Pflege sie braucht, und welche Stufen gibt es da?"
   },
   {
    "id": "de_w02",
    "type": "human",
    "level": 3,
-   "query": "Die Kasse hat den Rollator mit Sitz für meinen Vater abgelehnt, das Rezept vom Orthopäden liegt seit sieben Wochen dort. Ich habe gehört, wenn die zu lange brauchen, gilt es als genehmigt? Und bezahlen die so was überhaupt?",
+   "query": "Die Kasse hat den Rollator mit Sitz für meinen Vater in Gelsenkirchen abgelehnt, das Rezept vom Orthopäden liegt seit sieben Wochen dort. Ich habe gehört, wenn die zu lange brauchen, gilt es als genehmigt? Und bezahlen die so was überhaupt?",
    "answer_identifiers": [
     "§ 33 SGB 5",
     "§ 13 SGB 5"
@@ -27,13 +28,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Die Kasse hat den Rollator mit Sitz für meinen Vater abgelehnt, das Rezept vom Orthopäden liegt seit sieben Wochen dort. Ich habe gehört, wenn die zu lange brauchen, gilt es als genehmigt? Und bezahlen die so was überhaupt?"
   },
   {
    "id": "de_w03",
    "type": "human",
    "level": 3,
-   "query": "Bin Jahrgang 1962, seit der Lehre durchgehend versichert, also über 45 Jahre. Ab wann kann ich ohne Abschläge in Rente, und was wäre, wenn ich schon mit 63 aufhöre?",
+   "query": "Bin Jahrgang 1962, Schlosser aus Wolfsburg, seit der Lehre durchgehend versichert, also über 45 Jahre. Ab wann kann ich ohne Abschläge in Rente, und was wäre, wenn ich schon mit 63 aufhöre?",
    "answer_identifiers": [
     "§ 36 SGB 6",
     "§ 236 SGB 6"
@@ -41,26 +43,28 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Bin Jahrgang 1962, seit der Lehre durchgehend versichert, also über 45 Jahre. Ab wann kann ich ohne Abschläge in Rente, und was wäre, wenn ich schon mit 63 aufhöre?"
   },
   {
    "id": "de_w04",
    "type": "human",
    "level": 1,
-   "query": "Ich habe selbst gekündigt, weil mein Chef mich ständig angeschrien hat. Die Arbeitsagentur will mir jetzt zwölf Wochen kein Arbeitslosengeld zahlen. Ist das rechtens?",
+   "query": "Ich habe selbst gekündigt, weil mein Chef mich ständig angeschrien hat. Die Arbeitsagentur in Chemnitz will mir jetzt zwölf Wochen kein Arbeitslosengeld zahlen. Ist das rechtens?",
    "answer_identifiers": [
     "§ 159 SGB 3"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich habe selbst gekündigt, weil mein Chef mich ständig angeschrien hat. Die Arbeitsagentur will mir jetzt zwölf Wochen kein Arbeitslosengeld zahlen. Ist das rechtens?"
   },
   {
    "id": "de_w05",
    "type": "human",
    "level": 3,
-   "query": "Unsere kleine GmbH kann seit zwei Monaten die Lieferanten nicht mehr bezahlen, ich bin Geschäftsführer. Ein Freund meint, ich hafte jetzt persönlich, wenn ich weiter Rechnungen begleiche. Wann muss ich Insolvenz anmelden und was darf ich bis dahin noch zahlen?",
+   "query": "Unsere kleine GmbH in Bielefeld kann seit zwei Monaten die Lieferanten nicht mehr bezahlen, ich bin Geschäftsführer. Ein Freund meint, ich hafte jetzt persönlich, wenn ich weiter Rechnungen begleiche. Wann muss ich Insolvenz anmelden und was darf ich bis dahin noch zahlen?",
    "answer_identifiers": [
     "§ 15a InsO",
     "§ 15b InsO"
@@ -68,13 +72,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Unsere kleine GmbH kann seit zwei Monaten die Lieferanten nicht mehr bezahlen, ich bin Geschäftsführer. Ein Freund meint, ich hafte jetzt persönlich, wenn ich weiter Rechnungen begleiche. Wann muss ich Insolvenz anmelden und was darf ich bis dahin noch zahlen?"
   },
   {
    "id": "de_w06",
    "type": "human",
    "level": 3,
-   "query": "Wir haben ein altes Bauernhaus weit außerhalb des Dorfes gekauft und wollen die Scheune zu zwei Ferienwohnungen umbauen. Das Bauamt sagt, im Außenbereich gehe das nicht. Stimmt das, und was wäre anders, wenn das Haus im Ort stünde?",
+   "query": "Wir haben im Allgäu ein altes Bauernhaus weit außerhalb des Dorfes gekauft und wollen die Scheune zu zwei Ferienwohnungen umbauen. Das Bauamt sagt, im Außenbereich gehe das nicht. Stimmt das, und was wäre anders, wenn das Haus im Ort stünde?",
    "answer_identifiers": [
     "§ 35 BauGB",
     "§ 34 BauGB"
@@ -82,13 +87,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Wir haben ein altes Bauernhaus weit außerhalb des Dorfes gekauft und wollen die Scheune zu zwei Ferienwohnungen umbauen. Das Bauamt sagt, im Außenbereich gehe das nicht. Stimmt das, und was wäre anders, wenn das Haus im Ort stünde?"
   },
   {
    "id": "de_w07",
    "type": "human",
    "level": 3,
-   "query": "Meine Tante hat mir ihr Haus vererbt, Wert etwa 450.000 Euro. Ich bin ihr Neffe. Wie viel davon ist steuerfrei, und hilft es, wenn ich selbst einziehe?",
+   "query": "Meine Tante aus Lüneburg hat mir ihr Haus vererbt, Wert etwa 450.000 Euro. Ich bin ihr Neffe. Wie viel davon ist steuerfrei, und hilft es, wenn ich selbst einziehe?",
    "answer_identifiers": [
     "§ 16 ErbStG",
     "§ 13 ErbStG"
@@ -96,26 +102,28 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Meine Tante hat mir ihr Haus vererbt, Wert etwa 450.000 Euro. Ich bin ihr Neffe. Wie viel davon ist steuerfrei, und hilft es, wenn ich selbst einziehe?"
   },
   {
    "id": "de_w08",
    "type": "human",
    "level": 1,
-   "query": "Ich bin angestellte Lehrerin und habe mir für den Unterricht einen Laptop, Fachbücher und eine Fortbildung in Wien selbst gekauft. Kann ich das in der Steuererklärung angeben?",
+   "query": "Ich bin angestellte Lehrerin in Passau und habe mir für den Unterricht einen Laptop, Fachbücher und eine Fortbildung in Wien selbst gekauft. Kann ich das in der Steuererklärung angeben?",
    "answer_identifiers": [
     "§ 9 EStG"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich bin angestellte Lehrerin und habe mir für den Unterricht einen Laptop, Fachbücher und eine Fortbildung in Wien selbst gekauft. Kann ich das in der Steuererklärung angeben?"
   },
   {
    "id": "de_w09",
    "type": "human",
    "level": 3,
-   "query": "Ein Hotel hat eins meiner Landschaftsfotos ohne zu fragen auf seine Website gestellt. Ich bin Hobbyfotograf, kein Profi. Darf ich trotzdem Geld verlangen und die Löschung fordern?",
+   "query": "Ein Hotel auf Rügen hat eins meiner Landschaftsfotos ohne zu fragen auf seine Website gestellt. Ich bin Hobbyfotograf, kein Profi. Darf ich trotzdem Geld verlangen und die Löschung fordern?",
    "answer_identifiers": [
     "§ 15 UrhG",
     "§ 19a UrhG",
@@ -125,13 +133,14 @@
    "label_provisions": 4,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Ein Hotel hat eins meiner Landschaftsfotos ohne zu fragen auf seine Website gestellt. Ich bin Hobbyfotograf, kein Profi. Darf ich trotzdem Geld verlangen und die Löschung fordern?"
   },
   {
    "id": "de_w10",
    "type": "human",
    "level": 3,
-   "query": "Wir sind ein Fahrradhändler. Der Hersteller schreibt uns jetzt vor, seine E-Bikes nicht unter 3.000 Euro zu verkaufen und nicht auf Amazon anzubieten, sonst liefert er nicht mehr. Ist so eine Vorgabe erlaubt, und können wir Schadensersatz verlangen?",
+   "query": "Wir sind ein Fahrradhändler in Münster. Der Hersteller schreibt uns jetzt vor, seine E-Bikes nicht unter 3.000 Euro zu verkaufen und nicht auf Amazon anzubieten, sonst liefert er nicht mehr. Ist so eine Vorgabe erlaubt, und können wir Schadensersatz verlangen?",
    "answer_identifiers": [
     "§ 1 GWB",
     "§ 33 GWB"
@@ -139,13 +148,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Wir sind ein Fahrradhändler. Der Hersteller schreibt uns jetzt vor, seine E-Bikes nicht unter 3.000 Euro zu verkaufen und nicht auf Amazon anzubieten, sonst liefert er nicht mehr. Ist so eine Vorgabe erlaubt, und können wir Schadensersatz verlangen?"
   },
   {
    "id": "de_w11",
    "type": "human",
    "level": 3,
-   "query": "Nach einem Rohrbruch zahlt die Hausratversicherung nur die Hälfte, weil wir im Winter drei Wochen verreist waren und die Heizung abgestellt hatten. Darf die Versicherung deshalb kürzen?",
+   "query": "Nach einem Rohrbruch in unserer Wohnung in Kassel zahlt die Hausratversicherung nur die Hälfte, weil wir im Winter drei Wochen verreist waren und die Heizung abgestellt hatten. Darf die Versicherung deshalb kürzen?",
    "answer_identifiers": [
     "§ 28 VVG",
     "§ 81 VVG"
@@ -153,13 +163,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Nach einem Rohrbruch zahlt die Hausratversicherung nur die Hälfte, weil wir im Winter drei Wochen verreist waren und die Heizung abgestellt hatten. Darf die Versicherung deshalb kürzen?"
   },
   {
    "id": "de_w12",
    "type": "human",
    "level": 3,
-   "query": "Heute kam ein gelber Brief vom Amtsgericht: ein Mahnbescheid über 1.800 Euro von einer Firma, die ich gar nicht kenne. Was muss ich tun und bis wann?",
+   "query": "Heute kam ein gelber Brief vom Amtsgericht Coburg: ein Mahnbescheid über 1.800 Euro von einer Firma, die ich gar nicht kenne. Was muss ich tun und bis wann?",
    "answer_identifiers": [
     "§ 692 ZPO",
     "§ 694 ZPO"
@@ -167,13 +178,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Heute kam ein gelber Brief vom Amtsgericht: ein Mahnbescheid über 1.800 Euro von einer Firma, die ich gar nicht kenne. Was muss ich tun und bis wann?"
   },
   {
    "id": "de_w13",
    "type": "human",
    "level": 3,
-   "query": "Mein Sohn (22) hat einen Strafbefehl wegen Beleidigung bekommen, 40 Tagessätze. Er findet das ungerecht. Kann er sich wehren, und wie viel Zeit bleibt?",
+   "query": "Mein Sohn (22) aus Erfurt hat einen Strafbefehl wegen Beleidigung bekommen, 40 Tagessätze. Er findet das ungerecht. Kann er sich wehren, und wie viel Zeit bleibt?",
    "answer_identifiers": [
     "§ 409 StPO",
     "§ 410 StPO"
@@ -181,26 +193,28 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Mein Sohn (22) hat einen Strafbefehl wegen Beleidigung bekommen, 40 Tagessätze. Er findet das ungerecht. Kann er sich wehren, und wie viel Zeit bleibt?"
   },
   {
    "id": "de_w14",
    "type": "human",
    "level": 1,
-   "query": "Ich halte ein paar Aktien eines Dax-Konzerns und will auf der Hauptversammlung wissen, wie viel der Vorstand an Beratungshonoraren ausgegeben hat. Muss man mir das beantworten?",
+   "query": "Ich halte ein paar Aktien eines Dax-Konzerns und will auf der Hauptversammlung in Stuttgart wissen, wie viel der Vorstand an Beratungshonoraren ausgegeben hat. Muss man mir das beantworten?",
    "answer_identifiers": [
     "§ 131 AktG"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich halte ein paar Aktien eines Dax-Konzerns und will auf der Hauptversammlung wissen, wie viel der Vorstand an Beratungshonoraren ausgegeben hat. Muss man mir das beantworten?"
   },
   {
    "id": "de_w15",
    "type": "human",
    "level": 3,
-   "query": "Ich bin seit zwei Jahren als Leiharbeiter beim selben Autozulieferer eingesetzt, mache die gleiche Arbeit wie die Stammbelegschaft. Darf das so lange gehen, und bin ich nicht eigentlich längst dort angestellt?",
+   "query": "Ich bin seit zwei Jahren als Leiharbeiter beim selben Autozulieferer in Ingolstadt eingesetzt, mache die gleiche Arbeit wie die Stammbelegschaft. Darf das so lange gehen, und bin ich nicht eigentlich längst dort angestellt?",
    "answer_identifiers": [
     "§ 1 AÜG",
     "§ 10 AÜG"
@@ -208,13 +222,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich bin seit zwei Jahren als Leiharbeiter beim selben Autozulieferer eingesetzt, mache die gleiche Arbeit wie die Stammbelegschaft. Darf das so lange gehen, und bin ich nicht eigentlich längst dort angestellt?"
   },
   {
    "id": "de_h05",
    "type": "human",
    "level": 3,
-   "query": "Ich bin im vierten Monat schwanger, mein Arbeitsvertrag ist befristet und läuft in zwei Monaten aus. Darf mein Arbeitgeber mir jetzt kündigen oder den Vertrag einfach auslaufen lassen? Und wie lange könnte ich nach der Geburt Elterngeld bekommen?",
+   "query": "Ich bin im vierten Monat schwanger und arbeite in Rostock, mein Arbeitsvertrag ist befristet und läuft in zwei Monaten aus. Darf mein Arbeitgeber mir jetzt kündigen oder den Vertrag einfach auslaufen lassen? Und wie lange könnte ich nach der Geburt Elterngeld bekommen?",
    "answer_identifiers": [
     "§ 17 MuSchG",
     "§ 15 TzBfG",
@@ -223,13 +238,14 @@
    "label_provisions": 3,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Ich bin im vierten Monat schwanger, mein Arbeitsvertrag ist befristet und läuft in zwei Monaten aus. Darf mein Arbeitgeber mir jetzt kündigen oder den Vertrag einfach auslaufen lassen? Und wie lange könnte ich nach der Geburt Elterngeld bekommen?"
   },
   {
    "id": "de_w16",
    "type": "enterprise",
    "level": 4,
-   "query": "Wir sind ein indisches IT-Unternehmen und gründen eine GmbH in München. Wie hoch ist die Körperschaftsteuer, und wie holen wir unsere Softwareentwickler aus Bangalore legal nach Deutschland?",
+   "query": "Wir sind ein indisches IT-Unternehmen und gründen eine GmbH in München. Wie hoch ist die Körperschaftsteuer, und wie holen wir unsere Softwareentwickler aus Bangalore legal nach München?",
    "answer_identifiers": [
     "§ 23 KStG",
     "§ 18b AufenthG",
@@ -238,7 +254,8 @@
    "label_provisions": 3,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Wir sind ein indisches IT-Unternehmen und gründen eine GmbH in München. Wie hoch ist die Körperschaftsteuer, und wie holen wir unsere Softwareentwickler aus Bangalore legal nach Deutschland?"
   }
  ]
 }

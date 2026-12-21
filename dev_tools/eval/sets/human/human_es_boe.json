@@ -1,11 +1,11 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "es_w01",
    "type": "human",
    "level": 3,
-   "query": "Tengo 63 años y llevo 38 cotizados. ¿Puedo jubilarme ya o tengo que esperar, y cuánto tiempo de paro me queda si me despiden antes?",
+   "query": "Tengo 63 años, vivo en Jaén y llevo 38 cotizados. ¿Puedo jubilarme ya o tengo que esperar, y cuánto tiempo de paro me queda si me despiden antes?",
    "answer_identifiers": [
     "Real Decreto Legislativo 8/2015, Artículo 205",
     "Real Decreto Legislativo 8/2015, Artículo 269",
@@ -15,26 +15,28 @@
    "label_provisions": 4,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Tengo 63 años y llevo 38 cotizados. ¿Puedo jubilarme ya o tengo que esperar, y cuánto tiempo de paro me queda si me despiden antes?"
   },
   {
    "id": "es_w02",
    "type": "human",
    "level": 1,
-   "query": "Iba en bici al trabajo y me atropelló un coche. La mutua dice que es enfermedad común, no accidente laboral. ¿Quién tiene razón?",
+   "query": "Iba en bici al trabajo en Valladolid y me atropelló un coche. La mutua dice que es enfermedad común, no accidente laboral. ¿Quién tiene razón?",
    "answer_identifiers": [
     "Real Decreto Legislativo 8/2015, Artículo 156"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Iba en bici al trabajo y me atropelló un coche. La mutua dice que es enfermedad común, no accidente laboral. ¿Quién tiene razón?"
   },
   {
    "id": "es_w03",
    "type": "human",
    "level": 3,
-   "query": "Mi padre quiere dejar toda la herencia a mi hermana porque yo vivo en el extranjero y no le visito. ¿Puede desheredarme así, sin más? ¿Qué parte me corresponde sí o sí?",
+   "query": "Mi padre, que vive en Cáceres, quiere dejar toda la herencia a mi hermana porque yo vivo en el extranjero y no le visito. ¿Puede desheredarme así, sin más? ¿Qué parte me corresponde sí o sí?",
    "answer_identifiers": [
     "Real Decreto de 24 de julio de 1889, Artículo 806",
     "Real Decreto de 24 de julio de 1889, Artículo 807",
@@ -48,26 +50,28 @@
    "label_provisions": 8,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Mi padre quiere dejar toda la herencia a mi hermana porque yo vivo en el extranjero y no le visito. ¿Puede desheredarme así, sin más? ¿Qué parte me corresponde sí o sí?"
   },
   {
    "id": "es_w04",
    "type": "human",
    "level": 1,
-   "query": "Mi abuela escribió su testamento a mano en un cuaderno, sin notario, y lo firmó. ¿Vale eso como testamento?",
+   "query": "Mi abuela de Albacete escribió su testamento a mano en un cuaderno, sin notario, y lo firmó. ¿Vale eso como testamento?",
    "answer_identifiers": [
     "Real Decreto de 24 de julio de 1889, Artículo 688"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Mi abuela escribió su testamento a mano en un cuaderno, sin notario, y lo firmó. ¿Vale eso como testamento?"
   },
   {
    "id": "es_w05",
    "type": "human",
    "level": 3,
-   "query": "Unos desconocidos han entrado a vivir en el piso que heredé y que estaba vacío. La policía dice que es un tema civil. ¿Es delito lo que hacen y cómo los saco rápido?",
+   "query": "Unos desconocidos han entrado a vivir en el piso que heredé en Getafe y que estaba vacío. La policía dice que es un tema civil. ¿Es delito lo que hacen y cómo los saco rápido?",
    "answer_identifiers": [
     "Ley Orgánica 10/1995, Artículo 245",
     "Ley 1/2000, Artículo 250"
@@ -75,26 +79,28 @@
    "label_provisions": 2,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Unos desconocidos han entrado a vivir en el piso que heredé y que estaba vacío. La policía dice que es un tema civil. ¿Es delito lo que hacen y cómo los saco rápido?"
   },
   {
    "id": "es_w06",
    "type": "human",
    "level": 1,
-   "query": "Me ha llegado una multa de tráfico de 200 euros por exceso de velocidad. ¿Si pago enseguida me hacen descuento, y qué pierdo si pago?",
+   "query": "Me ha llegado una multa de tráfico de 200 euros por exceso de velocidad en la autovía cerca de Córdoba. ¿Si pago enseguida me hacen descuento, y qué pierdo si pago?",
    "answer_identifiers": [
     "Real Decreto Legislativo 6/2015, Artículo 94"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Me ha llegado una multa de tráfico de 200 euros por exceso de velocidad. ¿Si pago enseguida me hacen descuento, y qué pierdo si pago?"
   },
   {
    "id": "es_w07",
    "type": "human",
    "level": 3,
-   "query": "Mi inquilino lleva cuatro meses sin pagar el alquiler y no contesta. ¿Puedo resolver el contrato y cómo es el procedimiento de desahucio?",
+   "query": "Mi inquilino de Murcia lleva cuatro meses sin pagar el alquiler y no contesta. ¿Puedo resolver el contrato y cómo es el procedimiento de desahucio?",
    "answer_identifiers": [
     "Ley 29/1994, Artículo 27",
     "Ley 1/2000, Artículo 440",
@@ -104,39 +110,42 @@
    "label_provisions": 4,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Mi inquilino lleva cuatro meses sin pagar el alquiler y no contesta. ¿Puedo resolver el contrato y cómo es el procedimiento de desahucio?"
   },
   {
    "id": "es_w08",
    "type": "human",
    "level": 1,
-   "query": "Voy a ser padre en marzo. ¿Cuántas semanas de permiso me corresponden y tengo que cogerlas todas seguidas tras el parto?",
+   "query": "Voy a ser padre en marzo y trabajo en Salamanca. ¿Cuántas semanas de permiso me corresponden y tengo que cogerlas todas seguidas tras el parto?",
    "answer_identifiers": [
     "Real Decreto Legislativo 2/2015, Artículo 48"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Voy a ser padre en marzo. ¿Cuántas semanas de permiso me corresponden y tengo que cogerlas todas seguidas tras el parto?"
   },
   {
    "id": "es_w09",
    "type": "human",
    "level": 1,
-   "query": "Compramos un piso nuevo hace cinco años y ahora aparecen grietas en los muros de carga. La constructora dice que ya pasó la garantía. ¿Hasta cuándo responden?",
+   "query": "Compramos un piso nuevo en Alicante hace cinco años y ahora aparecen grietas en los muros de carga. La constructora dice que ya pasó la garantía. ¿Hasta cuándo responden?",
    "answer_identifiers": [
     "Ley 38/1999, Artículo 17"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Compramos un piso nuevo hace cinco años y ahora aparecen grietas en los muros de carga. La constructora dice que ya pasó la garantía. ¿Hasta cuándo responden?"
   },
   {
    "id": "es_w10",
    "type": "human",
    "level": 3,
-   "query": "Soy socio minoritario de una SL que lleva seis años con beneficios y nunca reparte dividendos. Quiero salirme. ¿Tengo derecho a separarme y que me paguen mis participaciones?",
+   "query": "Soy socio minoritario de una SL de Logroño que lleva seis años con beneficios y nunca reparte dividendos. Quiero salirme. ¿Tengo derecho a separarme y que me paguen mis participaciones?",
    "answer_identifiers": [
     "Real Decreto Legislativo 1/2010, Artículo 346",
     "Real Decreto Legislativo 1/2010, Artículo 348 bis"
@@ -144,7 +153,8 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Soy socio minoritario de una SL que lleva seis años con beneficios y nunca reparte dividendos. Quiero salirme. ¿Tengo derecho a separarme y que me paguen mis participaciones?"
   },
   {
    "id": "es_w11",
@@ -163,27 +173,29 @@
    "id": "es_w12",
    "type": "human",
    "level": 1,
-   "query": "Quiero poner una cámara en la puerta de mi chalet que también graba parte de la acera. ¿Es legal?",
+   "query": "Quiero poner una cámara en la puerta de mi chalet en Marbella que también graba parte de la acera. ¿Es legal?",
    "answer_identifiers": [
     "Ley Orgánica 3/2018, Artículo 22"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Quiero poner una cámara en la puerta de mi chalet que también graba parte de la acera. ¿Es legal?"
   },
   {
    "id": "es_w13",
    "type": "human",
    "level": 3,
-   "query": "En la comunidad de vecinos queremos instalar un ascensor, pero dos vecinos del bajo se niegan a pagar. ¿Qué mayoría hace falta y están obligados a pagar?",
+   "query": "En la comunidad de vecinos de nuestro edificio en Santander queremos instalar un ascensor, pero dos vecinos del bajo se niegan a pagar. ¿Qué mayoría hace falta y están obligados a pagar?",
    "answer_identifiers": [
     "Ley 49/1960, Artículo diecisiete"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "En la comunidad de vecinos queremos instalar un ascensor, pero dos vecinos del bajo se niegan a pagar. ¿Qué mayoría hace falta y están obligados a pagar?"
   },
   {
    "id": "es_w14",

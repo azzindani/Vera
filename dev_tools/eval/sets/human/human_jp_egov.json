@@ -1,37 +1,39 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "jp_w01",
    "type": "human",
    "level": 1,
-   "query": "会社員ですが、副業のハンドメイド販売で年に15万円くらいの利益があります。会社で年末調整をしてもらっていれば、確定申告はしなくていいのでしょうか？",
+   "query": "札幌の会社員ですが、副業のハンドメイド販売で年に15万円くらいの利益があります。会社で年末調整をしてもらっていれば、確定申告はしなくていいのでしょうか？",
    "answer_identifiers": [
     "所得税法第百二十一条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "会社員ですが、副業のハンドメイド販売で年に15万円くらいの利益があります。会社で年末調整をしてもらっていれば、確定申告はしなくていいのでしょうか？"
   },
   {
    "id": "jp_w02",
    "type": "human",
    "level": 1,
-   "query": "去年、住宅ローンを組んで家を新築しました。ローンがあると所得税が安くなる制度があると聞きましたが、どういう条件で受けられますか？",
+   "query": "去年、福岡で住宅ローンを組んで家を新築しました。ローンがあると所得税が安くなる制度があると聞きましたが、どういう条件で受けられますか？",
    "answer_identifiers": [
     "租税特別措置法第四十一条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "去年、住宅ローンを組んで家を新築しました。ローンがあると所得税が安くなる制度があると聞きましたが、どういう条件で受けられますか？"
   },
   {
    "id": "jp_w03",
    "type": "human",
    "level": 3,
-   "query": "ふるさと納税で3つの自治体に合計6万円寄附しました。所得税と住民税から、それぞれどういう仕組みで控除されるのですか？",
+   "query": "横浜に住んでいます。ふるさと納税で3つの自治体に合計6万円寄附しました。所得税と住民税から、それぞれどういう仕組みで控除されるのですか？",
    "answer_identifiers": [
     "所得税法第七十八条",
     "地方税法第三十七条の二"
@@ -39,104 +41,112 @@
    "label_provisions": 2,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "ふるさと納税で3つの自治体に合計6万円寄附しました。所得税と住民税から、それぞれどういう仕組みで控除されるのですか？"
   },
   {
    "id": "jp_w04",
    "type": "human",
    "level": 1,
-   "query": "自転車で通勤している途中に転んで手首を骨折しました。会社は「仕事中じゃないから労災にならない」と言いますが、本当ですか？",
+   "query": "仙台で自転車で通勤している途中に転んで手首を骨折しました。会社は「仕事中じゃないから労災にならない」と言いますが、本当ですか？",
    "answer_identifiers": [
     "労働者災害補償保険法第七条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "自転車で通勤している途中に転んで手首を骨折しました。会社は「仕事中じゃないから労災にならない」と言いますが、本当ですか？"
   },
   {
    "id": "jp_w05",
    "type": "human",
    "level": 1,
-   "query": "契約社員として働いて1年半になります。来春に出産予定ですが、正社員ではなくても育児休業は取れますか？",
+   "query": "名古屋で契約社員として働いて1年半になります。来春に出産予定ですが、正社員ではなくても育児休業は取れますか？",
    "answer_identifiers": [
     "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第五条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "契約社員として働いて1年半になります。来春に出産予定ですが、正社員ではなくても育児休業は取れますか？"
   },
   {
    "id": "jp_w06",
    "type": "human",
    "level": 1,
-   "query": "一人暮らしの父が認知症気味で、デイサービスを使わせたいのですが、まず何をどこに申請すればいいのでしょうか。",
+   "query": "長野の実家で一人暮らしの父が認知症気味で、デイサービスを使わせたいのですが、まず何をどこに申請すればいいのでしょうか。",
    "answer_identifiers": [
     "介護保険法第二十七条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "一人暮らしの父が認知症気味で、デイサービスを使わせたいのですが、まず何をどこに申請すればいいのでしょうか。"
   },
   {
    "id": "jp_w07",
    "type": "human",
    "level": 1,
-   "query": "65歳になりますが、まだ働いているので年金をもらうのを70歳まで遅らせたいと思っています。遅らせると何か得になるのですか？",
+   "query": "65歳になりますが、まだ金沢で働いているので年金をもらうのを70歳まで遅らせたいと思っています。遅らせると何か得になるのですか？",
    "answer_identifiers": [
     "国民年金法第二十八条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "65歳になりますが、まだ働いているので年金をもらうのを70歳まで遅らせたいと思っています。遅らせると何か得になるのですか？"
   },
   {
    "id": "jp_w08",
    "type": "human",
    "level": 3,
-   "query": "小さな株式会社の取締役をしています。社長が独断で知人の会社に3000万円を貸して回収できなくなりました。私は反対しなかったのですが、私まで会社に賠償しなければならないのでしょうか？",
+   "query": "大阪の小さな株式会社の取締役をしています。社長が独断で知人の会社に3000万円を貸して回収できなくなりました。私は反対しなかったのですが、私まで会社に賠償しなければならないのでしょうか？",
    "answer_identifiers": [
     "会社法第四百二十三条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "小さな株式会社の取締役をしています。社長が独断で知人の会社に3000万円を貸して回収できなくなりました。私は反対しなかったのですが、私まで会社に賠償しなければならないのでしょうか？"
   },
   {
    "id": "jp_w09",
    "type": "human",
    "level": 1,
-   "query": "非上場の株式会社で、来月の定時株主総会の招集通知をまだ出していません。何日前までに出せば間に合いますか？",
+   "query": "神戸の非上場の株式会社で、来月の定時株主総会の招集通知をまだ出していません。何日前までに出せば間に合いますか？",
    "answer_identifiers": [
     "会社法第二百九十九条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "非上場の株式会社で、来月の定時株主総会の招集通知をまだ出していません。何日前までに出せば間に合いますか？"
   },
   {
    "id": "jp_w10",
    "type": "human",
    "level": 1,
-   "query": "健康食品のネット通販を始めます。商品ページに「飲むだけでがんが消えた」というお客様の声を載せたいのですが、問題になりますか？",
+   "query": "熊本で健康食品のネット通販を始めます。商品ページに「飲むだけでがんが消えた」というお客様の声を載せたいのですが、問題になりますか？",
    "answer_identifiers": [
     "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律第六十六条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "健康食品のネット通販を始めます。商品ページに「飲むだけでがんが消えた」というお客様の声を載せたいのですが、問題になりますか？"
   },
   {
    "id": "jp_w11",
    "type": "human",
    "level": 3,
-   "query": "空き地に誰かが冷蔵庫や古タイヤを何度も捨てていきます。犯人が分かった場合、どれくらいの罪になるのでしょうか。",
+   "query": "岡山の実家の空き地に誰かが冷蔵庫や古タイヤを何度も捨てていきます。犯人が分かった場合、どれくらいの罪になるのでしょうか。",
    "answer_identifiers": [
     "廃棄物の処理及び清掃に関する法律第十六条",
     "廃棄物の処理及び清掃に関する法律第二十五条"
@@ -144,26 +154,28 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "空き地に誰かが冷蔵庫や古タイヤを何度も捨てていきます。犯人が分かった場合、どれくらいの罪になるのでしょうか。"
   },
   {
    "id": "jp_w12",
    "type": "human",
    "level": 1,
-   "query": "市議会議員選挙に立候補する友人を応援したいです。私個人のXやInstagramで投票を呼びかけてもいいですか？",
+   "query": "高松市議会議員選挙に立候補する友人を応援したいです。私個人のXやInstagramで投票を呼びかけてもいいですか？",
    "answer_identifiers": [
     "公職選挙法第百四十二条の三"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "市議会議員選挙に立候補する友人を応援したいです。私個人のXやInstagramで投票を呼びかけてもいいですか？"
   },
   {
    "id": "jp_w13",
    "type": "human",
    "level": 3,
-   "query": "大学生の息子が逮捕されたと警察から連絡がありました。起訴されるかどうか決まるまで、最長で何日くらい拘束されるのですか？",
+   "query": "広島の大学に通う息子が逮捕されたと警察から連絡がありました。起訴されるかどうか決まるまで、最長で何日くらい拘束されるのですか？",
    "answer_identifiers": [
     "刑事訴訟法第二百五条",
     "刑事訴訟法第二百八条",
@@ -172,52 +184,56 @@
    "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "大学生の息子が逮捕されたと警察から連絡がありました。起訴されるかどうか決まるまで、最長で何日くらい拘束されるのですか？"
   },
   {
    "id": "jp_w14",
    "type": "human",
    "level": 1,
-   "query": "市が随意契約で市長の親族の会社に高額の工事を発注しているようです。住民として何か調べさせたり止めさせたりする手段はありますか？",
+   "query": "住んでいる宇都宮市が随意契約で市長の親族の会社に高額の工事を発注しているようです。住民として何か調べさせたり止めさせたりする手段はありますか？",
    "answer_identifiers": [
     "地方自治法第二百四十二条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "市が随意契約で市長の親族の会社に高額の工事を発注しているようです。住民として何か調べさせたり止めさせたりする手段はありますか？"
   },
   {
    "id": "jp_w15",
    "type": "human",
    "level": 1,
-   "query": "人間関係がつらくて自己都合で会社を辞めました。失業手当はすぐにもらえますか？",
+   "query": "人間関係がつらくて京都の会社を自己都合で辞めました。失業手当はすぐにもらえますか？",
    "answer_identifiers": [
     "雇用保険法第三十三条"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "人間関係がつらくて自己都合で会社を辞めました。失業手当はすぐにもらえますか？"
   },
   {
    "id": "jp_w16",
    "type": "human",
    "level": 1,
-   "query": "趣味で買ったドローンを、自宅のある住宅街の上で飛ばして空撮したいのですが、許可は必要ですか？",
+   "query": "趣味で買ったドローンを、川口市の自宅のある住宅街の上で飛ばして空撮したいのですが、許可は必要ですか？",
    "answer_identifiers": [
     "航空法第百三十二条の八十五"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "趣味で買ったドローンを、自宅のある住宅街の上で飛ばして空撮したいのですが、許可は必要ですか？"
   },
   {
    "id": "jp_w17",
    "type": "enterprise",
    "level": 4,
-   "query": "当社はベトナムの縫製メーカーで、日本に販売子会社を作り、本国のエンジニアを数名派遣したいと考えています。子会社の法人税率はどのくらいか、また在留資格で許された以外の仕事をさせた場合に会社が受ける罰則を教えてください。",
+   "query": "当社はベトナムの縫製メーカーで、大阪に販売子会社を作り、本国のエンジニアを数名派遣したいと考えています。子会社の法人税率はどのくらいか、また在留資格で許された以外の仕事をさせた場合に会社が受ける罰則を教えてください。",
    "answer_identifiers": [
     "法人税法第六十六条",
     "出入国管理及び難民認定法第十九条",
@@ -226,7 +242,8 @@
    "label_provisions": 3,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "当社はベトナムの縫製メーカーで、日本に販売子会社を作り、本国のエンジニアを数名派遣したいと考えています。子会社の法人税率はどのくらいか、また在留資格で許された以外の仕事をさせた場合に会社が受ける罰則を教えてください。"
   }
  ]
 }

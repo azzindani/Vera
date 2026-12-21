@@ -1,11 +1,11 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "no_w01",
    "type": "human",
    "level": 3,
-   "query": "Jeg er selvstendig næringsdrivende frisør og har vært sykmeldt i tre uker. Får jeg sykepenger fra første dag, og hvordan regnes de ut?",
+   "query": "Jeg er selvstendig næringsdrivende frisør i Bodø og har vært sykmeldt i tre uker. Får jeg sykepenger fra første dag, og hvordan regnes de ut?",
    "answer_identifiers": [
     "LOV-1997-02-28-19 § 8-34",
     "LOV-1997-02-28-19 § 8-35",
@@ -14,33 +14,36 @@
    "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Jeg er selvstendig næringsdrivende frisør og har vært sykmeldt i tre uker. Får jeg sykepenger fra første dag, og hvordan regnes de ut?"
   },
   {
    "id": "no_w02",
    "type": "human",
    "level": 1,
-   "query": "Vi venter barn i mai. Hvor mange uker av foreldrepengene er satt av til far, og kan mor ta dem hvis jeg ikke tar dem ut?",
+   "query": "Vi bor i Drammen og venter barn i mai. Hvor mange uker av foreldrepengene er satt av til far, og kan mor ta dem hvis jeg ikke tar dem ut?",
    "answer_identifiers": [
     "LOV-1997-02-28-19 § 14-12"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Vi venter barn i mai. Hvor mange uker av foreldrepengene er satt av til far, og kan mor ta dem hvis jeg ikke tar dem ut?"
   },
   {
    "id": "no_w03",
    "type": "human",
    "level": 1,
-   "query": "Jeg leier ut sokkelleiligheten i huset jeg selv bor i. Må jeg skatte av leieinntektene?",
+   "query": "Jeg leier ut sokkelleiligheten i huset jeg selv bor i i Trondheim. Må jeg skatte av leieinntektene?",
    "answer_identifiers": [
     "LOV-1999-03-26-14 § 7-2"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Jeg leier ut sokkelleiligheten i huset jeg selv bor i. Må jeg skatte av leieinntektene?"
   },
   {
    "id": "no_w04",
@@ -59,111 +62,119 @@
    "id": "no_w05",
    "type": "human",
    "level": 1,
-   "query": "Aksjeselskapet mitt gikk med underskudd i fjor, men vi har penger på konto fra tidligere år. Kan jeg likevel ta ut utbytte?",
+   "query": "Aksjeselskapet mitt i Ålesund gikk med underskudd i fjor, men vi har penger på konto fra tidligere år. Kan jeg likevel ta ut utbytte?",
    "answer_identifiers": [
     "LOV-1997-06-13-44 § 8-1"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Aksjeselskapet mitt gikk med underskudd i fjor, men vi har penger på konto fra tidligere år. Kan jeg likevel ta ut utbytte?"
   },
   {
    "id": "no_w06",
    "type": "human",
    "level": 1,
-   "query": "En mann gikk løs på meg utenfor et utested og jeg slo tilbake så han brakk nesen. Nå er jeg anmeldt. Kan jeg straffes når jeg bare forsvarte meg?",
+   "query": "En mann gikk løs på meg utenfor et utested i Tromsø og jeg slo tilbake så han brakk nesen. Nå er jeg anmeldt. Kan jeg straffes når jeg bare forsvarte meg?",
    "answer_identifiers": [
     "LOV-2005-05-20-28 § 18"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "En mann gikk løs på meg utenfor et utested og jeg slo tilbake så han brakk nesen. Nå er jeg anmeldt. Kan jeg straffes når jeg bare forsvarte meg?"
   },
   {
    "id": "no_w07",
    "type": "human",
    "level": 1,
-   "query": "En snekker skylder meg 15 000 kroner for et arbeid han aldri fullførte. Hvor kan jeg ta saken uten advokat?",
+   "query": "En snekker i Hamar skylder meg 15 000 kroner for et arbeid han aldri fullførte. Hvor kan jeg ta saken uten advokat?",
    "answer_identifiers": [
     "LOV-2005-06-17-90 § 6-2"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "En snekker skylder meg 15 000 kroner for et arbeid han aldri fullførte. Hvor kan jeg ta saken uten advokat?"
   },
   {
    "id": "no_w08",
    "type": "human",
    "level": 1,
-   "query": "Jeg har startet et lite enkeltpersonforetak som selger strikkede plagg. Når må jeg registrere meg i Merverdiavgiftsregisteret?",
+   "query": "Jeg har startet et lite enkeltpersonforetak i Lillehammer som selger strikkede plagg. Når må jeg registrere meg i Merverdiavgiftsregisteret?",
    "answer_identifiers": [
     "LOV-2009-06-19-58 § 2-1"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Jeg har startet et lite enkeltpersonforetak som selger strikkede plagg. Når må jeg registrere meg i Merverdiavgiftsregisteret?"
   },
   {
    "id": "no_w09",
    "type": "human",
    "level": 1,
-   "query": "Vi vil telte to netter ved et vann på fjellet. En hytteeier i nærheten sier vi må flytte. Hvor nær hytter kan man egentlig telte?",
+   "query": "Vi vil telte to netter ved et vann på Hardangervidda. En hytteeier i nærheten sier vi må flytte. Hvor nær hytter kan man egentlig telte?",
    "answer_identifiers": [
     "LOV-1957-06-28-16 § 9"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Vi vil telte to netter ved et vann på fjellet. En hytteeier i nærheten sier vi må flytte. Hvor nær hytter kan man egentlig telte?"
   },
   {
    "id": "no_w10",
    "type": "human",
    "level": 1,
-   "query": "Samboeren min døde plutselig. Vi hadde bodd sammen i åtte år og har en sønn sammen, men var ikke gift og hadde ikke testament. Arver jeg noe?",
+   "query": "Samboeren min døde plutselig. Vi hadde bodd sammen i Kristiansand i åtte år og har en sønn sammen, men var ikke gift og hadde ikke testament. Arver jeg noe?",
    "answer_identifiers": [
     "LOV-2019-06-14-21 § 12"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Samboeren min døde plutselig. Vi hadde bodd sammen i åtte år og har en sønn sammen, men var ikke gift og hadde ikke testament. Arver jeg noe?"
   },
   {
    "id": "no_w11",
    "type": "human",
    "level": 1,
-   "query": "Båten min ble påkjørt i havna av en annen fritidsbåt, men jeg lå også litt feil fortøyd. Hvordan fordeles ansvaret for skadene?",
+   "query": "Båten min ble påkjørt i havna i Arendal av en annen fritidsbåt, men jeg lå også litt feil fortøyd. Hvordan fordeles ansvaret for skadene?",
    "answer_identifiers": [
     "LOV-1994-06-24-39 § 161"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Båten min ble påkjørt i havna av en annen fritidsbåt, men jeg lå også litt feil fortøyd. Hvordan fordeles ansvaret for skadene?"
   },
   {
    "id": "no_w12",
    "type": "human",
    "level": 1,
-   "query": "Datteren min på 12 blir utestengt og trakassert av klassen, og skolen sier de har snakket med elevene. Hva har skolen plikt til å gjøre?",
+   "query": "Datteren min på 12 går på skole i Fredrikstad og blir utestengt og trakassert av klassen, og skolen sier de har snakket med elevene. Hva har skolen plikt til å gjøre?",
    "answer_identifiers": [
     "LOV-2023-06-09-30 § 12-2"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Datteren min på 12 blir utestengt og trakassert av klassen, og skolen sier de har snakket med elevene. Hva har skolen plikt til å gjøre?"
   },
   {
    "id": "no_w13",
    "type": "enterprise",
    "level": 4,
-   "query": "Vi er et svensk konsern som vurderer å legge et nytt datasenter til Norge og finansiere det med lån fra morselskapet. Kan datterselskapet trekke fra rentene, og kan det senere dele ut utbytte til oss selv om første år går med underskudd?",
+   "query": "Vi er et svensk konsern som vurderer å legge et nytt datasenter til Mo i Rana og finansiere det med lån fra morselskapet. Kan datterselskapet trekke fra rentene, og kan det senere dele ut utbytte til oss selv om første år går med underskudd?",
    "answer_identifiers": [
     "LOV-1997-06-13-44 § 8-1",
     "LOV-1999-03-26-14 § 6-40",
@@ -172,7 +183,8 @@
    "label_provisions": 3,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Vi er et svensk konsern som vurderer å legge et nytt datasenter til Norge og finansiere det med lån fra morselskapet. Kan datterselskapet trekke fra rentene, og kan det senere dele ut utbytte til oss selv om første år går med underskudd?"
   }
  ]
 }

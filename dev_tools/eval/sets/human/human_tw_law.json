@@ -1,89 +1,95 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "tw_w01",
    "type": "human",
    "level": 1,
-   "query": "我們是一家未上市的小公司，今年的股東常會要開，請問最晚要在開會前幾天通知股東？",
+   "query": "我們是一家在新竹的未上市小公司，今年的股東常會要開，請問最晚要在開會前幾天通知股東？",
    "answer_identifiers": [
     "公司法第172條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "我們是一家未上市的小公司，今年的股東常會要開，請問最晚要在開會前幾天通知股東？"
   },
   {
    "id": "tw_w02",
    "type": "human",
    "level": 1,
-   "query": "我想在自家透天厝的頂樓加蓋一間鐵皮屋給小孩住，需要申請建築執照嗎？",
+   "query": "我想在嘉義自家透天厝的頂樓加蓋一間鐵皮屋給小孩住，需要申請建築執照嗎？",
    "answer_identifiers": [
     "建築法第25條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "我想在自家透天厝的頂樓加蓋一間鐵皮屋給小孩住，需要申請建築執照嗎？"
   },
   {
    "id": "tw_w03",
    "type": "human",
    "level": 1,
-   "query": "爸爸過世留下一塊農地，我們兄弟姊妹五個人，有人住國外不方便回來。可以由我一個人去辦繼承登記嗎？",
+   "query": "爸爸過世留下一塊在雲林的農地，我們兄弟姊妹五個人，有人住國外不方便回來。可以由我一個人去辦繼承登記嗎？",
    "answer_identifiers": [
     "土地法第73條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "爸爸過世留下一塊農地，我們兄弟姊妹五個人，有人住國外不方便回來。可以由我一個人去辦繼承登記嗎？"
   },
   {
    "id": "tw_w04",
    "type": "human",
    "level": 1,
-   "query": "我想跟先生離婚，他不同意。可以直接去法院告離婚嗎？聽說要先調解？",
+   "query": "我住在高雄，想跟先生離婚，他不同意。可以直接去法院告離婚嗎？聽說要先調解？",
    "answer_identifiers": [
     "家事事件法第23條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "我想跟先生離婚，他不同意。可以直接去法院告離婚嗎？聽說要先調解？"
   },
   {
    "id": "tw_w05",
    "type": "human",
    "level": 3,
-   "query": "我欠了好幾家銀行卡債，本金加利息大約八百萬，薪水根本不夠還。有沒有什麼法律程序可以讓我重新安排還款？",
+   "query": "我住在台中，欠了好幾家銀行卡債，本金加利息大約八百萬，薪水根本不夠還。有沒有什麼法律程序可以讓我重新安排還款？",
    "answer_identifiers": [
     "消費者債務清理條例第42條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "我欠了好幾家銀行卡債，本金加利息大約八百萬，薪水根本不夠還。有沒有什麼法律程序可以讓我重新安排還款？"
   },
   {
    "id": "tw_w06",
    "type": "human",
    "level": 1,
-   "query": "債權人去法院聲請強制執行，公司說每個月要從我薪水裡扣錢。扣一次就結束，還是之後每個月都會扣？",
+   "query": "我在新北上班，債權人去法院聲請強制執行，公司說每個月要從我薪水裡扣錢。扣一次就結束，還是之後每個月都會扣？",
    "answer_identifiers": [
     "強制執行法第115-1條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "債權人去法院聲請強制執行，公司說每個月要從我薪水裡扣錢。扣一次就結束，還是之後每個月都會扣？"
   },
   {
    "id": "tw_w07",
    "type": "human",
    "level": 3,
-   "query": "我和太太都有工作，家裡還有兩個七十歲以上的爸媽跟我們同住。報所得稅時，扶養爸媽可以減多少？",
+   "query": "我和太太都在台北工作，家裡還有兩個七十歲以上的爸媽跟我們同住。報所得稅時，扶養爸媽可以減多少？",
    "answer_identifiers": [
     "所得稅法第17條",
     "所得稅法第5條"
@@ -91,72 +97,78 @@
    "label_provisions": 2,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "我和太太都有工作，家裡還有兩個七十歲以上的爸媽跟我們同住。報所得稅時，扶養爸媽可以減多少？"
   },
   {
    "id": "tw_w08",
    "type": "human",
    "level": 1,
-   "query": "我設計了一款折疊衣架，申請的是新型專利。這種專利可以保護幾年？",
+   "query": "我在彰化做五金，設計了一款折疊衣架，申請的是新型專利。這種專利可以保護幾年？",
    "answer_identifiers": [
     "專利法第114條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "我設計了一款折疊衣架，申請的是新型專利。這種專利可以保護幾年？"
   },
   {
    "id": "tw_w09",
    "type": "human",
    "level": 1,
-   "query": "媽媽投保壽險時沒告訴保險公司她有高血壓，兩年後過世，保險公司說要解除契約不理賠。這樣合法嗎？",
+   "query": "住在花蓮的媽媽投保壽險時沒告訴保險公司她有高血壓，兩年後過世，保險公司說要解除契約不理賠。這樣合法嗎？",
    "answer_identifiers": [
     "保險法第64條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "媽媽投保壽險時沒告訴保險公司她有高血壓，兩年後過世，保險公司說要解除契約不理賠。這樣合法嗎？"
   },
   {
    "id": "tw_w10",
    "type": "human",
    "level": 3,
-   "query": "我在一家上市公司當財務，知道公司下個月要公布併購案。我想先幫我媽買一些股票，這樣會有問題嗎？",
+   "query": "我在內湖一家上市公司當財務，知道公司下個月要公布併購案。我想先幫我媽買一些股票，這樣會有問題嗎？",
    "answer_identifiers": [
     "證券交易法第157-1條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "我在一家上市公司當財務，知道公司下個月要公布併購案。我想先幫我媽買一些股票，這樣會有問題嗎？"
   },
   {
    "id": "tw_w11",
    "type": "human",
    "level": 1,
-   "query": "騎機車在市區沒有劃快慢車道的路上，我應該騎在哪一個車道？可以騎內側車道嗎？",
+   "query": "騎機車在台南市區沒有劃快慢車道的路上，我應該騎在哪一個車道？可以騎內側車道嗎？",
    "answer_identifiers": [
     "道路交通安全規則第99條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "騎機車在市區沒有劃快慢車道的路上，我應該騎在哪一個車道？可以騎內側車道嗎？"
   },
   {
    "id": "tw_w12",
    "type": "human",
    "level": 1,
-   "query": "我弟弟被檢察官聲請羈押。法官在什麼情況下可以把他關起來，不讓他交保？",
+   "query": "我弟弟在屏東被檢察官聲請羈押。法官在什麼情況下可以把他關起來，不讓他交保？",
    "answer_identifiers": [
     "刑事訴訟法第101條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "我弟弟被檢察官聲請羈押。法官在什麼情況下可以把他關起來，不讓他交保？"
   },
   {
    "id": "tw_w13",
@@ -175,33 +187,35 @@
    "id": "tw_w14",
    "type": "human",
    "level": 1,
-   "query": "朋友開了一家小店，幫在台灣工作的移工把錢匯回印尼，收手續費。這樣做違法嗎？",
+   "query": "朋友在中壢開了一家小店，幫在桃園工廠工作的移工把錢匯回印尼，收手續費。這樣做違法嗎？",
    "answer_identifiers": [
     "銀行法第29條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "朋友開了一家小店，幫在台灣工作的移工把錢匯回印尼，收手續費。這樣做違法嗎？"
   },
   {
    "id": "tw_w15",
    "type": "human",
    "level": 1,
-   "query": "市政府認定我家的店違規營業，開了罰單並勒令停業。我提起訴願也被駁回了，接下來還能怎麼做？",
+   "query": "台中市政府認定我家的店違規營業，開了罰單並勒令停業。我提起訴願也被駁回了，接下來還能怎麼做？",
    "answer_identifiers": [
     "行政訴訟法第4條"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "市政府認定我家的店違規營業，開了罰單並勒令停業。我提起訴願也被駁回了，接下來還能怎麼做？"
   },
   {
    "id": "tw_w16",
    "type": "enterprise",
    "level": 4,
-   "query": "我們是一家日本的半導體設備商，打算在台南設廠。可以直接聘請外國工程師和技術人員來台工作嗎？如果透過仲介找到沒有工作許可的外國人來幫忙，公司要負什麼責任？",
+   "query": "我們是一家日本的半導體設備商，打算在台南設廠。可以直接聘請外國工程師和技術人員來台南的工廠工作嗎？如果透過仲介找到沒有工作許可的外國人來幫忙，公司要負什麼責任？",
    "answer_identifiers": [
     "就業服務法第46條",
     "就業服務法第44條",
@@ -210,7 +224,8 @@
    "label_provisions": 3,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "我們是一家日本的半導體設備商，打算在台南設廠。可以直接聘請外國工程師和技術人員來台工作嗎？如果透過仲介找到沒有工作許可的外國人來幫忙，公司要負什麼責任？"
   }
  ]
 }

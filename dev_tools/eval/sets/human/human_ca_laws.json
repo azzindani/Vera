@@ -1,11 +1,11 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "ca_w01",
    "type": "human",
    "level": 3,
-   "query": "I became a permanent resident last year. Can I sponsor my mother and father to come and live with me in Canada?",
+   "query": "I became a permanent resident last year and live in Brampton. Can I sponsor my mother and father to come and live with me here?",
    "answer_identifiers": [
     "I-2.5, s. 12",
     "I-2.5, s. 13"
@@ -13,7 +13,8 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I became a permanent resident last year. Can I sponsor my mother and father to come and live with me in Canada?"
   },
   {
    "id": "ca_w02",
@@ -32,137 +33,147 @@
    "id": "ca_w03",
    "type": "human",
    "level": 1,
-   "query": "I just started selling homemade candles online and made about $18,000 this year. Do I have to charge GST?",
+   "query": "I live in Kelowna and just started selling homemade candles online, and made about $18,000 this year. Do I have to charge GST?",
    "answer_identifiers": [
     "E-15, s. 148"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I just started selling homemade candles online and made about $18,000 this year. Do I have to charge GST?"
   },
   {
    "id": "ca_w04",
    "type": "human",
    "level": 1,
-   "query": "Our union wants to run ads before the federal election criticising one party's labour policy. Are there spending limits for us?",
+   "query": "Our union local in Hamilton wants to run ads before the federal election criticising one party's labour policy. Are there spending limits for us?",
    "answer_identifiers": [
     "E-2.01, s. 350"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Our union wants to run ads before the federal election criticising one party's labour policy. Are there spending limits for us?"
   },
   {
    "id": "ca_w05",
    "type": "human",
    "level": 1,
-   "query": "I work on a federally regulated dock and my supervisor told me to operate a crane with a faulty brake. Can I refuse?",
+   "query": "I work on a federally regulated dock in Prince Rupert and my supervisor told me to operate a crane with a faulty brake. Can I refuse?",
    "answer_identifiers": [
     "L-2, s. 128"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I work on a federally regulated dock and my supervisor told me to operate a crane with a faulty brake. Can I refuse?"
   },
   {
    "id": "ca_w06",
    "type": "human",
    "level": 1,
-   "query": "Our small company wants to ship lithium batteries by truck to customers in other provinces. Do we need anything special?",
+   "query": "Our small company in Moncton wants to ship lithium batteries by truck to customers in other provinces. Do we need anything special?",
    "answer_identifiers": [
     "T-19.01, s. 5"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Our small company wants to ship lithium batteries by truck to customers in other provinces. Do we need anything special?"
   },
   {
    "id": "ca_w07",
    "type": "human",
    "level": 1,
-   "query": "I was pulled over after smoking cannabis a couple of hours earlier. Is driving after cannabis an offence like drunk driving?",
+   "query": "I was pulled over in Saskatoon after smoking cannabis a couple of hours earlier. Is driving after cannabis an offence like drunk driving?",
    "answer_identifiers": [
     "C-46, s. 320.14"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I was pulled over after smoking cannabis a couple of hours earlier. Is driving after cannabis an offence like drunk driving?"
   },
   {
    "id": "ca_w08",
    "type": "human",
    "level": 1,
-   "query": "My Air Canada flight was delayed seven hours because of crew scheduling. Am I owed compensation?",
+   "query": "My flight from Winnipeg to Toronto was delayed seven hours because of the airline's crew scheduling. Am I owed compensation?",
    "answer_identifiers": [
     "SOR/2019-150, s. 19"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "My Air Canada flight was delayed seven hours because of crew scheduling. Am I owed compensation?"
   },
   {
    "id": "ca_w09",
    "type": "human",
    "level": 1,
-   "query": "A federal agency rejected my licence application without good reasons. How can I challenge the decision in court, and how long do I have?",
+   "query": "I live in Sherbrooke, and a federal agency rejected my licence application without good reasons. How can I challenge the decision in court, and how long do I have?",
    "answer_identifiers": [
     "F-7, s. 18.1"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "A federal agency rejected my licence application without good reasons. How can I challenge the decision in court, and how long do I have?"
   },
   {
    "id": "ca_w10",
    "type": "human",
    "level": 1,
-   "query": "Our plant spilled diesel into a creek this morning. What are we required to do right now?",
+   "query": "Our plant near Sarnia spilled diesel into a creek this morning. What are we required to do right now?",
    "answer_identifiers": [
     "C-15.31, s. 95"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Our plant spilled diesel into a creek this morning. What are we required to do right now?"
   },
   {
    "id": "ca_w11",
    "type": "human",
    "level": 1,
-   "query": "Can I grow cannabis plants at home for my own use, and how many?",
+   "query": "I live in Nanaimo. Can I grow cannabis plants at home for my own use, and how many?",
    "answer_identifiers": [
     "C-24.5, s. 12"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Can I grow cannabis plants at home for my own use, and how many?"
   },
   {
    "id": "ca_w12",
    "type": "human",
    "level": 1,
-   "query": "I want to fly my drone near the city's airport for some aerial photos. Is that allowed?",
+   "query": "I want to fly my drone near the Regina airport for some aerial photos. Is that allowed?",
    "answer_identifiers": [
     "SOR/96-433, s. 901.14"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I want to fly my drone near the city's airport for some aerial photos. Is that allowed?"
   },
   {
    "id": "ca_w13",
    "type": "enterprise",
    "level": 4,
-   "query": "We are a German auto parts maker comparing Ontario and Mexico for a plant. What federal corporate tax rate would our Canadian subsidiary pay, and could we bring in our own engineers through the economic immigration class?",
+   "query": "We are a German auto parts maker comparing Ontario and Mexico for a plant. What federal corporate tax rate would our subsidiary in Windsor pay, and could we bring in our own engineers through the economic immigration class?",
    "answer_identifiers": [
     "I-3.3, s. 123",
     "I-2.5, s. 12"
@@ -170,7 +181,8 @@
    "label_provisions": 2,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "We are a German auto parts maker comparing Ontario and Mexico for a plant. What federal corporate tax rate would our Canadian subsidiary pay, and could we bring in our own engineers through the economic immigration class?"
   }
  ]
 }

@@ -1,44 +1,47 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "hk_w01",
    "type": "human",
    "level": 1,
-   "query": "I paid for a part-time master's degree to get promoted at work. Can I deduct the tuition fees from my salaries tax?",
+   "query": "I work in Kwun Tong and paid for a part-time master's degree to get promoted. Can I deduct the tuition fees from my salaries tax?",
    "answer_identifiers": [
     "Cap. 112 s. 12"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I paid for a part-time master's degree to get promoted at work. Can I deduct the tuition fees from my salaries tax?"
   },
   {
    "id": "hk_w02",
    "type": "human",
    "level": 1,
-   "query": "Water has been leaking from the roof of our old building into my top-floor flat for months. The owners' corporation says the roof is not their problem. Who has to repair it?",
+   "query": "Water has been leaking from the roof of our old building in Sham Shui Po into my top-floor flat for months. The owners' corporation says the roof is not their problem. Who has to repair it?",
    "answer_identifiers": [
     "Cap. 344 s. 18"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Water has been leaking from the roof of our old building into my top-floor flat for months. The owners' corporation says the roof is not their problem. Who has to repair it?"
   },
   {
    "id": "hk_w03",
    "type": "human",
    "level": 1,
-   "query": "Our trade association of driving schools wants to agree a minimum lesson price that all members must charge. Is that allowed?",
+   "query": "Our trade association of driving schools in Kowloon wants to agree a minimum lesson price that all members must charge. Is that allowed?",
    "answer_identifiers": [
     "Cap. 619 s. 6"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Our trade association of driving schools wants to agree a minimum lesson price that all members must charge. Is that allowed?"
   },
   {
    "id": "hk_w04",
@@ -58,98 +61,105 @@
    "id": "hk_w05",
    "type": "human",
    "level": 1,
-   "query": "I am a director of a private company and want the company to lend me HK$2 million to buy a flat. Can the company do that?",
+   "query": "I am a director of a private company and want the company to lend me HK$2 million to buy a flat in Tai Koo. Can the company do that?",
    "answer_identifiers": [
     "Cap. 622 s. 500"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I am a director of a private company and want the company to lend me HK$2 million to buy a flat. Can the company do that?"
   },
   {
    "id": "hk_w06",
    "type": "human",
    "level": 1,
-   "query": "My brother was stopped after a wedding dinner and failed a breath test. What offence is that and what penalty could he face?",
+   "query": "My brother was stopped in Wan Chai after a wedding dinner and failed a breath test. What offence is that and what penalty could he face?",
    "answer_identifiers": [
     "Cap. 374 s. 39"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "My brother was stopped after a wedding dinner and failed a breath test. What offence is that and what penalty could he face?"
   },
   {
    "id": "hk_w07",
    "type": "human",
    "level": 1,
-   "query": "My cousin came to Hong Kong as a visitor and has been helping in my restaurant kitchen for cash. Is that a problem?",
+   "query": "My cousin came over from Shenzhen as a visitor and has been helping in my restaurant kitchen in Tsuen Wan for cash. Is that a problem?",
    "answer_identifiers": [
     "Cap. 115 s. 41"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "My cousin came to Hong Kong as a visitor and has been helping in my restaurant kitchen for cash. Is that a problem?"
   },
   {
    "id": "hk_w08",
    "type": "human",
    "level": 1,
-   "query": "I heard at dinner that a listed company is about to get a takeover offer and bought its shares the next morning. Could that be insider dealing?",
+   "query": "I heard at dinner in Causeway Bay that a listed company is about to get a takeover offer and bought its shares the next morning. Could that be insider dealing?",
    "answer_identifiers": [
     "Cap. 571 s. 270"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I heard at dinner that a listed company is about to get a takeover offer and bought its shares the next morning. Could that be insider dealing?"
   },
   {
    "id": "hk_w09",
    "type": "human",
    "level": 1,
-   "query": "I was made bankrupt two years ago. When will I be discharged and free of my debts?",
+   "query": "I live in Tuen Mun and was made bankrupt two years ago. When will I be discharged and free of my debts?",
    "answer_identifiers": [
     "Cap. 6 s. 30A"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I was made bankrupt two years ago. When will I be discharged and free of my debts?"
   },
   {
    "id": "hk_w10",
    "type": "human",
    "level": 1,
-   "query": "I turn 65 next month. Can I take out all my MPF savings at once?",
+   "query": "I live in Sha Tin and turn 65 next month. Can I take out all my MPF savings at once?",
    "answer_identifiers": [
     "Cap. 485 s. 15"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I turn 65 next month. Can I take out all my MPF savings at once?"
   },
   {
    "id": "hk_w11",
    "type": "human",
    "level": 1,
-   "query": "I signed a provisional agreement to buy a second-hand flat. When does stamp duty have to be paid on that agreement?",
+   "query": "I signed a provisional agreement to buy a second-hand flat in Tseung Kwan O. When does stamp duty have to be paid on that agreement?",
    "answer_identifiers": [
     "Cap. 117 s. 29A"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I signed a provisional agreement to buy a second-hand flat. When does stamp duty have to be paid on that agreement?"
   },
   {
    "id": "hk_w12",
    "type": "enterprise",
    "level": 4,
-   "query": "We are a Singapore software company thinking about putting our Asian regional trading entity in Hong Kong. Which of our profits would be taxed there, and at what rates?",
+   "query": "We are a Singapore software company thinking about putting our Asian regional trading entity in an office in Central. Which of our profits would be taxed there, and at what rates?",
    "answer_identifiers": [
     "Cap. 112 s. 14",
     "Cap. 112 Sch. 8"
@@ -157,7 +167,8 @@
    "label_provisions": 2,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "We are a Singapore software company thinking about putting our Asian regional trading entity in Hong Kong. Which of our profits would be taxed there, and at what rates?"
   }
  ]
 }

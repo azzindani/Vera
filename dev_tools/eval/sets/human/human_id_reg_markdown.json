@@ -1,50 +1,53 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "id_w01",
    "type": "human",
    "level": 3,
-   "query": "Saya punya tiga mobil atas nama saya sendiri. Kenapa pajak mobil ketiga jauh lebih mahal dari mobil pertama? Apa memang aturannya begitu?",
+   "query": "Saya tinggal di Bekasi dan punya tiga mobil atas nama saya sendiri. Kenapa pajak mobil ketiga jauh lebih mahal dari mobil pertama? Apa memang aturannya begitu?",
    "answer_identifiers": [
     "UU 28/2009 Pasal 6"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Saya punya tiga mobil atas nama saya sendiri. Kenapa pajak mobil ketiga jauh lebih mahal dari mobil pertama? Apa memang aturannya begitu?"
   },
   {
    "id": "id_w02",
    "type": "human",
    "level": 1,
-   "query": "Kami mau membangun ruko di kabupaten. Selain izin, apa saja jenis retribusi perizinan yang bisa dipungut pemda?",
+   "query": "Kami mau membangun ruko di Kabupaten Sleman. Selain izin, apa saja jenis retribusi perizinan yang bisa dipungut pemda?",
    "answer_identifiers": [
     "UU 28/2009 Pasal 141"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Kami mau membangun ruko di kabupaten. Selain izin, apa saja jenis retribusi perizinan yang bisa dipungut pemda?"
   },
   {
    "id": "id_w03",
    "type": "human",
    "level": 1,
-   "query": "Kepala desa kami sudah menjabat dua periode dan mau mencalonkan lagi. Berapa lama sebenarnya masa jabatan kepala desa dan boleh berapa kali?",
+   "query": "Kepala desa kami di Lombok Tengah sudah menjabat dua periode dan mau mencalonkan lagi. Berapa lama sebenarnya masa jabatan kepala desa dan boleh berapa kali?",
    "answer_identifiers": [
     "UU 6/2014 Pasal 39"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Kepala desa kami sudah menjabat dua periode dan mau mencalonkan lagi. Berapa lama sebenarnya masa jabatan kepala desa dan boleh berapa kali?"
   },
   {
    "id": "id_w04",
    "type": "human",
    "level": 3,
-   "query": "Suami saya warga negara Belanda, kami menikah tanpa perjanjian pisah harta. Saya mau membeli rumah dengan sertifikat hak milik atas nama saya. Apakah bisa, dan apa risikonya?",
+   "query": "Suami saya warga negara Belanda, kami menikah tanpa perjanjian pisah harta. Saya mau membeli rumah di Denpasar dengan sertifikat hak milik atas nama saya. Apakah bisa, dan apa risikonya?",
    "answer_identifiers": [
     "UU 5/1960 Pasal 21",
     "UU 5/1960 Pasal 26"
@@ -52,20 +55,22 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Suami saya warga negara Belanda, kami menikah tanpa perjanjian pisah harta. Saya mau membeli rumah dengan sertifikat hak milik atas nama saya. Apakah bisa, dan apa risikonya?"
   },
   {
    "id": "id_w05",
    "type": "human",
    "level": 1,
-   "query": "Distributor kami sudah tidak membayar tagihan lebih dari setahun, dan ternyata punya utang ke beberapa pemasok lain juga. Bisakah kami mengajukan pailit terhadapnya?",
+   "query": "Distributor kami di Medan sudah tidak membayar tagihan lebih dari setahun, dan ternyata punya utang ke beberapa pemasok lain juga. Bisakah kami mengajukan pailit terhadapnya?",
    "answer_identifiers": [
     "UU 37/2004 Pasal 2"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Distributor kami sudah tidak membayar tagihan lebih dari setahun, dan ternyata punya utang ke beberapa pemasok lain juga. Bisakah kami mengajukan pailit terhadapnya?"
   },
   {
    "id": "id_w06",
@@ -86,7 +91,7 @@
    "id": "id_w07",
    "type": "human",
    "level": 3,
-   "query": "Pabrik tahu di dekat rumah membuang limbah cair langsung ke sungai, airnya bau dan ikan mati. Apakah itu dilarang dan apa ancaman hukumannya?",
+   "query": "Pabrik tahu di dekat rumah saya di Sumedang membuang limbah cair langsung ke sungai, airnya bau dan ikan mati. Apakah itu dilarang dan apa ancaman hukumannya?",
    "answer_identifiers": [
     "UU 32/2009 Pasal 60",
     "UU 32/2009 Pasal 104"
@@ -94,13 +99,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Pabrik tahu di dekat rumah membuang limbah cair langsung ke sungai, airnya bau dan ikan mati. Apakah itu dilarang dan apa ancaman hukumannya?"
   },
   {
    "id": "id_w08",
    "type": "human",
    "level": 3,
-   "query": "Kafe di kota kami memutar lagu-lagu saya setiap malam untuk pengunjung tanpa izin dan tanpa membayar royalti. Saya penciptanya. Apa hak saya dan bisakah dipidana?",
+   "query": "Kafe di Malang memutar lagu-lagu saya setiap malam untuk pengunjung tanpa izin dan tanpa membayar royalti. Saya penciptanya. Apa hak saya dan bisakah dipidana?",
    "answer_identifiers": [
     "UU 28/2014 Pasal 9",
     "UU 28/2014 Pasal 113"
@@ -108,26 +114,28 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Kafe di kota kami memutar lagu-lagu saya setiap malam untuk pengunjung tanpa izin dan tanpa membayar royalti. Saya penciptanya. Apa hak saya dan bisakah dipidana?"
   },
   {
    "id": "id_w09",
    "type": "human",
    "level": 1,
-   "query": "Kami suami istri sudah 12 tahun menikah dan belum dikaruniai anak. Apa syarat untuk mengangkat anak secara sah?",
+   "query": "Kami suami istri di Makassar sudah 12 tahun menikah dan belum dikaruniai anak. Apa syarat untuk mengangkat anak secara sah?",
    "answer_identifiers": [
     "PP 54/2007 Pasal 13"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Kami suami istri sudah 12 tahun menikah dan belum dikaruniai anak. Apa syarat untuk mengangkat anak secara sah?"
   },
   {
    "id": "id_w10",
    "type": "human",
    "level": 3,
-   "query": "Anak tetangga umur 14 tahun bekerja di bengkel saya sepulang sekolah, membantu membersihkan. Apakah saya melanggar hukum?",
+   "query": "Anak tetangga umur 14 tahun bekerja di bengkel saya di Pekalongan sepulang sekolah, membantu membersihkan. Apakah saya melanggar hukum?",
    "answer_identifiers": [
     "UU 13/2003 Pasal 68",
     "UU 13/2003 Pasal 69"
@@ -135,13 +143,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Anak tetangga umur 14 tahun bekerja di bengkel saya sepulang sekolah, membantu membersihkan. Apakah saya melanggar hukum?"
   },
   {
    "id": "id_w11",
    "type": "enterprise",
    "level": 4,
-   "query": "Kami produsen komponen elektronik dari Korea dan sedang membandingkan Indonesia dengan Vietnam untuk pabrik baru. Apakah bidang usaha kami terbuka untuk modal asing, dan berapa tarif pajak penghasilan badan yang akan kami tanggung?",
+   "query": "Kami produsen komponen elektronik dari Korea dan sedang membandingkan Batam dengan Vietnam untuk pabrik baru. Apakah bidang usaha kami terbuka untuk modal asing, dan berapa tarif pajak penghasilan badan yang akan kami tanggung?",
    "answer_identifiers": [
     "UU 25/2007 Pasal 12",
     "UU 36/2008 Pasal 17"
@@ -149,13 +158,14 @@
    "label_provisions": 2,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Kami produsen komponen elektronik dari Korea dan sedang membandingkan Indonesia dengan Vietnam untuk pabrik baru. Apakah bidang usaha kami terbuka untuk modal asing, dan berapa tarif pajak penghasilan badan yang akan kami tanggung?"
   },
   {
    "id": "id_w12",
    "type": "human",
    "level": 3,
-   "query": "Adik saya tertangkap memakai sabu untuk dirinya sendiri. Apakah dia pasti dipenjara, atau bisa direhabilitasi?",
+   "query": "Adik saya tertangkap di Palembang memakai sabu untuk dirinya sendiri. Apakah dia pasti dipenjara, atau bisa direhabilitasi?",
    "answer_identifiers": [
     "UU 35/2009 Pasal 54",
     "UU 35/2009 Pasal 127",
@@ -164,26 +174,28 @@
    "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Adik saya tertangkap memakai sabu untuk dirinya sendiri. Apakah dia pasti dipenjara, atau bisa direhabilitasi?"
   },
   {
    "id": "id_w13",
    "type": "human",
    "level": 1,
-   "query": "Anak perempuan saya umur 16 tahun ingin menikah dengan pacarnya. Apakah boleh menurut hukum?",
+   "query": "Anak perempuan saya di Garut umur 16 tahun ingin menikah dengan pacarnya. Apakah boleh menurut hukum?",
    "answer_identifiers": [
     "UU 1/1974 Pasal 7"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Anak perempuan saya umur 16 tahun ingin menikah dengan pacarnya. Apakah boleh menurut hukum?"
   },
   {
    "id": "id_w14",
    "type": "human",
    "level": 3,
-   "query": "Saya ingin melihat dokumen anggaran proyek jalan di dinas PU kabupaten, tapi petugas bilang rahasia. Apakah saya berhak meminta dan bagaimana caranya?",
+   "query": "Saya ingin melihat dokumen anggaran proyek jalan di dinas PU Kabupaten Banyumas, tapi petugas bilang rahasia. Apakah saya berhak meminta dan bagaimana caranya?",
    "answer_identifiers": [
     "UU 14/2008 Pasal 4",
     "UU 14/2008 Pasal 22"
@@ -191,13 +203,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Saya ingin melihat dokumen anggaran proyek jalan di dinas PU kabupaten, tapi petugas bilang rahasia. Apakah saya berhak meminta dan bagaimana caranya?"
   },
   {
    "id": "id_h02",
    "type": "human",
    "level": 3,
-   "query": "Suami saya ternyata menikah lagi secara diam-diam tanpa meminta izin saya. Apakah boleh suami beristri lebih dari satu tanpa persetujuan istri pertama, dan apa syarat yang seharusnya dipenuhi?",
+   "query": "Saya tinggal di Pontianak. Suami saya ternyata menikah lagi secara diam-diam tanpa meminta izin saya. Apakah boleh suami beristri lebih dari satu tanpa persetujuan istri pertama, dan apa syarat yang seharusnya dipenuhi?",
    "answer_identifiers": [
     "UU 1/1974 Pasal 3",
     "UU 1/1974 Pasal 4",
@@ -206,13 +219,14 @@
    "label_provisions": 3,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Suami saya ternyata menikah lagi secara diam-diam tanpa meminta izin saya. Apakah boleh suami beristri lebih dari satu tanpa persetujuan istri pertama, dan apa syarat yang seharusnya dipenuhi?"
   },
   {
    "id": "id_h04",
    "type": "human",
    "level": 3,
-   "query": "Anak saya kelas 5 SD sering dipukul dan diejek oleh kakak kelasnya sampai tidak mau sekolah. Apakah perbuatan seperti itu dilarang hukum, dan apa ancaman hukumannya bagi pelaku?",
+   "query": "Anak saya kelas 5 SD di Bogor sering dipukul dan diejek oleh kakak kelasnya sampai tidak mau sekolah. Apakah perbuatan seperti itu dilarang hukum, dan apa ancaman hukumannya bagi pelaku?",
    "answer_identifiers": [
     "UU 35/2014 Pasal 76C",
     "UU 35/2014 Pasal 80"
@@ -220,7 +234,8 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Anak saya kelas 5 SD sering dipukul dan diejek oleh kakak kelasnya sampai tidak mau sekolah. Apakah perbuatan seperti itu dilarang hukum, dan apa ancaman hukumannya bagi pelaku?"
   }
  ]
 }

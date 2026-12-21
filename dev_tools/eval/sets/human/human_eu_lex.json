@@ -1,11 +1,11 @@
 {
- "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert.",
+ "_README": "Human questions (HUMAN.md): written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert. 2026-12-21: rewritten at the user's request so that a question names a region, city or village the way people do, never the country; the old text is kept as `query_country`. The labels are unchanged: every answer is national law, and no place was chosen whose regional law would displace it.",
  "queries": [
   {
    "id": "eu_w01",
    "type": "human",
    "level": 3,
-   "query": "Instagram removed my small business account for 'policy violations' without saying which post. What must the platform tell me, and how do I contest it?",
+   "query": "I run a bakery in Ghent and Instagram removed my small business account for 'policy violations' without saying which post. What must the platform tell me, and how do I contest it?",
    "answer_identifiers": [
     "Regulation (EU) 2022/2065, Article 17",
     "Regulation (EU) 2022/2065, Article 20"
@@ -13,20 +13,22 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Instagram removed my small business account for 'policy violations' without saying which post. What must the platform tell me, and how do I contest it?"
   },
   {
    "id": "eu_w02",
    "type": "human",
    "level": 1,
-   "query": "I'm a nurse trained in Romania and want to work in Ireland. What training standards does my qualification have to meet to be recognised automatically?",
+   "query": "I'm a nurse trained in Cluj and want to work in Cork. What training standards does my qualification have to meet to be recognised automatically?",
    "answer_identifiers": [
     "Directive 2005/36/EC, Article 31"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I'm a nurse trained in Romania and want to work in Ireland. What training standards does my qualification have to meet to be recognised automatically?"
   },
   {
    "id": "eu_w03",
@@ -46,27 +48,29 @@
    "id": "eu_w04",
    "type": "human",
    "level": 1,
-   "query": "We are building an app that analyses photos of moles to flag possible skin cancer. How is it classified as a medical device?",
+   "query": "We are a startup in Tallinn building an app that analyses photos of moles to flag possible skin cancer. How is it classified as a medical device?",
    "answer_identifiers": [
     "Regulation (EU) 2017/745, Article 51"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "We are building an app that analyses photos of moles to flag possible skin cancer. How is it classified as a medical device?"
   },
   {
    "id": "eu_w05",
    "type": "human",
    "level": 1,
-   "query": "Our customer service chatbot uses AI. Do we have to tell users they are talking to a machine?",
+   "query": "The customer service chatbot of our online shop in Lyon uses AI. Do we have to tell users they are talking to a machine?",
    "answer_identifiers": [
     "Regulation (EU) 2024/1689, Article 50"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Our customer service chatbot uses AI. Do we have to tell users they are talking to a machine?"
   },
   {
    "id": "eu_w06",
@@ -85,33 +89,35 @@
    "id": "eu_w07",
    "type": "human",
    "level": 1,
-   "query": "I'm an Italian citizen and want to live in the Netherlands for a year while I look for work. Do I have the right to stay longer than three months?",
+   "query": "I'm an Italian citizen from Bologna and want to live in Utrecht for a year while I look for work. Do I have the right to stay longer than three months?",
    "answer_identifiers": [
     "Directive 2004/38/EC, Article 7"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "I'm an Italian citizen and want to live in the Netherlands for a year while I look for work. Do I have the right to stay longer than three months?"
   },
   {
    "id": "eu_w08",
    "type": "human",
    "level": 1,
-   "query": "Someone used my card details to buy €900 of electronics online. How quickly must my bank refund me?",
+   "query": "I live in Ljubljana and someone used my card details to buy €900 of electronics online. How quickly must my bank refund me?",
    "answer_identifiers": [
     "Directive (EU) 2015/2366, Article 73"
    ],
    "label_provisions": 1,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "Someone used my card details to buy €900 of electronics online. How quickly must my bank refund me?"
   },
   {
    "id": "eu_w09",
    "type": "human",
    "level": 3,
-   "query": "My gym contract says I can never cancel during the first three years and that the gym can raise the fee whenever it likes. Is that enforceable?",
+   "query": "My gym contract in Porto says I can never cancel during the first three years and that the gym can raise the fee whenever it likes. Is that enforceable?",
    "answer_identifiers": [
     "Directive 93/13/EEC, Article 3",
     "Directive 93/13/EEC, Article 6"
@@ -119,13 +125,14 @@
    "label_provisions": 2,
    "overlap": false,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert",
+   "query_country": "My gym contract says I can never cancel during the first three years and that the gym can raise the fee whenever it likes. Is that enforceable?"
   },
   {
    "id": "eu_w10",
    "type": "human",
    "level": 3,
-   "query": "Our Polish construction firm will send 20 workers to a site in Belgium for eight months. Which country's social security covers them, and which Belgian employment terms must we apply?",
+   "query": "Our construction firm from Wrocław will send 20 workers to a site in Antwerp for eight months. Which country's social security covers them, and which local employment terms must we apply?",
    "answer_identifiers": [
     "Regulation (EC) No 883/2004, Article 11",
     "Regulation (EC) No 883/2004, Article 13",
@@ -135,13 +142,14 @@
    "label_provisions": 4,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "Our Polish construction firm will send 20 workers to a site in Belgium for eight months. Which country's social security covers them, and which Belgian employment terms must we apply?"
   },
   {
    "id": "eu_w11",
    "type": "enterprise",
    "level": 4,
-   "query": "We are a Chinese toy maker planning to sell plastic toys across the EU and maybe assemble them in Poland. What must we do as the manufacturer before placing toys on the market, and do the chemicals we import need registering?",
+   "query": "We are a Chinese toy maker planning to sell plastic toys in shops from Hamburg to Milan and maybe assemble them near Łódź. What must we do as the manufacturer before placing toys on the market, and do the chemicals we import need registering?",
    "answer_identifiers": [
     "Directive 2009/48/EC, Article 4",
     "Regulation (EC) No 1907/2006, Article 6",
@@ -151,7 +159,8 @@
    "label_provisions": 4,
    "overlap": true,
    "holdout": false,
-   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus"
+   "provenance": "written 2026-12-13 question first, as a person in that situation asks; labels are the provisions an expert answer rests on, found and read in the corpus; NOT reviewed by a domain expert · labels completed 2026-12-15 by reading the instrument's section in the corpus",
+   "query_country": "We are a Chinese toy maker planning to sell plastic toys across the EU and maybe assemble them in Poland. What must we do as the manufacturer before placing toys on the market, and do the chemicals we import need registering?"
   }
  ]
 }
