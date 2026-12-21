@@ -134,6 +134,56 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-21 · a named article looked up in every language (`CITATIONS_FILE`), served
+
+The exact arm read Indonesian citations only (`identifier.rs`), so "l'article D615-28 du
+code rural" or "§ 55 Druckgerätegesetz" was ranked on meaning, as one candidate among sixty.
+`config/citations.json` gives, per language a domain declares, how a question names an
+article (`l'article D615-28`, `§ 55`, `section 522.34`, `artículo veinte`, `第四十三条`,
+`第43條`, `43 §`) and one normalisation for both sides; the database computes the stored side
+with `public.vera_article_key` and an index on it (`migrations/0008_article_key.sql`, applied
+to all 20 `std` schemas). The chunks carrying the designation (at most `NAMED_ARTICLE_CAP`,
+20,000) are scored on how many of the question's words their law's title holds (whole words of
+5+ letters, abbreviations such as `InsO`, numbers such as `7/2020`; for CJK, character pairs of
+the run before 第), the best `NAMED_ARTICLE_POOL` (30) are ranked by meaning, and
+`NAMED_ARTICLE_CHUNKS` (2) are put first (`crates/mcp/src/articles.rs`).
+
+Simulated first, offline over the 1,429 questions outside Indonesia
+(`dev_tools/eval/studies/named_article_sim.py all1220rd1 --cap 20000 --pool 30 --k 2`):
+Recall@5 1,050 → 1,065, @25 1,295 → 1,302. What the simulation and the runs rejected:
+
+| variant | @5 | @25 | why not |
+|---|---|---|---|
+| every match ranked by meaning | +18 | +9 | "section 7" is 2,161 chunks in `ca_laws`: 11.8 s cold, the search timed out |
+| … capped at 300 matches | +4 | +3 | the common designations were the gain |
+| title words of 3+ letters | +11 | +7 | "der", "die" outvoted `InsO` (11 questions pushed out) |
+| CJK run suffixes | (run `all1220art2`) | | 附則 第三条 is in hundreds of laws: Japan @10 −1.5 |
+| five chunks put first | (run `all1220art2`) | | Norway @25 −0.8 (no107, 22 → 27) |
+
+The run (`all1220art3`, `h1220art3`; the served flags plus `CITATIONS_FILE=/cfg/citations.json`):
+thirteen sets **73.5/82.1/86.8/88.6/90.4** (from 72.9/81.8/86.5/88.4/90.1), human
+**31.5/40.9/45.3/48.6/50.8** (unchanged: its questions seldom name an article). Off-topic
+refused 182/236, right domain 1803/1890.
+
+| set | before @5/10/15/20/25 | after |
+|---|---|---|
+| Canada | 75.4/84.2/90.4/93.0/93.0 | 77.2/85.1/91.2/93.0/93.0 |
+| Germany | 83.5/90.9/92.6/94.2/95.9 | 85.1/91.7/93.4/95.0/96.7 |
+| Spain | 62.1/73.6/81.6/83.9/89.7 | 63.2/74.7/82.8/85.1/90.8 |
+| France | 52.0/58.4/62.4/64.0/68.8 | 53.6/60.0/64.8/66.4/71.2 |
+| Japan | 65.2/79.3/87.4/91.1/91.9 | 66.7/80.0/87.4/91.1/91.9 |
+| Norway | 76.4/85.4/91.9/91.9/94.3 | 78.0/86.2/91.9/91.9/94.3 |
+| Taiwan | 93.0/97.2/97.9/99.3/99.3 | 93.7/96.5/97.9/99.3/99.3 |
+
+The other six sets are unchanged. ! Taiwan's @10 is one question, tw143, which names no
+article and is not touched by the lookup: an engine with and one without `CITATIONS_FILE` return
+the same top 25 for it (2026-12-20); it ranks 10 in the runs before and 13 in both runs after,
+a difference between runs, ✗ this change. Bench, human questions, 60 requests: 1 client p50/p95
+**1467 / 1850 ms** (1417 / 1885 before), 4 clients **1959 / 2914 ms** (2015 / 2902).
+
+Served (`vera-std` recreated with `CITATIONS_FILE=/cfg/citations.json`). ! Off in the engine's
+default: a database without migration 0008 would refuse to start with it set.
+
 ### 2026-12-20 · a second round inside the first law (`ROUND_DOCUMENTS=1`), served
 
 The later round of the table below, searching inside the first regulation of the ranking
