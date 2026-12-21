@@ -94,6 +94,10 @@ Each with what Vera's rules allow; none built or measured yet.
    matches at scale: measure the sparse arm's share in the human set's hits and misses.
 8. **Proposition-level units** (Dense X Retrieval: higher R@5 and R@20, about 6× the index).
    Long term; a Ravel chunking change and a re-embed.
+9. **Probe more clusters per corpus** (queued for 2026-12-22, at the user's request). Routing is
+   right for 173/181 human questions, so a provision in a cluster the dense arm skipped is never
+   seen. Measure more probed clusters (and the named-article pool above 30, if cheap) on the
+   human set and the 13 sets, against the extra SSD reads and the bench latency. No new model.
 
 ---
 
