@@ -729,3 +729,11 @@ Where the advisor missed:
   (SOR/2002-227 ss. 117, 130, 133), not the Act's ss. 12-13 the labels name.
 
 Twenty questions are a first read, ✗ a measurement: the full 181 is the next run.
+
+**Routing on the place wording** (`harness/domain_verdicts.py` through `vera-std`,
+`.test/eval/verdicts_human_place.jsonl`, 2026-12-21; ROADMAP lever 3). The question's own
+corpus is the engine's first domain for 131 of 181 questions, among the three it searches for
+173 (95.6%), and its gate serves it for 166. On the country wording (verdicts of 2026-12-20,
+before the ranking layer and the article lookup): 126, 167 and 164. Places route as well as
+countries did, and routing is not where the human set's 50.8% @25 is lost: in 173 questions the
+right corpus is searched, and the provision is still missed in about half of them.
