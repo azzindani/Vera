@@ -691,3 +691,41 @@ and is not comparable to this one.
   `í` printed as `?`) is used as an exact-match fallback only.
 
 Before these fixes the same transcripts scored 47.0%: most of the gap was the harvest, ✗ the agent.
+
+## 9. Questions that name a place, not a country (2026-12-21)
+
+People say where they live, not which country they are in. At the user's request the 181
+questions were rewritten (Vera e629e8b): 169 now name a region, city or village in the right
+jurisdiction (Wels, Brampton, Bad Kreuznach, Jaén, Ghent, Rennes, Kwun Tong, Bekasi, 札幌, Bodø,
+新竹, Birmingham, Dayton, ...), 12 already named one, and no question names its country (an
+investor's home country stays, as a fact of the case). The old text is kept as `query_country`;
+the labels are unchanged, and no place was chosen whose regional law would displace the
+labelled national law.
+
+**The agent test on 20 of them** (`advisory/scenarios_place20.json`: one rewritten question from
+each of the 13 sets, a second from the seven largest). Four Claude Haiku advisors, five questions
+each, Vera as their only source, told that the client names a place and that they must work
+out the jurisdiction (runs `agent-place20.jsonl`, `vera-place20.jsonl`):
+
+| | provisions cited | questions with one or more | whole answer |
+|---|---|---|---|
+| Vera alone, top 25, the old country wording | 14/35 (40.0%) | 11/20 | 7/20 |
+| Vera alone, top 25, the place wording | 11/35 (31.4%) | 9/20 | 6/20 |
+| **Haiku advisor with Vera, the place wording** | **23/35 (65.7%)** | **16/20** | **14/20** |
+
+The advisors named the right country for all 20 questions, at 3.0 searches and 2.5 reads a
+question. Vera alone refused two of them: `eu_w01` (Ghent, Instagram removed an account: refused
+in both wordings) and `tw_w08` (彰化, a utility-model patent: refused only with the place).
+Where the advisor missed:
+
+- `de_w09` (Rügen, a hotel uses a hobbyist's photo, 0/4): Vera returned Austrian law and the
+  Berne Convention for the German copyright question; the advisor declined rather than cite them.
+- `id_w01` (Bekasi, progressive car tax, 0/1): the place sent the advisor after West Java's own
+  rules, which Vera does not hold, and it settled on Yogyakarta's governor regulation; the label
+  is the national UU 28/2009 Pasal 6. A regional place pulls toward regional law.
+- `fr_w01` (Rennes, parental leave, 0/1): Vera surfaced a sector collective agreement, never
+  Code du travail L1225-47.
+- `ca_w01` (Brampton, sponsoring parents, 0/2): a sound answer from the Regulations
+  (SOR/2002-227 ss. 117, 130, 133), not the Act's ss. 12-13 the labels name.
+
+Twenty questions are a first read, ✗ a measurement: the full 181 is the next run.
