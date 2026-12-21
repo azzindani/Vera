@@ -134,6 +134,18 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-21 · `PER_ARM_K=40` re-measured under the tail order: rejected again
+
+Of the 37 human questions whose own corpus answered but whose provision missed the top 25
+(`studies/citizen_miss.py h1220art3`), 26 are *dense-deep*: the vector places the provision
+around rank 75 of its corpus (median), past the 20 candidates an arm returns. Rejected on
+12-17 at 50 and 100; re-measured at 40 because the tail below rank 10 is now ordered by dense
+distance (`DENSE_TAIL_FROM=10`), which could place the deeper candidates. It does not: human
+29.8/39.8/45.9/48.6/51.4 (from 31.5/40.9/45.3/48.6/50.8), and the first four of the thirteen
+sets lose, Canada 77.2 → 72.8 @5, Japan 80.0 → 73.3 @10, US 88.7 → 86.1 @25
+(`h1221pk40`, `all1221pk40`, stopped after four sets). The deeper candidates crowd out the
+fused ones; more of them is not the way to the dense-deep provisions.
+
 ### 2026-12-21 · a named article looked up in every language (`CITATIONS_FILE`), served
 
 The exact arm read Indonesian citations only (`identifier.rs`), so "l'article D615-28 du
