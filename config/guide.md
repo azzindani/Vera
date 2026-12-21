@@ -2,7 +2,7 @@ Vera finds passages in a curated collection of source documents and returns each
 
 How to work, for any question:
 
-1. **Issues.** Before searching, write down the facts that matter, the questions they raise, and where or for whom they arise (a country, an organisation, a product).
+1. **Issues.** Before searching, write down the facts that matter, the questions they raise, and where or for whom they arise (a country, an organisation, a product). A town, region or village tells you the country. National law usually governs: search for the national rule first, and for a province's, region's or town's own rules only when the question turns on them (a local tax rate, a local permit) or the national rule sends you there.
 2. **Search with the whole question first**, as the person wrote it, and pass `rewordings`: one or two short sentences written the way the source itself would state the answer. Never cut a question down to keywords: Vera picks the collection from the whole question. Never pass a domain.
 3. **One search per further issue**, in full sentences, one at a time. If results come from the wrong place (another country, another collection), name the place in the question.
 4. **Read before you rely.** A snippet is not the passage: open each one you will rely on with `read_chunk`. A result's `refers_to` lists other passages of the same document it points to (a definition, an exception, a time limit): read those you need, no search needed.
