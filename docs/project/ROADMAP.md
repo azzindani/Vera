@@ -66,6 +66,35 @@ batching concurrent embeddings (7% saved, 14% lost to serialising).
 6. **`std` latency on 2 pinned vCPU**, and the 13 gates' share of it.
 7. **Labels reviewed by a domain expert**: `review-001.csv` (120 cases) is open, 0 reviewed.
 
+### Levers proposed 2026-12-21 (the place-name agent test, `HUMAN.md` §9, and published work at ~10M passages)
+
+Each with what Vera's rules allow; none built or measured yet.
+
+1. **The agent names the country.** de_w09 (Rügen) knew Germany and got only Austrian law. A
+   `country` argument is ✗ allowed (`CLAUDE.md` §7.13: the engine never accepts a domain from
+   the agent); the allowed form is the country in the query text, which already routes
+   (`DOMAIN_NAMED`), and in the server instructions' step 3. First: why de_w09 still missed.
+2. **National law before regional.** id_w01 (Bekasi) went after West Java's rules; the answer
+   was national. In the server instructions: search national law first, regional rules only
+   when the question needs them; in the engine, the authority factor (`SCORING.md`), today
+   weighted 0 in `std`.
+3. **Routing on the human set.** How often the right corpus is among the three routed, per
+   question: how much of the human set's gap is routing. Measurable now
+   (`harness/domain_verdicts.py`).
+4. **Query rewriting by an LLM** (BRIGHT). ✗ in the engine (`CLAUDE.md` §5.1); it is the
+   agent's job, and `rewordings` already carries it. Measure the server instructions'
+   rewording step on the human set.
+5. **A cross-encoder reranker on the top 50-100**, for the @25-to-@5 gap. ✗ in the engine
+   (`CLAUDE.md` §7.1, no model rerank); an agent may rerank what Vera returns.
+6. **A fine-tuned embedder or query encoder** on plain-language legal questions (CLERC:
+   R@1000 about 42% → 68.5%). Allowed offline (`dev_tools/`), the corpus then declares the
+   model (§5.2); a new document model re-embeds every corpus (~18.5B tokens), so a
+   query-side encoder first.
+7. **Keyword weight for plain questions.** BM25 was the safety net against confident wrong
+   matches at scale: measure the sparse arm's share in the human set's hits and misses.
+8. **Proposition-level units** (Dense X Retrieval: higher R@5 and R@20, about 6× the index).
+   Long term; a Ravel chunking change and a re-embed.
+
 ---
 
 ## Guardrails · every change
