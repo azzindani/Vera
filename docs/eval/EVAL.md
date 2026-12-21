@@ -134,6 +134,15 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
+### 2026-12-21 · the named-article cap: kept at 20,000
+
+fr009 ("l'article 3 du décret n°2013-987") misses although its decree is in `fr_legi`: 64,786
+chunks there carry "article 3" (184,046 in `fr_jorf`), the title scoring reads the first 20,000,
+and two other decrees of a November are promoted. Scoring every match, simulated
+(`named_article_sim.py all1220rd1 --cap 10000000 --pool 30 --k 2`): Recall@5 1,065 → 1,068,
+@25 1,302 → 1,303 of 1,429. Three and one questions do not pay for an index carrying the title
+in every schema (a title filter without one: 4.7 s on `fr_legi`). Left at 20,000.
+
 ### 2026-12-21 · `PER_ARM_K=40` re-measured under the tail order: rejected again
 
 Of the 37 human questions whose own corpus answered but whose provision missed the top 25
