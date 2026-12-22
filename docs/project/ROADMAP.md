@@ -103,7 +103,9 @@ Each with what Vera's rules allow; none built or measured yet.
    nearest clusters, 11 more within 24, 5 within 48, 2 within 96, none further. Of the 89
    questions missed @25, **82 have a labelled provision inside the probed 12**: the dense arm
    reaches them and ranking loses them. Wider probing can reach at most 7 (5 at 24, 2 at ≤ 96),
-   ~3.9 points @25 at best; next, `CLUSTERS_PROBED=24` measured end to end with the bench.
+   ~3.9 points @25 at best. **Measured end to end** (`EVAL.md` 2026-12-22): 24 clusters lift the
+   thirteen sets 90.4 → 90.8 @25 and @5 73.5 → 74.7, at 2.4× the latency (p50 1851 → 4440 ms):
+   not served; configuration for a recall-first deployment.
 
 ---
 

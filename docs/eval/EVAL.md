@@ -205,6 +205,27 @@ a difference between runs, ✗ this change. Bench, human questions, 60 requests:
 Served (`vera-std` recreated with `CITATIONS_FILE=/cfg/citations.json`). ! Off in the engine's
 default: a database without migration 0008 would refuse to start with it set.
 
+### 2026-12-22 · `CLUSTERS_PROBED=24` on the thirteen sets: more recall, 2.4× the latency, not served
+
+The thirteen sets with the served flags and 24 probed clusters instead of 12 (`all1222p24`):
+**74.7/83.6/87.3/89.0/90.8** against 73.5/82.1/86.8/88.6/90.4, off-topic refused 182/236 as
+before, right domain 1805. @25 gains 12 questions and loses 4, at most one a set (France +3,
+Austria +2/−1, Indonesia +1/−1, Japan −1, US −1). Human (place wording) 27.6/38.7/46.4/48.1/49.2
+→ 28.2/39.2/45.9/48.1/49.7.
+
+The bench, human questions, 60 requests, `vera-std` recreated for it and then restored to 12,
+both runs taken the same evening with the embed running:
+
+| | 1 client p50/p95 ms | 4 clients p50/p95 ms |
+|---|---|---|
+| **12 clusters (served)** | **1851 / 3020** | **3283 / 4751** |
+| 24 clusters | 4440 / 6680 | 6773 / 10438 |
+
+Twice the clusters cost 2.4× the latency at one client and 2.1× at four, for +0.4 @25: the cost
+`HARDWARE.md` §5 predicted (a stream of questions no longer fits the cache), on a laptop whose
+SSD is shared with the embed. Not served. A recall-first deployment with spare I/O may set it:
+`CLUSTERS_PROBED` stays configuration (`CLAUDE.md` §5.7).
+
 ### 2026-12-22 · inside the law found, and wider probing: the human set
 
 Three dials on the place-wording human set against `h1222place` (27.6/38.7/46.4/48.1/49.2),
