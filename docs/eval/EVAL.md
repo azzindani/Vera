@@ -205,6 +205,27 @@ a difference between runs, ✗ this change. Bench, human questions, 60 requests:
 Served (`vera-std` recreated with `CITATIONS_FILE=/cfg/citations.json`). ! Off in the engine's
 default: a database without migration 0008 would refuse to start with it set.
 
+### 2026-12-22 · the human set in place wording, and `DOMAIN_NAMED=legal` with its floor: kept off
+
+**The served baseline on the place wording** (`h1222place`, served flags; the questions name a
+town or region, never the country, `HUMAN.md` §9): **27.6/38.7/46.4/48.1/49.2**, right domain
+140/174, against the country wording 31.5/40.9/45.3/48.6/50.8 (`h1220art3`). This is the human
+baseline from now on.
+
+**`DOMAIN_NAMED=legal DOMAIN_NAMED_FLOOR=0.62`** (`all1222floor`, `h1222floor`): human identical;
+thirteen sets 73.5/82.2/86.9/88.7/90.4, Hong Kong one question better at every cut-off
+(77.9/87.8/88.5/90.8/91.6 → 78.6/88.5/89.3/91.6/92.4), every other set identical, but **one more
+Indonesian off-topic question served** (refused 35/49 → 34/49; all 182 → 181/236). Kept off: a
+refusal lost for one question gained.
+
+**Where the human misses are** (`studies/citizen_miss.py h1222place`; a probe through `vera-std`,
+`.test/eval/miss_samedoc_h1222place.json`): of 92 questions missed @25, 29 are dense-deep
+(the labelled chunk in cluster 1-3, median dense rank 81), 7 far, 3 vocabulary, 2 routing. **47
+of the 92 have the labelled law itself in the top 25, 29 of them in the top 5**: the law is
+found and another of its articles is returned. `studies/cluster_rank.py`: 82 of 89 misses have
+a labelled provision inside the 12 probed clusters. The lever is inside the law found, ✗ more
+clusters: `ROUND_PER_DOCUMENT` and `ROUND_SCAN` are measured next, with `CLUSTERS_PROBED=24`.
+
 ### 2026-12-20 · a second round inside the first law (`ROUND_DOCUMENTS=1`), served
 
 The later round of the table below, searching inside the first regulation of the ranking
