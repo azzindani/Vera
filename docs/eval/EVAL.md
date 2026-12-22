@@ -205,6 +205,23 @@ a difference between runs, ✗ this change. Bench, human questions, 60 requests:
 Served (`vera-std` recreated with `CITATIONS_FILE=/cfg/citations.json`). ! Off in the engine's
 default: a database without migration 0008 would refuse to start with it set.
 
+### 2026-12-22 · inside the law found, and wider probing: the human set
+
+Three dials on the place-wording human set against `h1222place` (27.6/38.7/46.4/48.1/49.2),
+each alone on the served flags:
+
+| | @5 | @10 | @15 | @20 | @25 | questions that moved |
+|---|---|---|---|---|---|---|
+| `ROUND_SCAN=60` (`h1222scan60`) | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 | none |
+| `ROUND_PER_DOCUMENT=4` (`h1222rpd4`) | 27.6 | 38.7 | 45.9 | 48.1 | 49.7 | es_w09 missed → 25; jp_w08 14 → 16 |
+| `CLUSTERS_PROBED=24` (`h1222p24`) | 28.2 | 39.2 | 45.9 | 48.1 | 49.7 | es_w06 missed → 4; five ±1 rank, at_w10 14 → 21 |
+
+A deeper scan of the law found returns the same chunks: where the law is found and its labelled
+article is not, that article is not near the question by either signal inside its own law, so
+more rows of the same signals cannot surface it. Wider probing reaches one of the seven questions
+`cluster_rank.py` put beyond 12; it runs on the thirteen sets next (`all1222p24`), and its cost
+is latency (`HARDWARE.md` §5), so the bench decides with it. Neither round dial is served.
+
 ### 2026-12-22 · the human set in place wording, and `DOMAIN_NAMED=legal` with its floor: kept off
 
 **The served baseline on the place wording** (`h1222place`, served flags; the questions name a
