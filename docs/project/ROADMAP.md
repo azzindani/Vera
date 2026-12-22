@@ -98,6 +98,12 @@ Each with what Vera's rules allow; none built or measured yet.
    right for 173/181 human questions, so a provision in a cluster the dense arm skipped is never
    seen. Measure more probed clusters (and the named-article pool above 30, if cheap) on the
    human set and the 13 sets, against the extra SSD reads and the bench latency. No new model.
+   **First measured 2026-12-22** (`studies/cluster_rank.py`, human set, place wording, joined
+   with the misses of `h1220art3`): of 283 labelled provisions, 265 (93.6%) sit in one of the 12
+   nearest clusters, 11 more within 24, 5 within 48, 2 within 96, none further. Of the 89
+   questions missed @25, **82 have a labelled provision inside the probed 12**: the dense arm
+   reaches them and ranking loses them. Wider probing can reach at most 7 (5 at 24, 2 at ≤ 96),
+   ~3.9 points @25 at best; next, `CLUSTERS_PROBED=24` measured end to end with the bench.
 
 ---
 
