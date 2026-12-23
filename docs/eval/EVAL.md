@@ -205,6 +205,27 @@ a difference between runs, ✗ this change. Bench, human questions, 60 requests:
 Served (`vera-std` recreated with `CITATIONS_FILE=/cfg/citations.json`). ! Off in the engine's
 default: a database without migration 0008 would refuse to start with it set.
 
+### 2026-12-23 · a refused question, and the rewording beside it
+
+In the 181 agent test (`HUMAN.md` §10) the gate refused the first search of 7 questions (`tw_w08`,
+`ca_w11`, `eu_w01`, `hk_w08`, `eu_w05`, `eu_w09`, `at_w06`): a person's words lie at 0.44-0.52 from the
+nearest cluster, under the floor of 0.52. All 7 carried rewordings, which the gate does not read.
+
+- **A rewording sent as the `query`, the question as a rewording:** all 7 served, the labelled
+  provision at rank 1, 2, 6, 2, 3, 1 and 1 with the better of them. (For `hk_w08` and `eu_w05` the first of the two is
+  refused as well, the second served.) Question and rewording joined in one query: 3 of the 7
+  refused still.
+- **Letting a rewording pass the gate by itself: measured, ✗ built.** Of the 182 off-topic questions
+  refused, 56 name a foreign jurisdiction and would stay refused; for the other 126 a hypothetical
+  answer was written blind (`sets/rewrites/offtopic_answers.json`) and **47 were served** through it
+  ("oil is changed every 10,000 km" lies near a vehicle regulation). A higher floor for rewordings does
+  not separate them: the 7 real questions reach 0.54-0.72, the 47 reach 0.52-0.65.
+- **Built instead:** the refusal's `hint` and rule 7 of the guide say to ask once more with a rewording
+  as the `query`. Ranking and refusals are unchanged. ! Whether agents follow it is not yet measured.
+
+The agents' own first rewordings are kept as `sets/rewrites/human_agent_first.json` (180 of 181
+questions), so the human set can be scored as an agent asks it.
+
 ### 2026-12-23 · what an agent's rewording is worth on `std`
 
 The thirteen sets with the served flags and `EVAL_REWRITES=dev_tools/eval/sets/rewrites/unified_all_blind_hyde.json`
@@ -285,7 +306,8 @@ is latency (`HARDWARE.md` §5), so the bench decides with it. Neither round dial
 **The served baseline on the place wording** (`h1222place`, served flags; the questions name a
 town or region, never the country, `HUMAN.md` §9): **27.6/38.7/46.4/48.1/49.2**, right domain
 140/174, against the country wording 31.5/40.9/45.3/48.6/50.8 (`h1220art3`). This is the human
-baseline from now on.
+baseline from now on. With the five labels corrected on 2026-12-23 it is the same at every cut-off
+(`h1223fix`).
 
 **`DOMAIN_NAMED=legal DOMAIN_NAMED_FLOOR=0.62`** (`all1222floor`, `h1222floor`): human identical;
 thirteen sets 73.5/82.2/86.9/88.7/90.4, Hong Kong one question better at every cut-off

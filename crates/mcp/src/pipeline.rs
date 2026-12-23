@@ -2223,8 +2223,11 @@ impl Pipeline {
                 self.cfg.domain_floor
             )
         };
+        // ! Says what to do next: the gate reads `query` alone, and agents answered a refusal by
+        // sending the same query again (6 of 7, 2026-12-23) while the rewording beside it,
+        // sent as the query, was served with the labelled provision in the top 10 every time.
         empty.hint = Some(format!(
-            "this corpus does not appear to cover the question · {why} · check list_domains for what this engine covers"
+            "this corpus does not appear to cover the question · {why} · the same query is refused again: if the question is about law, send a sentence in the words the law would use as `query` (a rewording), else check list_domains for what this engine covers"
         ));
         empty.token_estimate = empty.estimate_tokens();
         Ok(Some(empty))

@@ -114,7 +114,9 @@ original by RRF over ranks, each rewording voting `REWORDING_WEIGHT` against the
 original's 1 (default 1.0, equal); then the reply is cut to `top_k`. The engine
 still calls no model: the rewording is the agent's job.
 
-* The original decides the gate. A question it refuses stays refused.
+* The original decides the gate. A question it refuses stays refused, and the refusal's `hint`
+  says to send a rewording as the `query`: a rewording that passed the gate by itself would also
+  let off-topic questions in (`EVAL.md`, 2026-12-23).
 * Empty strings and copies of the query are dropped; past the ceiling, the rest are
   ignored, and `progress` says how many were given and used.
 * Measured on the holdout (`ROADMAP.md`, "A swarm of questions"): Recall@5 65.5 → 75.0%,
