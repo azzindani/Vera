@@ -817,7 +817,7 @@ label). The place in `us_w12`'s bakery question, Burlington (in Vermont and in O
 - **A mislabelled citation:** PP 43/2014 Pasal 47 was served as `UU 6/2014`. Checked 2026-12-23: all 205 chunks of
   the document carry the type and number of the law it implements. Of the 6,184 Indonesian documents
   whose file name is only their own number (`PP_Nomor_43_Tahun_2014`), **186 (3.0%, 2,823 chunks) carry
-  another number or year**, mostly mayors' and regents' regulations; 20 are national. Some may be a wrong
+  another number or year**, mostly mayors' and regents' regulations; 21 are national. Some may be a wrong
   file name rather than a wrong label. ✗ Vera's: the label is written when Ravel parses the document, so
   the fix belongs there, and a stored label is not edited in place.
 
