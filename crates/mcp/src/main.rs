@@ -1793,7 +1793,7 @@ async fn read_chunk(pipe: &Pipeline, args: &Value, limits: Limits) -> Value {
                 "next_offset": p.next_offset,
                 "truncated": p.next_offset.is_some(),
                 "truncated_at_source": p.row.truncated_at_source,
-                "source": { "title": p.row.source_title, "url": p.row.source_url },
+                "source": p.source(),
                 "progress": [progress],
                 "token_estimate": 0,
             }))

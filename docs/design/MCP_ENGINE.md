@@ -69,7 +69,9 @@ it actually needs. `max_chars` may lower the server's cap, never raise it. A chu
 than the cap comes in pages: the reply carries `offset`, `total_chars` and `next_offset`
 (`null` at the end), and `truncated` is true while a page remains. Each page is bounded;
 paging was added after an agent could not read past the cap of § 105 ArbVG, IRPR s. 2
-and Cap. 112 s. 12, where the deciding sentence lay (`HUMAN.md` §6, 2026-12-17).
+and Cap. 112 s. 12, where the deciding sentence lay (`HUMAN.md` §6, 2026-12-17). `source`
+names the provision's `citation` and the publisher's `page` as a result's does, each absent
+where ingestion recorded none.
 
 ### `get_provenance`
 ```

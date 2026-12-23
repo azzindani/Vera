@@ -2756,6 +2756,32 @@ pub struct ChunkPage {
     pub next_offset: Option<usize>,
 }
 
+impl ChunkPage {
+    /// Where the passage is from, as `read_chunk` says it: a result's `citation` and `page`
+    /// beside the title and the link.
+    ///
+    /// ! An agent cites what it has read. Without the citation it had to remember which id
+    /// was which: 133 of 133 reads in 60 messages carried none (`HUMAN.md` §11).
+    #[must_use]
+    pub fn source(&self) -> serde_json::Value {
+        let mut source = serde_json::json!({
+            "title": self.row.source_title,
+            "url": self.row.source_url,
+        });
+        let given = |v: &Option<String>| v.clone().filter(|x| !x.trim().is_empty());
+        // Absent, ✗ null, where ingestion recorded none (invariant 8).
+        for (key, value) in [
+            ("citation", given(&self.row.identifier)),
+            ("page", given(&self.row.page)),
+        ] {
+            if let Some(v) = value {
+                source[key] = v.into();
+            }
+        }
+        source
+    }
+}
+
 /// `max_chars` characters of `row.body` from character `offset`.
 fn page(row: store::ChunkRow, offset: usize, max_chars: usize) -> ChunkPage {
     let total_chars = row.body.chars().count();
@@ -3290,6 +3316,31 @@ mod tests {
             (past.body.as_str(), past.offset, past.next_offset),
             ("", 31, None)
         );
+    }
+
+    #[test]
+    fn a_read_names_the_provision_and_omits_what_was_not_recorded() {
+        let read = page(
+            store::ChunkRow {
+                identifier: Some("§ 39 Gewerbeordnung 1994".into()),
+                page: Some("https://ris.example/39".into()),
+                source_url: Some("https://ris.example/39.xml".into()),
+                ..row(None, None)
+            },
+            0,
+            100,
+        );
+        assert_eq!(
+            read.source(),
+            serde_json::json!({
+                "title": "t",
+                "citation": "§ 39 Gewerbeordnung 1994",
+                "page": "https://ris.example/39",
+                "url": "https://ris.example/39.xml",
+            })
+        );
+        let bare = page(row(None, None), 0, 100).source();
+        assert!(bare.get("citation").is_none() && bare.get("page").is_none());
     }
 
     fn row(chapter: Option<&str>, article: Option<&str>) -> store::ChunkRow {
