@@ -841,8 +841,9 @@ one or more from each of the 13 corpora, with three rounds in the person's own l
    ("Und wenn ich dagegen vorgehen will, wie lange habe ich dafür Zeit?"). Written first; the 29 provisions
    that answer them were then found and read in the database, ✗ through Vera.
 3. **quote**: the wording of the articles relied on, "not a summary". Its labels are those of rounds 1 and 2,
-   and the score is to be a word-for-word comparison with the stored text, so a paraphrase inside
-   quotation marks counts as wrong.
+   and `dev_tools/eval/advisory/quotes.py` compares every passage the agent presents as a quotation with
+   the stored text, word for word: a paraphrase inside quotation marks counts as wrong. It also says how
+   many of the articles were quoted, and how many from end to end.
 
 Before any agent run, what the third round needs of Vera was measured: each of the 279 provisions that label
 the 181 questions, asked for by the citation Vera prints. **59 were not found** (Hong Kong 3 of 14 found,
