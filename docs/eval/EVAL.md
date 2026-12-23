@@ -205,6 +205,31 @@ a difference between runs, ✗ this change. Bench, human questions, 60 requests:
 Served (`vera-std` recreated with `CITATIONS_FILE=/cfg/citations.json`). ! Off in the engine's
 default: a database without migration 0008 would refuse to start with it set.
 
+### 2026-12-23 · what an agent's rewording is worth on `std`
+
+The thirteen sets with the served flags and `EVAL_REWRITES=dev_tools/eval/sets/rewrites/unified_all_blind_hyde.json`
+(`all1223rw`): one hypothetical answer per question, written from the question alone, for the
+1,078 questions of six sets; the other seven sets send none and are the control. Over all 1,897:
+73.5/82.1/86.8/88.6/90.4 → **73.7/82.7/87.6/89.6/91.5**, off-topic refused 182/236 and right
+domain 1803 as before (the question alone decides the gate). The control moved by nothing but
+one Taiwanese question at @10.
+
+| set | without | with one rewording | @5 +/− | @25 +/− |
+|---|---|---|---|---|
+| Canada (114) | 77.2/85.1/91.2/93.0/93.0 | 81.6/88.6/91.2/92.1/93.0 | 11/6 | 2/2 |
+| Germany (121) | 85.1/91.7/93.4/95.0/96.7 | 90.9/94.2/95.9/96.7/96.7 | 10/3 | 1/1 |
+| France (125) | 53.6/60.0/64.8/66.4/71.2 | 58.4/64.8/71.2/74.4/78.4 | 14/8 | 11/2 |
+| Indonesia (468) | 70.9/79.1/84.2/86.8/88.5 | **65.2**/76.9/84.8/88.0/90.4 | 35/62 | 20/11 |
+| Japan (135) | 66.7/80.0/87.4/91.1/91.9 | 72.6/80.7/84.4/88.9/92.6 | 16/8 | 2/1 |
+| US CFR (115) | 73.0/81.7/84.3/87.0/88.7 | 77.4/86.1/88.7/90.4/90.4 | 10/5 | 2/0 |
+| **the six (1,078)** | 70.9/79.3/84.1/86.5/88.3 | **71.2/80.1/85.5/88.2/90.3** | 96/92 | 38/17 |
+
+Smaller than the +3.3 @25 of the old six-corpus database (87.7 → 91.0), and uneven: France
+gains 7.2 points @25, while Indonesia loses 5.7 @5. The question and its rewording vote as
+equals in the fusion, so a passage only the rewording found outranks a good result of the
+question. `REWORDING_WEIGHT` (default 1.0, today's behaviour) makes that vote a setting; 0.5 is
+measured next.
+
 ### 2026-12-22 · `CLUSTERS_PROBED=24` on the thirteen sets: more recall, 2.4× the latency, not served
 
 The thirteen sets with the served flags and 24 probed clusters instead of 12 (`all1222p24`):
