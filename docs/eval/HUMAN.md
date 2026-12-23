@@ -814,7 +814,12 @@ label). The place in `us_w12`'s bakery question, Burlington (in Vermont and in O
   German (`de_w09`, `de_w13`, `at_w09`); the agent searched again.
 - **Old law.** Indonesia's collection ends in 2017-2018. The agent said so in the Indonesian answers
   read during the run, which answers the open point of §8; on `id_w13` it went to the web for the law in force.
-- **A mislabelled citation:** PP 43/2014 Pasal 47 was served as `UU 6/2014`. To be checked in the corpus.
+- **A mislabelled citation:** PP 43/2014 Pasal 47 was served as `UU 6/2014`. Checked 2026-12-23: all 205 chunks of
+  the document carry the type and number of the law it implements. Of the 6,184 Indonesian documents
+  whose file name is only their own number (`PP_Nomor_43_Tahun_2014`), **186 (3.0%, 2,823 chunks) carry
+  another number or year**, mostly mayors' and regents' regulations; 20 are national. Some may be a wrong
+  file name rather than a wrong label. ✗ Vera's: the label is written when Ravel parses the document, so
+  the fix belongs there, and a stored label is not edited in place.
 
 **Where the agent loses:** mostly the right law with one supporting provision left out
 (`de_w03`, `es_w01`, `de_w13`, `id_w06`), or the regulation cited where the label names the act
