@@ -748,3 +748,77 @@ corpus is the engine's first domain for 131 of 181 questions, among the three it
 before the ranking layer and the article lookup): 126, 167 and 164. Places route as well as
 countries did, and routing is not where the human set's 50.8% @25 is lost: in 173 questions the
 right corpus is searched, and the provision is still missed in about half of them.
+
+## 10. The plain agent on the 181 place-name questions (2026-12-23)
+
+Four plain sessions (`claude-sonnet-5-6`, high effort), each in the same empty folder with Vera as
+its MCP server and no briefing, were sent the 181 questions of §9 verbatim, one per message, with no
+id, in an order shuffled over the corpora. `vera-std` as served. Run
+`advisory/runs/human181-place-sonnet56.jsonl`; the baseline is `runs/human181-place-vera.jsonl`,
+each question searched once as written:
+
+| Vera alone | @5 | @10 | @15 | @20 | @25 | the agent |
+|---|---|---|---|---|---|---|
+| provisions cited (283) | 18.4 | 26.9 | 34.6 | 36.7 | 38.2 | **85.2** |
+| questions with one or more | 50 | 70 | 84 | 87 | 89 | **166** |
+| whole answers | 32 | 48 | 58 | 61 | 62 | **147** |
+
+| corpus | Vera @25 | the agent | corpus | Vera @25 | the agent |
+|---|---|---|---|---|---|
+| fr_legi (23) | 13.0 | **100.0** | eu_lex (20) | 40.0 | **80.0** |
+| tw_law (19) | 68.4 | **94.7** | hk_elegislation (14) | 28.6 | **78.6** |
+| no_lovdata (17) | 52.9 | **94.1** | uk_legislation (22) | 27.3 | **77.3** |
+| id_reg_markdown (29) | 34.5 | **93.1** | es_boe (29) | 34.5 | **75.9** |
+| jp_egov (23) | 43.5 | **91.3** | at_ris (22) | 54.5 | **72.7** |
+| de_gii (35) | 34.3 | **88.6** | ca_laws (15) | 26.7 | **66.7** |
+| us_cfr (15) | 46.7 | **86.7** | | | |
+
+**The jurisdiction is worked out from the place.** Every one of the 181 answers cites mostly the
+question's own corpus (`score` prints the exceptions; there are none). In the run of 2026-12-19, on
+the wording that often named no place at all, 16 answers did not, and 8 of those cited nothing from it.
+
+**Against the run of §8**, whose transcripts were harvested again with the harvest as fixed below:
+78.8% there (✗ the 75.6% first recorded), 85.2% here; better on 26 questions, worse on 13. ! This is
+✗ a like-for-like comparison: the model, its effort, the wording, the question order and the guide
+Vera sends all differ. The agent also works harder: 7.2 searches and 9.7 reads per question (max 19
+and 20), against 2.3 and 4.8.
+
+**Outside sources** (`advisory.py audit`). No session opened this repository or the labels. Eight
+answers, all in one session, also used the web: `id_w13`, `jp_w15`, `es_w07`, `es_w03`, `at_w09`,
+`de_w16`, `tw_w05`, `tw_w03`. Only links Vera returned count as cited. Without those eight:
+228/262 (87.0%).
+
+**Labels found wrong**, checked in the law's text after the run. The table keeps the original labels:
+
+| question | label | the provision that answers |
+|---|---|---|
+| `hk_w06` failed breath test | Cap. 374 s. 39 | s. 39A |
+| `us_w09` cancel a home equity line | 12 CFR 1026.23 (closed-end) | 1026.15 (open-end) |
+| `uk_w03` rent from a lodger | ITTOIA 2005 s. 783A (trading allowance) | s. 791 (rent-a-room) |
+| `at_w06` a dentist's advertising | § 53 Ärztegesetz (doctors) | § 35 Zahnärztegesetz |
+| `es_w07` eviction for unpaid rent | LEC art. 440 | art. 438, where the steps now stand |
+| `id_w13` marriage at 16 | UU 1/1974 Pasal 7, its pre-2019 text | UU 16/2019 (19 years), not in the corpus |
+
+With the first five corrected and `id_w13` left out the agent scores 246/282 (87.2%), the 2026-12-19
+run 80.1%, Vera alone 37.9%. ! Only the questions this run missed were checked, so the corrected
+figure flatters it; 85.2% is the result.
+
+**What Vera has to fix, from the 181:**
+- **Refusals.** The gate refused the first search for 7 of 181: `tw_w08`, `ca_w11`, `eu_w01`, `hk_w08`,
+  `eu_w05`, `eu_w09`, `at_w06`, their nearest cluster at 0.439-0.518 under the floor of 0.52. The agent
+  recovered by naming the law or the country. A weaker one may stop there.
+- **One slot too few.** 41 of 1,757 searches (2.3%) were answered "at capacity" with four agents at once.
+- **Neighbours sharing a language.** German questions brought Austrian law first, and Austrian ones
+  German (`de_w09`, `de_w13`, `at_w09`); the agent searched again.
+- **Old law.** Indonesia's collection ends in 2017-2018. The agent said so in the Indonesian answers
+  read during the run, which answers the open point of §8; on `id_w13` it went to the web for the law in force.
+- **A mislabelled citation:** PP 43/2014 Pasal 47 was served as `UU 6/2014`. To be checked in the corpus.
+
+**Where the agent loses:** mostly the right law with one supporting provision left out
+(`de_w03`, `es_w01`, `de_w13`, `id_w06`), or the regulation cited where the label names the act
+(`ca_w01`, `ca_w06`).
+
+**The harvest, fixed during the run** (each fix has a test; none removed a citation from either run):
+transcripts printed through a cp1252 console; a Japanese supplementary article beside the law's own;
+results saved to a file under a second wording; a law linked over a list; two articles in one link,
+singular or plural; annex and schedule numbers; and provisions returned in `exact_matches`.
