@@ -62,6 +62,11 @@ def short_lines(answer: str) -> list[str]:
     return [n for p in lines if not long(p) and (n := norm(p))]
 
 
+def every(n: str, body: str) -> list[tuple[int, int]]:
+    """Everywhere `n` stands in `body`: a law repeats its phrases, and a whole quotation holds each."""
+    return [(m.start(), m.end()) for m in re.finditer(re.escape(n), body)]
+
+
 def judge(answer: str, labels: dict[str, str], seen: list[str]) -> dict:
     """`answer` against its labels' texts and the other texts the agent was given (`seen`)."""
     bodies = {k: norm(v) for k, v in labels.items()}
@@ -71,15 +76,14 @@ def judge(answer: str, labels: dict[str, str], seen: list[str]) -> dict:
     for p in said:
         n, hit = norm(p), False
         for k, body in bodies.items():
-            at = body.find(n)
-            if at >= 0:
-                spans[k].append((at, at + len(n)))
+            if n in body:
+                spans[k] += every(n, body)
                 hit = True
         if not hit and not any(n in o for o in others):
             wrong.append(p)
     for k, body in bodies.items():
         if spans[k]:  # only beside a passage that is this provision's
-            spans[k] += [(at, at + len(n)) for n in short_lines(answer) if (at := body.find(n)) >= 0]
+            spans[k] += [x for n in short_lines(answer) for x in every(n, body)]
     covered = {}
     for k, body in bodies.items():
         held = set()
