@@ -263,7 +263,8 @@ def section(text: str) -> str | None:
     """The section a citation or a link names, in one spelling across languages: `\u7b2c\u4e09\u5341\u4e03\u6761\u306e\u4e8c`
     and `\u7b2c37\u6761\u306e2` are `37-2`, `\u7b2c 73-1 \u689d` is `73-1`, `Art. 1 \u00a7 20 Abs. 2` is `20` (the last
     marker; `Abs.` is a paragraph), `art. 438.5` is `438.5`, `s. 23(3A)` is `23`."""
-    text = re.sub(r"\([^)]*\)", "", text)
+    # Full-width too: `附則（令和三年六月九日法律第五八号）第五条` is a supplementary article 5, ✗ the law's own.
+    text = re.sub(r"\([^)]*\)|（[^）]*）", "", text)
     cjk = _CJK.findall(text)
     if cjk:
         sup, num, mid, rest = cjk[-1]

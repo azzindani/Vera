@@ -174,6 +174,16 @@ def test_a_section_reads_the_same_across_languages() -> None:
     assert section("art. 438.5 LEC") == "438.5"  # on_page falls back to 438 when only it is on the page
 
 
+def test_a_supplementary_article_does_not_hide_the_laws_own() -> None:
+    from advisory import linked, section
+
+    law, own, extra = "https://laws.e-gov.go.jp/law/1", "a" * 32, "b" * 32
+    assert section("育児休業法附則（令和三年六月九日法律第五八号）第五条") == "附則5"
+    cites = {"育児休業法第五条": own, "育児休業法附則（令和三年六月九日法律第五八号）第五条": extra}
+    pages = {c: {law} for c in cites}
+    assert linked(f"[育介法第5条]({law})", cites, pages) == [own]
+
+
 def test_a_result_the_agent_reprinted_is_an_exact_fallback_only() -> None:
     from advisory import linked
 
