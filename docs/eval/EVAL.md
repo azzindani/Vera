@@ -227,8 +227,20 @@ one Taiwanese question at @10.
 Smaller than the +3.3 @25 of the old six-corpus database (87.7 → 91.0), and uneven: France
 gains 7.2 points @25, while Indonesia loses 5.7 @5. The question and its rewording vote as
 equals in the fusion, so a passage only the rewording found outranks a good result of the
-question. `REWORDING_WEIGHT` (default 1.0, today's behaviour) makes that vote a setting; 0.5 is
-measured next.
+question. `REWORDING_WEIGHT` (default 1.0, today's behaviour) makes that vote a setting.
+
+**Half weight, measured and not taken** (`all1223rw05`, image `vera-engine:rw`, the same flags and
+rewordings with `--set REWORDING_WEIGHT=0.5`; the control sets do not move):
+
+| | the six sets (1,078) | all (1,897) | Indonesia (468) | France (125) |
+|---|---|---|---|---|
+| no rewording | 70.9/79.3/84.1/86.5/88.3 | 73.5/82.1/86.8/88.6/90.4 | 70.9/79.1/84.2/86.8/88.5 | 53.6/60.0/64.8/66.4/71.2 |
+| weight 1.0 | 71.2/80.1/85.5/88.2/**90.3** | 73.7/82.7/87.6/89.6/**91.5** | 65.2/76.9/84.8/88.0/90.4 | 58.4/64.8/71.2/74.4/78.4 |
+| weight 0.5 | **72.4/81.3**/85.4/88.5/89.2 | **74.3/83.3**/87.6/89.7/90.9 | 67.9/79.3/84.4/88.2/88.9 | 55.2/64.8/68.8/73.6/74.4 |
+
+It gives 1.2 points more @5 and takes 1.1 of the 2.0 won @25, and Indonesia still loses 3.0 @5. The
+target is @25, so the default stays 1.0. This is no corner case: in the 181 agent test
+(`HUMAN.md` §10) the agents sent rewordings with 1,082 of their 1,757 searches (62%).
 
 ### 2026-12-22 · `CLUSTERS_PROBED=24` on the thirteen sets: more recall, 2.4× the latency, not served
 

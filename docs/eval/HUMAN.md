@@ -802,6 +802,8 @@ answers, all in one session, also used the web: `id_w13`, `jp_w15`, `es_w07`, `e
 With the first five corrected and `id_w13` left out the agent scores 246/282 (87.2%), the 2026-12-19
 run 80.1%, Vera alone 37.9%. ! Only the questions this run missed were checked, so the corrected
 figure flatters it; 85.2% is the result.
+The five are corrected in the sets since, so `score` now prints 246/283 for this run (`id_w13` keeps its
+label). The place in `us_w12`'s bakery question, Burlington (in Vermont and in Ontario), is now Boise.
 
 **What Vera has to fix, from the 181:**
 - **Refusals.** The gate refused the first search for 7 of 181: `tw_w08`, `ca_w11`, `eu_w01`, `hk_w08`,

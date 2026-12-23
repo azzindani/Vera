@@ -120,7 +120,7 @@
    "level": 1,
    "query": "I signed for a home equity line of credit on my house in Spokane two days ago and now regret it. Can I cancel?",
    "answer_identifiers": [
-    "12 CFR 1026.23"
+    "12 CFR 1026.15"
    ],
    "label_provisions": 1,
    "overlap": false,
@@ -160,7 +160,7 @@
    "id": "us_w12",
    "type": "human",
    "level": 1,
-   "query": "Our bakery in Burlington makes granola that is about 80% organic ingredients. Can we put 'organic' on the front of the package?",
+   "query": "Our bakery in Boise makes granola that is about 80% organic ingredients. Can we put 'organic' on the front of the package?",
    "answer_identifiers": [
     "7 CFR 205.301"
    ],
