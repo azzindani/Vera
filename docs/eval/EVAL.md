@@ -223,8 +223,27 @@ nearest cluster, under the floor of 0.52. All 7 carried rewordings, which the ga
 - **Built instead:** the refusal's `hint` and rule 7 of the guide say to ask once more with a rewording
   as the `query`. Ranking and refusals are unchanged. ! Whether agents follow it is not yet measured.
 
-The agents' own first rewordings are kept as `sets/rewrites/human_agent_first.json` (180 of 181
-questions), so the human set can be scored as an agent asks it.
+### 2026-12-23 · the human set as an agent asks it: 85.1% @25 in one search
+
+In the 181 agent test 180 of the 181 first searches carried rewordings (two each, mostly), written by
+Sonnet 5.6 from the question alone, before Vera had returned anything for it. They are kept as
+`sets/rewrites/human_agent_first.json`. The human set, served flags, the question verbatim with those
+rewordings (`h1223agent`, `EVAL_REWRITES`) against the question alone (`h1223fix`):
+
+| human (181) | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|
+| the question alone | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
+| **with the agent's rewordings** | **60.2** | **76.2** | **82.3** | **84.0** | **85.1** |
+
+@5 gains 60 questions and loses 1, @25 gains 65 and loses none. Every provision of a question that
+needs several: 14.9 → 52.2 @25. Lowest @25: the EU 54.5, Hong Kong 66.7, the UK 69.2, Canada 76.9;
+Japan and Spain reach 100.
+
+- **This is the figure for Vera in use.** The question alone stays the control for ranking work, since
+  it needs no model.
+- ! The rewordings are the agent's knowledge of the law, ✗ Vera's: a weaker model writes worse ones, and
+  the single blind sentence of `unified_all_blind_hyde.json` was worth 2.0 points on the regulation sets,
+  whose questions already speak the law's language.
 
 ### 2026-12-23 · what an agent's rewording is worth on `std`
 
