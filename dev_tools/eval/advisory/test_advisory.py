@@ -288,6 +288,19 @@ def test_a_shortened_link_resolves_by_its_page_and_section() -> None:
     assert linked("[531.50](https://g/cfr), [531.54(b)](https://g/cfr)", cfr, on) == ["e", "f"]
 
 
+def test_a_read_without_a_citation_gives_its_page_to_the_provision_it_is() -> None:
+    import json
+
+    from advisory import _seen, linked
+
+    chunk = "a" * 32
+    read = {"id": chunk, "body": "§ 39. (1) …", "source": {"title": "2022-09-21", "url": "https://ris/39.xml"}}
+    _, _, pages = _seen({"message": {"content": [{"type": "tool_result", "content": json.dumps(read)}]}})
+    cites = {"§ 39 Gewerbeordnung 1994": chunk, "§ 16 Gewerbeordnung 1994": "b" * 32}
+    text = "[Gewerbeordnung 1994, § 39 Abs. 1](https://ris/39.xml), [§ 16 Abs. 1](https://ris/39.xml)"
+    assert linked(text, cites, pages) == [chunk]  # ✗ § 16, which that page is not
+
+
 def test_a_quoted_link_resolves_by_the_section_written_after_it() -> None:
     from advisory import linked
 
@@ -299,6 +312,39 @@ def test_a_quoted_link_resolves_by_the_section_written_after_it() -> None:
             "- Only [more than $30 a month](https://g/cfr) (§ 531.56(a)); [no section](https://l/2004/34) here.\n"
             "- [s. 56](https://g/cfr) is not 531.56.")  # fmt: skip
     assert linked(text, cites, pages) == ["a", "b", "c"]
+
+
+def test_a_case_in_rounds_is_scored_per_round_and_a_request_to_quote_ends_the_turn() -> None:
+    import json
+    import tempfile
+
+    from advisory import harvest, round_labels
+
+    link = "[Act s. {}](https://l/act) " + "x" * 400
+    case = [{"id": "uk_1", "corpus": "uk_legislation", "rounds": [
+        {"kind": "question", "text": "May I?", "labels": ["Act s. 1"]},
+        {"kind": "followup", "text": "And then?", "labels": ["Act s. 2"]},
+        {"kind": "quote", "text": "Quote me the sections.", "labels": ["Act s. 1", "Act s. 2"]}]}]  # fmt: skip
+
+    def user(text: str) -> dict:
+        return {"type": "user", "message": {"content": [{"type": "text", "text": text}]}}
+
+    def says(text: str) -> dict:
+        return {"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}}
+
+    found = {"results": [{"id": c * 32, "source": {"citation": f"Act s. {n}", "page": "https://l/act"}} for c, n in (("a", 1), ("b", 2), ("c", 3))]}
+    result = {"type": "user", "message": {"content": [{"type": "tool_result", "content": [{"type": "text", "text": json.dumps(found)}]}]}}
+    turns = [user("May I?"), result, says(link.format(1)), user("And then?"), says(link.format(2)),
+             user("Quote me the sections."), says(link.format(3))]  # fmt: skip
+    with tempfile.TemporaryDirectory() as d:
+        t, f, run = Path(d) / "t.jsonl", Path(d) / "rounds.json", Path(d) / "run.jsonl"
+        t.write_text("\n".join(json.dumps(x) for x in turns), encoding="utf-8")
+        f.write_text(json.dumps(case), encoding="utf-8")
+        harvest(t, f, run)
+        rows = {r["id"]: r["cited"] for r in map(json.loads, run.read_text(encoding="utf-8").splitlines())}
+        assert rows == {"uk_1.1": ["a" * 32], "uk_1.2": ["b" * 32]}  # ✗ s. 3, quoted after them
+        assert round_labels(f)["uk_1.2"] == ("uk_legislation", {"answer_identifiers": ["Act s. 2"], "kind": "followup"})
+
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

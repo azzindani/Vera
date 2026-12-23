@@ -830,7 +830,7 @@ transcripts printed through a cp1252 console; a Japanese supplementary article b
 results saved to a file under a second wording; a law linked over a list; two articles in one link,
 singular or plural; annex and schedule numbers; and provisions returned in `exact_matches`.
 
-## 11. Rounds: a person asks again (written 2026-12-24, not run yet)
+## 11. Rounds: a person asks again (2026-12-24)
 
 One question with one summarised answer is not how a case goes: people ask a follow-up, and often want the
 articles themselves, not a summary. `dev_tools/eval/advisory/rounds_human20.json` holds 20 of the 181 cases,
@@ -848,3 +848,49 @@ one or more from each of the 13 corpora, with three rounds in the person's own l
 Before any agent run, what the third round needs of Vera was measured: each of the 279 provisions that label
 the 181 questions, asked for by the citation Vera prints. **59 were not found** (Hong Kong 3 of 14 found,
 Canada 4 of 14), some refused. The word-for-word lookup built for it is in `EVAL.md` (`CITED_CHUNKS`).
+
+**The run.** Four plain sessions (`claude-sonnet-5-5`, high effort) in the empty folder of §10, five cases
+each, 60 messages sent verbatim, each after the answer to the one before; no session was told it is a
+test. `vera-std` as served, one embedding job running beside it. Run `advisory/runs/rounds20-sonnet55.jsonl`
+(`advisory.py harvest` and `score --rounds rounds_human20.json`); Vera alone is each message searched once
+as written (`advisory.py vera`, first k):
+
+| provisions cited | @5 | @10 | @15 | @20 | @25 | the agent | answers citing one or more |
+|---|---|---|---|---|---|---|---|
+| question (33) | 24.2 | 36.4 | 42.4 | 42.4 | 48.5 | **93.9** (31) | 20 of 20 |
+| follow-up (29) | 3.4 | 6.9 | 6.9 | 6.9 | 6.9 | **96.6** (28) | 20 of 20 |
+
+- **A follow-up means nothing alone** ("What if we are divorced by then?"): Vera finds 2 of its 29 provisions
+  from the words as written. The agent carries the case into its own query, and finds 28.
+- **The missing three** are one supporting provision each beside the main one: ET art. 53 (`es_w08`), and one
+  each in the first answers of `de_w09` and `at_w02`.
+- **Less work than §10:** 1.8 searches and 3.3 reads per answer. ! ✗ like for like: another model, and
+  follow-ups that lean on what is already read. On the same 20 first questions the run of §10 cited 32 of 33.
+- **Audit:** 74 searches, none refused, none at capacity, no source outside Vera, no label seen.
+
+**The quotations** (`quotes.py`): **628 of 634 passages are the stored text word for word**; 59 of the 61
+provisions were quoted, 35 from end to end. The others were quoted in part, the cuts mostly marked `[…]`.
+! `quoted` flatters a little: ET art. 53 counts through a sentence it shares with art. 55. The six:
+
+| passage | what it is |
+|---|---|
+| 会社法第八百三十一条 | one comma left out |
+| SOR/2019-150 s. 11 | one word added: "provide *them* the standard of treatment" |
+| ErbStG § 19 | the table's header, shortened |
+| three more | no quotation of a law: a heading, the agent's own words between two terms, its own earlier answer |
+
+- **The agent quotes from what it has read:** one search and no read in 20 quote rounds. So the lookup of a
+  cited provision (`CITED_CHUNKS`) was hardly exercised here.
+- **Asking again corrects.** Going back to the text, the agent withdrew a claim of its own in `at_w02` and
+  `id_w07`; the follow-up of `hk_w05` found the home-loan exception (Cap. 622 s. 509) its first answer lacked.
+
+**What Vera has to fix, from the rounds:**
+- **`read_chunk` names no citation:** 133 of 133 reads returned a title and a link only. The harvest missed a
+  provision for it (fixed, with a test; the 181 run of §10 scores the same), and an agent must remember which id was which.
+- **A read stops at 4,000 characters:** 19 of 133 were cut and not all were continued. `us_w04` answered on half
+  of 8 CFR 216.5 and said so.
+- **Canada has no page to open:** its results link a raw XML file, and the agent gave the publisher's home page.
+
+! 20 cases, all from the 181, by one model: 39 of 40 and 40 of 40 are not told apart here. Five people's cases
+shared a session, and two sessions answered some later cases in the language of the first; that is the test's
+doing, ✗ Vera's.

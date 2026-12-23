@@ -44,6 +44,10 @@ reads are not counted, since a batch shares them).
 a source outside Vera, any tool call that names this repository or its labels (a leak), the
 questions whose first search Vera refused, and the searches answered "at capacity".
 
+A file of rounds (`rounds_human20.json`, `HUMAN.md` §11) serves wherever a scenario file does: each
+case's question is `<id>.1` and its follow-up `<id>.2`, with their own labels (`score RUN --rounds
+FILE`); a request to quote ends the turn before it and is scored by `quotes.py`.
+
 ! Cited, ✗ retrieved: the agent may search ten times and cite two chunks, and what it
 cites is what its client reads. A provision it found and did not cite is not counted.
 """
@@ -107,6 +111,22 @@ def provisions(q: dict, schema: str | None) -> list[tuple[str, str]]:
     if "answer_provisions" in q:
         return [(p["corpus"], p["identifier"]) for p in q["answer_provisions"]]
     return [(schema, i) for i in q.get("answer_identifiers", [])]
+
+
+def asked_in(scenario_file: Path) -> tuple[dict[str, str], set[str]]:
+    """(question -> id, the texts that only end a turn) of a scenario file or a file of rounds."""
+    data = json.loads(scenario_file.read_text(encoding="utf-8"))
+    if not any("rounds" in s for s in data):
+        return {s["question"]: s["id"] for s in data}, set()
+    texts = {r["text"]: f"{c['id']}.{n}" for c in data for n, r in enumerate(c["rounds"], 1) if r["kind"] != "quote"}
+    return texts, {r["text"] for c in data for r in c["rounds"] if r["kind"] == "quote"}
+
+
+def round_labels(rounds_file: Path) -> dict[str, tuple[str, dict]]:
+    """`<id>.<round>` -> (corpus, its labels as a question's), for the rounds `asked_in` names."""
+    return {f"{c['id']}.{n}": (c["corpus"], {"answer_identifiers": r["labels"], "kind": r["kind"]})
+            for c in json.loads(rounds_file.read_text(encoding="utf-8"))
+            for n, r in enumerate(c["rounds"], 1) if r["kind"] != "quote"}  # fmt: skip
 
 
 def scenarios(per_set: int, human: bool = False, levels: bool = False) -> None:
@@ -216,6 +236,8 @@ def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
             if cite and body.get("id"):
                 out.setdefault(cite, body["id"])
                 pages.setdefault(cite, set()).update(links(body.get("source") or {}))
+            elif body.get("id"):  # a read that names no citation: its page, under its id (`linked`)
+                pages.setdefault(body["id"], set()).update(links(body.get("source") or {}))
             for x in body.get("exact_matches") or []:  # a provision the question named, by id
                 cite = (x.get("matched_on") or "").removeprefix("article ").removeprefix("citation ").strip()
                 if cite and x.get("id"):
@@ -324,7 +346,8 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
         want = section(written)
         if not want or not pages:
             return None
-        here = {c: section(c) for c, pg in pages.items() if url in ({pg} if isinstance(pg, str) else pg)}
+        on = {k for k, pg in pages.items() if url in ({pg} if isinstance(pg, str) else pg)}
+        here = {c: section(c) for c, i in citations.items() if c in on or i in on}  # by citation, or by a read's id
         while want:  # `art. 438.5` is apartado 5 of `Artículo 438`, if nothing on the page is 438.5
             same = {citations[c] for c, s in here.items() if s == want}
             if len(same) > 1:  # `Sch. 8B s. 2` beside the law's own `s. 2`: the link's whole wording decides
@@ -363,7 +386,7 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
 
 
 def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
-    questions = {s["question"]: s["id"] for s in json.loads(scenario_file.read_text(encoding="utf-8"))}
+    questions, ends = asked_in(scenario_file)
     PRINTED_SEEN.clear()
     done = {json.loads(x)["id"] for x in run.read_text(encoding="utf-8").splitlines() if x.strip()} if run.exists() else set()
     pending: list[str] = []
@@ -412,6 +435,8 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
         for part in parts:
             if entry.get("type") == "user" and part.get("type") == "text":
                 asked = [i for q, i in questions.items() if q in part["text"]]
+                if not asked and not queued and any(q in part["text"] for q in ends):
+                    close()
                 if asked and not queued and not set(asked) <= set(pending):  # a new turn; a queued one joins this
                     close()
                     refers = set()
@@ -495,7 +520,7 @@ def audit_entries(entries: list[dict], questions: dict[str, str]) -> dict:
 
 
 def audit(scenario_file: Path, transcripts: list[Path]) -> None:
-    questions = {s["question"]: s["id"] for s in json.loads(scenario_file.read_text(encoding="utf-8"))}
+    questions, _ = asked_in(scenario_file)
     seen = [audit_entries([json.loads(x) for x in t.read_text(encoding="utf-8").splitlines()], questions)
             for t in transcripts]  # fmt: skip
     total = {k: sum(s[k] for s in seen) for k in ("searches", "capacity")}
@@ -506,11 +531,13 @@ def audit(scenario_file: Path, transcripts: list[Path]) -> None:
     print("  named the repository or the labels:", [x for s in seen for x in s["leaks"]] or "none")
 
 
-def score(run: Path) -> None:
+def score(run: Path, rounds: Path | None = None) -> None:
     import psycopg
 
     labels = {q["id"]: (schema, q) for name, schema in {**SETS, **_human()}.items() for q in _issues(name)}
     labels |= {q["id"]: (None, q) for q in _issues(LEVELS)}
+    if rounds:
+        labels = round_labels(rounds)
     rows = [json.loads(x) for x in run.read_text(encoding="utf-8").splitlines() if x.strip()]
     dsn = os.environ.get("DATABASE_URL", "host=127.0.0.1 port=25432 dbname=std user=vera")
     totals: dict[str, list[int]] = {}
@@ -534,7 +561,7 @@ def score(run: Path) -> None:
                 own = cur.fetchone()[0]
                 if own == 0 or 2 * own < len(cited):
                     abroad.append(f"{row['id']} {own}/{len(cited)}")
-            t = totals.setdefault(schema or f"level {q['level']}", [0, 0, 0, 0])
+            t = totals.setdefault(q.get("kind") or schema or f"level {q['level']}", [0, 0, 0, 0])
             t[0] += got
             t[1] += of
             t[2] += 1 if got else 0
@@ -577,6 +604,7 @@ def main() -> None:
     h.add_argument("run", type=Path)
     r = sub.add_parser("score")
     r.add_argument("run", type=Path)
+    r.add_argument("--rounds", type=Path, default=None, help="the file of rounds the run answers")
     u = sub.add_parser("audit", help="outside sources, leaks, refusals and capacity replies in the transcripts")
     u.add_argument("scenarios", type=Path)
     u.add_argument("transcripts", type=Path, nargs="+")
@@ -590,7 +618,7 @@ def main() -> None:
     elif a.cmd == "audit":
         audit(a.scenarios, a.transcripts)
     else:
-        score(a.run)
+        score(a.run, a.rounds)
 
 
 if __name__ == "__main__":
