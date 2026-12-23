@@ -217,6 +217,30 @@ def test_a_schedule_section_is_told_from_the_laws_own() -> None:
     assert linked(f"[s. 2]({url})", cites, pages) == []  # both end so: ✗ a guess
 
 
+def test_the_audit_finds_outside_sources_leaks_and_refusals() -> None:
+    from advisory import audit_entries
+
+    def use(i, name, **inp):
+        return {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": i, "name": name, "input": inp}]}}
+
+    def reply(i, text):
+        return {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": i, "content": text}]}}
+
+    def ask(text):
+        return {"type": "user", "message": {"content": text}}
+
+    search = "mcp__vera__search_knowledge"
+    got = audit_entries([
+        ask("Is A allowed?"), use("1", search), reply("1", "at capacity"),
+        use("2", search), reply("2", "this corpus does not appear to cover the question"),
+        ask("Is B allowed?"), use("3", search), reply("3", "{}"), use("4", "WebSearch", query="B"),
+        use("5", "Read", file_path="C:/Github/Vera/dev_tools/eval/sets/human/human_x.json"),
+    ], {"Is A allowed?": "a", "Is B allowed?": "b"})  # fmt: skip
+    assert got["asked"] == ["a", "b"] and got["refused"] == ["a"]
+    assert (got["searches"], got["capacity"]) == (3, 1)
+    assert got["outside"] == {"b": ["WebSearch"]} and got["leaks"] == [("b", "Read")]
+
+
 def test_a_plural_link_cites_each_article() -> None:
     from advisory import linked, named
 

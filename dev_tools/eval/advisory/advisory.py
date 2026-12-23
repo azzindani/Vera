@@ -7,6 +7,7 @@ provisions it cites are scored against the issue sets' labels. stdlib + psycopg.
     python dev_tools/eval/advisory/advisory.py vera scenarios_levels.json runs/<label>.jsonl [--top-k 25]
     python dev_tools/eval/advisory/advisory.py harvest SESSION.jsonl scenarios_levels.json runs/<label>.jsonl
     python dev_tools/eval/advisory/advisory.py score runs/<label>.jsonl
+    python dev_tools/eval/advisory/advisory.py audit scenarios_levels.json SESSION.jsonl [SESSION.jsonl ...]
 
 `--human` draws from the human sets (`sets/human/human_<corpus>.json`, `HUMAN.md`): a
 person's situation in their own words, citizen to enterprise, every language. A run's row
@@ -38,6 +39,10 @@ agent may answer them in any order or skip one (it did, 2026-12-18, ten queued a
 so such questions are reported and left out. Send one question at a time, or a batch whose
 answers are tagged: a line `ANSWER <id>` opens each, and it is paired by its tag (searches and
 reads are not counted, since a batch shares them).
+
+`audit` reads the same transcripts for what a score cannot show: the questions whose answer used
+a source outside Vera, any tool call that names this repository or its labels (a leak), the
+questions whose first search Vera refused, and the searches answered "at capacity".
 
 ! Cited, ✗ retrieved: the agent may search ten times and cite two chunks, and what it
 cites is what its client reads. A provision it found and did not cite is not counted.
@@ -448,6 +453,59 @@ def harvest(transcript: Path, scenario_file: Path, run: Path) -> None:
         print(f"  answered with no link, cited nothing: {' '.join(dict.fromkeys(unlinked))}")
 
 
+OUTSIDE = re.compile(r"WebSearch|WebFetch|Browser|chrome|^Agent$|^Task$")
+LEAK = re.compile(r"Github[\\/]+(?:Vera|Ravel)|sets[\\/]+human|answer_identifiers", re.IGNORECASE)
+
+
+def audit_entries(entries: list[dict], questions: dict[str, str]) -> dict:
+    """What one transcript's tool calls say, per question: see `audit`."""
+    out: dict = {"asked": [], "outside": {}, "leaks": [], "refused": [], "searches": 0, "capacity": 0}
+    now: str | None = None
+    open_calls: dict[str, str | None] = {}
+    first: set[str | None] = set()
+    for entry in entries:
+        content = (entry.get("message") or {}).get("content")
+        parts = content if isinstance(content, list) else [{"type": "text", "text": content or ""}]
+        for part in parts:
+            kind = part.get("type")
+            if entry.get("type") == "user" and kind == "text" and not entry.get("isCompactSummary"):
+                for q, i in questions.items():
+                    if q in part["text"] and i not in out["asked"]:
+                        now = i
+                        out["asked"].append(i)
+            elif kind == "tool_use":
+                name = part["name"]
+                if name.endswith("__search_knowledge"):
+                    open_calls[part["id"]] = now
+                if OUTSIDE.search(name):
+                    out["outside"].setdefault(now, []).append(name)
+                if not name.startswith("mcp__vera__") and LEAK.search(json.dumps(part.get("input") or {})):
+                    out["leaks"].append((now, name))
+            elif kind == "tool_result" and part.get("tool_use_id") in open_calls:
+                i = open_calls.pop(part["tool_use_id"])
+                text = json.dumps(part.get("content"), ensure_ascii=False)
+                out["searches"] += 1
+                if "at capacity" in text:
+                    out["capacity"] += 1
+                elif i not in first:  # the first search Vera answered, ✗ one it had no slot for
+                    first.add(i)
+                    if "does not appear to cover" in text:
+                        out["refused"].append(i)
+    return out
+
+
+def audit(scenario_file: Path, transcripts: list[Path]) -> None:
+    questions = {s["question"]: s["id"] for s in json.loads(scenario_file.read_text(encoding="utf-8"))}
+    seen = [audit_entries([json.loads(x) for x in t.read_text(encoding="utf-8").splitlines()], questions)
+            for t in transcripts]  # fmt: skip
+    total = {k: sum(s[k] for s in seen) for k in ("searches", "capacity")}
+    print(f"{sum(len(s['asked']) for s in seen)} questions asked in {len(seen)} sessions")
+    print(f"  searches {total['searches']} · at capacity {total['capacity']}")
+    print("  first search refused:", " ".join(i or "?" for s in seen for i in s["refused"]) or "none")
+    print("  used a source outside Vera:", " ".join(i or "?" for s in seen for i in s["outside"]) or "none")
+    print("  named the repository or the labels:", [x for s in seen for x in s["leaks"]] or "none")
+
+
 def score(run: Path) -> None:
     import psycopg
 
@@ -457,6 +515,7 @@ def score(run: Path) -> None:
     dsn = os.environ.get("DATABASE_URL", "host=127.0.0.1 port=25432 dbname=std user=vera")
     totals: dict[str, list[int]] = {}
     any_hit = whole = 0
+    abroad: list[str] = []  # answers that cite mostly another corpus than the question's own
     with psycopg.connect(dsn) as conn, conn.cursor() as cur:
         for row in rows:
             if row["id"] not in labels:
@@ -469,6 +528,12 @@ def score(run: Path) -> None:
                 )
                 sets.append({r[0] for r in cur.fetchall()})
             got, of = coverage(set(row.get("cited", [])), sets)
+            if schema:
+                cited = list(set(row.get("cited", [])))
+                cur.execute(f'SELECT count(DISTINCT id) FROM "{schema}".chunks WHERE id = ANY(%s)', (cited,))
+                own = cur.fetchone()[0]
+                if own == 0 or 2 * own < len(cited):
+                    abroad.append(f"{row['id']} {own}/{len(cited)}")
             t = totals.setdefault(schema or f"level {q['level']}", [0, 0, 0, 0])
             t[0] += got
             t[1] += of
@@ -486,6 +551,7 @@ def score(run: Path) -> None:
     of = sum(t[1] for t in totals.values())
     print(f"  all              provisions cited {got}/{of} ({100 * got / max(of, 1):.1f}%) · "
           f"scenarios with one or more {any_hit}/{len(rows)} · whole answer {whole}/{len(rows)}")
+    print(f"  cites mostly another corpus than the question's own: {len(abroad)} {' · '.join(abroad)}")
     for k in ("searches", "reads"):
         xs = [row[k] for row in rows if k in row]
         if xs:
@@ -511,6 +577,9 @@ def main() -> None:
     h.add_argument("run", type=Path)
     r = sub.add_parser("score")
     r.add_argument("run", type=Path)
+    u = sub.add_parser("audit", help="outside sources, leaks, refusals and capacity replies in the transcripts")
+    u.add_argument("scenarios", type=Path)
+    u.add_argument("transcripts", type=Path, nargs="+")
     a = p.parse_args()
     if a.cmd == "scenarios":
         scenarios(a.per_set, a.human, a.levels)
@@ -518,6 +587,8 @@ def main() -> None:
         harvest(a.transcript, a.scenarios, a.run)
     elif a.cmd == "vera":
         vera(a.scenarios, a.run, a.url, a.top_k, a.args)
+    elif a.cmd == "audit":
+        audit(a.scenarios, a.transcripts)
     else:
         score(a.run)
 

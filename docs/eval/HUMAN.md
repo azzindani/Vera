@@ -692,6 +692,10 @@ and is not comparable to this one.
 
 Before these fixes the same transcripts scored 47.0%: most of the gap was the harvest, ✗ the agent.
 
+**Harvested again on 2026-12-23**, after the fixes of §10, the same transcripts score 223/283 (**78.8%**),
+159 questions with one or more and 136 whole answers; `runs/human181-sonnet.jsonl` is that harvest. The
+tables above are the first one.
+
 ## 9. Questions that name a place, not a country (2026-12-21)
 
 People say where they live, not which country they are in. At the user's request the 181
