@@ -134,7 +134,7 @@ def vera(scenario_file: Path, run: Path, url: str, top_k: int, args: dict | None
 
 
 CITED = re.compile(r"\b[0-9a-f]{32}\b")
-TAGGED = re.compile(r"^\W*ANSWER\s+([\w-]+)", re.M)
+TAGGED = re.compile(r"^\W*ANSWER\s+([\w-]+)", re.MULTILINE)
 
 
 def tagged(text: str) -> list[tuple[str, str, list[str]]]:
@@ -152,10 +152,10 @@ def tagged(text: str) -> list[tuple[str, str, list[str]]]:
 
 PERSISTED = re.compile(r"Full output saved to: (.+?\.txt)")
 PRINTED_SEEN: dict[str, str] = {}  # citation -> id from reprinted results: an exact-match fallback only
-PRINTED = re.compile(r"^\s*\|?\s*([0-9a-f]{32})\s+\|?\s*(.{3,200}?)\s*\|", re.M)
+PRINTED = re.compile(r"^\s*\|?\s*([0-9a-f]{32})\s+\|?\s*(.{3,200}?)\s*\|", re.MULTILINE)
 STATUS = re.compile(r"\s+(?:None|[a-z]+(?:_[a-z]+)+|in_force|revoked|repealed)$")
 LINK = re.compile(r"\[([^\]]{2,200})\]\(([a-z][a-z0-9+.-]*://[^)\s]+)\)")  # any scheme: a corpus may cite `hf://`
-REF_DEF = re.compile(r"^\s*\[([^\]]+)\]:\s*(\S+)", re.M)
+REF_DEF = re.compile(r"^\s*\[([^\]]+)\]:\s*(\S+)", re.MULTILINE)
 REF_USE = re.compile(r"\[([^\]]{2,200})\]\[([^\]]+)\]")
 
 
@@ -164,6 +164,16 @@ def inline_refs(text: str) -> str:
     inline link `[Code du travail, art. L1226-7](https://…)`: an agent may write either."""
     defs = {k.lower(): v for k, v in REF_DEF.findall(text)}
     return REF_USE.sub(lambda m: f"[{m.group(1)}]({defs[m.group(2).lower()]})" if m.group(2).lower() in defs else m.group(0), text)
+
+
+def _read(path: Path) -> str:
+    """A kept tool result. Vera's own is UTF-8; one the agent printed through a Windows
+    console is cp1252, and must not stop the harvest."""
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
 
 
 def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
@@ -188,7 +198,7 @@ def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
         for text in texts:
             saved = PERSISTED.search(text or "")
             if saved and Path(saved.group(1)).exists():
-                text = Path(saved.group(1)).read_text(encoding="utf-8")
+                text = _read(Path(saved.group(1)))
             try:
                 body = json.loads(text)
             except (TypeError, ValueError):  # a result the agent reprinted (`<id> <citation> <status> | …`)

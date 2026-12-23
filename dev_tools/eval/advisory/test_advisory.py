@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from advisory import LEVELS, SETS, _issues, coverage, harvest, pick, provisions, tagged  # noqa: E402
+from advisory import LEVELS, SETS, _issues, coverage, harvest, pick, provisions, tagged
 
 
 def test_pick_is_even_deterministic_and_holdout_first() -> None:
@@ -146,6 +146,19 @@ def test_a_session_asked_in_turns_survives_a_recap_a_refusal_and_any_link_form()
         harvest(d / "t.jsonl", d / "s.json", d / "run.jsonl")
         rows = {r["id"]: r["cited"] for r in map(json.loads, (d / "run.jsonl").read_text(encoding="utf-8").splitlines())}
         assert rows == {"q1": [], "q2": [a], "q3": [b]}
+
+
+def test_a_kept_result_printed_in_cp1252_is_read_and_utf8_stays_utf8() -> None:
+    import tempfile
+
+    from advisory import _read
+
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "r.txt"
+        f.write_bytes("Artículo 94 · § 13".encode("cp1252"))
+        assert _read(f) == "Artículo 94 · § 13"
+        f.write_bytes("所得税法 Artículo".encode())
+        assert _read(f) == "所得税法 Artículo"
 
 
 def test_a_section_reads_the_same_across_languages() -> None:
