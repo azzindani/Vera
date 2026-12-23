@@ -182,6 +182,9 @@ pub struct Config {
     /// A rewording's vote in the fusion against the question's own, which is 1. Below 1
     /// the person's words decide the top and the rewordings fill in behind them.
     pub rewording_weight: f32,
+    /// A result several wordings found keeps its best dense cosine over them, ✗ the first
+    /// wording's (`REWORDING_COSINE=best`): what `domains::merge` compares corpora by.
+    pub rewording_best_cosine: bool,
     /// Relative influence of each metadata factor (`docs/design/SCORING.md` §2).
     ///
     /// ! `Weights::OFF` is exactly the identity on the fused order, so this
@@ -291,6 +294,7 @@ impl Default for Config {
             max_rewordings: 3,
             // The equal weights every number before 2026-12-23 was measured with.
             rewording_weight: 1.0,
+            rewording_best_cosine: false,
             // Fitted, ✗ chosen: dev_tools/eval/studies/fit_factors.py, +7.5 points
             // leave-one-out over the text arm.
             factor_weights: engine::Weights::FITTED,
@@ -1291,7 +1295,12 @@ impl Pipeline {
                 Err(e) => progress.push(format!("rewording {}: failed · {e}", n + 1)),
             }
         }
-        let fused = fuse_results(&lists, self.cfg.rrf_k, self.cfg.rewording_weight);
+        let fused = fuse_results(
+            &lists,
+            self.cfg.rrf_k,
+            self.cfg.rewording_weight,
+            self.cfg.rewording_best_cosine,
+        );
         let scored = fused.len();
         progress.push(format!(
             "fused {} wordings by RRF (k {}, rewordings weigh {}) · {} given, {} used",
@@ -2810,8 +2819,17 @@ fn locator_of(row: &store::ChunkRow) -> Option<String> {
 /// that returned it, so its snippet, scores and provenance are the original's when the
 /// original found it.
 ///
+/// `best_cosine`: that object's dense cosine becomes the highest any list gave it. A
+/// person's words lie further from the law than a rewording does, so without it a chunk
+/// both found carries a lower cosine than one only the rewording found.
+///
 /// ! Ties keep first-seen order, so the fused order is deterministic.
-fn fuse_results(lists: &[Vec<SearchResult>], k: f32, later: f32) -> Vec<SearchResult> {
+fn fuse_results(
+    lists: &[Vec<SearchResult>],
+    k: f32,
+    later: f32,
+    best_cosine: bool,
+) -> Vec<SearchResult> {
     let mut order: Vec<SearchResult> = Vec::new();
     let mut score: Vec<f32> = Vec::new();
     for (n, list) in lists.iter().enumerate() {
@@ -2821,6 +2839,9 @@ fn fuse_results(lists: &[Vec<SearchResult>], k: f32, later: f32) -> Vec<SearchRe
             let vote = weight / (k + (rank + 1) as f32);
             if let Some(at) = order.iter().position(|x| x.id == r.id) {
                 score[at] += vote;
+                if best_cosine {
+                    order[at].scores.dense = order[at].scores.dense.max(r.scores.dense);
+                }
             } else {
                 order.push(r.clone());
                 score.push(vote);
@@ -3104,17 +3125,26 @@ mod tests {
         let original = vec![r("a", "from the original"), r("b", "b"), r("c", "c")];
         let reworded = vec![r("d", "d"), r("b", "b again"), r("e", "e")];
         let lists = [original, reworded];
-        let fused = fuse_results(&lists, 60.0, 1.0);
+        let fused = fuse_results(&lists, 60.0, 1.0, false);
         let ids: Vec<&str> = fused.iter().map(|x| x.id.as_str()).collect();
         // `a` and `d` tie, as do `c` and `e`: first seen stays first.
         assert_eq!(ids, ["b", "a", "d", "c", "e"]);
         // The object kept is the first list's: the original's snippet survives.
         assert_eq!(fused[1].snippet, "from the original");
         // At half weight the question's own order leads and agreement still counts.
-        let halved = fuse_results(&lists, 60.0, 0.5);
+        let halved = fuse_results(&lists, 60.0, 0.5, false);
         let ids: Vec<&str> = halved.iter().map(|x| x.id.as_str()).collect();
         assert_eq!(ids, ["b", "a", "c", "d", "e"]);
-        assert!(fuse_results(&[], 60.0, 1.0).is_empty());
+        assert!(fuse_results(&[], 60.0, 1.0, false).is_empty());
+        // The best cosine is kept only when asked, and never changes the order.
+        let mut near = lists.clone();
+        near[0][1].scores.dense = 0.4;
+        near[1][1].scores.dense = 0.7;
+        for (best, want) in [(false, 0.4), (true, 0.7)] {
+            let f = fuse_results(&near, 60.0, 1.0, best);
+            assert_eq!(f[0].id, "b");
+            assert!((f[0].scores.dense - want).abs() < 1e-6);
+        }
     }
 
     #[test]

@@ -783,6 +783,9 @@ pub(crate) enum Merge {
     /// Each domain's list whole, one after another, winner first: a comparison across
     /// jurisdictions reads every country's answer, ✗ only the nearest country's.
     Grouped,
+    /// One list of `top_k`, the domains taking turns, winner first: rank against rank, ✗
+    /// cosine against cosine, so no corpus is held back for lying further from the query.
+    Ranks,
 }
 
 impl Merge {
@@ -790,6 +793,7 @@ impl Merge {
         match s {
             "dense" => Some(Self::Dense),
             "grouped" => Some(Self::Grouped),
+            "ranks" => Some(Self::Ranks),
             _ => None,
         }
     }
@@ -798,6 +802,7 @@ impl Merge {
         match self {
             Self::Dense => "dense",
             Self::Grouped => "grouped",
+            Self::Ranks => "ranks",
         }
     }
 }
@@ -847,6 +852,19 @@ pub(crate) fn merge(replies: Vec<(String, f32, SearchResponse)>, how: Merge) -> 
             for (_, list) in lists {
                 results.extend(list.into_iter().filter(|r| seen.insert(r.id.clone())));
             }
+        }
+        Merge::Ranks => {
+            let depth = lists.iter().map(|(_, l)| l.len()).max().unwrap_or(0);
+            let mut turns: Vec<_> = lists.into_iter().map(|(_, l)| l.into_iter()).collect();
+            for _ in 0..depth {
+                results.extend(
+                    turns
+                        .iter_mut()
+                        .filter_map(Iterator::next)
+                        .filter(|r| seen.insert(r.id.clone())),
+                );
+            }
+            results.truncate(top_k);
         }
         Merge::Dense => {
             let mut heads: Vec<VecDeque<SearchResult>> =
@@ -1440,6 +1458,19 @@ mod tests {
             &n,
             "un arrêt de la cour de cassation sur le préavis"
         ));
+    }
+
+    #[test]
+    fn ranks_merge_takes_turns_whatever_the_cosines() {
+        let jp = reply(&[("j1", 0.50), ("j2", 0.40), ("j3", 0.30)]);
+        let de = reply(&[("d1", 0.99), ("j1", 0.98)]);
+        let out = merge(
+            vec![("jp".into(), 0.0, jp), ("de".into(), 0.0, de)],
+            Merge::Ranks,
+        );
+        let ids: Vec<&str> = out.results.iter().map(|r| r.id.as_str()).collect();
+        // One list of `top_k`, here the winner's three.
+        assert_eq!(ids, ["j1", "d1", "j2"]);
     }
 
     #[test]

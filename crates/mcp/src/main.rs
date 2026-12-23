@@ -141,7 +141,7 @@ fn domain_rank() -> Result<bool, ConfigError> {
     }
 }
 
-/// `DOMAIN_MERGE`: `dense` or `grouped`; empty is unset, as for every other knob (`parsed`).
+/// `DOMAIN_MERGE`: `dense`, `grouped` or `ranks`; empty is unset, as for every other knob (`parsed`).
 fn domain_merge() -> Result<domains::Merge, ConfigError> {
     let raw = std::env::var("DOMAIN_MERGE")
         .ok()
@@ -150,7 +150,7 @@ fn domain_merge() -> Result<domains::Merge, ConfigError> {
     domains::Merge::parse(raw.trim()).ok_or(ConfigError::Invalid {
         key: "DOMAIN_MERGE",
         value: raw.clone(),
-        kind: "`dense` or `grouped`",
+        kind: "`dense`, `grouped` or `ranks`",
     })
 }
 
@@ -346,6 +346,18 @@ impl Settings {
         p.named_article_pool = parsed("NAMED_ARTICLE_POOL", "positive integer", 30)?;
         p.named_article_chunks = parsed("NAMED_ARTICLE_CHUNKS", "positive integer", 2)?;
         p.rewording_weight = parsed("REWORDING_WEIGHT", "positive number", p.rewording_weight)?;
+        let cosine = parsed("REWORDING_COSINE", "first or best", "first".to_owned())?;
+        p.rewording_best_cosine = match cosine.as_str() {
+            "first" => false,
+            "best" => true,
+            _ => {
+                return Err(ConfigError::Invalid {
+                    key: "REWORDING_COSINE",
+                    value: cosine,
+                    kind: "first or best",
+                });
+            }
+        };
         Ok(())
     }
 
