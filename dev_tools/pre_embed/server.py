@@ -18,11 +18,23 @@ from __future__ import annotations
 
 import json
 import copy
+import ctypes
 import functools
 import os
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+# MALLOC_ARENAS: memory pools glibc may keep, set before the first thread and before torch.
+# ! By default each thread gets its own, up to 8 a core, and what a forward pass frees stays
+# in the pool of the thread that ran it. This server runs a thread a connection, so it grew
+# from 2.7 to 4.1 GB in 900 requests and to 6.5 GB in a day, filled the machine's swap and
+# starved the database's cache (2026-12-24). At 2 the same load levels off at 3.5 GB, at the
+# same speed. 0 leaves glibc's default.
+MALLOC_ARENAS = int(os.environ.get("MALLOC_ARENAS", "2"))
+if MALLOC_ARENAS > 0 and sys.platform == "linux":
+    _M_ARENA_MAX = -8  # malloc.h
+    ctypes.CDLL(None).mallopt(_M_ARENA_MAX, MALLOC_ARENAS)
 
 import torch
 import torch.nn.functional as F
