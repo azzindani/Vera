@@ -207,6 +207,16 @@ def test_an_annex_is_not_the_article_of_its_number_and_both_saved_wordings_are_k
         assert PERSISTED.search(said).group(1) == "C:\\\\x\\\\a.txt"
 
 
+def test_an_exact_match_gives_its_citation() -> None:
+    import json
+
+    from advisory import _seen
+
+    reply = json.dumps({"exact_matches": [{"id": "a" * 32, "matched_on": "article Localism Act 2011 s. 88"}], "results": []})
+    entry = {"message": {"content": [{"type": "tool_result", "content": [{"type": "text", "text": reply}]}]}}
+    assert _seen(entry)[0] == {"Localism Act 2011 s. 88": "a" * 32}
+
+
 def test_a_result_the_agent_reprinted_is_an_exact_fallback_only() -> None:
     from advisory import linked
 
