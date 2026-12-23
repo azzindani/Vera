@@ -932,10 +932,13 @@ impl Pipeline {
     /// # Errors
     /// Database failure.
     async fn cited(&self, query: &str) -> Result<Vec<store::ExactHit>, PipelineError> {
+        let Some(forms) = &self.cfg.article_forms else {
+            return Ok(Vec::new());
+        };
         if self.cfg.cited_chunks == 0 {
             return Ok(Vec::new());
         }
-        let phrases = crate::articles::citation_phrases(query);
+        let phrases = forms.citation_phrases(query);
         let k = i64::try_from(self.cfg.cited_chunks).unwrap_or(i64::MAX);
         Ok(self.ops.cited(&phrases, k).await?)
     }

@@ -122,6 +122,68 @@ impl ArticleForms {
         found.sort_by_key(|(at, _)| *at);
         found.into_iter().map(|(_, k)| k).collect()
     }
+
+    /// Every run of words in `query` that could be a citation as a corpus writes it (`Cap.
+    /// 571 s. 270`, `§ 14 SGB 11`, `所得税法第七十八条`), lowercased, for `SearchOps::cited`.
+    ///
+    /// A run holds an article the query names, at its start or its end, and a digit; it is
+    /// tried with and without the punctuation around it. In a script without spaces it ends
+    /// at the article and starts anywhere before it.
+    ///
+    /// ! Only around a named article, ✗ around every number: "ist 61, hat 38 Jahre" was 75
+    /// phrases, each a random page of a 20-corpus index, 3-6 s a corpus on a busy disk and
+    /// the human set three times slower (measured 2026-12-24).
+    /// ! Lowercased twice, as Unicode and as ASCII alone: `lower()` in a database of locale
+    /// `C` leaves `Ü` as it is, and `§ 1 AÜG` was never found.
+    pub(crate) fn citation_phrases(&self, query: &str) -> Vec<String> {
+        let mut out = BTreeSet::new();
+        let mut add = |run: &str| {
+            if run
+                .chars()
+                .any(|c| c.is_ascii_digit() || CJK_NUMERALS.contains(c))
+            {
+                out.insert(run.to_lowercase());
+                out.insert(run.to_ascii_lowercase());
+            }
+        };
+        let mut words: Vec<(usize, &str)> = Vec::new();
+        for w in query.split_whitespace() {
+            // Where `w` stands: `split_whitespace` returns slices of `query`.
+            words.push((w.as_ptr() as usize - query.as_ptr() as usize, w));
+        }
+        for m in self.patterns.iter().flat_map(|p| p.find_iter(query)) {
+            if m.as_str().contains(['条', '條']) {
+                let before: Vec<usize> = query[..m.start()]
+                    .char_indices()
+                    .map(|(at, _)| at)
+                    .collect();
+                for at in before.iter().rev().take(PHRASE_CHARS) {
+                    add(query[*at..m.end()].trim());
+                }
+                continue;
+            }
+            let word_at = |byte: usize| {
+                words
+                    .partition_point(|(at, _)| *at <= byte)
+                    .saturating_sub(1)
+            };
+            let (first, last) = (word_at(m.start()), word_at(m.end().saturating_sub(1)));
+            let from_it = (last..words.len().min(first + PHRASE_WORDS)).map(|j| (first, j));
+            let to_it = ((last + 1).saturating_sub(PHRASE_WORDS)..=first).map(|i| (i, last));
+            for (i, j) in from_it.chain(to_it).filter(|(i, j)| i < j) {
+                let run = words[i..=j]
+                    .iter()
+                    .map(|(_, w)| *w)
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                add(&run);
+                add(run
+                    .trim_start_matches(|c: char| "\"'«“„‘([{,;:".contains(c))
+                    .trim_end_matches(|c: char| "\"'»”“’)]},;:.?!".contains(c)));
+            }
+        }
+        out.into_iter().collect()
+    }
 }
 
 /// What a law's title may share with the question, as `SearchOps::named_articles` scores
@@ -181,59 +243,7 @@ pub(crate) fn title_terms(query: &str) -> (Vec<String>, Vec<String>) {
 const PHRASE_WORDS: usize = 14;
 /// The same for a script without spaces, in characters.
 const PHRASE_CHARS: usize = 60;
-
-/// Every run of words in `query` that could be a citation as a corpus writes it (`Cap. 571
-/// s. 270`, `§ 14 SGB 11`, `所得税法第七十八条`), lowercased, for `SearchOps::cited`.
-///
-/// A run holds a digit and at least two words, and is tried with and without the punctuation
-/// around it. In a script without spaces it ends at an article mark (`条`, `條`, with what
-/// follows it: `条の二`) and starts anywhere before it.
-///
-/// ! Lowercased twice, as Unicode and as ASCII alone: `lower()` in a database of locale `C`
-/// leaves `Ü` as it is, and `§ 1 AÜG` was never found.
-pub(crate) fn citation_phrases(query: &str) -> Vec<String> {
-    let mut out = BTreeSet::new();
-    phrases_of(&query.to_lowercase(), &mut out);
-    phrases_of(&query.to_ascii_lowercase(), &mut out);
-    out.into_iter().collect()
-}
-
-fn phrases_of(lower: &str, out: &mut BTreeSet<String>) {
-    let words: Vec<&str> = lower.split_whitespace().collect();
-    for i in 0..words.len() {
-        for j in i + 1..words.len().min(i + PHRASE_WORDS) {
-            let run = words[i..=j].join(" ");
-            let bare = run
-                .trim_start_matches(|c: char| "\"'«“„‘([{,;:".contains(c))
-                .trim_end_matches(|c: char| "\"'»”“’)]},;:.?!".contains(c));
-            if bare.chars().any(|c| c.is_ascii_digit()) {
-                out.insert(bare.to_owned());
-                out.insert(run);
-            }
-        }
-    }
-    let chars: Vec<char> = lower.chars().collect();
-    for (at, c) in chars.iter().enumerate() {
-        if *c != '条' && *c != '條' {
-            continue;
-        }
-        let tail = chars[at + 1..]
-            .iter()
-            .take_while(|c| "の之-0123456789〇一二三四五六七八九十百千".contains(**c))
-            .count();
-        for start in at.saturating_sub(PHRASE_CHARS)..at {
-            for end in at + 1..=at + 1 + tail {
-                out.insert(
-                    chars[start..end]
-                        .iter()
-                        .collect::<String>()
-                        .trim()
-                        .to_owned(),
-                );
-            }
-        }
-    }
-}
+const CJK_NUMERALS: &str = "〇一二三四五六七八九十百千";
 
 #[cfg(test)]
 mod tests {
@@ -241,29 +251,77 @@ mod tests {
 
     #[test]
     fn a_citation_is_among_the_phrases_however_it_is_wrapped() {
-        for (q, cite) in [
-            ("Cap. 571 s. 270", "cap. 571 s. 270"),
+        for (lang, q, cite) in [
+            ("en", "Cap. 571 s. 270", "cap. 571 s. 270"),
             (
+                "en",
                 "Please quote \"Cap. 571 s. 270\" in full.",
                 "cap. 571 s. 270",
             ),
-            ("What does § 14 SGB 11 say?", "§ 14 sgb 11"),
-            ("Show me L-2, s. 128.", "l-2, s. 128"),
-            ("Zitiere § 1 AÜG", "§ 1 aüg"),
-            ("Zitiere § 1 AÜG", "§ 1 aÜg"),
-            ("Cap. 112 Sch. 8 please", "cap. 112 sch. 8"),
+            ("en", "Show me L-2, s. 128.", "l-2, s. 128"),
             (
+                "en",
+                "What is 26 CFR 54.4980B-7 about?",
+                "26 cfr 54.4980b-7",
+            ),
+            (
+                "en",
+                "Quote Directive 93/13/EEC, Article 3 please",
+                "directive 93/13/eec, article 3",
+            ),
+            ("de", "Was sagt § 14 SGB 11 genau?", "§ 14 sgb 11"),
+            (
+                "de",
+                "Zitiere Art. 1 § 8 Angestelltengesetz",
+                "art. 1 § 8 angestelltengesetz",
+            ),
+            ("de", "Zitiere § 1 AÜG", "§ 1 aüg"),
+            ("de", "Zitiere § 1 AÜG", "§ 1 aÜg"),
+            (
+                "fr",
+                "Cite le Code du travail, art. L1237-13 en entier",
+                "code du travail, art. l1237-13",
+            ),
+            (
+                "no",
+                "Siter LOV-1997-06-13-44 § 3-7",
+                "lov-1997-06-13-44 § 3-7",
+            ),
+            (
+                "ja",
                 "所得税法第七十八条の全文を見せてください",
                 "所得税法第七十八条",
             ),
-            ("請引用專利法第114條的全文", "專利法第114條"),
-            ("地方税法第三十七条の二を引用して", "地方税法第三十七条の二"),
+            (
+                "ja",
+                "地方税法第三十七条の二を引用して",
+                "地方税法第三十七条の二",
+            ),
+            ("zh", "請引用專利法第114條的全文", "專利法第114條"),
         ] {
-            let p = citation_phrases(q);
+            let p = forms(lang).citation_phrases(q);
             assert!(p.iter().any(|x| x == cite), "{q}: {p:?}");
         }
-        // No number, no citation: an ordinary question asks the database nothing.
-        assert!(citation_phrases("Can my landlord keep the whole deposit?").is_empty());
+    }
+
+    #[test]
+    fn a_question_naming_no_article_asks_for_no_citation() {
+        for (lang, q) in [
+            (
+                "de",
+                "Mein Mann ist 61, hat 38 Jahre als Maurer gearbeitet. Kann er in Pension gehen?",
+            ),
+            (
+                "en",
+                "I let my spare bedroom for £500 a month. Do I pay tax on that?",
+            ),
+            (
+                "ja",
+                "副業で年に15万円くらいの利益があります。確定申告は必要ですか？",
+            ),
+        ] {
+            assert!(forms(lang).citation_phrases(q).is_empty(), "{q}");
+        }
     }
 
     fn file() -> Citations {
