@@ -345,6 +345,7 @@ impl Settings {
         p.named_article_cap = parsed("NAMED_ARTICLE_CAP", "positive integer", 20_000)?;
         p.named_article_pool = parsed("NAMED_ARTICLE_POOL", "positive integer", 30)?;
         p.named_article_chunks = parsed("NAMED_ARTICLE_CHUNKS", "positive integer", 2)?;
+        p.cited_chunks = parsed("CITED_CHUNKS", "non-negative integer", p.cited_chunks)?;
         p.rewording_weight = parsed("REWORDING_WEIGHT", "positive number", p.rewording_weight)?;
         let cosine = parsed("REWORDING_COSINE", "first or best", "best".to_owned())?;
         p.rewording_best_cosine = match cosine.as_str() {

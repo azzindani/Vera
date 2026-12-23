@@ -1,0 +1,11 @@
+-- A provision's citation, whole, as an index: the word-for-word citation lookup
+-- (`SearchOps::cited`, CITED_CHUNKS). Applied per corpus schema, by hand:
+--
+--   psql "$DATABASE_URL" -c "SET search_path = hk_elegislation, public" -f migrations/0009_citation_index.sql
+--
+-- ! Optional: an engine finding no `chunks_citation_idx` leaves the lookup off and says so.
+-- Hash, as only equality is asked: a few bytes a row however long the citation is.
+--
+-- Measured before it was built (docs/eval/EVAL.md, 2026-12-24): of the 279 provisions the human
+-- set is labelled with, 59 could not be found by the citation Vera itself prints.
+CREATE INDEX IF NOT EXISTS chunks_citation_idx ON chunks USING hash (lower(identifier));

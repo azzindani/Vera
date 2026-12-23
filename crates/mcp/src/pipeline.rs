@@ -33,6 +33,22 @@ async fn guard_article_key(ops: &SearchOps, cfg: &Config) -> Result<(), StartupE
     Ok(())
 }
 
+/// `CITED_CHUNKS`, or 0 where the lookup cannot run.
+///
+/// ! Off, ✗ refused: an optional index (`migrations/0009_citation_index.sql`), and without it
+/// the lookup would read the whole table for every question holding a number.
+async fn citation_limit(ops: &SearchOps, cfg: &Config) -> Result<usize, StartupError> {
+    if cfg.cited_chunks == 0 || ops.has_citation_index().await? {
+        return Ok(cfg.cited_chunks);
+    }
+    eprintln!("[vera] word-for-word citations \u{b7} off, no chunks_citation_idx");
+    Ok(0)
+}
+
+/// How `exact_matches.matched_on` begins for a provision the query cites word for word
+/// (`Pipeline::cited`): `domains::merge` puts those first whatever corpus they come from.
+pub(crate) const CITED: &str = "citation ";
+
 /// Tunables. ! Config, ✗ constants (`CLAUDE.md` §7.12) — bigger hardware and
 /// bigger corpora move these without touching code.
 #[derive(Debug, Clone)]
@@ -62,6 +78,9 @@ pub struct Config {
     /// pushes the rest down (2 vs 5, simulated: Recall@25 +7 vs +6 of 1,429, Norway's
     /// loss gone).
     pub named_article_chunks: usize,
+    /// Chunks a citation written word for word as the corpus stores it may return, every
+    /// part of a long provision among them (`CITED_CHUNKS`). `0` turns the lookup off.
+    pub cited_chunks: usize,
     /// How many probed clusters go into one statement.
     ///
     /// ! A **latency** dial, ✗ a memory one. Measured engine peak RSS is flat
@@ -217,6 +236,7 @@ impl Default for Config {
             named_article_cap: 20_000,
             named_article_pool: 30,
             named_article_chunks: 2,
+            cited_chunks: 10,
             cluster_batch: 1,
             per_cluster_k: 20,
             per_arm_k: 20,
@@ -696,6 +716,7 @@ impl Pipeline {
     ///
     /// # Errors
     /// A corpus whose declared vector space differs from the provider's.
+    #[allow(clippy::too_many_lines)]
     pub async fn new(
         ops: SearchOps,
         provider: Arc<dyn EmbeddingProvider>,
@@ -729,6 +750,7 @@ impl Pipeline {
             vocab_source = "corpus_meta (declared by the corpus)";
         }
         guard_article_key(&ops, &cfg).await?;
+        cfg.cited_chunks = citation_limit(&ops, &cfg).await?;
         guard_vocabulary(&cfg, vocab_source)?;
         eprintln!(
             "[vera] scoring vocabulary \u{b7} {vocab_source} \u{b7} {} authority labels, \
@@ -904,6 +926,20 @@ impl Pipeline {
         Ok(v)
     }
 
+    /// The provisions `query` cites word for word as this corpus writes them, which is how
+    /// Vera itself prints them (`source.citation`), so how a follow-up asks for them back.
+    ///
+    /// # Errors
+    /// Database failure.
+    async fn cited(&self, query: &str) -> Result<Vec<store::ExactHit>, PipelineError> {
+        if self.cfg.cited_chunks == 0 {
+            return Ok(Vec::new());
+        }
+        let phrases = crate::articles::citation_phrases(query);
+        let k = i64::try_from(self.cfg.cited_chunks).unwrap_or(i64::MAX);
+        Ok(self.ops.cited(&phrases, k).await?)
+    }
+
     /// The routing decision alone · backs `explain_routing`.
     ///
     /// # Errors
@@ -925,7 +961,8 @@ impl Pipeline {
         // ! The gate's lexical half needs the sparse arm, so this now costs a
         // real retrieval. A transparency tool that is cheaper than the thing it
         // explains is explaining something else.
-        let exempt = !identifiers.is_empty();
+        let cites = !self.cited(query).await.unwrap_or_default().is_empty();
+        let exempt = cites || !identifiers.is_empty();
         // ! The nearest chunks in the probed clusters: the dense arm's own top rows under a
         // `LIMIT` (§7.5). The first compares across corpora where the centroid does not:
         // both are cosines in the one vector space every domain declares, but a centroid
@@ -988,6 +1025,7 @@ impl Pipeline {
             centroid_floor: self.cfg.domain_floor,
             would_refuse: !passes,
             gate_bypassed: exempt,
+            cites,
             identifiers,
             provider: self.provider.describe(),
         })
@@ -2294,6 +2332,7 @@ impl Pipeline {
     /// v0.1.0 this returned the regulation's first five chunks, its preamble, and kept
     /// them out of the ranking: a query naming Pasal 14 was ranked on meaning alone,
     /// and its article came first 31% of the time.
+    #[allow(clippy::too_many_lines)]
     async fn exact_arm(
         &self,
         query: &str,
@@ -2349,6 +2388,25 @@ impl Pipeline {
         }
         // Every other language's named article (`articles.rs`): looked up by its
         // designation, nearest the query first, after the regulations named above.
+        match self.cited(query).await {
+            Ok(hits) if !hits.is_empty() => {
+                progress.push(format!(
+                    "cited {}: {} chunks (routing bypassed)",
+                    hits[0].matched_on,
+                    hits.len()
+                ));
+                for h in hits {
+                    if !out.iter().any(|e| e.id == h.id) {
+                        out.push(ExactMatch {
+                            id: h.id,
+                            matched_on: format!("{CITED}{}", h.matched_on),
+                        });
+                    }
+                }
+            }
+            Ok(_) => {}
+            Err(e) => progress.push(format!("citation lookup: skipped, {e}")),
+        }
         if let Some(forms) = &self.cfg.article_forms {
             let keys = forms.designations(query);
             if !keys.is_empty() {
@@ -2729,6 +2787,8 @@ pub struct RouteExplain {
     pub lexical_floor: f32,
     pub centroid_floor: f32,
     pub would_refuse: bool,
+    /// The query holds one of this corpus's citations word for word (`Pipeline::cited`).
+    pub cites: bool,
     /// The query names a regulation, so the gate is skipped (invariant 4).
     pub gate_bypassed: bool,
     pub identifiers: Vec<String>,

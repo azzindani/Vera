@@ -18,6 +18,7 @@
 //! `public.vera_article_key` (`migrations/0008_article_key.sql`), whose expression is the
 //! file's `strip`; a test holds the two to the same string.
 
+use std::collections::BTreeSet;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -175,9 +176,86 @@ pub(crate) fn title_terms(query: &str) -> (Vec<String>, Vec<String>) {
     (words, cjk)
 }
 
+/// The longest citation looked for, in words. Of the citations stored in `std`, 99% have at
+/// most this many wherever a law is cited by number and not by its whole title.
+const PHRASE_WORDS: usize = 14;
+/// The same for a script without spaces, in characters.
+const PHRASE_CHARS: usize = 60;
+
+/// Every run of words in `query` that could be a citation as a corpus writes it (`Cap. 571
+/// s. 270`, `§ 14 SGB 11`, `所得税法第七十八条`), lowercased, for `SearchOps::cited`.
+///
+/// A run holds a digit and at least two words, and is tried with and without the punctuation
+/// around it. In a script without spaces it ends at an article mark (`条`, `條`, with what
+/// follows it: `条の二`) and starts anywhere before it.
+pub(crate) fn citation_phrases(query: &str) -> Vec<String> {
+    let lower = query.to_lowercase();
+    let mut out = BTreeSet::new();
+    let words: Vec<&str> = lower.split_whitespace().collect();
+    for i in 0..words.len() {
+        for j in i + 1..words.len().min(i + PHRASE_WORDS) {
+            let run = words[i..=j].join(" ");
+            let bare = run
+                .trim_start_matches(|c: char| "\"'«“„‘([{,;:".contains(c))
+                .trim_end_matches(|c: char| "\"'»”“’)]},;:.?!".contains(c));
+            if bare.chars().any(|c| c.is_ascii_digit()) {
+                out.insert(bare.to_owned());
+                out.insert(run);
+            }
+        }
+    }
+    let chars: Vec<char> = lower.chars().collect();
+    for (at, c) in chars.iter().enumerate() {
+        if *c != '条' && *c != '條' {
+            continue;
+        }
+        let tail = chars[at + 1..]
+            .iter()
+            .take_while(|c| "の之-0123456789〇一二三四五六七八九十百千".contains(**c))
+            .count();
+        for start in at.saturating_sub(PHRASE_CHARS)..at {
+            for end in at + 1..=at + 1 + tail {
+                out.insert(
+                    chars[start..end]
+                        .iter()
+                        .collect::<String>()
+                        .trim()
+                        .to_owned(),
+                );
+            }
+        }
+    }
+    out.into_iter().collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_citation_is_among_the_phrases_however_it_is_wrapped() {
+        for (q, cite) in [
+            ("Cap. 571 s. 270", "cap. 571 s. 270"),
+            (
+                "Please quote \"Cap. 571 s. 270\" in full.",
+                "cap. 571 s. 270",
+            ),
+            ("What does § 14 SGB 11 say?", "§ 14 sgb 11"),
+            ("Show me L-2, s. 128.", "l-2, s. 128"),
+            ("Cap. 112 Sch. 8 please", "cap. 112 sch. 8"),
+            (
+                "所得税法第七十八条の全文を見せてください",
+                "所得税法第七十八条",
+            ),
+            ("請引用專利法第114條的全文", "專利法第114條"),
+            ("地方税法第三十七条の二を引用して", "地方税法第三十七条の二"),
+        ] {
+            let p = citation_phrases(q);
+            assert!(p.iter().any(|x| x == cite), "{q}: {p:?}");
+        }
+        // No number, no citation: an ordinary question asks the database nothing.
+        assert!(citation_phrases("Can my landlord keep the whole deposit?").is_empty());
+    }
 
     fn file() -> Citations {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../config/citations.json");

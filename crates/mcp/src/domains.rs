@@ -462,6 +462,7 @@ pub(crate) fn select<'a, 'v>(
             failed: v.failed,
             standing: v.standing,
             named: v.domain.names.iter().any(|n| names(&lower, n)),
+            cites: v.cites,
             nearest_chunk: v.nearest_chunk,
         })
         .collect();
@@ -478,11 +479,31 @@ struct Seen {
     failed: bool,
     standing: f32,
     named: bool,
+    cites: bool,
     nearest_chunk: f32,
 }
 
 /// `select` over verdicts as `gates` ranked them: the indices searched, in order.
+///
+/// ! A corpus the query cites word for word comes first, whatever its cosines: "Quote
+/// `Cap. 571 s. 270`" names one provision of one corpus, and a citation lies near nothing.
 fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
+    let mut out: Vec<usize> = (0..seen.len())
+        .filter(|&i| seen[i].cites && !seen[i].failed)
+        .collect();
+    if out.is_empty() {
+        return pick_uncited(seen, sel);
+    }
+    for i in pick_uncited(seen, sel) {
+        if !out.contains(&i) && seen[i].serves {
+            out.push(i);
+        }
+    }
+    out.truncate(sel.max.max(1));
+    out
+}
+
+fn pick_uncited(seen: &[Seen], sel: Selection) -> Vec<usize> {
     let refused = !seen.iter().any(|v| v.serves && !v.failed);
     let near = seen
         .iter()
@@ -619,6 +640,8 @@ pub(crate) struct Verdict<'a> {
     pub(crate) lexical: f32,
     /// `lexical` reaches `DOMAIN_SELECT_LEXICAL`: this corpus's documents hold the question.
     pub(crate) holds: bool,
+    /// The query holds one of this corpus's citations word for word (`RouteExplain::cites`).
+    pub(crate) cites: bool,
     /// The gate could not be asked (the embedder or the database failed).
     pub(crate) failed: bool,
     /// The domain declares the language the query was detected in (`Languages`).
@@ -712,6 +735,7 @@ pub(crate) async fn gates<'a>(
                     nearest_chunk: r.nearest_chunk,
                     lexical: r.lexical_evidence,
                     holds: r.lexical_evidence >= min_lexical,
+                    cites: r.cites,
                     failed: false,
                     same_language,
                     standing: standing(r.nearest_chunk, r.lexical_evidence, weights.lexical)
@@ -724,6 +748,7 @@ pub(crate) async fn gates<'a>(
                     nearest_chunk: f32::NEG_INFINITY,
                     lexical: 0.0,
                     holds: false,
+                    cites: false,
                     failed: true,
                     same_language,
                     standing: f32::NEG_INFINITY,
@@ -846,7 +871,8 @@ pub(crate) fn merge(replies: Vec<(String, f32, SearchResponse)>, how: Merge) -> 
     }
     let n_domains = lists.len();
     let mut seen = BTreeSet::new();
-    let mut results: Vec<SearchResult> = Vec::new();
+    let mut results = take_cited(&mut lists, &exact);
+    seen.extend(results.iter().map(|r| r.id.clone()));
     match how {
         Merge::Grouped => {
             for (_, list) in lists {
@@ -908,6 +934,27 @@ pub(crate) fn merge(replies: Vec<(String, f32, SearchResponse)>, how: Merge) -> 
     out
 }
 
+/// The provisions the query cites word for word (`pipeline::CITED`), taken out of every
+/// domain's list to stand before the merge of the rest.
+///
+/// ! Whatever their cosines: a citation is a name, near nothing in the vector space, so the
+/// merge would leave the provision asked for behind every other corpus's nearest guess.
+fn take_cited(
+    lists: &mut [(String, Vec<SearchResult>)],
+    exact: &[contract::ExactMatch],
+) -> Vec<SearchResult> {
+    let cited: BTreeSet<&str> = exact
+        .iter()
+        .filter(|e| e.matched_on.starts_with(crate::pipeline::CITED))
+        .map(|e| e.id.as_str())
+        .collect();
+    let mut front = Vec::new();
+    for (_, list) in lists {
+        front.extend(list.extract_if(.., |r| cited.contains(r.id.as_str())));
+    }
+    front
+}
+
 /// The algorithms every domain offers, merged by name: what `tools/list` advertises.
 ///
 /// ! The first domain's definition of a name wins, and the domain a search lands in
@@ -960,8 +1007,43 @@ mod tests {
             failed: false,
             standing,
             named,
+            cites: false,
             nearest_chunk: standing,
         }
+    }
+
+    #[test]
+    fn a_corpus_the_query_cites_word_for_word_is_searched_first() {
+        // `Cap. 571 s. 270` lies near nothing: another corpus stands far higher, and one
+        // that refuses is not brought along.
+        let sel = Selection {
+            max: 3,
+            margin: 0.05,
+            by_evidence: true,
+            named: Named::Off,
+            named_floor: 0.62,
+        };
+        let mut v = [
+            seen(true, 0.70, false),
+            seen(false, 0.69, false),
+            seen(true, 0.30, false),
+        ];
+        assert_eq!(pick(&v, sel), vec![0, 1]);
+        v[2].cites = true;
+        assert_eq!(pick(&v, sel), vec![2, 0]);
+        // With no other corpus serving, the cited one is searched alone.
+        v[0].serves = false;
+        assert_eq!(pick(&v, sel), vec![2]);
+        // A gate that failed is never searched.
+        v[2].failed = true;
+        assert_ne!(pick(&v, sel), vec![2]);
+    }
+
+    #[test]
+    fn a_citation_is_matched_as_whole_words() {
+        assert!(names("quote cap. 571 s. 270 please", "cap. 571 s. 270"));
+        assert!(!names("quote cap. 571 s. 270a", "cap. 571 s. 270"));
+        assert!(!names("12 cfr 200.1", "2 cfr 200.1"));
     }
 
     #[test]
@@ -1458,6 +1540,20 @@ mod tests {
             &n,
             "un arrêt de la cour de cassation sur le préavis"
         ));
+    }
+
+    #[test]
+    fn a_cited_provision_stands_before_every_nearer_result() {
+        let us = reply(&[("u1", 0.80), ("u2", 0.79)]);
+        let mut hk = reply(&[("h270", 0.20), ("h1", 0.10)]);
+        hk.exact_matches = vec![contract::ExactMatch {
+            id: "h270".into(),
+            matched_on: format!("{}Cap. 571 s. 270", crate::pipeline::CITED),
+        }];
+        let replies = vec![("us".into(), 0.0, us), ("hk".into(), 0.0, hk)];
+        let out = merge(replies, Merge::Dense);
+        assert_eq!(out.results[0].id, "h270");
+        assert_eq!(out.results[1].id, "u1");
     }
 
     #[test]

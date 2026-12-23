@@ -1111,6 +1111,60 @@ impl SearchOps {
             .collect())
     }
 
+    /// The chunks of the provisions whose `identifier`, lowercased, is one of `phrases`: the
+    /// longest identifier first, each provision's parts in order, at most `k`.
+    ///
+    /// ! ✗ `named_articles`: a citation made of numbers (`Cap. 571 s. 270`) shares no word
+    /// with a title, so it scored nothing there and was dropped among the other sections of
+    /// that number. ! Equality on `chunks_citation_idx` (`migrations/0009_citation_index.sql`),
+    /// ✗ a substring test: "Article 3" is tens of thousands of rows to read (33 s, measured).
+    /// ! Provisions only (`article`): a whole law's name stands in many a question, and its
+    /// title chunks answer none of them.
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn cited(&self, phrases: &[String], k: i64) -> Result<Vec<ExactHit>, StoreError> {
+        if phrases.is_empty() || k <= 0 {
+            return Ok(Vec::new());
+        }
+        let c = self.client().await?;
+        let rows = c
+            .query(
+                "SELECT id, article, chapter, identifier
+                   FROM chunks
+                  WHERE lower(identifier) = ANY($1::text[])
+                    AND indexable AND article <> ''
+                  ORDER BY length(identifier) DESC, seq, id
+                  LIMIT $2::bigint",
+                &[&phrases, &k],
+            )
+            .await?;
+        Ok(rows
+            .iter()
+            .map(|r| {
+                let ident: Option<String> = r.get(3);
+                ExactHit {
+                    id: r.get(0),
+                    matched_on: ident.unwrap_or_default(),
+                    chapter: r.get(2),
+                    article: r.get(1),
+                }
+            })
+            .collect())
+    }
+
+    /// Whether this corpus has the index `cited` reads.
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn has_citation_index(&self) -> Result<bool, StoreError> {
+        let c = self.client().await?;
+        let row = c
+            .query_one("SELECT to_regclass('chunks_citation_idx') IS NOT NULL", &[])
+            .await?;
+        Ok(row.get(0))
+    }
+
     /// Whether `public.vera_article_key` exists: the named-article lookup needs it.
     ///
     /// # Errors

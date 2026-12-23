@@ -217,7 +217,7 @@ def _seen(entry: dict) -> tuple[dict[str, str], set[str], dict[str, set[str]]]:
                 out.setdefault(cite, body["id"])
                 pages.setdefault(cite, set()).update(links(body.get("source") or {}))
             for x in body.get("exact_matches") or []:  # a provision the question named, by id
-                cite = (x.get("matched_on") or "").removeprefix("article ").strip()
+                cite = (x.get("matched_on") or "").removeprefix("article ").removeprefix("citation ").strip()
                 if cite and x.get("id"):
                     out.setdefault(cite, x["id"])
             for r in body.get("results", []):
