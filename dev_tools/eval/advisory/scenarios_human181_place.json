@@ -1,0 +1,907 @@
+[
+ {
+  "id": "es_w06",
+  "question": "Me ha llegado una multa de tráfico de 200 euros por exceso de velocidad en la autovía cerca de Córdoba. ¿Si pago enseguida me hacen descuento, y qué pierdo si pago?",
+  "lane": 1
+ },
+ {
+  "id": "us_w07",
+  "question": "I'm a full-time student at a college in Fresno working 10 hours a week. Can I get SNAP food benefits?",
+  "lane": 2
+ },
+ {
+  "id": "eu_w02",
+  "question": "I'm a nurse trained in Cluj and want to work in Cork. What training standards does my qualification have to meet to be recognised automatically?",
+  "lane": 3
+ },
+ {
+  "id": "de_w02",
+  "question": "Die Kasse hat den Rollator mit Sitz für meinen Vater in Gelsenkirchen abgelehnt, das Rezept vom Orthopäden liegt seit sieben Wochen dort. Ich habe gehört, wenn die zu lange brauchen, gilt es als genehmigt? Und bezahlen die so was überhaupt?",
+  "lane": 4
+ },
+ {
+  "id": "jp_w13",
+  "question": "広島の大学に通う息子が逮捕されたと警察から連絡がありました。起訴されるかどうか決まるまで、最長で何日くらい拘束されるのですか？",
+  "lane": 1
+ },
+ {
+  "id": "ca_w11",
+  "question": "I live in Nanaimo. Can I grow cannabis plants at home for my own use, and how many?",
+  "lane": 2
+ },
+ {
+  "id": "id_w07",
+  "question": "Pabrik tahu di dekat rumah saya di Sumedang membuang limbah cair langsung ke sungai, airnya bau dan ikan mati. Apakah itu dilarang dan apa ancaman hukumannya?",
+  "lane": 3
+ },
+ {
+  "id": "hk_w04",
+  "question": "A shop in Mong Kok is selling copied DVDs of my independent film. What rights do I have, and is the shop committing a crime?",
+  "lane": 4
+ },
+ {
+  "id": "jp_w04",
+  "question": "仙台で自転車で通勤している途中に転んで手首を骨折しました。会社は「仕事中じゃないから労災にならない」と言いますが、本当ですか？",
+  "lane": 1
+ },
+ {
+  "id": "jp_w05",
+  "question": "名古屋で契約社員として働いて1年半になります。来春に出産予定ですが、正社員ではなくても育児休業は取れますか？",
+  "lane": 2
+ },
+ {
+  "id": "de_w08",
+  "question": "Ich bin angestellte Lehrerin in Passau und habe mir für den Unterricht einen Laptop, Fachbücher und eine Fortbildung in Wien selbst gekauft. Kann ich das in der Steuererklärung angeben?",
+  "lane": 3
+ },
+ {
+  "id": "de_w12",
+  "question": "Heute kam ein gelber Brief vom Amtsgericht Coburg: ein Mahnbescheid über 1.800 Euro von einer Firma, die ich gar nicht kenne. Was muss ich tun und bis wann?",
+  "lane": 4
+ },
+ {
+  "id": "no_w09",
+  "question": "Vi vil telte to netter ved et vann på Hardangervidda. En hytteeier i nærheten sier vi må flytte. Hvor nær hytter kan man egentlig telte?",
+  "lane": 1
+ },
+ {
+  "id": "ca_w02",
+  "question": "I moved from Halifax to Calgary for a new job. Can I deduct the moving costs on my tax return?",
+  "lane": 2
+ },
+ {
+  "id": "id_w09",
+  "question": "Kami suami istri di Makassar sudah 12 tahun menikah dan belum dikaruniai anak. Apa syarat untuk mengangkat anak secara sah?",
+  "lane": 3
+ },
+ {
+  "id": "us_w05",
+  "question": "Our company in Boulder is launching a sleep supplement and wants the label to say it supports healthy sleep. Do we have to tell the FDA?",
+  "lane": 4
+ },
+ {
+  "id": "us_w13",
+  "question": "I'm a server at a restaurant in Birmingham, Alabama, and they pay me $2.13 an hour plus tips. Is that legal, and what if my tips don't add up to minimum wage?",
+  "lane": 1
+ },
+ {
+  "id": "es_w04",
+  "question": "Mi abuela de Albacete escribió su testamento a mano en un cuaderno, sin notario, y lo firmó. ¿Vale eso como testamento?",
+  "lane": 2
+ },
+ {
+  "id": "at_w10",
+  "question": "Das Finanzamt in St. Pölten hat meinen Einkommensteuerbescheid ganz anders festgesetzt als erklärt, Nachzahlung 3.200 Euro. Wie lange habe ich Zeit für ein Rechtsmittel und wo bringe ich es ein?",
+  "lane": 3
+ },
+ {
+  "id": "hk_w06",
+  "question": "My brother was stopped in Wan Chai after a wedding dinner and failed a breath test. What offence is that and what penalty could he face?",
+  "lane": 4
+ },
+ {
+  "id": "jp_w02",
+  "question": "去年、福岡で住宅ローンを組んで家を新築しました。ローンがあると所得税が安くなる制度があると聞きましたが、どういう条件で受けられますか？",
+  "lane": 1
+ },
+ {
+  "id": "jp_w03",
+  "question": "横浜に住んでいます。ふるさと納税で3つの自治体に合計6万円寄附しました。所得税と住民税から、それぞれどういう仕組みで控除されるのですか？",
+  "lane": 2
+ },
+ {
+  "id": "de_w14",
+  "question": "Ich halte ein paar Aktien eines Dax-Konzerns und will auf der Hauptversammlung in Stuttgart wissen, wie viel der Vorstand an Beratungshonoraren ausgegeben hat. Muss man mir das beantworten?",
+  "lane": 3
+ },
+ {
+  "id": "at_w12",
+  "question": "Wir sind ein slowenischer Hersteller von Holzfenstern und überlegen eine Produktion in Kärnten. Welche Körperschaftsteuer zahlt eine GmbH mit Sitz in Wolfsberg, und brauchen wir für die Fensterproduktion eine reglementierte Gewerbeberechtigung?",
+  "lane": 4
+ },
+ {
+  "id": "hk_w01",
+  "question": "I work in Kwun Tong and paid for a part-time master's degree to get promoted. Can I deduct the tuition fees from my salaries tax?",
+  "lane": 1
+ },
+ {
+  "id": "jp_w14",
+  "question": "住んでいる宇都宮市が随意契約で市長の親族の会社に高額の工事を発注しているようです。住民として何か調べさせたり止めさせたりする手段はありますか？",
+  "lane": 2
+ },
+ {
+  "id": "jp_w07",
+  "question": "65歳になりますが、まだ金沢で働いているので年金をもらうのを70歳まで遅らせたいと思っています。遅らせると何か得になるのですか？",
+  "lane": 3
+ },
+ {
+  "id": "id_w11",
+  "question": "Kami produsen komponen elektronik dari Korea dan sedang membandingkan Batam dengan Vietnam untuk pabrik baru. Apakah bidang usaha kami terbuka untuk modal asing, dan berapa tarif pajak penghasilan badan yang akan kami tanggung?",
+  "lane": 4
+ },
+ {
+  "id": "de_w10",
+  "question": "Wir sind ein Fahrradhändler in Münster. Der Hersteller schreibt uns jetzt vor, seine E-Bikes nicht unter 3.000 Euro zu verkaufen und nicht auf Amazon anzubieten, sonst liefert er nicht mehr. Ist so eine Vorgabe erlaubt, und können wir Schadensersatz verlangen?",
+  "lane": 1
+ },
+ {
+  "id": "tw_w07",
+  "question": "我和太太都在台北工作，家裡還有兩個七十歲以上的爸媽跟我們同住。報所得稅時，扶養爸媽可以減多少？",
+  "lane": 2
+ },
+ {
+  "id": "eu_w06",
+  "question": "My long-distance bus from Lisbon to Madrid was cancelled at the station. What must the bus company offer me?",
+  "lane": 3
+ },
+ {
+  "id": "us_w12",
+  "question": "Our bakery in Burlington makes granola that is about 80% organic ingredients. Can we put 'organic' on the front of the package?",
+  "lane": 4
+ },
+ {
+  "id": "tw_w08",
+  "question": "我在彰化做五金，設計了一款折疊衣架，申請的是新型專利。這種專利可以保護幾年？",
+  "lane": 1
+ },
+ {
+  "id": "eu_w11",
+  "question": "We are a Chinese toy maker planning to sell plastic toys in shops from Hamburg to Milan and maybe assemble them near Łódź. What must we do as the manufacturer before placing toys on the market, and do the chemicals we import need registering?",
+  "lane": 2
+ },
+ {
+  "id": "jp_w09",
+  "question": "神戸の非上場の株式会社で、来月の定時株主総会の招集通知をまだ出していません。何日前までに出せば間に合いますか？",
+  "lane": 3
+ },
+ {
+  "id": "ca_w01",
+  "question": "I became a permanent resident last year and live in Brampton. Can I sponsor my mother and father to come and live with me here?",
+  "lane": 4
+ },
+ {
+  "id": "es_w05",
+  "question": "Unos desconocidos han entrado a vivir en el piso que heredé en Getafe y que estaba vacío. La policía dice que es un tema civil. ¿Es delito lo que hacen y cómo los saco rápido?",
+  "lane": 1
+ },
+ {
+  "id": "id_w04",
+  "question": "Suami saya warga negara Belanda, kami menikah tanpa perjanjian pisah harta. Saya mau membeli rumah di Denpasar dengan sertifikat hak milik atas nama saya. Apakah bisa, dan apa risikonya?",
+  "lane": 2
+ },
+ {
+  "id": "es_w11",
+  "question": "Vendo mi piso de Valencia con ganancia y con el dinero compro otro para vivir en Madrid. ¿Tengo que pagar IRPF por la ganancia?",
+  "lane": 3
+ },
+ {
+  "id": "ca_w06",
+  "question": "Our small company in Moncton wants to ship lithium batteries by truck to customers in other provinces. Do we need anything special?",
+  "lane": 4
+ },
+ {
+  "id": "fr_w01",
+  "question": "Je travaille à Rennes. Après mon congé maternité, j'aimerais m'arrêter un an pour m'occuper de mon fils. Mon employeur peut-il refuser, et est-ce que je retrouve mon poste ensuite ?",
+  "lane": 1
+ },
+ {
+  "id": "eu_w03",
+  "question": "Our package holiday to Crete was cancelled three days before departure because of wildfires, and half the excursions we booked were not provided last year with the same company. What are our rights?",
+  "lane": 2
+ },
+ {
+  "id": "tw_w10",
+  "question": "我在內湖一家上市公司當財務，知道公司下個月要公布併購案。我想先幫我媽買一些股票，這樣會有問題嗎？",
+  "lane": 3
+ },
+ {
+  "id": "fr_w02",
+  "question": "Mon employeur à Lille et moi sommes d'accord pour que je parte avec une rupture conventionnelle. Comment ça se passe concrètement, puis-je changer d'avis après avoir signé, et qui doit valider ?",
+  "lane": 4
+ },
+ {
+  "id": "uk_w01",
+  "question": "A former sales manager at our Birmingham office downloaded our whole customer list before leaving to join a competitor. Is that a criminal offence?",
+  "lane": 1
+ },
+ {
+  "id": "tw_w14",
+  "question": "朋友在中壢開了一家小店，幫在桃園工廠工作的移工把錢匯回印尼，收手續費。這樣做違法嗎？",
+  "lane": 2
+ },
+ {
+  "id": "id_w01",
+  "question": "Saya tinggal di Bekasi dan punya tiga mobil atas nama saya sendiri. Kenapa pajak mobil ketiga jauh lebih mahal dari mobil pertama? Apa memang aturannya begitu?",
+  "lane": 3
+ },
+ {
+  "id": "fr_w05",
+  "question": "Je tiens une boulangerie à Clermont-Ferrand depuis sept ans dans un local loué. Le bailleur m'envoie un congé sans offre de renouvellement. Ai-je droit au renouvellement du bail, et comment doit-il donner congé ?",
+  "lane": 4
+ },
+ {
+  "id": "de_w03",
+  "question": "Bin Jahrgang 1962, Schlosser aus Wolfsburg, seit der Lehre durchgehend versichert, also über 45 Jahre. Ab wann kann ich ohne Abschläge in Rente, und was wäre, wenn ich schon mit 63 aufhöre?",
+  "lane": 1
+ },
+ {
+  "id": "at_w04",
+  "question": "Wir sind eine kleine Gemeinde im Mühlviertel und brauchen eine neue Software für das Bürgerservice um rund 60.000 Euro. Müssen wir ausschreiben oder dürfen wir direkt einen Anbieter beauftragen?",
+  "lane": 2
+ },
+ {
+  "id": "tw_w02",
+  "question": "我想在嘉義自家透天厝的頂樓加蓋一間鐵皮屋給小孩住，需要申請建築執照嗎？",
+  "lane": 3
+ },
+ {
+  "id": "at_w03",
+  "question": "Ich bin Bundesbeamter in Linz und soll gegen meinen Willen nach Wien versetzt werden, weil meine Dienststelle zusammengelegt wird. Ich habe zwei kleine Kinder. Geht das einfach so?",
+  "lane": 4
+ },
+ {
+  "id": "hk_w02",
+  "question": "Water has been leaking from the roof of our old building in Sham Shui Po into my top-floor flat for months. The owners' corporation says the roof is not their problem. Who has to repair it?",
+  "lane": 1
+ },
+ {
+  "id": "jp_w16",
+  "question": "趣味で買ったドローンを、川口市の自宅のある住宅街の上で飛ばして空撮したいのですが、許可は必要ですか？",
+  "lane": 2
+ },
+ {
+  "id": "uk_w08",
+  "question": "Our village pub in the Cotswolds is up for sale and may become flats. Can the community stop the sale long enough to raise money and bid for it?",
+  "lane": 3
+ },
+ {
+  "id": "de_w09",
+  "question": "Ein Hotel auf Rügen hat eins meiner Landschaftsfotos ohne zu fragen auf seine Website gestellt. Ich bin Hobbyfotograf, kein Profi. Darf ich trotzdem Geld verlangen und die Löschung fordern?",
+  "lane": 4
+ },
+ {
+  "id": "uk_w11",
+  "question": "I live in Swansea and only watch streaming services on my TV, never live broadcasts. Do I still need a TV licence?",
+  "lane": 1
+ },
+ {
+  "id": "hk_w11",
+  "question": "I signed a provisional agreement to buy a second-hand flat in Tseung Kwan O. When does stamp duty have to be paid on that agreement?",
+  "lane": 2
+ },
+ {
+  "id": "es_w02",
+  "question": "Iba en bici al trabajo en Valladolid y me atropelló un coche. La mutua dice que es enfermedad común, no accidente laboral. ¿Quién tiene razón?",
+  "lane": 3
+ },
+ {
+  "id": "ca_w04",
+  "question": "Our union local in Hamilton wants to run ads before the federal election criticising one party's labour policy. Are there spending limits for us?",
+  "lane": 4
+ },
+ {
+  "id": "de_w15",
+  "question": "Ich bin seit zwei Jahren als Leiharbeiter beim selben Autozulieferer in Ingolstadt eingesetzt, mache die gleiche Arbeit wie die Stammbelegschaft. Darf das so lange gehen, und bin ich nicht eigentlich längst dort angestellt?",
+  "lane": 1
+ },
+ {
+  "id": "es_w01",
+  "question": "Tengo 63 años, vivo en Jaén y llevo 38 cotizados. ¿Puedo jubilarme ya o tengo que esperar, y cuánto tiempo de paro me queda si me despiden antes?",
+  "lane": 2
+ },
+ {
+  "id": "de_w13",
+  "question": "Mein Sohn (22) aus Erfurt hat einen Strafbefehl wegen Beleidigung bekommen, 40 Tagessätze. Er findet das ungerecht. Kann er sich wehren, und wie viel Zeit bleibt?",
+  "lane": 3
+ },
+ {
+  "id": "uk_w05",
+  "question": "My civil partner and I live in Brighton and separated two years ago. Can I now apply to end the civil partnership?",
+  "lane": 4
+ },
+ {
+  "id": "uk_w10",
+  "question": "A friend in Manchester runs a WhatsApp group selling crypto investment tips for a monthly fee and manages money for some members. Does he need to be authorised?",
+  "lane": 1
+ },
+ {
+  "id": "eu_w01",
+  "question": "I run a bakery in Ghent and Instagram removed my small business account for 'policy violations' without saying which post. What must the platform tell me, and how do I contest it?",
+  "lane": 2
+ },
+ {
+  "id": "id_w12",
+  "question": "Adik saya tertangkap di Palembang memakai sabu untuk dirinya sendiri. Apakah dia pasti dipenjara, atau bisa direhabilitasi?",
+  "lane": 3
+ },
+ {
+  "id": "jp_w11",
+  "question": "岡山の実家の空き地に誰かが冷蔵庫や古タイヤを何度も捨てていきます。犯人が分かった場合、どれくらいの罪になるのでしょうか。",
+  "lane": 4
+ },
+ {
+  "id": "fr_h01",
+  "question": "Je me suis blessé sur un chantier à Toulouse et je suis en arrêt depuis un mois. Mon employeur vient de me convoquer à un entretien préalable à un licenciement. A-t-il le droit de me licencier pendant mon arrêt, et que se passe-t-il s'il le fait quand même ?",
+  "lane": 1
+ },
+ {
+  "id": "us_w10",
+  "question": "I live in Memphis and my credit report shows a late payment that never happened. Can I dispute it directly with the bank that reported it?",
+  "lane": 2
+ },
+ {
+  "id": "tw_w13",
+  "question": "我想用空拍機在桃園機場附近的海邊拍夕陽，這樣可以嗎？",
+  "lane": 3
+ },
+ {
+  "id": "es_w10",
+  "question": "Soy socio minoritario de una SL de Logroño que lleva seis años con beneficios y nunca reparte dividendos. Quiero salirme. ¿Tengo derecho a separarme y que me paguen mis participaciones?",
+  "lane": 4
+ },
+ {
+  "id": "no_w11",
+  "question": "Båten min ble påkjørt i havna i Arendal av en annen fritidsbåt, men jeg lå også litt feil fortøyd. Hvordan fordeles ansvaret for skadene?",
+  "lane": 1
+ },
+ {
+  "id": "uk_w09",
+  "question": "I am a director of a firm in Reading and my wife owns the company we are about to hire as our main supplier. What do I have to do?",
+  "lane": 2
+ },
+ {
+  "id": "id_w03",
+  "question": "Kepala desa kami di Lombok Tengah sudah menjabat dua periode dan mau mencalonkan lagi. Berapa lama sebenarnya masa jabatan kepala desa dan boleh berapa kali?",
+  "lane": 3
+ },
+ {
+  "id": "ca_w08",
+  "question": "My flight from Winnipeg to Toronto was delayed seven hours because of the airline's crew scheduling. Am I owed compensation?",
+  "lane": 4
+ },
+ {
+  "id": "uk_w03",
+  "question": "I let my spare bedroom in Bristol to a lodger for £500 a month. Do I need to pay income tax on that?",
+  "lane": 1
+ },
+ {
+  "id": "hk_w10",
+  "question": "I live in Sha Tin and turn 65 next month. Can I take out all my MPF savings at once?",
+  "lane": 2
+ },
+ {
+  "id": "tw_w01",
+  "question": "我們是一家在新竹的未上市小公司，今年的股東常會要開，請問最晚要在開會前幾天通知股東？",
+  "lane": 3
+ },
+ {
+  "id": "eu_w10",
+  "question": "Our construction firm from Wrocław will send 20 workers to a site in Antwerp for eight months. Which country's social security covers them, and which local employment terms must we apply?",
+  "lane": 4
+ },
+ {
+  "id": "id_w06",
+  "question": "Saya pekerja asing yang sudah delapan bulan bekerja di Jakarta. Perusahaan bilang tidak perlu daftar BPJS. Apakah benar, dan apakah perusahaan wajib mendaftarkan pekerjanya?",
+  "lane": 1
+ },
+ {
+  "id": "us_w11",
+  "question": "I was laid off from a plant in Toledo and chose COBRA. How long can I keep my employer's health insurance?",
+  "lane": 2
+ },
+ {
+  "id": "jp_w17",
+  "question": "当社はベトナムの縫製メーカーで、大阪に販売子会社を作り、本国のエンジニアを数名派遣したいと考えています。子会社の法人税率はどのくらいか、また在留資格で許された以外の仕事をさせた場合に会社が受ける罰則を教えてください。",
+  "lane": 3
+ },
+ {
+  "id": "hk_w05",
+  "question": "I am a director of a private company and want the company to lend me HK$2 million to buy a flat in Tai Koo. Can the company do that?",
+  "lane": 4
+ },
+ {
+  "id": "id_w14",
+  "question": "Saya ingin melihat dokumen anggaran proyek jalan di dinas PU Kabupaten Banyumas, tapi petugas bilang rahasia. Apakah saya berhak meminta dan bagaimana caranya?",
+  "lane": 1
+ },
+ {
+  "id": "no_w10",
+  "question": "Samboeren min døde plutselig. Vi hadde bodd sammen i Kristiansand i åtte år og har en sønn sammen, men var ikke gift og hadde ikke testament. Arver jeg noe?",
+  "lane": 2
+ },
+ {
+  "id": "id_w02",
+  "question": "Kami mau membangun ruko di Kabupaten Sleman. Selain izin, apa saja jenis retribusi perizinan yang bisa dipungut pemda?",
+  "lane": 3
+ },
+ {
+  "id": "de_w06",
+  "question": "Wir haben im Allgäu ein altes Bauernhaus weit außerhalb des Dorfes gekauft und wollen die Scheune zu zwei Ferienwohnungen umbauen. Das Bauamt sagt, im Außenbereich gehe das nicht. Stimmt das, und was wäre anders, wenn das Haus im Ort stünde?",
+  "lane": 4
+ },
+ {
+  "id": "tw_w12",
+  "question": "我弟弟在屏東被檢察官聲請羈押。法官在什麼情況下可以把他關起來，不讓他交保？",
+  "lane": 1
+ },
+ {
+  "id": "eu_w07",
+  "question": "I'm an Italian citizen from Bologna and want to live in Utrecht for a year while I look for work. Do I have the right to stay longer than three months?",
+  "lane": 2
+ },
+ {
+  "id": "id_w05",
+  "question": "Distributor kami di Medan sudah tidak membayar tagihan lebih dari setahun, dan ternyata punya utang ke beberapa pemasok lain juga. Bisakah kami mengajukan pailit terhadapnya?",
+  "lane": 3
+ },
+ {
+  "id": "fr_w06",
+  "question": "Mon CDD de dix-huit mois à Dijon se termine et l'employeur ne le renouvelle pas. Ai-je droit au chômage ?",
+  "lane": 4
+ },
+ {
+  "id": "at_w05",
+  "question": "Mein Lohn wird wegen alter Schulden gepfändet, ich wohne in Wels und mir bleibt kaum etwas zum Leben. Wie viel muss mir monatlich mindestens bleiben?",
+  "lane": 1
+ },
+ {
+  "id": "hk_w09",
+  "question": "I live in Tuen Mun and was made bankrupt two years ago. When will I be discharged and free of my debts?",
+  "lane": 2
+ },
+ {
+  "id": "uk_w02",
+  "question": "I am selling the house in Norwich I have lived in for twelve years. Do I have to pay capital gains tax on the profit?",
+  "lane": 3
+ },
+ {
+  "id": "no_w13",
+  "question": "Vi er et svensk konsern som vurderer å legge et nytt datasenter til Mo i Rana og finansiere det med lån fra morselskapet. Kan datterselskapet trekke fra rentene, og kan det senere dele ut utbytte til oss selv om første år går med underskudd?",
+  "lane": 4
+ },
+ {
+  "id": "tw_w06",
+  "question": "我在新北上班，債權人去法院聲請強制執行，公司說每個月要從我薪水裡扣錢。扣一次就結束，還是之後每個月都會扣？",
+  "lane": 1
+ },
+ {
+  "id": "uk_w06",
+  "question": "I have been a council tenant in Leeds for six years. Do I have the right to buy my flat, and how long must I have been a tenant?",
+  "lane": 2
+ },
+ {
+  "id": "at_w07",
+  "question": "Ich bin seit 15 Jahren in einem Betrieb in Steyr, über 50 und wurde gekündigt, der Betriebsrat hat nicht widersprochen. Kann ich die Kündigung trotzdem bekämpfen, weil ich kaum mehr einen Job finde?",
+  "lane": 3
+ },
+ {
+  "id": "de_w04",
+  "question": "Ich habe selbst gekündigt, weil mein Chef mich ständig angeschrien hat. Die Arbeitsagentur in Chemnitz will mir jetzt zwölf Wochen kein Arbeitslosengeld zahlen. Ist das rechtens?",
+  "lane": 4
+ },
+ {
+  "id": "id_h02",
+  "question": "Saya tinggal di Pontianak. Suami saya ternyata menikah lagi secara diam-diam tanpa meminta izin saya. Apakah boleh suami beristri lebih dari satu tanpa persetujuan istri pertama, dan apa syarat yang seharusnya dipenuhi?",
+  "lane": 1
+ },
+ {
+  "id": "jp_w06",
+  "question": "長野の実家で一人暮らしの父が認知症気味で、デイサービスを使わせたいのですが、まず何をどこに申請すればいいのでしょうか。",
+  "lane": 2
+ },
+ {
+  "id": "hk_w07",
+  "question": "My cousin came over from Shenzhen as a visitor and has been helping in my restaurant kitchen in Tsuen Wan for cash. Is that a problem?",
+  "lane": 3
+ },
+ {
+  "id": "at_w02",
+  "question": "Ich will in Graz ein kleines Café mit Alkoholausschank aufmachen, habe aber keine Gastro-Ausbildung, nur zehn Jahre Erfahrung als Kellnerin. Brauche ich einen Befähigungsnachweis, und was umfasst die Gewerbeberechtigung?",
+  "lane": 4
+ },
+ {
+  "id": "us_w02",
+  "question": "I live in Tucson and turn 65 in August. When is my window to sign up for Medicare Part B without a penalty?",
+  "lane": 1
+ },
+ {
+  "id": "de_h05",
+  "question": "Ich bin im vierten Monat schwanger und arbeite in Rostock, mein Arbeitsvertrag ist befristet und läuft in zwei Monaten aus. Darf mein Arbeitgeber mir jetzt kündigen oder den Vertrag einfach auslaufen lassen? Und wie lange könnte ich nach der Geburt Elterngeld bekommen?",
+  "lane": 2
+ },
+ {
+  "id": "es_w13",
+  "question": "En la comunidad de vecinos de nuestro edificio en Santander queremos instalar un ascensor, pero dos vecinos del bajo se niegan a pagar. ¿Qué mayoría hace falta y están obligados a pagar?",
+  "lane": 3
+ },
+ {
+  "id": "id_w13",
+  "question": "Anak perempuan saya di Garut umur 16 tahun ingin menikah dengan pacarnya. Apakah boleh menurut hukum?",
+  "lane": 4
+ },
+ {
+  "id": "jp_w08",
+  "question": "大阪の小さな株式会社の取締役をしています。社長が独断で知人の会社に3000万円を貸して回収できなくなりました。私は反対しなかったのですが、私まで会社に賠償しなければならないのでしょうか？",
+  "lane": 1
+ },
+ {
+  "id": "hk_w03",
+  "question": "Our trade association of driving schools in Kowloon wants to agree a minimum lesson price that all members must charge. Is that allowed?",
+  "lane": 2
+ },
+ {
+  "id": "eu_w05",
+  "question": "The customer service chatbot of our online shop in Lyon uses AI. Do we have to tell users they are talking to a machine?",
+  "lane": 3
+ },
+ {
+  "id": "jp_w15",
+  "question": "人間関係がつらくて京都の会社を自己都合で辞めました。失業手当はすぐにもらえますか？",
+  "lane": 4
+ },
+ {
+  "id": "tw_w11",
+  "question": "騎機車在台南市區沒有劃快慢車道的路上，我應該騎在哪一個車道？可以騎內側車道嗎？",
+  "lane": 1
+ },
+ {
+  "id": "no_w03",
+  "question": "Jeg leier ut sokkelleiligheten i huset jeg selv bor i i Trondheim. Må jeg skatte av leieinntektene?",
+  "lane": 2
+ },
+ {
+  "id": "de_w11",
+  "question": "Nach einem Rohrbruch in unserer Wohnung in Kassel zahlt die Hausratversicherung nur die Hälfte, weil wir im Winter drei Wochen verreist waren und die Heizung abgestellt hatten. Darf die Versicherung deshalb kürzen?",
+  "lane": 3
+ },
+ {
+  "id": "ca_w09",
+  "question": "I live in Sherbrooke, and a federal agency rejected my licence application without good reasons. How can I challenge the decision in court, and how long do I have?",
+  "lane": 4
+ },
+ {
+  "id": "es_w09",
+  "question": "Compramos un piso nuevo en Alicante hace cinco años y ahora aparecen grietas en los muros de carga. La constructora dice que ya pasó la garantía. ¿Hasta cuándo responden?",
+  "lane": 1
+ },
+ {
+  "id": "us_w09",
+  "question": "I signed for a home equity line of credit on my house in Spokane two days ago and now regret it. Can I cancel?",
+  "lane": 2
+ },
+ {
+  "id": "id_w08",
+  "question": "Kafe di Malang memutar lagu-lagu saya setiap malam untuk pengunjung tanpa izin dan tanpa membayar royalti. Saya penciptanya. Apa hak saya dan bisakah dipidana?",
+  "lane": 3
+ },
+ {
+  "id": "es_w07",
+  "question": "Mi inquilino de Murcia lleva cuatro meses sin pagar el alquiler y no contesta. ¿Puedo resolver el contrato y cómo es el procedimiento de desahucio?",
+  "lane": 4
+ },
+ {
+  "id": "no_w04",
+  "question": "Vi er et verksted i Stavanger og vil ansette en sveiser fra Filippinene. Hva slags tillatelse trenger han for å jobbe her?",
+  "lane": 1
+ },
+ {
+  "id": "fr_w04",
+  "question": "Dans notre copropriété à Nantes, le syndic propose de ravaler la façade et d'installer des bornes de recharge pour voitures. Quelle majorité faut-il en assemblée générale pour chacun de ces travaux ?",
+  "lane": 2
+ },
+ {
+  "id": "id_w10",
+  "question": "Anak tetangga umur 14 tahun bekerja di bengkel saya di Pekalongan sepulang sekolah, membantu membersihkan. Apakah saya melanggar hukum?",
+  "lane": 3
+ },
+ {
+  "id": "eu_w04",
+  "question": "We are a startup in Tallinn building an app that analyses photos of moles to flag possible skin cancer. How is it classified as a medical device?",
+  "lane": 4
+ },
+ {
+  "id": "es_w08",
+  "question": "Voy a ser padre en marzo y trabajo en Salamanca. ¿Cuántas semanas de permiso me corresponden y tengo que cogerlas todas seguidas tras el parto?",
+  "lane": 1
+ },
+ {
+  "id": "es_w14",
+  "question": "Somos una startup francesa de software y vamos a constituir una sociedad en Barcelona. ¿Qué tipo del impuesto sobre sociedades pagaríamos los primeros años?",
+  "lane": 2
+ },
+ {
+  "id": "tw_w16",
+  "question": "我們是一家日本的半導體設備商，打算在台南設廠。可以直接聘請外國工程師和技術人員來台南的工廠工作嗎？如果透過仲介找到沒有工作許可的外國人來幫忙，公司要負什麼責任？",
+  "lane": 3
+ },
+ {
+  "id": "de_w07",
+  "question": "Meine Tante aus Lüneburg hat mir ihr Haus vererbt, Wert etwa 450.000 Euro. Ich bin ihr Neffe. Wie viel davon ist steuerfrei, und hilft es, wenn ich selbst einziehe?",
+  "lane": 4
+ },
+ {
+  "id": "us_w06",
+  "question": "I want to earn money taking drone photos of houses for real estate agents around Tampa. What certificate do I need, and how high can I fly?",
+  "lane": 1
+ },
+ {
+  "id": "ca_w10",
+  "question": "Our plant near Sarnia spilled diesel into a creek this morning. What are we required to do right now?",
+  "lane": 2
+ },
+ {
+  "id": "fr_w10",
+  "question": "Nous montons une association de quartier à Montreuil pour organiser une brocante et un jardin partagé. Que faut-il faire pour qu'elle puisse ouvrir un compte et recevoir des subventions ?",
+  "lane": 3
+ },
+ {
+  "id": "tw_w09",
+  "question": "住在花蓮的媽媽投保壽險時沒告訴保險公司她有高血壓，兩年後過世，保險公司說要解除契約不理賠。這樣合法嗎？",
+  "lane": 4
+ },
+ {
+  "id": "ca_w03",
+  "question": "I live in Kelowna and just started selling homemade candles online, and made about $18,000 this year. Do I have to charge GST?",
+  "lane": 1
+ },
+ {
+  "id": "us_w08",
+  "question": "My landlord in Atlanta has a no-pets rule, but my doctor says I need an emotional support dog. Does the landlord have to allow it?",
+  "lane": 2
+ },
+ {
+  "id": "eu_w09",
+  "question": "My gym contract in Porto says I can never cancel during the first three years and that the gym can raise the fee whenever it likes. Is that enforceable?",
+  "lane": 3
+ },
+ {
+  "id": "fr_w08",
+  "question": "Mon voisin à Saint-Malo a installé une caméra qui filme directement mon jardin et ma terrasse. Que puis-je faire ?",
+  "lane": 4
+ },
+ {
+  "id": "id_h04",
+  "question": "Anak saya kelas 5 SD di Bogor sering dipukul dan diejek oleh kakak kelasnya sampai tidak mau sekolah. Apakah perbuatan seperti itu dilarang hukum, dan apa ancaman hukumannya bagi pelaku?",
+  "lane": 1
+ },
+ {
+  "id": "hk_w12",
+  "question": "We are a Singapore software company thinking about putting our Asian regional trading entity in an office in Central. Which of our profits would be taxed there, and at what rates?",
+  "lane": 2
+ },
+ {
+  "id": "es_w12",
+  "question": "Quiero poner una cámara en la puerta de mi chalet en Marbella que también graba parte de la acera. ¿Es legal?",
+  "lane": 3
+ },
+ {
+  "id": "jp_w10",
+  "question": "熊本で健康食品のネット通販を始めます。商品ページに「飲むだけでがんが消えた」というお客様の声を載せたいのですが、問題になりますか？",
+  "lane": 4
+ },
+ {
+  "id": "us_w03",
+  "question": "I run a small roofing crew in Omaha. At what height do my guys need harnesses or guardrails?",
+  "lane": 1
+ },
+ {
+  "id": "at_w01",
+  "question": "Mein Mann ist 61, hat 38 Jahre als Maurer im Waldviertel gearbeitet und kann wegen der Bandscheiben nicht mehr auf die Baustelle. Kann er vorzeitig in Pension gehen, und wann gilt man als invalid?",
+  "lane": 2
+ },
+ {
+  "id": "jp_w12",
+  "question": "高松市議会議員選挙に立候補する友人を応援したいです。私個人のXやInstagramで投票を呼びかけてもいいですか？",
+  "lane": 3
+ },
+ {
+  "id": "tw_w15",
+  "question": "台中市政府認定我家的店違規營業，開了罰單並勒令停業。我提起訴願也被駁回了，接下來還能怎麼做？",
+  "lane": 4
+ },
+ {
+  "id": "no_w02",
+  "question": "Vi bor i Drammen og venter barn i mai. Hvor mange uker av foreldrepengene er satt av til far, og kan mor ta dem hvis jeg ikke tar dem ut?",
+  "lane": 1
+ },
+ {
+  "id": "ca_w12",
+  "question": "I want to fly my drone near the Regina airport for some aerial photos. Is that allowed?",
+  "lane": 2
+ },
+ {
+  "id": "at_w06",
+  "question": "Ich bin Zahnärztin in Klagenfurt und möchte auf Instagram mit Vorher-Nachher-Fotos und einem Rabatt für Neukundinnen werben. Ist das erlaubt?",
+  "lane": 3
+ },
+ {
+  "id": "uk_w04",
+  "question": "I was a director of a small company in Sheffield that kept trading for a year while it was clearly going under. Now the liquidator says I am personally liable. Can that be right?",
+  "lane": 4
+ },
+ {
+  "id": "fr_w11",
+  "question": "Je veux construire un abri de jardin de 15 m² et agrandir ma maison de 30 m² à Angers. Faut-il un permis de construire ou une simple déclaration ?",
+  "lane": 1
+ },
+ {
+  "id": "jp_w01",
+  "question": "札幌の会社員ですが、副業のハンドメイド販売で年に15万円くらいの利益があります。会社で年末調整をしてもらっていれば、確定申告はしなくていいのでしょうか？",
+  "lane": 2
+ },
+ {
+  "id": "eu_w08",
+  "question": "I live in Ljubljana and someone used my card details to buy €900 of electronics online. How quickly must my bank refund me?",
+  "lane": 3
+ },
+ {
+  "id": "es_w03",
+  "question": "Mi padre, que vive en Cáceres, quiere dejar toda la herencia a mi hermana porque yo vivo en el extranjero y no le visito. ¿Puede desheredarme así, sin más? ¿Qué parte me corresponde sí o sí?",
+  "lane": 4
+ },
+ {
+  "id": "uk_w07",
+  "question": "We want to take our daughter out of school in Cornwall and teach her at home. Is that legal, and what can the council do if they think she is not being educated?",
+  "lane": 1
+ },
+ {
+  "id": "uk_w12",
+  "question": "My son was convicted at Liverpool Crown Court of dealing drugs, and the court now wants to take the money he made. How does a confiscation order work?",
+  "lane": 2
+ },
+ {
+  "id": "fr_w07",
+  "question": "Ma fille a 20 ans, elle est étudiante et vit chez moi à Grenoble. Son père a arrêté de payer la pension en disant qu'elle est majeure. A-t-il le droit ?",
+  "lane": 3
+ },
+ {
+  "id": "at_w09",
+  "question": "Ich habe 45.000 Euro Schulden aus einer gescheiterten Selbstständigkeit in Innsbruck, verdiene jetzt 1.900 netto. Kann ich mit den Gläubigern einen Zahlungsplan machen, und was, wenn die nicht zustimmen?",
+  "lane": 4
+ },
+ {
+  "id": "no_w12",
+  "question": "Datteren min på 12 går på skole i Fredrikstad og blir utestengt og trakassert av klassen, og skolen sier de har snakket med elevene. Hva har skolen plikt til å gjøre?",
+  "lane": 1
+ },
+ {
+  "id": "us_w01",
+  "question": "I live in Dayton and have severe back problems and can't work anymore. How does Social Security decide if I count as disabled?",
+  "lane": 2
+ },
+ {
+  "id": "no_w08",
+  "question": "Jeg har startet et lite enkeltpersonforetak i Lillehammer som selger strikkede plagg. Når må jeg registrere meg i Merverdiavgiftsregisteret?",
+  "lane": 3
+ },
+ {
+  "id": "no_w01",
+  "question": "Jeg er selvstendig næringsdrivende frisør i Bodø og har vært sykmeldt i tre uker. Får jeg sykepenger fra første dag, og hvordan regnes de ut?",
+  "lane": 4
+ },
+ {
+  "id": "ca_w07",
+  "question": "I was pulled over in Saskatoon after smoking cannabis a couple of hours earlier. Is driving after cannabis an offence like drunk driving?",
+  "lane": 1
+ },
+ {
+  "id": "at_w11",
+  "question": "Ich habe mir eine Drohne mit Kamera gekauft und möchte damit über unserem Dorf im Salzkammergut und dem Badesee filmen. Brauche ich dafür eine Bewilligung?",
+  "lane": 2
+ },
+ {
+  "id": "no_w06",
+  "question": "En mann gikk løs på meg utenfor et utested i Tromsø og jeg slo tilbake så han brakk nesen. Nå er jeg anmeldt. Kan jeg straffes når jeg bare forsvarte meg?",
+  "lane": 3
+ },
+ {
+  "id": "fr_w09",
+  "question": "Je suis secrétaire de mairie d'une commune de 900 habitants dans le Cantal. Pour refaire le toit de l'école, 35 000 euros, faut-il une mise en concurrence ou peut-on choisir l'artisan du village ?",
+  "lane": 4
+ },
+ {
+  "id": "at_h02",
+  "question": "Ich bin Angestellte in Villach und seit acht Jahren in derselben Firma. Jetzt soll ich gekündigt werden, während ich gerade im Krankenstand bin. Welche Kündigungsfrist gilt, bekomme ich während des Krankenstands weiter mein Gehalt und habe ich Anspruch auf eine Abfertigung?",
+  "lane": 1
+ },
+ {
+  "id": "hk_w08",
+  "question": "I heard at dinner in Causeway Bay that a listed company is about to get a takeover offer and bought its shares the next morning. Could that be insider dealing?",
+  "lane": 2
+ },
+ {
+  "id": "at_w08",
+  "question": "Ich bin Prokuristin in einer GmbH in Dornbirn. Der Geschäftsführer ist im Urlaub, und ein Käufer will das Betriebsgrundstück. Darf ich den Kaufvertrag allein unterschreiben?",
+  "lane": 3
+ },
+ {
+  "id": "no_w07",
+  "question": "En snekker i Hamar skylder meg 15 000 kroner for et arbeid han aldri fullførte. Hvor kan jeg ta saken uten advokat?",
+  "lane": 4
+ },
+ {
+  "id": "fr_w03",
+  "question": "Mon père, qui vit à Perpignan, a désigné sa nouvelle compagne comme bénéficiaire de son assurance-vie de 200 000 euros. Nous, ses enfants, pouvons-nous réclamer cette somme dans la succession ?",
+  "lane": 1
+ },
+ {
+  "id": "uk_w13",
+  "question": "We are a US maker of outdoor furniture opening a subsidiary in Coventry that expects about £200,000 profit in its first year. What corporation tax rate applies, and when must it register for VAT?",
+  "lane": 2
+ },
+ {
+  "id": "tw_w04",
+  "question": "我住在高雄，想跟先生離婚，他不同意。可以直接去法院告離婚嗎？聽說要先調解？",
+  "lane": 3
+ },
+ {
+  "id": "de_w16",
+  "question": "Wir sind ein indisches IT-Unternehmen und gründen eine GmbH in München. Wie hoch ist die Körperschaftsteuer, und wie holen wir unsere Softwareentwickler aus Bangalore legal nach München?",
+  "lane": 4
+ },
+ {
+  "id": "de_w05",
+  "question": "Unsere kleine GmbH in Bielefeld kann seit zwei Monaten die Lieferanten nicht mehr bezahlen, ich bin Geschäftsführer. Ein Freund meint, ich hafte jetzt persönlich, wenn ich weiter Rechnungen begleiche. Wann muss ich Insolvenz anmelden und was darf ich bis dahin noch zahlen?",
+  "lane": 1
+ },
+ {
+  "id": "ca_w13",
+  "question": "We are a German auto parts maker comparing Ontario and Mexico for a plant. What federal corporate tax rate would our subsidiary in Windsor pay, and could we bring in our own engineers through the economic immigration class?",
+  "lane": 2
+ },
+ {
+  "id": "de_w01",
+  "question": "Meine Mutter (84) in Bad Kreuznach kommt nach einem Sturz allein nicht mehr zurecht, sie braucht Hilfe beim Waschen und Anziehen und vergisst Medikamente. Wie wird festgestellt, wie viel Pflege sie braucht, und welche Stufen gibt es da?",
+  "lane": 3
+ },
+ {
+  "id": "tw_w05",
+  "question": "我住在台中，欠了好幾家銀行卡債，本金加利息大約八百萬，薪水根本不夠還。有沒有什麼法律程序可以讓我重新安排還款？",
+  "lane": 4
+ },
+ {
+  "id": "ca_w05",
+  "question": "I work on a federally regulated dock in Prince Rupert and my supervisor told me to operate a crane with a faulty brake. Can I refuse?",
+  "lane": 1
+ },
+ {
+  "id": "us_w14",
+  "question": "I teach at a public school in rural Kentucky and have federal student loans. Can they be forgiven, and what do I need to do?",
+  "lane": 2
+ },
+ {
+  "id": "no_w05",
+  "question": "Aksjeselskapet mitt i Ålesund gikk med underskudd i fjor, men vi har penger på konto fra tidligere år. Kan jeg likevel ta ut utbytte?",
+  "lane": 3
+ },
+ {
+  "id": "tw_w03",
+  "question": "爸爸過世留下一塊在雲林的農地，我們兄弟姊妹五個人，有人住國外不方便回來。可以由我一個人去辦繼承登記嗎？",
+  "lane": 4
+ },
+ {
+  "id": "us_w04",
+  "question": "I got a two-year conditional green card through marriage, and we live in El Paso. What do my husband and I have to file to make it permanent, and when?",
+  "lane": 1
+ }
+]

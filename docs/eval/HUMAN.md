@@ -730,6 +730,13 @@ Where the advisor missed:
 
 Twenty questions are a first read, ✗ a measurement: the full 181 is the next run.
 
+! **The country result is not evidence** (found 2026-12-23). Each advisor's prompt listed its
+questions with their ids, and an id names the corpus (`jp_w01`, `hk_w01`), so the advisors could
+read the country off the id. That they named the right country 20 of 20 times says nothing about
+place names. The provisions cited may be flattered too, since a search that names the country
+routes better. The 181 run sends the bare question, no id, in an order shuffled over the corpora
+(`scenarios_human181_place.json`).
+
 **Routing on the place wording** (`harness/domain_verdicts.py` through `vera-std`,
 `.test/eval/verdicts_human_place.jsonl`, 2026-12-21; ROADMAP lever 3). The question's own
 corpus is the engine's first domain for 131 of 181 questions, among the three it searches for
