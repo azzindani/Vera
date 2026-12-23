@@ -207,6 +207,16 @@ def test_an_annex_is_not_the_article_of_its_number_and_both_saved_wordings_are_k
         assert PERSISTED.search(said).group(1) == "C:\\\\x\\\\a.txt"
 
 
+def test_a_schedule_section_is_told_from_the_laws_own() -> None:
+    from advisory import linked
+
+    url = "https://www.elegislation.gov.hk/hk/cap112"
+    cites = {"Cap. 112 s. 2": "own", "Cap. 112 Sch. 8B s. 2": "sch"}
+    pages = {c: url for c in cites}
+    assert linked(f"[Sch. 8B s. 2]({url})", cites, pages) == ["sch"]
+    assert linked(f"[s. 2]({url})", cites, pages) == []  # both end so: ✗ a guess
+
+
 def test_an_exact_match_gives_its_citation() -> None:
     import json
 

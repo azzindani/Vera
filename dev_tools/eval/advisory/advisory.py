@@ -315,6 +315,8 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
         here = {c: section(c) for c, pg in pages.items() if url in ({pg} if isinstance(pg, str) else pg)}
         while want:  # `art. 438.5` is apartado 5 of `Artículo 438`, if nothing on the page is 438.5
             same = {citations[c] for c, s in here.items() if s == want}
+            if len(same) > 1:  # `Sch. 8B s. 2` beside the law's own `s. 2`: the link's whole wording decides
+                same = {citations[c] for c, s in here.items() if s == want and _plain(c).endswith(" " + _plain(written))}
             if same:
                 return same.pop() if len(same) == 1 else None
             want = want.rsplit(".", 1)[0] if "." in want else ""
