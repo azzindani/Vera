@@ -339,12 +339,13 @@ struct Settings {
 }
 
 impl Settings {
-    /// The named-article lookup's limits (`NAMED_ARTICLE_*`, `articles.rs`), kept out of
-    /// `from_env` only for its length.
+    /// The named-article lookup's limits (`NAMED_ARTICLE_*`, `articles.rs`) and the
+    /// rewordings' weight, kept out of `from_env` only for its length.
     fn article_limits(p: &mut Config) -> Result<(), ConfigError> {
         p.named_article_cap = parsed("NAMED_ARTICLE_CAP", "positive integer", 20_000)?;
         p.named_article_pool = parsed("NAMED_ARTICLE_POOL", "positive integer", 30)?;
         p.named_article_chunks = parsed("NAMED_ARTICLE_CHUNKS", "positive integer", 2)?;
+        p.rewording_weight = parsed("REWORDING_WEIGHT", "positive number", p.rewording_weight)?;
         Ok(())
     }
 
@@ -669,6 +670,14 @@ impl Settings {
                 key: "REGION_WEIGHT",
                 value: self.pipeline.region_weight.to_string(),
                 kind: "non-negative number",
+            });
+        }
+        // ! Zero would search each rewording and then ignore it; `MAX_REWORDINGS=0` is off.
+        if !(self.pipeline.rewording_weight.is_finite() && self.pipeline.rewording_weight > 0.0) {
+            return Err(ConfigError::Invalid {
+                key: "REWORDING_WEIGHT",
+                value: self.pipeline.rewording_weight.to_string(),
+                kind: "positive number",
             });
         }
         // ! All three weights at zero fuses nothing and returns nothing, which
@@ -2136,6 +2145,16 @@ mod tests {
         s.pipeline.text_weight = 0.0;
         let e = s.validate().unwrap_err();
         assert!(e.to_string().contains("WEIGHT"), "{e}");
+    }
+
+    #[test]
+    fn a_rewording_weight_must_be_positive() {
+        for bad in [0.0, -1.0, f32::NAN] {
+            let mut s = settings();
+            s.pipeline.rewording_weight = bad;
+            let e = s.validate().unwrap_err();
+            assert!(e.to_string().contains("REWORDING_WEIGHT"), "{e}");
+        }
     }
 
     #[test]

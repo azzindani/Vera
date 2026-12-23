@@ -179,6 +179,9 @@ pub struct Config {
     /// ignored and reported. `0` turns the feature off. Each costs one more embedding
     /// and one more search.
     pub max_rewordings: usize,
+    /// A rewording's vote in the fusion against the question's own, which is 1. Below 1
+    /// the person's words decide the top and the rewordings fill in behind them.
+    pub rewording_weight: f32,
     /// Relative influence of each metadata factor (`docs/design/SCORING.md` §2).
     ///
     /// ! `Weights::OFF` is exactly the identity on the fused order, so this
@@ -286,6 +289,8 @@ impl Default for Config {
             round_per_document: 2,
             round_scan: 30,
             max_rewordings: 3,
+            // The equal weights every number before 2026-12-23 was measured with.
+            rewording_weight: 1.0,
             // Fitted, ✗ chosen: dev_tools/eval/studies/fit_factors.py, +7.5 points
             // leave-one-out over the text arm.
             factor_weights: engine::Weights::FITTED,
@@ -1216,7 +1221,7 @@ impl Pipeline {
     ///
     /// ! The engine still calls no model. A rewording is the AGENT's work (`CLAUDE.md`
     /// §2); what the engine adds is searching each to the whole pool and fusing the
-    /// lists by RRF, equal weights, `rrf_k`. Measured with rewordings written from the
+    /// lists by RRF, `rrf_k`, each rewording voting `rewording_weight`. Measured with rewordings written from the
     /// question alone (`ROADMAP.md` Stage 3): holdout Recall@5 65.5 -> 75.6%, Recall@10
     /// 77.4 -> 83.3%, MRR 0.539 -> 0.581.
     /// ! The original decides. Its domain gate and its exact matches stand: a refused
@@ -1286,12 +1291,13 @@ impl Pipeline {
                 Err(e) => progress.push(format!("rewording {}: failed · {e}", n + 1)),
             }
         }
-        let fused = fuse_results(&lists, self.cfg.rrf_k);
+        let fused = fuse_results(&lists, self.cfg.rrf_k, self.cfg.rewording_weight);
         let scored = fused.len();
         progress.push(format!(
-            "fused {} wordings by RRF (k {}) · {} given, {} used",
+            "fused {} wordings by RRF (k {}, rewordings weigh {}) · {} given, {} used",
             lists.len(),
             self.cfg.rrf_k,
+            self.cfg.rewording_weight,
             rewordings.len(),
             used.len()
         ));
@@ -2796,18 +2802,20 @@ fn locator_of(row: &store::ChunkRow) -> Option<String> {
 
 /// Bounded preview · whitespace collapsed, cut on a word break, multibyte-safe.
 /// Reciprocal rank fusion over whole replies: each list votes `1 / (k + rank)` for
-/// every result it holds, equal weights. A result keeps the object of the first list
+/// every result it holds, the first list (the question itself) at full weight and each
+/// later one (a rewording) times `later`. A result keeps the object of the first list
 /// that returned it, so its snippet, scores and provenance are the original's when the
 /// original found it.
 ///
 /// ! Ties keep first-seen order, so the fused order is deterministic.
-fn fuse_results(lists: &[Vec<SearchResult>], k: f32) -> Vec<SearchResult> {
+fn fuse_results(lists: &[Vec<SearchResult>], k: f32, later: f32) -> Vec<SearchResult> {
     let mut order: Vec<SearchResult> = Vec::new();
     let mut score: Vec<f32> = Vec::new();
-    for list in lists {
+    for (n, list) in lists.iter().enumerate() {
+        let weight = if n == 0 { 1.0 } else { later };
         for (rank, r) in list.iter().enumerate() {
             #[allow(clippy::cast_precision_loss)]
-            let vote = 1.0 / (k + (rank + 1) as f32);
+            let vote = weight / (k + (rank + 1) as f32);
             if let Some(at) = order.iter().position(|x| x.id == r.id) {
                 score[at] += vote;
             } else {
@@ -3092,13 +3100,18 @@ mod tests {
         // `b` is second in both lists and first nowhere; agreement puts it first.
         let original = vec![r("a", "from the original"), r("b", "b"), r("c", "c")];
         let reworded = vec![r("d", "d"), r("b", "b again"), r("e", "e")];
-        let fused = fuse_results(&[original, reworded], 60.0);
+        let lists = [original, reworded];
+        let fused = fuse_results(&lists, 60.0, 1.0);
         let ids: Vec<&str> = fused.iter().map(|x| x.id.as_str()).collect();
         // `a` and `d` tie, as do `c` and `e`: first seen stays first.
         assert_eq!(ids, ["b", "a", "d", "c", "e"]);
         // The object kept is the first list's: the original's snippet survives.
         assert_eq!(fused[1].snippet, "from the original");
-        assert!(fuse_results(&[], 60.0).is_empty());
+        // At half weight the question's own order leads and agreement still counts.
+        let halved = fuse_results(&lists, 60.0, 0.5);
+        let ids: Vec<&str> = halved.iter().map(|x| x.id.as_str()).collect();
+        assert_eq!(ids, ["b", "a", "c", "d", "e"]);
+        assert!(fuse_results(&[], 60.0, 1.0).is_empty());
     }
 
     #[test]

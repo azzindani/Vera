@@ -110,7 +110,8 @@ floored at `top_k` — a pool smaller than the answer silently caps the reply.
 
 Optional: up to `MAX_REWORDINGS` (default 3) other wordings of the same question,
 written by the agent. Each is searched to `candidate_pool` depth and fused with the
-original by RRF over ranks, equal weights; then the reply is cut to `top_k`. The engine
+original by RRF over ranks, each rewording voting `REWORDING_WEIGHT` against the
+original's 1 (default 1.0, equal); then the reply is cut to `top_k`. The engine
 still calls no model: the rewording is the agent's job.
 
 * The original decides the gate. A question it refuses stays refused.
