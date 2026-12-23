@@ -217,6 +217,17 @@ def test_a_schedule_section_is_told_from_the_laws_own() -> None:
     assert linked(f"[s. 2]({url})", cites, pages) == []  # both end so: ✗ a guess
 
 
+def test_a_plural_link_cites_each_article() -> None:
+    from advisory import linked, named
+
+    url = "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"
+    cites = {f"Real Decreto de 24 de julio de 1889, Artículo {n}": str(n) for n in (848, 849)}
+    pages = {c: url for c in cites}
+    assert set(linked(f"[Código Civil, Artículos 848 y 849]({url})", cites, pages)) == {"848", "849"}
+    assert named("§ 131 AktG, Abs. 1") == []
+    assert named("Artículo 5, 2") == []  # one article and its paragraph, ✗ two
+
+
 def test_an_exact_match_gives_its_citation() -> None:
     import json
 

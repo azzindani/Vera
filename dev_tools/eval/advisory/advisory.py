@@ -253,7 +253,8 @@ def _kanji(s: str) -> str:
 
 
 _CJK = re.compile(r"(\u9644\u5247)?\u7b2c\s*([0-9\u3007\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343]+)((?:\s*[-\u4e4b]\s*[0-9]+)*)\s*[\u6761\u689d]((?:\s*[\u306e\u4e4b-]\s*[0-9\u3007\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343]+)*)")
-_MARK = re.compile(r"(?:\u00a7|\bArt(?:icle|\u00edculo|\.)?|\bart\.|\bss?\.|\bPasal|\bpara\.|\bSch\.)\s*([A-Z]{0,2}\d+[A-Za-z]*(?:[-.]\d+[A-Za-z]*)*)")
+_PLURAL = re.compile(r"\u00a7\u00a7|\b(?:Articles|Art\u00edculos|[Aa]rts\.|ss\.|paras\.)")
+_MARK = re.compile(r"(?:\u00a7|\bArt(?:icles?|\u00edculos?|s?\.)?|\bart\.|\bss?\.|\bPasal|\bpara\.|\bSch\.)\s*([A-Z]{0,2}\d+[A-Za-z]*(?:[-.]\d+[A-Za-z]*)*)")
 
 
 _ES = {w: n for n, ws in enumerate([
@@ -291,7 +292,13 @@ def section(text: str) -> str | None:
 
 def named(text: str) -> list[str]:
     """Each provision one link names: `地方税法第37条の2、第314条の7` is two, `§ 131 AktG, Abs. 1` one."""
-    pieces = [p for p in re.split(r"[、,;・]|\s(?:and|und|et|y|og|dan)\s", text) if _MARK.search(p) or _CJK.search(p)]
+    pieces, plural = [], False
+    for p in re.split(r"[、,;・]|\s(?:and|und|et|y|og|dan)\s", text):
+        if _MARK.search(p) or _CJK.search(p):
+            plural = bool(_PLURAL.search(p))
+            pieces.append(p)
+        elif plural and re.match(r"\s*\d+[A-Za-z]?\b", p):  # `Artículos 848 y 849`, `§§ 97 und 98 UrhG`
+            pieces.append("\u00a7 " + p.strip())
     return pieces if len(pieces) > 1 else []
 
 
