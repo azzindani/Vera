@@ -272,6 +272,20 @@ selects its own corpus for 171 and a rewording for the other 3 (`ca_w05`, `uk_w0
 missed). At most 1.7 points for one more gate per rewording: ✗ built. In the other 7 answered first by
 another corpus, their own was searched and lost in the merge.
 
+**The merge across corpora, with rewordings** (image `vera-engine:merge`). `DOMAIN_MERGE=dense` takes the
+next result from the corpus whose next result lies nearest, but a result the question and a rewording
+both found kept the question's cosine, and one only a rewording found carried the rewording's.
+
+| human (181), the agents' rewordings | @5 | @10 | @15 | @20 | @25 | @5 +/− | @25 +/− |
+|---|---|---|---|---|---|---|---|
+| today (`h1223agent`) | 60.2 | 76.2 | 82.3 | 84.0 | 85.1 | | |
+| **`REWORDING_COSINE=best`** (`h1223agent_cos`) | **65.7** | **78.5** | **84.0** | **85.6** | **86.7** | 11/1 | 4/1 |
+| `DOMAIN_MERGE=ranks`, turns (`h1223agent_ranks`) | 62.4 | 76.8 | 81.8 | 85.1 | 86.2 | 9/5 | 3/1 |
+
+`best` compares every result by the highest cosine any wording gave it. Won @25: `de_w13` (58 → 2),
+`eu_w02` (28 → 8), `no_w03` (none → 3), `us_w03` (none → 12); lost: `hk_w01` (24 → 58). It changes no order
+inside a corpus, and nothing at all for a search without rewordings. Turns give less and lose more: ✗ taken.
+
 ### 2026-12-23 · what an agent's rewording is worth on `std`
 
 The thirteen sets with the served flags and `EVAL_REWRITES=dev_tools/eval/sets/rewrites/unified_all_blind_hyde.json`
