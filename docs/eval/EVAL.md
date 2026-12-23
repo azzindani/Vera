@@ -286,6 +286,12 @@ both found kept the question's cosine, and one only a rewording found carried th
 `eu_w02` (28 → 8), `no_w03` (none → 3), `us_w03` (none → 12); lost: `hk_w01` (24 → 58). It changes no order
 inside a corpus, and nothing at all for a search without rewordings. Turns give less and lose more: ✗ taken.
 
+**Served: `REWORDING_COSINE=best`.** The thirteen sets with the blind rewordings (`all1223rwcos` against
+`all1223rw`): 73.7/82.7/87.6/89.6/91.5 → **73.9/83.0/87.9/89.9/91.6**, the six sets that send one
+71.2/80.1/85.5/88.2/90.3 → 71.5/80.7/86.0/88.8/90.4 (France 78.4 → 80.0 @25; Canada @5 gains 1 and
+loses 3). The seven that send none are identical, off-topic refused 182/236 and right domain 1803 as
+before.
+
 ### 2026-12-23 · what an agent's rewording is worth on `std`
 
 The thirteen sets with the served flags and `EVAL_REWRITES=dev_tools/eval/sets/rewrites/unified_all_blind_hyde.json`

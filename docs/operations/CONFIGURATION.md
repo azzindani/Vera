@@ -130,7 +130,7 @@ safe.
 | `ROUND_SCAN` | `30` | Rows per regulation, per signal, a later round ranks before fusing. A regulation is 21 chunks at the median and 8,028 at most. |
 | `MAX_REWORDINGS` | `3` | Rewordings of one question a caller may send with `search_knowledge` (`rewordings`); more are ignored and reported in `progress`. Each is searched to the whole pool and the replies are fused by RRF; the original question keeps its domain gate and exact matches. `0` turns it off. Each costs one more embedding and one more search. `ROADMAP.md` Stage 3. |
 | `REWORDING_WEIGHT` | `1.0` | A rewording's vote in that fusion against the question's own, which is 1. Below 1 the person's words decide the top and the rewordings fill in behind. Positive; to turn rewordings off use `MAX_REWORDINGS=0`. |
-| `REWORDING_COSINE` | `first` | The dense cosine a result found by several wordings carries into `DOMAIN_MERGE=dense`: `first`, the question's own when the question found it; `best`, the highest any wording gave it. Never changes the order inside one corpus. |
+| `REWORDING_COSINE` | `best` | The dense cosine a result found by several wordings carries into `DOMAIN_MERGE=dense`: `best`, the highest any wording gave it; `first`, the question's own when the question found it (`EVAL.md`, 2026-12-23). Never changes the order inside one corpus. |
 | `CANDIDATE_POOL` | `60` | candidates carried into scoring. **Metadata is fetched for this many, not for `TOP_K`** — a candidate whose metadata was never loaded cannot be reordered. Must be ≥ `TOP_K`; a smaller pool would silently cap the reply. 60 is where the "regulation absent" bucket stops falling (`SCORING.md` §7). |
 | `SNIPPET_CHARS` | `280` | preview length per result |
 

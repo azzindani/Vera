@@ -294,7 +294,7 @@ impl Default for Config {
             max_rewordings: 3,
             // The equal weights every number before 2026-12-23 was measured with.
             rewording_weight: 1.0,
-            rewording_best_cosine: false,
+            rewording_best_cosine: true,
             // Fitted, ✗ chosen: dev_tools/eval/studies/fit_factors.py, +7.5 points
             // leave-one-out over the text arm.
             factor_weights: engine::Weights::FITTED,
