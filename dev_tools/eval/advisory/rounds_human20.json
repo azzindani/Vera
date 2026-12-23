@@ -1,0 +1,605 @@
+[
+ {
+  "id": "de_w04",
+  "corpus": "de_gii",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Ich habe selbst gekündigt, weil mein Chef mich ständig angeschrien hat. Die Arbeitsagentur in Chemnitz will mir jetzt zwölf Wochen kein Arbeitslosengeld zahlen. Ist das rechtens?",
+    "labels": [
+     "§ 159 SGB 3"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Und wenn ich dagegen vorgehen will, wie lange habe ich dafür Zeit?",
+    "labels": [
+     "§ 84 SGG"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Kannst du mir die Paragrafen, auf die du dich stützt, wörtlich zitieren?",
+    "labels": [
+     "§ 84 SGG",
+     "§ 159 SGB 3"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "de_w07",
+  "corpus": "de_gii",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Meine Tante aus Lüneburg hat mir ihr Haus vererbt, Wert etwa 450.000 Euro. Ich bin ihr Neffe. Wie viel davon ist steuerfrei, und hilft es, wenn ich selbst einziehe?",
+    "labels": [
+     "§ 16 ErbStG",
+     "§ 13 ErbStG"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Muss ich das dem Finanzamt selbst melden, und bis wann?",
+    "labels": [
+     "§ 30 ErbStG"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Kannst du mir die Paragrafen, auf die du dich stützt, wörtlich zitieren?",
+    "labels": [
+     "§ 30 ErbStG",
+     "§ 16 ErbStG",
+     "§ 13 ErbStG"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "de_w09",
+  "corpus": "de_gii",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Ein Hotel auf Rügen hat eins meiner Landschaftsfotos ohne zu fragen auf seine Website gestellt. Ich bin Hobbyfotograf, kein Profi. Darf ich trotzdem Geld verlangen und die Löschung fordern?",
+    "labels": [
+     "§ 15 UrhG",
+     "§ 19a UrhG",
+     "§ 97 UrhG",
+     "§ 72 UrhG"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Das Foto steht da wohl schon seit Jahren. Wie lange kann ich überhaupt noch Geld verlangen?",
+    "labels": [
+     "§ 102 UrhG",
+     "§ 195 BGB",
+     "§ 199 BGB"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Kannst du mir die Paragrafen, auf die du dich stützt, wörtlich zitieren?",
+    "labels": [
+     "§ 102 UrhG",
+     "§ 195 BGB",
+     "§ 199 BGB",
+     "§ 15 UrhG",
+     "§ 19a UrhG",
+     "§ 97 UrhG",
+     "§ 72 UrhG"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "at_w02",
+  "corpus": "at_ris",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Ich will in Graz ein kleines Café mit Alkoholausschank aufmachen, habe aber keine Gastro-Ausbildung, nur zehn Jahre Erfahrung als Kellnerin. Brauche ich einen Befähigungsnachweis, und was umfasst die Gewerbeberechtigung?",
+    "labels": [
+     "§ 94 Gewerbeordnung 1994",
+     "§ 111 Gewerbeordnung 1994",
+     "§ 18 Gewerbeordnung 1994"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Und wenn ich dafür jemanden mit der passenden Ausbildung anstelle?",
+    "labels": [
+     "§ 39 Gewerbeordnung 1994"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Kannst du mir die Paragrafen, auf die du dich stützt, wörtlich zitieren?",
+    "labels": [
+     "§ 39 Gewerbeordnung 1994",
+     "§ 94 Gewerbeordnung 1994",
+     "§ 111 Gewerbeordnung 1994",
+     "§ 18 Gewerbeordnung 1994"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es_w06",
+  "corpus": "es_boe",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Me ha llegado una multa de tráfico de 200 euros por exceso de velocidad en la autovía cerca de Córdoba. ¿Si pago enseguida me hacen descuento, y qué pierdo si pago?",
+    "labels": [
+     "Real Decreto Legislativo 6/2015, Artículo 94"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "¿Y si prefiero recurrirla en vez de pagar, cuánto plazo tengo?",
+    "labels": [
+     "Real Decreto Legislativo 6/2015, Artículo 93",
+     "Real Decreto Legislativo 6/2015, Artículo 95"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "¿Me puedes copiar literalmente los artículos en los que te basas?",
+    "labels": [
+     "Real Decreto Legislativo 6/2015, Artículo 93",
+     "Real Decreto Legislativo 6/2015, Artículo 95",
+     "Real Decreto Legislativo 6/2015, Artículo 94"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es_w08",
+  "corpus": "es_boe",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Voy a ser padre en marzo y trabajo en Salamanca. ¿Cuántas semanas de permiso me corresponden y tengo que cogerlas todas seguidas tras el parto?",
+    "labels": [
+     "Real Decreto Legislativo 2/2015, Artículo 48"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "¿Y me pueden echar mientras estoy de permiso?",
+    "labels": [
+     "Real Decreto Legislativo 2/2015, Artículo 53",
+     "Real Decreto Legislativo 2/2015, Artículo 55"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "¿Me puedes copiar literalmente los artículos en los que te basas?",
+    "labels": [
+     "Real Decreto Legislativo 2/2015, Artículo 53",
+     "Real Decreto Legislativo 2/2015, Artículo 55",
+     "Real Decreto Legislativo 2/2015, Artículo 48"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fr_w02",
+  "corpus": "fr_legi",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Mon employeur à Lille et moi sommes d'accord pour que je parte avec une rupture conventionnelle. Comment ça se passe concrètement, puis-je changer d'avis après avoir signé, et qui doit valider ?",
+    "labels": [
+     "Code du travail, art. L1237-11",
+     "Code du travail, art. L1237-13",
+     "Code du travail, art. L1237-14",
+     "Code du travail, art. L1237-12"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Et je toucherai combien au minimum ? J'ai douze ans d'ancienneté.",
+    "labels": [
+     "Code du travail, art. L1237-13",
+     "Code du travail, art. L1234-9",
+     "Code du travail, art. R1234-2"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Tu peux me citer mot pour mot les articles sur lesquels tu t'appuies ?",
+    "labels": [
+     "Code du travail, art. L1237-13",
+     "Code du travail, art. L1234-9",
+     "Code du travail, art. R1234-2",
+     "Code du travail, art. L1237-11",
+     "Code du travail, art. L1237-14",
+     "Code du travail, art. L1237-12"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fr_w07",
+  "corpus": "fr_legi",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Ma fille a 20 ans, elle est étudiante et vit chez moi à Grenoble. Son père a arrêté de payer la pension en disant qu'elle est majeure. A-t-il le droit ?",
+    "labels": [
+     "Code civil, art. 371-2",
+     "Code civil, art. 373-2-5"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Et s'il continue à ne rien payer, il risque quelque chose ?",
+    "labels": [
+     "Code pénal, art. 227-3"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Tu peux me citer mot pour mot les articles sur lesquels tu t'appuies ?",
+    "labels": [
+     "Code pénal, art. 227-3",
+     "Code civil, art. 371-2",
+     "Code civil, art. 373-2-5"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "no_w05",
+  "corpus": "no_lovdata",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Aksjeselskapet mitt i Ålesund gikk med underskudd i fjor, men vi har penger på konto fra tidligere år. Kan jeg likevel ta ut utbytte?",
+    "labels": [
+     "LOV-1997-06-13-44 § 8-1"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Hva om det i ettertid viser seg at vi tok ut for mye?",
+    "labels": [
+     "LOV-1997-06-13-44 § 3-7"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Kan du sitere paragrafene du bygger på, ord for ord?",
+    "labels": [
+     "LOV-1997-06-13-44 § 3-7",
+     "LOV-1997-06-13-44 § 8-1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jp_w09",
+  "corpus": "jp_egov",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "神戸の非上場の株式会社で、来月の定時株主総会の招集通知をまだ出していません。何日前までに出せば間に合いますか？",
+    "labels": [
+     "会社法第二百九十九条"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "もし間に合わないまま開いてしまったら、その総会で決めたことはどうなりますか？",
+    "labels": [
+     "会社法第八百三十一条"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "根拠にした条文を、要約せずそのまま引用してもらえますか？",
+    "labels": [
+     "会社法第八百三十一条",
+     "会社法第二百九十九条"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tw_w01",
+  "corpus": "tw_law",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "我們是一家在新竹的未上市小公司，今年的股東常會要開，請問最晚要在開會前幾天通知股東？",
+    "labels": [
+     "公司法第172條"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "那如果通知晚了，會也開完了，決議還算數嗎？",
+    "labels": [
+     "公司法第189條"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "可以把你引用的條文原文一字不漏地給我看嗎？",
+    "labels": [
+     "公司法第189條",
+     "公司法第172條"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hk_w05",
+  "corpus": "hk_elegislation",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "I am a director of a private company and want the company to lend me HK$2 million to buy a flat in Tai Koo. Can the company do that?",
+    "labels": [
+     "Cap. 622 s. 500"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "What happens if we just do it without getting that approval?",
+    "labels": [
+     "Cap. 622 s. 513"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Can you quote me the exact wording of the sections you are relying on, not a summary?",
+    "labels": [
+     "Cap. 622 s. 513",
+     "Cap. 622 s. 500"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "id_w05",
+  "corpus": "id_reg_markdown",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Distributor kami di Medan sudah tidak membayar tagihan lebih dari setahun, dan ternyata punya utang ke beberapa pemasok lain juga. Bisakah kami mengajukan pailit terhadapnya?",
+    "labels": [
+     "UU 37/2004 Pasal 2"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Kalau dia malah minta penundaan pembayaran dulu, paling lama bisa berapa lama?",
+    "labels": [
+     "UU 37/2004 Pasal 228"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Bisa tolong kutip bunyi pasal-pasalnya persis kata per kata?",
+    "labels": [
+     "UU 37/2004 Pasal 228",
+     "UU 37/2004 Pasal 2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "id_w07",
+  "corpus": "id_reg_markdown",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "Pabrik tahu di dekat rumah saya di Sumedang membuang limbah cair langsung ke sungai, airnya bau dan ikan mati. Apakah itu dilarang dan apa ancaman hukumannya?",
+    "labels": [
+     "UU 32/2009 Pasal 60",
+     "UU 32/2009 Pasal 104"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "Kalau saya laporkan, apa pabriknya bisa balik menuntut saya?",
+    "labels": [
+     "UU 32/2009 Pasal 66"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Bisa tolong kutip bunyi pasal-pasalnya persis kata per kata?",
+    "labels": [
+     "UU 32/2009 Pasal 66",
+     "UU 32/2009 Pasal 60",
+     "UU 32/2009 Pasal 104"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "uk_w04",
+  "corpus": "uk_legislation",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "I was a director of a small company in Sheffield that kept trading for a year while it was clearly going under. Now the liquidator says I am personally liable. Can that be right?",
+    "labels": [
+     "Insolvency Act 1986 s. 214"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "And if I do end up having to pay, can they also stop me from being a director?",
+    "labels": [
+     "Company Directors Disqualification Act 1986 s. 10",
+     "Company Directors Disqualification Act 1986 s. 6"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Can you quote me the exact wording of the sections you are relying on, not a summary?",
+    "labels": [
+     "Company Directors Disqualification Act 1986 s. 10",
+     "Company Directors Disqualification Act 1986 s. 6",
+     "Insolvency Act 1986 s. 214"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "uk_w06",
+  "corpus": "uk_legislation",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "I have been a council tenant in Leeds for six years. Do I have the right to buy my flat, and how long must I have been a tenant?",
+    "labels": [
+     "Housing Act 1985 s. 118",
+     "Housing Act 1985 s. 119"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "And if I buy it and sell it again a couple of years later?",
+    "labels": [
+     "Housing Act 1985 s. 155",
+     "Housing Act 1985 s. 155A"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Can you quote me the exact wording of the sections you are relying on, not a summary?",
+    "labels": [
+     "Housing Act 1985 s. 155",
+     "Housing Act 1985 s. 155A",
+     "Housing Act 1985 s. 118",
+     "Housing Act 1985 s. 119"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "us_w06",
+  "corpus": "us_cfr",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "I want to earn money taking drone photos of houses for real estate agents around Tampa. What certificate do I need, and how high can I fly?",
+    "labels": [
+     "14 CFR 107.12",
+     "14 CFR 107.51"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "What if a client wants pictures at dusk, after dark even?",
+    "labels": [
+     "14 CFR 107.29"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Can you quote me the exact wording of the sections you are relying on, not a summary?",
+    "labels": [
+     "14 CFR 107.29",
+     "14 CFR 107.12",
+     "14 CFR 107.51"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "us_w04",
+  "corpus": "us_cfr",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "I got a two-year conditional green card through marriage, and we live in El Paso. What do my husband and I have to file to make it permanent, and when?",
+    "labels": [
+     "8 CFR 216.4"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "What if we are divorced by then?",
+    "labels": [
+     "8 CFR 216.5"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Can you quote me the exact wording of the sections you are relying on, not a summary?",
+    "labels": [
+     "8 CFR 216.5",
+     "8 CFR 216.4"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ca_w08",
+  "corpus": "ca_laws",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "My flight from Winnipeg to Toronto was delayed seven hours because of the airline's crew scheduling. Am I owed compensation?",
+    "labels": [
+     "SOR/2019-150, s. 19"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "They also lost my suitcase. Is there anything for that?",
+    "labels": [
+     "SOR/2019-150, s. 23"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Can you quote me the exact wording of the sections you are relying on, not a summary?",
+    "labels": [
+     "SOR/2019-150, s. 23",
+     "SOR/2019-150, s. 19"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eu_w08",
+  "corpus": "eu_lex",
+  "rounds": [
+   {
+    "kind": "question",
+    "text": "I live in Ljubljana and someone used my card details to buy €900 of electronics online. How quickly must my bank refund me?",
+    "labels": [
+     "Directive (EU) 2015/2366, Article 73"
+    ]
+   },
+   {
+    "kind": "followup",
+    "text": "The bank now says it was my own fault. Does that change anything?",
+    "labels": [
+     "Directive (EU) 2015/2366, Article 72",
+     "Directive (EU) 2015/2366, Article 74"
+    ]
+   },
+   {
+    "kind": "quote",
+    "text": "Can you quote me the exact wording of the sections you are relying on, not a summary?",
+    "labels": [
+     "Directive (EU) 2015/2366, Article 72",
+     "Directive (EU) 2015/2366, Article 74",
+     "Directive (EU) 2015/2366, Article 73"
+    ]
+   }
+  ]
+ }
+]

@@ -829,3 +829,21 @@ label). The place in `us_w12`'s bakery question, Burlington (in Vermont and in O
 transcripts printed through a cp1252 console; a Japanese supplementary article beside the law's own;
 results saved to a file under a second wording; a law linked over a list; two articles in one link,
 singular or plural; annex and schedule numbers; and provisions returned in `exact_matches`.
+
+## 11. Rounds: a person asks again (written 2026-12-24, not run yet)
+
+One question with one summarised answer is not how a case goes: people ask a follow-up, and often want the
+articles themselves, not a summary. `dev_tools/eval/advisory/rounds_human20.json` holds 20 of the 181 cases,
+one or more from each of the 13 corpora, with three rounds in the person's own language:
+
+1. **question**: the case's question, with its labels.
+2. **followup**: what that person asks next, leaning on the first answer and naming neither law nor place
+   ("Und wenn ich dagegen vorgehen will, wie lange habe ich dafür Zeit?"). Written first; the 29 provisions
+   that answer them were then found and read in the database, ✗ through Vera.
+3. **quote**: the wording of the articles relied on, "not a summary". Its labels are those of rounds 1 and 2,
+   and the score is to be a word-for-word comparison with the stored text, so a paraphrase inside
+   quotation marks counts as wrong.
+
+Before any agent run, what the third round needs of Vera was measured: each of the 279 provisions that label
+the 181 questions, asked for by the citation Vera prints. **59 were not found** (Hong Kong 3 of 14 found,
+Canada 4 of 14), some refused. The word-for-word lookup built for it is in `EVAL.md` (`CITED_CHUNKS`).
