@@ -254,14 +254,23 @@ Japan and Spain reach 100.
 | 2.0 | **64.1** | **77.3** | 81.8 | **84.5** | **85.6** | 49.3 |
 
 2.0 gains 10 questions @5 and loses 3; @25 it gains 3 and loses 2, which is no difference, and whole
-answers fall. The regulation sets went the other way @5 between 0.5 and 1.0 (Indonesia), so 2.0 waits for
-its run on the thirteen sets.
+answers fall. **✗ Taken:** on the thirteen sets (`all1223rw20`) it loses what 1.0 won and more, the six sets
+with a rewording 71.2/80.1/85.5/88.2/90.3 → 65.3/73.0/75.9/77.3/**78.0**, Indonesia 90.4 → 72.9 @25. With
+RRF's k of 60 a rewording's 25th result (2/85) outvotes the question's first (1/61), so whatever only the
+question found leaves the top 25. The human questions hide it: there the question alone finds little.
+1.0 stays, between the two.
 
 **The 27 missed @25** (weight 1.0), by the first result: **7 refused** (six under the centroid floor, which
 the new `hint` addresses; `hk_w12` because "a Singapore software company" names a country not served,
 though the question is about Hong Kong), **10 answered first from another corpus** (`ca_w05`, `ca_w06`,
 `hk_w02`, `hk_w07`, `no_w03`, `uk_w01`, `uk_w09`, `uk_w10`, `us_w02`, `us_w03`), **10 from their own
 corpus** with the labelled provision deeper (27, 28, 39, 45, 58) or not in the pool.
+
+**Which corpora are searched is the question's choice alone**, whatever the rewordings say. Asked of all 181
+on `vera-std`, each rewording also sent as a query of its own: of the 174 questions served, the question
+selects its own corpus for 171 and a rewording for the other 3 (`ca_w05`, `uk_w01`, `us_w02`, all three
+missed). At most 1.7 points for one more gate per rewording: ✗ built. In the other 7 answered first by
+another corpus, their own was searched and lost in the merge.
 
 ### 2026-12-23 · what an agent's rewording is worth on `std`
 
