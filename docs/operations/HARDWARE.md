@@ -73,7 +73,17 @@ box serves: 1.8 GB at 1.7M and 3.5 GB at 20.6M (§4), 3.8 GB of a 4 GB limit on 
 `docker stats` counts reclaimable page cache. Split by `memory.stat`, the db's `anon` is
 tens of MB and the rest is cache.
 
-**The embedder is flat in the corpus:** 2.9-3.0 GB at float32, whatever is served.
+**The embedder is flat in the corpus:** 2.9-3.0 GB at float32, whatever is served, ✗ in its own use: a
+thread a connection, each with its own glibc memory pool, took it from 2.7 to 4.1 GB in 900 requests and
+to 6.5 GB in a day. With `MALLOC_ARENAS=2` the same load levels off at 3.5 GB, at the same speed
+(2026-12-24).
+
+**What it costs when the working set does not fit** (`std`, 20 domains, 9.9M chunks, 2026-12-24, a 23.4 GB
+Docker VM shared with a GPU embedding job): the vectors are 26.8 GB, of which 13.2 were cached. One search
+reads 4,000-9,000 pages in each corpus it gates. The same 60 human questions, 1 client, took p50
+**1.0 s** at 22:20 and **3.7-4.5 s** after 02:20, with the VM's swap full and tasks waiting on memory a
+quarter of the time or more. Freeing the embedder's swap did not bring 1.0 s back while the job ran. The cause of the
+difference is not settled.
 
 **dtype is a latency decision, ✗ a memory one.** On 2 pinned cores (355K): float32 embeds a
 question in 333 ms, bfloat16 in 7,483 ms, because PyTorch upcasts narrow dtypes per operation

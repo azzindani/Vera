@@ -205,6 +205,37 @@ a difference between runs, ✗ this change. Bench, human questions, 60 requests:
 Served (`vera-std` recreated with `CITATIONS_FILE=/cfg/citations.json`). ! Off in the engine's
 default: a database without migration 0008 would refuse to start with it set.
 
+### 2026-12-24 · a provision asked for by its own citation, and the wait for a slot
+
+A follow-up asks for the article itself (`HUMAN.md` §11). Each of the 279 provisions that label the human
+set, sent as a query in the words Vera prints (`Cap. 571 s. 270`):
+
+| | found | first |
+|---|---|---|
+| before | 220 | 161 |
+| **with `CITED_CHUNKS`** (`vera-std`) | 277 | **277** |
+
+Hong Kong had 3 of 14, Canada 4 of 14, and some were refused: the named-article lookup needs a word of the
+law's title, and these citations have none. A citation is now looked up whole on an index
+(`migrations/0009_citation_index.sql`, 308 MB and two minutes for the 20 corpora); its corpus is searched
+first, it is never refused, and all its parts come back. Asked as a sentence in the person's language it does
+the same (275 and 275, before the last fix). Left: a schedule (`Cap. 112 Sch. 8`, stored with no article, as a
+law's own title is) and `UU 25/2007 Pasal 12`, which the Indonesian lookup misses.
+
+- ! **First built around every number**, it cost each question holding one 75 random index pages in each of
+  20 corpora. It now runs only around an article the question names.
+- **Recall:** human set identical (65.7/78.5/84.0/85.6/86.7, `h1224cite`, on the first build); thirteen sets
+  with the blind rewordings 73.9/83.0/87.9/89.9/91.6 → **74.0/83.1/87.9/89.9/91.6** (`all1224cite`), twelve of
+  them unchanged at every cut-off, the US CFR 79.1/86.1/89.6/90.4/90.4 → 81.7/87.8/90.4/91.3/91.3, where the CFR pattern
+  also cut `54.4980B-7` short. Off-topic refused 182/236 as before.
+- **Speed:** as the engine before it, side by side: 3.9 s against 4.0 at 1 client, 6.8 against 7.2 at 4, on a
+  machine short of memory (`HARDWARE.md` §3).
+
+**`QUEUE_WAIT_MS` 2000 → 15000 on `vera-std`.** In the 181 agent test 66 of 3,070 calls were answered "at
+capacity": agents send 2-8 calls at once, there are 6 slots, and a search took 4.4 s at the median, so
+a 2 s wait seldom met a free slot. Twelve clients asking without pause, with rewordings, 60 requests:
+**52 refused at 2 s, 16 at 15 s**. The compose default stays 2000, sized for searches of about a second.
+
 ### 2026-12-23 · a refused question, and the rewording beside it
 
 In the 181 agent test (`HUMAN.md` §10) the gate refused the first search of 7 questions (`tw_w08`,
