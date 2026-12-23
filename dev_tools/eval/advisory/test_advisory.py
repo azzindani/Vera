@@ -184,6 +184,29 @@ def test_a_supplementary_article_does_not_hide_the_laws_own() -> None:
     assert linked(f"[育介法第5条]({law})", cites, pages) == [own]
 
 
+def test_a_law_linked_over_a_list_and_a_link_naming_two_articles_cite_each() -> None:
+    from advisory import linked
+
+    toys, reach, tax = "https://eu/toys", "https://eu/reach", "https://jp/tax"
+    cites = {"Directive 2009/48/EC, Article 4": "a" * 32, "Directive 2009/48/EC, Article 10": "b" * 32,
+             "Regulation (EC) No 1907/2006, Article 6": "c" * 32, "Regulation (EC) No 1907/2006, Article 10": "d" * 32,
+             "地方税法第三十七条の二": "e" * 32, "地方税法第三百十四条の七": "f" * 32}  # fmt: skip
+    pages = {c: {toys if "2009" in c else reach if "1907" in c else tax} for c in cites}
+    listed = f"**Duties** ([Directive 2009/48/EC]({toys}))\n- Keep files (Art. 4).\n- Be safe (Art. 10).\n" \
+             f"**Chemicals** ([REACH, Regulation 1907/2006]({reach}))\n- Register (Art. 6)."
+    assert linked(listed, cites, pages) == ["a" * 32, "b" * 32, "c" * 32]  # ✗ REACH's own Article 10
+    assert set(linked(f"[地方税法第37条の2、第314条の7]({tax})", cites, pages)) == {"e" * 32, "f" * 32}
+
+
+def test_an_annex_is_not_the_article_of_its_number_and_both_saved_wordings_are_known() -> None:
+    from advisory import PERSISTED, section
+
+    assert section("Regulation (EC) No 1907/2006, Annex XVII, Appendix 6") == "annex 6"
+    assert section("Regulation (EC) No 1907/2006, Article 6") == "6"
+    for said in ("Full output saved to: C:\\\\x\\\\a.txt\nPreview", "Output has been saved to C:\\\\x\\\\a.txt.\nFormat"):
+        assert PERSISTED.search(said).group(1) == "C:\\\\x\\\\a.txt"
+
+
 def test_a_result_the_agent_reprinted_is_an_exact_fallback_only() -> None:
     from advisory import linked
 

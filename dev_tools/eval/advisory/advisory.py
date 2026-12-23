@@ -150,7 +150,7 @@ def tagged(text: str) -> list[tuple[str, str, list[str]]]:
     return out
 
 
-PERSISTED = re.compile(r"Full output saved to: (.+?\.txt)")
+PERSISTED = re.compile(r"(?:Full output saved to|has been saved to|saved to):?\s+(.+?\.txt)")  # two wordings, by size
 PRINTED_SEEN: dict[str, str] = {}  # citation -> id from reprinted results: an exact-match fallback only
 PRINTED = re.compile(r"^\s*\|?\s*([0-9a-f]{32})\s+\|?\s*(.{3,200}?)\s*\|", re.MULTILINE)
 STATUS = re.compile(r"\s+(?:None|[a-z]+(?:_[a-z]+)+|in_force|revoked|repealed)$")
@@ -278,8 +278,17 @@ def section(text: str) -> str | None:
     marks = _MARK.findall(text)
     if marks:
         return marks[-1].rstrip(".")
+    annex = re.search(r"\b(?:Appendix|Annexe?|Anhang|Anlage|Anexo|Lampiran)\s+(\w+)\s*$", text, re.I)
+    if annex:  # an annex's number is not an article's: `Annex XVII, Appendix 6` beside `Article 6`
+        return "annex " + annex.group(1)
     bare = re.findall(r"(?<![\w.])\d+(?:\.\d+)*[A-Z]?$", text.strip())
     return bare[-1] if bare else None
+
+
+def named(text: str) -> list[str]:
+    """Each provision one link names: `地方税法第37条の2、第314条の7` is two, `§ 131 AktG, Abs. 1` one."""
+    pieces = [p for p in re.split(r"[、,;・]|\s(?:and|und|et|y|og|dan)\s", text) if _MARK.search(p) or _CJK.search(p)]
+    return pieces if len(pieces) > 1 else []
 
 
 def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]] | None = None,
@@ -290,7 +299,9 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
     citation of the linked page that ends in the link's section (`[TULRCA 1992 s. 188]`,
     `[s. 23(3A)]`: an agent shortens what it cites), else the same for the first section
     written after the link on its line (`[must not be given](https://…) (s. 215)`: an agent
-    that links the words it quotes cites beside them)."""
+    that links the words it quotes cites beside them). A link that names several provisions
+    cites each; one that names only a law (`[Directive 2009/48/EC](https://…)` over a list whose
+    lines end in `(Art. 4)`) cites every section written before the next link."""
     plain = {_plain(c): i for c, i in citations.items()}
 
     def on_page(written: str, url: str) -> str | None:
@@ -323,8 +334,13 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
             tail = text[m.end():stop].split("\n", 1)[0]
             first = LOCATOR.search(tail)
             hit = on_page(first.group(0), url) if first else None
-        if hit and hit not in ids:
-            ids.append(hit)
+        hits = [hit, *(on_page(p, url) for p in named(name))]
+        if not _MARK.search(name) and not _CJK.search(name):
+            stop = found[k + 1].start() if k + 1 < len(found) else len(text)
+            hits += [on_page(x.group(0), url) for x in LOCATOR.finditer(text[m.end():stop])]
+        for h in hits:
+            if h and h not in ids:
+                ids.append(h)
     return ids
 
 
