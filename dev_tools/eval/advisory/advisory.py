@@ -278,7 +278,7 @@ def section(text: str) -> str | None:
     marks = _MARK.findall(text)
     if marks:
         return marks[-1].rstrip(".")
-    annex = re.search(r"\b(?:Appendix|Annexe?|Anhang|Anlage|Anexo|Lampiran)\s+(\w+)\s*$", text, re.I)
+    annex = re.search(r"\b(?:Appendix|Annexe?|Anhang|Anlage|Anexo|Lampiran)\s+(\w+)\s*$", text, re.IGNORECASE)
     if annex:  # an annex's number is not an article's: `Annex XVII, Appendix 6` beside `Article 6`
         return "annex " + annex.group(1)
     bare = re.findall(r"(?<![\w.])\d+(?:\.\d+)*[A-Z]?$", text.strip())
