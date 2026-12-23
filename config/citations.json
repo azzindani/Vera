@@ -7,7 +7,7 @@
  ],
  "strip": "^(?:art(?:icle|ículo|iculo|ikel|\\.)?|section|sec\\.|s\\.|§+|第)\\s*|\\s*(?:條|条|§)$",
  "languages": {
-  "fr": ["\\bart(?:icle|\\.)s?\\s+((?:[LRDA]\\.?\\s?)?\\d+(?:[-.]\\d+)*(?:\\s?(?:bis|ter|quater))?)\\b"],
+  "fr": ["\\bart(?:icle|\\.)s?\\s+((?:[LRDA]\\.?\\s?)?\\*?\\d+(?:[-.]\\d+)*(?:\\s?(?:bis|ter|quater))?)\\b"],
   "de": ["§§?\\s*(\\d+[a-z]?(?:\\.\\d+)*)", "\\bart(?:ikel|\\.)\\s*(\\d+[a-z]?)\\b"],
   "en": ["\\b(?:section|sec\\.|s\\.)\\s*(\\d+[A-Z]{0,2}(?:\\.\\d+)*)", "\\barticle\\s+(\\d+[a-z]?)\\b", "§\\s*(\\d+(?:\\.\\d+)*)", "\\b\\d+\\s+CFR\\s+(\\d+\\.\\d+[A-Z]*(?:-\\d+[A-Z]*)*)\\b"],
   "es": ["\\bart[íi]culo\\s+(\\d+(?:\\s?bis)?|[a-záéíóúñ]+(?:\\s+y\\s+[a-záéíóúñ]+)?)\\b"],
