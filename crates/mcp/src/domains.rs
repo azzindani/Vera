@@ -950,7 +950,11 @@ fn take_cited(
         .collect();
     let mut front = Vec::new();
     for (_, list) in lists {
-        front.extend(list.extract_if(.., |r| cited.contains(r.id.as_str())));
+        let (first, rest): (Vec<_>, Vec<_>) = std::mem::take(list)
+            .into_iter()
+            .partition(|r| cited.contains(r.id.as_str()));
+        front.extend(first);
+        *list = rest;
     }
     front
 }
