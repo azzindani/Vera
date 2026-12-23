@@ -63,7 +63,7 @@ and tokio are for; the result is ~12 MB resident and a compile-time-enforced bou
 peak memory. The offline tools need transformers, GPU and k-means, which is Python. The
 FastMCP-specific rules apply to `dev_tools/`; the engine uses the Rust equivalents
 (`cargo fmt`, clippy at pedantic with `-D warnings`, `cargo test`), all gated in CI on
-three platforms.
+Linux and Windows, and weekly on macOS (`.github/workflows/macos.yml`).
 
 ### C. Write-tool machinery — §9, §13, §19, §25, §26
 

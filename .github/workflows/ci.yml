@@ -1,7 +1,7 @@
 name: CI
 
 # Two stages, mirroring pipeline.yaml:
-#   fast — static + unit, on all three platforms
+#   fast — static + unit, on Linux and Windows (macOS: macos.yml, weekly)
 #   full — integration against a real Postgres, seeded from dev_tools/fixtures/seed.py
 #
 # The `full` stage runs on Linux only. It is testing SQL semantics against a
@@ -33,7 +33,7 @@ permissions:
 
 jobs:
   # Formatting is platform-independent, so checking it once is enough.
-  # Running it on all three would only add ways for line endings to bite.
+  # Running it on every platform would only add ways for line endings to bite.
   fmt:
     name: rustfmt
     runs-on: ubuntu-latest
@@ -50,11 +50,14 @@ jobs:
     timeout-minutes: 30
     strategy:
       # ! Never cancel siblings. A Windows-only failure is exactly the thing
-      # this matrix exists to find, and fail-fast would hide whether Linux and
-      # macOS were fine.
+      # this matrix exists to find, and fail-fast would hide whether Linux was
+      # fine.
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # ! macOS is not here: GitHub had no macOS runner for 29 of 80 runs (2026-12-24),
+        # and a job no runner takes fails the run after 15 minutes without a step run.
+        # macos.yml runs the same three commands every week and on demand.
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - uses: actions/checkout@v4
@@ -174,7 +177,7 @@ jobs:
 
       # ! --ignored, not --include-ignored. These tests are the point of this
       # job; running the hermetic suite again here would only hide them in the
-      # noise of the ones the matrix already ran on three platforms.
+      # noise of the ones the matrix already ran on both platforms.
       - name: Integration tests · the SQL layer
         run: cargo test -p store --locked -- --ignored --nocapture
 
