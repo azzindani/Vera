@@ -335,7 +335,7 @@ corpus. Each covers the other's blind spot.
 
 | Variable | Default | |
 |---|---|---|
-| `READ_CHUNK_CHARS` | `4000` | ceiling on `read_chunk`; a caller's `max_chars` may lower it, never raise it |
+| `READ_CHUNK_CHARS` | `8000` | ceiling on `read_chunk`; a caller's `max_chars` may lower it, never raise it. 4000 until 2026-12-24 (`MCP_ENGINE.md`) |
 | `MAX_PROVENANCE_IDS` | `50` | ids honoured per `get_provenance` call |
 
 ! `MAX_PROVENANCE_IDS` is the one place a read-only server can still be made to

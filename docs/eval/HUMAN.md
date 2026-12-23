@@ -885,11 +885,12 @@ provisions were quoted, 35 from end to end. The others were quoted in part, the 
   `id_w07`; the follow-up of `hk_w05` found the home-loan exception (Cap. 622 s. 509) its first answer lacked.
 
 **What Vera has to fix, from the rounds:**
-- **`read_chunk` names no citation:** 133 of 133 reads returned a title and a link only. The harvest missed a
+- **`read_chunk` named no citation** (fixed the same day): 133 of 133 reads returned a title and a link only. The harvest missed a
   provision for it (fixed, with a test; the 181 run of §10 scores the same), and an agent must remember which id was which.
-- **A read stops at 4,000 characters:** 19 of 133 were cut and not all were continued. `us_w04` answered on half
-  of 8 CFR 216.5 and said so.
+- **A read stopped at 4,000 characters** (8,000 since, `MCP_ENGINE.md`): 19 of 133 were cut and not all were
+  continued. `us_w04` answered on half of 8 CFR 216.5 and said so.
 - **Canada has no page to open:** its results link a raw XML file, and the agent gave the publisher's home page.
+  The page rule exists, but the site answers every check with a bot test, so it stays unbuilt (Ravel `PAGES.md` §3).
 
 ! 20 cases, all from the 181, by one model: 39 of 40 and 40 of 40 are not told apart here. Five people's cases
 shared a session, and two sessions answered some later cases in the language of the first; that is the test's

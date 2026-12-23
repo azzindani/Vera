@@ -389,7 +389,7 @@ impl Settings {
                 "duration in milliseconds",
                 2000u64,
             )?),
-            read_chunk_chars: parsed("READ_CHUNK_CHARS", "positive integer", 4000usize)?,
+            read_chunk_chars: parsed("READ_CHUNK_CHARS", "positive integer", 8000usize)?,
             max_provenance_ids: parsed("MAX_PROVENANCE_IDS", "positive integer", 50usize)?,
             domain_select_lexical: parsed("DOMAIN_SELECT_LEXICAL", "number", 0.2f32)?,
             domain_lexical_weight: parsed("DOMAIN_LEXICAL_WEIGHT", "number", 0.0f32)?,
