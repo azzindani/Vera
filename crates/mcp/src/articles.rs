@@ -298,6 +298,11 @@ mod tests {
                 "地方税法第三十七条の二",
             ),
             ("zh", "請引用專利法第114條的全文", "專利法第114條"),
+            (
+                "fr",
+                "Cite Code de l'urbanisme, art. R*421-14",
+                "code de l'urbanisme, art. r*421-14",
+            ),
         ] {
             let p = forms(lang).citation_phrases(q);
             assert!(p.iter().any(|x| x == cite), "{q}: {p:?}");
