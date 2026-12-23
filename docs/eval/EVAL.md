@@ -245,6 +245,24 @@ Japan and Spain reach 100.
   the single blind sentence of `unified_all_blind_hyde.json` was worth 2.0 points on the regulation sets,
   whose questions already speak the law's language.
 
+**`REWORDING_WEIGHT` on the same questions** (`h1223agent_w05`, `h1223agent_w20`, image `vera-engine:rw`):
+
+| weight | @5 | @10 | @15 | @20 | @25 | every provision @25 (67) |
+|---|---|---|---|---|---|---|
+| 0.5 | 48.6 | 56.9 | 62.4 | 68.0 | 69.6 | 40.3 |
+| **1.0 (served)** | 60.2 | 76.2 | 82.3 | 84.0 | 85.1 | **52.2** |
+| 2.0 | **64.1** | **77.3** | 81.8 | **84.5** | **85.6** | 49.3 |
+
+2.0 gains 10 questions @5 and loses 3; @25 it gains 3 and loses 2, which is no difference, and whole
+answers fall. The regulation sets went the other way @5 between 0.5 and 1.0 (Indonesia), so 2.0 waits for
+its run on the thirteen sets.
+
+**The 27 missed @25** (weight 1.0), by the first result: **7 refused** (six under the centroid floor, which
+the new `hint` addresses; `hk_w12` because "a Singapore software company" names a country not served,
+though the question is about Hong Kong), **10 answered first from another corpus** (`ca_w05`, `ca_w06`,
+`hk_w02`, `hk_w07`, `no_w03`, `uk_w01`, `uk_w09`, `uk_w10`, `us_w02`, `us_w03`), **10 from their own
+corpus** with the labelled provision deeper (27, 28, 39, 45, 58) or not in the pool.
+
 ### 2026-12-23 · what an agent's rewording is worth on `std`
 
 The thirteen sets with the served flags and `EVAL_REWRITES=dev_tools/eval/sets/rewrites/unified_all_blind_hyde.json`
