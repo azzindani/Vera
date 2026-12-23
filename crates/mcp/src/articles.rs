@@ -188,9 +188,17 @@ const PHRASE_CHARS: usize = 60;
 /// A run holds a digit and at least two words, and is tried with and without the punctuation
 /// around it. In a script without spaces it ends at an article mark (`条`, `條`, with what
 /// follows it: `条の二`) and starts anywhere before it.
+///
+/// ! Lowercased twice, as Unicode and as ASCII alone: `lower()` in a database of locale `C`
+/// leaves `Ü` as it is, and `§ 1 AÜG` was never found.
 pub(crate) fn citation_phrases(query: &str) -> Vec<String> {
-    let lower = query.to_lowercase();
     let mut out = BTreeSet::new();
+    phrases_of(&query.to_lowercase(), &mut out);
+    phrases_of(&query.to_ascii_lowercase(), &mut out);
+    out.into_iter().collect()
+}
+
+fn phrases_of(lower: &str, out: &mut BTreeSet<String>) {
     let words: Vec<&str> = lower.split_whitespace().collect();
     for i in 0..words.len() {
         for j in i + 1..words.len().min(i + PHRASE_WORDS) {
@@ -225,7 +233,6 @@ pub(crate) fn citation_phrases(query: &str) -> Vec<String> {
             }
         }
     }
-    out.into_iter().collect()
 }
 
 #[cfg(test)]
@@ -242,6 +249,8 @@ mod tests {
             ),
             ("What does § 14 SGB 11 say?", "§ 14 sgb 11"),
             ("Show me L-2, s. 128.", "l-2, s. 128"),
+            ("Zitiere § 1 AÜG", "§ 1 aüg"),
+            ("Zitiere § 1 AÜG", "§ 1 aÜg"),
             ("Cap. 112 Sch. 8 please", "cap. 112 sch. 8"),
             (
                 "所得税法第七十八条の全文を見せてください",
