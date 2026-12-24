@@ -71,7 +71,7 @@ domain gate the engine returns `detected_domain: null` and an empty result set.
 The two halves see different things. Centroid similarity alone cannot reject a plumbing question asked in Indonesian,
 because it tracks language, not subject. Lexical evidence alone cannot reject an English general-knowledge
 question, because English function words occur in every corpus. ! Neither separates cleanly: on `std` the gate
-refuses 182 of 236 off-topic questions and 7 of 181 real ones asked in a person's own words (`EVAL.md` §3).
+refuses 177 of 236 off-topic questions and 3 of 181 real ones asked in a person's own words (`EVAL.md` §3).
 
 **A question about a country no domain serves** passes both halves: "What is the minimum
 wage in Australia?" is a legal question, and every labour code holds its words. **Stopped by**

@@ -79,7 +79,7 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
   centroid is an average whose height depends on how the corpus was clustered) and
   **lexical evidence** (the share of the question the domain's top documents hold). The floor
   is the domain's own when its `corpus_meta.gate` holds one (`ravel db calibrate`), else
-  `DOMAIN_FLOOR`. ! No `std` domain holds one since the rebuild of 2026-12-12, so all 20 use 0.52
+  `DOMAIN_FLOOR`. ! No `std` domain holds one since the rebuild of 2026-12-12, so all 20 use one, 0.51
   (`SCALING.md` §4).
 - **Selection** (`domains::select`). If no domain serves, the reply is empty with
   `detected_domain: null`; nothing is guessed. On `std` (`DOMAIN_RANK=evidence`) the gates decide only

@@ -158,7 +158,9 @@ services:
       REWORDING_WEIGHT: ${REWORDING_WEIGHT:-1.0}
       REWORDING_COSINE: ${REWORDING_COSINE:-best}
       CANARY_MIN_COSINE: ${CANARY_MIN_COSINE:-0.98}
-      DOMAIN_FLOOR: ${DOMAIN_FLOOR:-0.52}
+      # 0.51: 4 of 7 human questions refused at 0.52 are served, all found in the first 5, for 5 of 236
+      # off-topic ones (docs/eval/EVAL.md §3).
+      DOMAIN_FLOOR: ${DOMAIN_FLOOR:-0.51}
       DOMAIN_LEXICAL_FLOOR: ${DOMAIN_LEXICAL_FLOOR:-0.0}
       GATE_SAMPLE: ${GATE_SAMPLE:-5}
       MAX_PROVENANCE_IDS: ${MAX_PROVENANCE_IDS:-50}

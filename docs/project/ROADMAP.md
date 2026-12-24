@@ -11,12 +11,12 @@
 | | now |
 |---|---|
 | served | database `std`: 20 domains, 14 jurisdictions, 9.8M chunks, one engine (`ARCHITECTURE.md` §6) |
-| Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.1 / 83.1 / 88.0 / 90.0 / 91.6** (the question alone 90.4 @25) |
-| 181 human questions, as an agent asks | **65.7 / 78.5 / 84.0 / 85.6 / 86.7** (the question alone 49.2 @25) |
+| Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.2 / 83.2 / 88.1 / 90.1 / 91.8** (the question alone 90.4 @25) |
+| 181 human questions, as an agent asks | **68.0 / 80.7 / 86.2 / 87.8 / 89.0** (the question alone 49.2 @25) |
 | best and worst article set @25 | Taiwan 99.3 · Germany 96.7 · EU 84.1 · France 80.0 |
 | an agent through Vera cites | 86.9% of the provisions of the 181 (`HUMAN.md` §10); in rounds, on 2 vCPU / 8 GB, 95.2%, its quotations all word for word (§11) |
 | its conclusions, 40 answers read against the stored law | none wrong, 37 with nothing to add: a first pass, no lawyer (`HUMAN.md` §12) |
-| off-topic refused | 182 / 236 |
+| off-topic refused | 177 / 236 |
 | a search on `std`, 2 vCPU / 8 GB, 1 client | p50 1.5 s on a quiet machine, 145 MB read (`HARDWARE.md` §2); 919 ms on the whole workstation |
 | engine resident | 120 MB |
 
@@ -32,7 +32,7 @@ is not sure. ✗ 100%: some legal questions have no single right answer. How far
 | part | now | to reach 95% |
 |---|---|---|
 | Vera alone, the person's own words, @25 | 49.2 | ✗ the target: an agent rewords |
-| Vera alone, with an agent's rewordings, @25 | 86.7 | item 1 below |
+| Vera alone, with an agent's rewordings, @25 | 89.0 | item 1 below |
 | the agent finds the law, 181 questions | **86.9** of 283 provisions (85.2 before five labels were corrected); 94% of the answers cite one or more, 83% all | 23 of the 37 it misses, mostly supporting articles |
 | the same, 20 cases with a follow-up, 2 vCPU / 8 GB | **95.2** (59 of 62) | too few cases to call it reached |
 | its quotations are the law's words | **100** (513 of 513) | hold it |
@@ -73,9 +73,10 @@ embedding model (one model, very limited hardware).
 
 ## Next, in order
 
-1. **Recall@25 ≥ 95% on fresh questions, on the newest corpus.** Of the 24 human questions missed @25, 7 are
+1. **Recall@25 ≥ 95% on fresh questions, on the newest corpus.** Of the 20 human questions missed @25, 3 are
    refused, 8 are answered first from another corpus and 9 lose the article inside the right one (`EVAL.md` §3).
-2. **The gates.** No corpus carries its calibrated floor since the database was rebuilt (`SCALING.md` §4).
+2. **The gates.** One floor for all, 0.51, chosen on the questions it is judged on; no corpus carries its calibrated floor since the
+   database was rebuilt (`SCALING.md` §4). Fresh questions first.
 3. **The right corpus first:** German and Austrian law bring each other; Hong Kong, the UK and Canada lose
    questions to each other and to the US.
 4. **The advisory set's L2 and L4,** lower than on 2026-12-19 while L5 rose (`HUMAN.md` §7): which setting did it.

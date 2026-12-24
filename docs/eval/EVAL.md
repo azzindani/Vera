@@ -116,15 +116,30 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
-20 domains (`config/domains.std.json`), 9.8M chunks, on the settings served on `std`, 2026-12-24. Recall is of
+20 domains (`config/domains.std.json`), 9.8M chunks, on the settings served on `std`, 2026-12-25. Recall is of
 the labelled article. **The target is 95% @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 | | n | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|---|
-| **thirteen article sets, as an agent asks** (`cap100k`, 2 vCPU / 8 GB) | 1,897 | 74.1 | 83.1 | 88.0 | 90.0 | **91.6** |
+| **thirteen article sets, as an agent asks** (`floor51`, 2 vCPU / 8 GB) | 1,897 | 74.2 | 83.2 | 88.1 | 90.1 | **91.8** |
 | … the question alone (`all1220art3`) | 1,897 | 73.5 | 82.1 | 86.8 | 88.6 | 90.4 |
-| **human questions, as an agent asks** (`h1224read8k`) | 181 | 65.7 | 78.5 | 84.0 | 85.6 | **86.7** |
+| **human questions, as an agent asks** (`floor51`, 2 vCPU / 8 GB) | 181 | 68.0 | 80.7 | 86.2 | 87.8 | **89.0** |
 | … the question alone (`h1223fix`) | 181 | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
+
+**The gate's floor, 0.52 → 0.51** (2026-12-25). At 0.52 it refused 7 of the 181 human questions. The verdict of every gate for them, 252
+off-topic questions and 104 of the article sets (`explain_routing`), replayed at each floor:
+
+| `DOMAIN_FLOOR` | off-topic refused, of 252 | human refused, of 181 |
+|---|---|---|
+| 0.52 | 197 | 7 |
+| **0.51** | 187 | 3 |
+| 0.50 | 181 | 2 |
+| 0.48 | 155 | 2 |
+
+The nearest chunk, instead of the centroid or beside it, separates worse. Evaluated at 0.51 with rewordings: the four come back at 1st, 1st, 3rd and
+5th, `hk014` and `no029` too, nothing else falls below a cut-off, and off-topic refused goes from 182 to 177 of 236: a piano, coconut
+water, a camera lens, a ski race and learning Japanese are now answered with law. Questions on Singapore's and Australia's law come
+through as well, among those counted above. ! Chosen on these questions: it wants fresh ones.
 
 **On 2 vCPU / 8 GB** (`cap100k`, 2026-12-24 night; the shortlists served since, `dense60`, give the same at every cut-off: the two-step gate, the titles in an index and
 `NAMED_ARTICLE_CAP=100000`), as an agent asks. The thirteen sets went from 73.9 / 83.0 / 87.9 / 89.9 / 91.6 (`gate3`, the evening's
@@ -150,23 +165,23 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
   --set GATE_CLUSTERS=1
 ```
 
-**Per corpus**, both as an agent asks. Right domain 1,804 of 1,890 and 140 of 174; off-topic refused 182 of 236.
+**Per corpus**, both as an agent asks. Right domain 1,806 of 1,893 and 143 of 179; off-topic refused 177 of 236.
 
 | | article set @5/10/15/20/25 | off-topic refused | human @5/10/15/20/25 | n |
 |---|---|---|---|---|
-| Taiwan | 93.7/97.2/97.9/99.3/99.3 | 14/16 | 68.8/81.2/81.2/87.5/87.5 | 16 |
+| Taiwan | 93.7/96.5/97.9/99.3/99.3 | 13/16 | 75.0/87.5/87.5/93.8/93.8 | 16 |
 | Germany † | 91.7/95.0/95.9/96.7/96.7 | 8/16 | 82.4/94.1/94.1/94.1/94.1 | 17 |
-| Norway | 78.0/86.2/91.9/91.9/94.3 | 10/16 | 76.9/92.3/92.3/100/100 | 13 |
-| Austria | 84.6/87.7/90.8/90.8/93.8 | 12/16 | 84.6/92.3/92.3/92.3/92.3 | 13 |
-| UK | 70.1/85.5/93.2/93.2/93.2 | 14/16 | 53.8/53.8/69.2/69.2/69.2 | 13 |
-| Canada † | 79.8/88.6/92.1/93.0/93.0 | 9/11 | 61.5/76.9/76.9/76.9/76.9 | 13 |
-| Japan † | 72.6/80.7/84.4/88.9/92.6 | 13/16 | 70.6/88.2/100/100/100 | 17 |
-| Hong Kong | 77.9/87.8/88.5/90.8/91.6 | 15/16 | 50.0/58.3/58.3/58.3/58.3 | 12 |
-| US CFR † | 81.7/87.8/90.4/91.3/91.3 | 15/16 | 50.0/57.1/78.6/85.7/92.9 | 14 |
+| Norway | 78.9/87.0/92.7/92.7/95.1 | 9/16 | 76.9/92.3/92.3/100/100 | 13 |
+| Austria | 84.6/87.7/90.8/90.8/93.8 | 12/16 | 92.3/100/100/100/100 | 13 |
+| UK | 70.9/85.5/93.2/93.2/93.2 | 14/16 | 53.8/53.8/69.2/69.2/69.2 | 13 |
+| Canada † | 79.8/88.6/92.1/93.0/93.0 | 9/11 | 69.2/84.6/84.6/84.6/84.6 | 13 |
+| Japan † | 73.3/81.5/85.9/88.9/92.6 | 13/16 | 70.6/88.2/100/100/100 | 17 |
+| Hong Kong | 78.6/88.5/89.3/91.6/92.4 | 15/16 | 58.3/66.7/66.7/66.7/66.7 | 12 |
+| US CFR † | 80.9/87.8/90.4/91.3/91.3 | 15/16 | 50.0/57.1/78.6/85.7/92.9 | 14 |
 | Spain | 63.2/74.7/82.8/85.1/90.8 | 14/16 | 50.0/85.7/100/100/100 | 14 |
-| Indonesia (fresh) † | 65.2/76.9/84.8/88.0/90.4 | 35/49 | 75.0/81.2/87.5/87.5/93.8 | 16 |
+| Indonesia (fresh) † | 65.2/76.9/84.6/88.2/90.4 | 33/49 | 75.0/81.2/87.5/87.5/93.8 | 16 |
 | EU | 58.0/73.9/81.8/83.0/84.1 | 16/16 | 54.5/63.6/63.6/63.6/63.6 | 11 |
-| France (`fr_legi`) † | 60.0/68.8/73.6/78.4/80.0 | 7/16 | 66.7/83.3/83.3/83.3/83.3 | 12 |
+| France (`fr_legi`) † | 60.8/69.6/73.6/79.2/80.8 | 6/16 | 66.7/83.3/83.3/83.3/83.3 | 12 |
 
 † sent with a blind rewording. ! Indonesia pays for it at @5 (70.9 without) and gains at @25 (88.5 without).
 
@@ -227,6 +242,7 @@ the settings of its day.
 | `GATE_CLUSTERS=1`, `GATE_FULL_DOMAINS=6` | 12-24 | recall the same on 2,078 questions, for half the disk reads (1,311 → 635 MB a search). ! Without the domains of the question's language read in full it lost `de_w03`, `fr_w11` and `fr_h01` |
 | `GATE_SHORTLIST=20` | 12-25 | recall the same at every cut-off on 2,078 questions (`bits20`; one crossed one, `uk040` 6th → 2nd), off-topic refused 182 of 236 as before, for 613 → 272 MB a search |
 | `DENSE_SHORTLIST=60` | 12-25 | recall the same at every cut-off on 2,078 questions (`dense60`; none crossed one, six changed rank), refused 182 of 236 as before, for 255 → 145 MB a search |
+| `DOMAIN_FLOOR=0.51`, ✗ 0.52 | 12-25 | human 86.7 → 89.0, thirteen sets 91.6 → 91.8, off-topic refused 182 → 177 of 236 |
 
 ### Measured and not served
 

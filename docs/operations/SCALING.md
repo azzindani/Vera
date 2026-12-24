@@ -110,8 +110,8 @@ A new edition is a schema built beside the live one and swapped by rename (§7.9
 
 **The gates on `std` are not calibrated today.** The floors fitted on 2026-12-05 (0.46-0.60 by corpus) lived in the
 database that was rebuilt on 2026-12-12 and were not carried over: `corpus_meta.gate` is empty in all 20 schemas,
-the engine logs `domain gate · configuration`, and every domain uses `DOMAIN_FLOOR` 0.52. Every result since is
-measured that way.
+the engine logs `domain gate · configuration`, and every domain uses `DOMAIN_FLOOR`: 0.52 until 2026-12-25, 0.51 since
+(`EVAL.md` §3).
 
 **Selection by nearest chunk, ✗ nearest centroid.** A centroid is an average whose height
 depends on how its corpus was clustered. The nearest chunk in the probed clusters is a

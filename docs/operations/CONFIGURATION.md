@@ -303,7 +303,7 @@ dimensions and returns plausible nonsense rather than failing.
 | Variable | Default | Effect |
 |---|---|---|
 | `CANARY_MIN_COSINE` | `0.98` | startup vector-space check |
-| `DOMAIN_FLOOR` | `0.52` | nearest-centroid similarity below which the query is refused, for a corpus whose `corpus_meta.gate` holds no calibrated floor; on `std` that is all 20 (`SCALING.md` §4) · a property of the vector space, refit with the corpus |
+| `DOMAIN_FLOOR` | `0.52` | nearest-centroid similarity below which the query is refused, for a corpus whose `corpus_meta.gate` holds no calibrated floor; on `std` that is all 20 (`SCALING.md` §4) · a property of the vector space, refit with the corpus `std` serves 0.51 on 2 vCPU (`EVAL.md` §3) |
 | `DOMAIN_LEXICAL_FLOOR` | `0.0` (off) | minimum IDF-mass of the query the evidence must account for · off: it separates off-topic questions no better than a coin (AUC 0.52) and caused every false refusal · still reported in `progress` |
 | `GATE_SAMPLE` | `5` | how many sparse hits the lexical evidence pools over |
 

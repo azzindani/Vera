@@ -36,15 +36,15 @@ agreements and CNIL decisions; French and EU case law. **9.8M chunks**, 132 GB.
 
 | Recall, one search as an agent asks it | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|
-| 1,897 questions for one article, 13 corpora | 74.1 | 83.1 | 88.0 | 90.0 | **91.6** |
-| 181 situations in a person's own words | 65.7 | 78.5 | 84.0 | 85.6 | **86.7** |
+| 1,897 questions for one article, 13 corpora | 74.2 | 83.2 | 88.1 | 90.1 | **91.8** |
+| 181 situations in a person's own words | 68.0 | 80.7 | 86.2 | 87.8 | **89.0** |
 
 | | |
 |---|---|
 | an agent working through Vera cites | **86.9%** of the 283 provisions the 181 answers rest on |
 | and quotes them | 513 of 513 passages word for word (20 cases with a follow-up, on 2 vCPU / 8 GB) |
 | and concludes | the main conclusion holds in 40 of 40 answers, 37 with nothing to add (the same 20 cases, read by a model, ✗ a lawyer) |
-| off-topic questions refused | 182 / 236 |
+| off-topic questions refused | 177 / 236 |
 | p50 / p95, 1 client, 2 vCPU / 8 GB | 1.5 / 1.9 s on a quiet machine, 145 MB read a search; 8.1 / 13.0 s beside programs on every core, when it still read 600 MB (919 / 1,140 ms on the whole workstation) |
 | engine resident | 120 MB |
 
