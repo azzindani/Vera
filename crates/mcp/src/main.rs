@@ -366,6 +366,7 @@ impl Settings {
         p.named_article_chunks = parsed("NAMED_ARTICLE_CHUNKS", "positive integer", 2)?;
         p.cited_chunks = parsed("CITED_CHUNKS", "non-negative integer", p.cited_chunks)?;
         p.gate_shortlist = parsed("GATE_SHORTLIST", "non-negative integer", p.gate_shortlist)?;
+        p.dense_shortlist = parsed("DENSE_SHORTLIST", "non-negative integer", p.dense_shortlist)?;
         p.rewording_weight = parsed("REWORDING_WEIGHT", "positive number", p.rewording_weight)?;
         let cosine = parsed("REWORDING_COSINE", "first or best", "best".to_owned())?;
         p.rewording_best_cosine = match cosine.as_str() {

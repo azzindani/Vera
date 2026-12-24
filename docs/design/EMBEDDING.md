@@ -182,8 +182,20 @@ its own domain a question's best passage was among the first 60 for all 66; in t
 
 `GATE_SHORTLIST` counts them by the cluster: 20, so that a first look at one cluster reads 20 and a full gate 240. The copy is
 `chunk_bits` (`migrations/0012_chunk_bits.sql`): 2.0 GB for `std`, beside 25.5 GB. A search then reads 272 MB, ✗ 613 (six questions in six
-languages, `search_reads.py`), and recall is the same at every cut-off on 2,078 questions (`EVAL.md` §3); `std` serves it. The **arm** returns 60 and would want 480
-or more: it reads the full vectors, as before.
+languages, `search_reads.py`), and recall is the same at every cut-off on 2,078 questions (`EVAL.md` §3); `std` serves it. 
+
+The **arm** of a domain that is searched returns its best 20 (`PER_ARM_K`), and wants a longer list. 24 questions, their own domain:
+
+| shortlist | of the best 10 / 30, held | pages |
+|---|---|---|
+| none: every full vector | 100 / 100% | 7,857 |
+| 240 | 97.9 / 95.3% | 1,609 |
+| 480 | 99.2 / 98.1% | 2,570 |
+| **720** (`DENSE_SHORTLIST=60` a cluster) | 99.2 / 99.0% | 3,530 |
+| 960 | 99.2 / 99.3% | 4,490 |
+
+Of 287 questions 266 returned the very same at 480 and 278 at 720, and every cut-off was the same for both. 720 is served: on 2,078 questions
+none crossed a cut-off and six changed rank (`EVAL.md` §3), for 255 → 145 MB read a search.
 
 ! The `dense_512` and `dense_256` columns this was measured from have been
 **dropped**. The measurement is the asset; the columns were 525 MB of page cache

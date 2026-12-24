@@ -29,7 +29,7 @@ What breaks first, in order:
    4,000-9,000 pages in each corpus it gates: when they do not fit the cache, a search takes 4 s,
    ✗ 1 s (`HARDWARE.md` §3). Every domain's gate reads for every query, so the cost grows with the number of
    domains. The two-step gate halved it on `std`, 1,311 → 635 MB a search, and
-   a shortlist on one bit a dimension more than halved the rest, 613 → 272 on other questions (`GATE_CLUSTERS`, `GATE_SHORTLIST`,
+   a shortlist on one bit a dimension took 600 to about 145, the searched domains' own arm included (`GATE_CLUSTERS`, `GATE_SHORTLIST`, `DENSE_SHORTLIST`,
    `HARDWARE.md` §2): what still grows is one cluster a domain, and the domains that share the question's language, at a fifth of
    the pages.
 2. **BM25's index** leaves the page cache on an 8 GB box somewhere past ~30M rows (6.3 GB

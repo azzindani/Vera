@@ -45,7 +45,7 @@ agreements and CNIL decisions; French and EU case law. **9.8M chunks**, 132 GB.
 | and quotes them | 513 of 513 passages word for word (20 cases with a follow-up, on 2 vCPU / 8 GB) |
 | and concludes | the main conclusion holds in 40 of 40 answers, 37 with nothing to add (the same 20 cases, read by a model, ✗ a lawyer) |
 | off-topic questions refused | 182 / 236 |
-| p50 / p95, 1 client, 2 vCPU / 8 GB | 1.7 / 2.2 s on a quiet machine, 272 MB read a search; 8.1 / 13.0 s beside programs on every core, before its gates read less (919 / 1,140 ms on the whole workstation) |
+| p50 / p95, 1 client, 2 vCPU / 8 GB | 1.5 / 1.9 s on a quiet machine, 145 MB read a search; 8.1 / 13.0 s beside programs on every core, when it still read 600 MB (919 / 1,140 ms on the whole workstation) |
 | engine resident | 120 MB |
 
 The recall is the same on 2 vCPU / 8 GB as on the whole workstation. How each was measured: [docs/eval/EVAL.md](docs/eval/EVAL.md), [docs/eval/HUMAN.md](docs/eval/HUMAN.md). The target is 95% at @25 ([docs/project/ROADMAP.md](docs/project/ROADMAP.md)).

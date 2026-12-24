@@ -66,7 +66,18 @@ questions an engine:
 | 4 clients: p50 / p95 | 4.6 / 6.3 s | 4.1 / 6.0 s |
 
 Half the reading, and hardly a shorter median: with free cores and pages in memory, the reading was not what the median search waited
-for. Of what is still read, about half is the dense arm's full vectors in the domains searched.
+for.
+
+**So does the dense arm of a domain that is searched** (`DENSE_SHORTLIST=60`, the same morning), against the column above:
+
+| | gates alone shortlist | the dense arm too |
+|---|---|---|
+| asked for by the database, a search (six other questions in six languages) | 132-396 MB, mean 255 | **77-246 MB, mean 145** |
+| read from the disk, 1 / 4 clients | 170 / 113 MB | **86 / 82 MB** |
+| 1 client: p50 / p95 | 1.5 / 2.7 s | 1.5 / **1.9 s** |
+| 4 clients: p50 / p95 | 3.9 / 5.5 s | 3.6 / 5.8 s |
+
+What is left: the BM25 index 11-93 MB, `chunk_bits` 24-53, the full vectors 16-30.
 
 **Looking up a common article number** (`migrations/0011_article_titles.sql`, that evening). The lookup scores the title of every
 passage with that number, up to `NAMED_ARTICLE_CAP`. Read from an index that holds the titles, ✗ from each row, the same rows

@@ -85,6 +85,9 @@ pub struct Config {
     /// by one bit a dimension (`migrations/0012_chunk_bits.sql`), ✗ of every chunk in them.
     /// `0`, or a corpus without `chunk_bits`: all of them.
     pub gate_shortlist: usize,
+    /// `DENSE_SHORTLIST`: the same for the dense arm of a domain that is searched, which wants
+    /// its best `per_arm_k` and so a longer shortlist than a gate. `0`: every full vector.
+    pub dense_shortlist: usize,
     /// How many probed clusters go into one statement.
     ///
     /// ! A **latency** dial, ✗ a memory one. Measured engine peak RSS is flat
@@ -245,6 +248,7 @@ impl Default for Config {
             named_article_chunks: 2,
             cited_chunks: 10,
             gate_shortlist: 0,
+            dense_shortlist: 0,
             cluster_batch: 1,
             per_cluster_k: 20,
             per_arm_k: 20,
@@ -2373,6 +2377,15 @@ impl Pipeline {
     ) -> Result<Vec<store::Scored>, PipelineError> {
         let batch = self.cfg.cluster_batch.max(1);
         let ids: Vec<i32> = probed.iter().map(|(id, _)| *id).collect();
+        // ! One call over every probed cluster: a shortlist is a share of them together, and
+        // read apart, the nearest clusters would get no more of it than the farthest.
+        if self.cfg.dense_shortlist > 0 {
+            let per_cluster = i64::try_from(self.cfg.dense_shortlist).unwrap_or(i64::MAX);
+            return Ok(self
+                .ops
+                .nearest_in_clusters(&ids, qvec, self.cfg.per_arm_k, per_cluster)
+                .await?);
+        }
         let mut dense: Vec<store::Scored> = Vec::new();
         for window in ids.chunks(batch) {
             // ! per_cluster_k × the window, ✗ per_cluster_k. The store applies
