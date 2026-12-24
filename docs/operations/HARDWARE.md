@@ -28,7 +28,7 @@ Ravel corpus declares: canary cosine 1.00000.
 7,680 MB, no swap; every test runs here). Human questions, new to the embedder. The two gates took turns in blocks of
 5 and of 12 (`harness/ab_engines.py speed`), because other programs were using the workstation: what slows one slows both.
 
-| | every gate in full | two-step gate, served since that evening (`GATE_CLUSTERS=1`) |
+| | every gate in full | two-step gate (`GATE_CLUSTERS=1`) |
 |---|---|---|
 | asked for by the database, a search (`harness/search_reads.py`, the same 5 questions) | 1,122-1,502 MB, mean 1,311 | **500-826 MB, mean 635** |
 | read from the disk, read-ahead included, 1 / 4 clients | 2,163 / 2,112 MB | **1,038 / 1,147 MB** |
@@ -53,6 +53,20 @@ the workstation does: `EVAL.md` §3.
 **The work is the gates', ✗ the answer's.** The pages are spread almost evenly over the 20 domains (40-103 MB each),
 though at most 3 are searched: every gate reads the vectors of 12 clusters to find its nearest chunk. The two-step gate
 reads one cluster everywhere and all twelve only in the six domains that may win, and in those the question names or whose language it is in.
+
+**A gate shortlists on one bit a dimension** (`GATE_SHORTLIST=20`, `chunk_bits`, served since 2026-12-25; `EMBEDDING.md` §6). The two-step
+gate with and without it, on a quieter workstation with an embedding job on its GPU; the speeds in blocks taking turns, 30 and 48
+questions an engine:
+
+| | full vectors | shortlist, then full vectors |
+|---|---|---|
+| asked for by the database, a search (six new questions in six languages) | 492-842 MB, mean 613 | **128-401 MB, mean 272** |
+| read from the disk, 1 / 4 clients | 338 / 334 MB | **197 / 207 MB** |
+| 1 client: p50 / p95 | 1.7 / 3.1 s | 1.7 / **2.2 s** |
+| 4 clients: p50 / p95 | 4.6 / 6.3 s | 4.1 / 6.0 s |
+
+Half the reading, and hardly a shorter median: with free cores and pages in memory, the reading was not what the median search waited
+for. Of what is still read, about half is the dense arm's full vectors in the domains searched.
 
 **Looking up a common article number** (`migrations/0011_article_titles.sql`, that evening). The lookup scores the title of every
 passage with that number, up to `NAMED_ARTICLE_CAP`. Read from an index that holds the titles, ✗ from each row, the same rows

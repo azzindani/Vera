@@ -125,6 +125,8 @@ services:
       DOMAIN_LEXICAL_WEIGHT: "0.05"
       DOMAIN_RANK: evidence
       GATE_CLUSTERS: ${GATE_CLUSTERS:-1}
+      # Needs migrations/0012_chunk_bits.sql, as all of std has; a schema without it is read in full.
+      GATE_SHORTLIST: ${GATE_SHORTLIST:-20}
       DOMAIN_LANGUAGE_BONUS: "0.05"
       DOMAIN_BASELINE_WEIGHT: "0.75"
       DENSE_TAIL_FROM: "10"

@@ -17,7 +17,7 @@
 | an agent through Vera cites | 86.9% of the provisions of the 181 (`HUMAN.md` §10); in rounds, on 2 vCPU / 8 GB, 95.2%, its quotations all word for word (§11) |
 | its conclusions, 40 answers read against the stored law | none wrong, 37 with nothing to add: a first pass, no lawyer (`HUMAN.md` §12) |
 | off-topic refused | 182 / 236 |
-| a search on `std`, 2 vCPU / 8 GB, 1 client | p50 2.8 s on a fairly quiet machine, about 635 MB read (`HARDWARE.md` §2); 919 ms on the whole workstation |
+| a search on `std`, 2 vCPU / 8 GB, 1 client | p50 1.7 s on a quiet machine, 272 MB read (`HARDWARE.md` §2); 919 ms on the whole workstation |
 | engine resident | 120 MB |
 
 Per set, and what each setting was worth: `EVAL.md` §3.
@@ -58,6 +58,7 @@ Those of the engine itself, measured on Indonesia's 1.7M corpus (holdout in brac
 | **a later round** inside the first laws found, the tail ordered by dense distance | thirteen sets 89.7 → 90.1 @25 |
 | **rewordings**: up to 3 the agent sends, each searched and fused | human questions 49.2 → 86.7 @25 |
 | **a gate that looks twice**: one cluster in every domain, then all twelve in the six best, the named and those of the question's language | recall the same on 2,078 questions, disk reads 1,311 → 635 MB a search |
+| **a gate that shortlists on one bit a dimension** (`migrations/0012_chunk_bits.sql`) | recall the same on 2,078 questions, 613 → 272 MB read a search, 2.0 GB of disk |
 | **the titles of a common article number in an index** (`migrations/0011_article_titles.sql`), and up to 100,000 of them compared, ✗ 20,000 | 14,420 → 458 pages for a 第三条; of 31 questions naming such a number, @5 87.1 → 96.8, @25 96.8 → 100 |
 | **reads in a lane of their own** | `read_chunk` beside six searching clients p50 7.9 → 0.3 s |
 | **embedder**: instruction prefix cached, token table narrowed, an LRU of 1,024 questions | 1 client warm p50 445 → 321-349 ms, pinned, 1.7M; vectors unchanged |
@@ -80,10 +81,9 @@ embedding model (one model, very limited hardware).
 4. **The advisory set's L2 and L4,** lower than on 2026-12-19 while L5 rose (`HUMAN.md` §7): which setting did it.
 5. **Pages to open** for Canada, the French bulk archives and Indonesia's dataset paths (`HUMAN.md` §8).
 6. **Case-law questions,** so that serving judgments can be measured at all, and questions for the CNIL's decisions.
-7. **Less work a search, on 2 vCPU / 8 GB.** Full vectors are 77-87% of what a search reads, most of it for the gates. Next: a copy
-   with one bit a dimension, 1/16 of the size, that shortlists 60 passages a gate, whose full vectors then decide; it kept the
-   best passage for 66 of 66 questions (`EMBEDDING.md` §6). Then four clients at once, p50 12-15 s, still too long for an
-   agent that sends several searches together.
+7. **Less work a search, on 2 vCPU / 8 GB.** Two changes to the gates each more than halved it, at the same recall (above). Next: the dense
+   arm of the domains searched, about half of what is left, on the same one-bit copy with a longer shortlist (`EMBEDDING.md` §6),
+   and the BM25 index that every gate's lexical half reads.
 8. **Reviewed by a domain expert**: the conclusions (`rounds20-gate3-conclusions.jsonl`, 40 answers) and the labels
    (`review-001.csv`, 120 cases); 0 reviewed.
 9. **PostgreSQL 19** (`POSTGRES.md`).

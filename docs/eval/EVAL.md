@@ -174,9 +174,9 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
 found, all 277 first**. Left: a schedule stored without an article (`Cap. 112 Sch. 8`) and `UU 25/2007 Pasal 12`,
 which the Indonesian lookup misses.
 
-**Speed and work** (`harness/load_test.py`, human questions, 60 requests, 2026-12-24), on 2 vCPU / 8 GB about 635 MB
-asked of the disk a search, p50 / p95 **2.8 / 3.6 s** at 1 client on a fairly quiet machine and 8.1 / 13.0 s beside programs on every
-core, none refused (`HARDWARE.md` §2). On the whole workstation,
+**Speed and work** (`harness/load_test.py`, human questions, 60 requests, 2026-12-24), on 2 vCPU / 8 GB about 272 MB
+read a search, p50 / p95 **1.7 / 2.2 s** at 1 client and 4.1 / 6.0 s at 4 on a quiet machine (`ab_engines.py speed`, 2026-12-25), none refused
+(`HARDWARE.md` §2; beside programs on every core, the day before, 8.1 / 13.0 s at 1). On the whole workstation,
 warm: **919 / 1,140 ms** at 1 client, **1,536 / 2,156 ms** at 4, none refused. When the machine is short of memory
 the same engine took 4 s (`HARDWARE.md` §3). Twelve clients asking without pause: 16 of 60 refused at the served
 wait of 15 s, 52 at 2 s.
@@ -225,6 +225,7 @@ the settings of its day.
 | `READ_CONCURRENCY=4` | 12-24 | recall cannot move; `read_chunk` beside six clients 7.9 → 0.3 s, and 1 of 477 calls of two agents refused, ✗ 21 of 460 |
 | `NAMED_ARTICLE_CAP=100000`, with `migrations/0011_article_titles.sql` | 12-24 | 31 questions naming an article number past 20,000 passages, asked alone: 87.1/93.5/96.8/96.8/96.8 → 96.8/96.8/100/100/100, none lower (measured at 130,000) |
 | `GATE_CLUSTERS=1`, `GATE_FULL_DOMAINS=6` | 12-24 | recall the same on 2,078 questions, for half the disk reads (1,311 → 635 MB a search). ! Without the domains of the question's language read in full it lost `de_w03`, `fr_w11` and `fr_h01` |
+| `GATE_SHORTLIST=20` | 12-25 | recall the same at every cut-off on 2,078 questions (`bits20`; one crossed one, `uk040` 6th → 2nd), off-topic refused 182 of 236 as before, for 613 → 272 MB a search |
 
 ### Measured and not served
 

@@ -93,6 +93,8 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
 - **A gate may look twice** (`GATE_CLUSTERS`; `std` serves 1). The nearest cluster of every domain first, then all twelve in the
   best `GATE_FULL_DOMAINS` and in those the query names or whose language it is in: half the disk reads for the same recall on
   2,078 questions (`EVAL.md` §3). ! The language is no nicety: after one cluster the asker's own country ranked 8th and 13th, and was lost.
+- **A gate reads few full vectors** (`GATE_SHORTLIST`; `std` serves 20 a cluster). It ranks its clusters' chunks on one bit a dimension
+  (`chunk_bits`) and takes the full vectors of the nearest alone, so its score stays the exact cosine (`EMBEDDING.md` §6).
 - **One query, several domains** (`DOMAINS_PER_QUERY` > 1). After the winner come the
   domains the query **names** (`"jurisdiction": ["Japan", "Japanese", "日本"]`), searched
   even when their own gate refuses, then the domains within `DOMAIN_MARGIN` of the winner's
@@ -238,6 +240,6 @@ mutated in place (§7.9).
  8. agent  → writes prose, appends the citation block
 ```
 
-Measured on `std` (20 domains, 9.8M chunks), one client: p50 2.8 s and p95 3.6 s on 2 vCPU / 8 GB, 8.1 and 13.0 s beside programs on every core, where a search
-asks the disk for about 635 MB (1.3 GB with every gate in full); 919 ms and 1,140 ms on the whole workstation (`HARDWARE.md` §2). Asking every gate is part of
+Measured on `std` (20 domains, 9.8M chunks), one client: p50 1.7 s and p95 2.2 s on 2 vCPU / 8 GB on a quiet machine, where a search
+reads about 272 MB (613 before the gates shortlisted, 1.3 GB with every gate in full); 919 ms and 1,140 ms on the whole workstation (`HARDWARE.md` §2). Asking every gate is part of
 every query, so latency grows with the number of domains (`SCALING.md` §4).

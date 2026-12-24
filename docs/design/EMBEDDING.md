@@ -181,8 +181,8 @@ its own domain a question's best passage was among the first 60 for all 66; in t
 | 480 | 466 | 0.002 | 2,560 |
 
 `GATE_SHORTLIST` counts them by the cluster: 20, so that a first look at one cluster reads 20 and a full gate 240. The copy is
-`chunk_bits` (`migrations/0012_chunk_bits.sql`): 2.0 GB for `std`, beside 25.5 GB. A search then reads 272 MB, ✗ 613 (six questions in five
-languages, `search_reads.py`), and 287 questions returned the very same results (`ab_engines.py`). The **arm** returns 60 and would want 480
+`chunk_bits` (`migrations/0012_chunk_bits.sql`): 2.0 GB for `std`, beside 25.5 GB. A search then reads 272 MB, ✗ 613 (six questions in six
+languages, `search_reads.py`), and recall is the same at every cut-off on 2,078 questions (`EVAL.md` §3); `std` serves it. The **arm** returns 60 and would want 480
 or more: it reads the full vectors, as before.
 
 ! The `dense_512` and `dense_256` columns this was measured from have been
