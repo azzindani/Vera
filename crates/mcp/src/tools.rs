@@ -139,7 +139,7 @@ pub fn definitions(registry: &contract::Registry) -> Vec<Value> {
         }),
         json!({
             "name": "read_chunk",
-            "description": "Read a passage in full before relying on it; page via next_offset. `referred_to_by` lists the passages that point back to it (its exceptions, conditions, consequences).",
+            "description": "Read a passage in full before relying on it; page via next_offset.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
