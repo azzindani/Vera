@@ -25,21 +25,32 @@ Ravel corpus declares: canary cosine 1.00000.
 ## 2. Today · `std`, 20 domains, 9.8M chunks · 2026-12-24
 
 **On 2 vCPU / 8 GB, the box Vera is for** (`docker-compose.std-2cpu.yml`: the three containers on one pair of cores,
-7,680 MB, no swap; every test runs here). ! The workstation was compiling shaders on the same cores for part of the
-run, so the times are an upper bound; a quiet repeat, and 4 clients, are still to do. 60 human questions, new to the
-embedder, `load_test.py std2cpu-1c 1 60`:
+7,680 MB, no swap; every test runs here). Human questions, new to the embedder. The two gates took turns in blocks of
+5 and of 12 (`harness/ab_engines.py speed`), because other programs were using the workstation: what slows one slows both.
 
-| 1 client | |
-|---|---|
-| served | 60 / 60 |
-| p50 / p90 / p95 / max | **6.3 / 8.8 / 9.5 / 12.0 s** |
-| memory at most: database, embedder, engine | 3,122, 2,722, 122 MiB of 3,584, 3,584, 512; none killed or restarted |
-| read from the database's files, a search (`harness/search_reads.py`, 4 questions) | **1.2-1.4 GB**, 89-94% of it vectors; 1.1-1.3 GB since the two case-law gates are asked only when named (3 questions) |
+| | every gate in full (served) | two-step gate (`GATE_CLUSTERS=1`) |
+|---|---|---|
+| 1 client, 30 questions each: p50 / p95 / max | 3.8 / 5.1 / 6.4 s | **2.8 / 3.6 / 3.6 s** |
+| 4 clients, 48 each: p50 / p95 / max | 15.2 / 33.6 / 34.6 s | **11.6 / 28.3 / 29.9 s** |
+| read from the disk, a search, read-ahead included: 1 / 4 clients | 1,840 / 1,766 MB | **835 / 920 MB** |
+| asked for by the database, a search (`harness/search_reads.py`) | 1,157-1,223 MB (2 questions) | **506-547 MB** (3) |
+
+None refused. Memory at the end: database 2,905, embedder 2,753, engine 110 MiB of 3,584, 3,584, 512. ! Times move with the
+disk: the same 60 questions, one gate's whole run after the other's, gave p50 11.2 and 3.4 s an hour earlier, on a disk the
+database waited for 80% of the time. The bytes do not move.
 
 **The work is the gates', ✗ the answer's.** The pages are spread almost evenly over the 20 domains (40-103 MB each),
-though at most 3 are searched: every gate reads the vectors of 12 clusters to find its nearest chunk. That is what to
-make smaller. Two agents at work (`HUMAN.md` §11) took 13.5 s a search at p50 and 35.7 s at p95, and had 21 of 460
-calls refused at capacity, 8 of them `read_chunk`, which costs little and waits in the same queue as the searches.
+though at most 3 are searched: every gate reads the vectors of 12 clusters to find its nearest chunk. The two-step gate
+reads one cluster everywhere and all twelve only in the six domains that may win, and in those the question names.
+
+**Opening a passage waits for no search** (`READ_CONCURRENCY`). Two agents at work (`HUMAN.md` §11) had 21 of 460 calls
+refused at capacity, 8 of them `read_chunk`, which costs little and waited in the searches' queue. With 6 clients searching
+and a passage opened every 2 s, 36 searches an engine, taking turns:
+
+| `read_chunk` | one queue | a lane of its own |
+|---|---|---|
+| p50 / p95 / max | 7.9 / 8.6 / 8.6 s | **0.3 / 0.6 / 1.0 s** |
+| the searches beside it, p50 / p95 | 12.2 / 19.5 s | 13.6 / 18.2 s |
 
 **On the whole workstation**, for tuning: the deployed stack, **unpinned**, with a GPU embedding job on the same box: `vera-std` (engine), `vera-db` (Postgres 16,
 `shared_buffers` 4 GB, `docker-compose.std.yml`) and `vera-embed`. The served settings: up to 3 domains a query, 12

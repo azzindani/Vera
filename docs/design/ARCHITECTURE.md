@@ -237,6 +237,6 @@ mutated in place (§7.9).
  8. agent  → writes prose, appends the citation block
 ```
 
-Measured on `std` (20 domains, 9.8M chunks), one client: p50 6.3 s and p95 9.5 s on 2 vCPU / 8 GB, where a search
-reads 1.2-1.4 GB from the disk; 919 ms and 1,140 ms on the whole workstation (`HARDWARE.md` §2). Asking every gate is part of
+Measured on `std` (20 domains, 9.8M chunks), one client: p50 3.8 s and p95 5.1 s on 2 vCPU / 8 GB, where a search
+asks the disk for about 1.2 GB (0.5 with `GATE_CLUSTERS=1`); 919 ms and 1,140 ms on the whole workstation (`HARDWARE.md` §2). Asking every gate is part of
 every query, so latency grows with the number of domains (`SCALING.md` §4).

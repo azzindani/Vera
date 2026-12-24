@@ -17,7 +17,7 @@
 | an agent through Vera cites | 86.9% of the provisions of the 181 (`HUMAN.md` §10); in rounds 92-95%, its quotations 99% word for word (§11) |
 | its conclusions, 40 answers read against the stored law | none wrong, 34 with nothing to add: a first pass, no lawyer (`HUMAN.md` §12) |
 | off-topic refused | 182 / 236 |
-| a search on `std`, 2 vCPU / 8 GB, 1 client | p50 6.3 s, 1.2-1.4 GB read (`HARDWARE.md` §2); 919 ms on the whole workstation |
+| a search on `std`, 2 vCPU / 8 GB, 1 client | p50 3.8 s, about 1.2 GB read (`HARDWARE.md` §2); 919 ms on the whole workstation |
 | engine resident | 120 MB |
 
 Per set, and what each setting was worth: `EVAL.md` §3.

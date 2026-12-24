@@ -164,8 +164,9 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
 found, all 277 first**. Left: a schedule stored without an article (`Cap. 112 Sch. 8`) and `UU 25/2007 Pasal 12`,
 which the Indonesian lookup misses.
 
-**Speed and work** (`harness/load_test.py`, human questions, 60 requests, 2026-12-24), on 2 vCPU / 8 GB, 1 client: p50
-/ p95 **6.3 / 9.5 s**, none refused, **1.2-1.4 GB read a search** (`harness/search_reads.py`). On the whole workstation,
+**Speed and work** (`harness/load_test.py`, human questions, 60 requests, 2026-12-24), on 2 vCPU / 8 GB, p50
+/ p95 **3.8 / 5.1 s** at 1 client and **15.2 / 33.6 s** at 4, none refused, about 1.2 GB asked of the disk a search; with the
+two-step gate 2.8 / 3.6 s, 11.6 / 28.3 s and 0.5 GB (`HARDWARE.md` §2). On the whole workstation,
 warm: **919 / 1,140 ms** at 1 client, **1,536 / 2,156 ms** at 4, none refused. When the machine is short of memory
 the same engine took 4 s (`HARDWARE.md` §3). Twelve clients asking without pause: 16 of 60 refused at the served
 wait of 15 s, 52 at 2 s.
