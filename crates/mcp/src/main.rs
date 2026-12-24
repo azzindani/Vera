@@ -1806,6 +1806,25 @@ async fn read_chunk(pipe: &Pipeline, args: &Value, limits: Limits) -> Value {
                     referrers.len()
                 ));
             }
+            // ! Only where this passage's own text ends: before that, `next_offset` is next.
+            let next_part = if p.next_offset.is_some() {
+                None
+            } else {
+                match pipe.next_part(&p.row.id).await {
+                    Ok(next) => next,
+                    Err(e) => {
+                        eprintln!("read_chunk \u{b7} next_part \u{b7} {e}");
+                        progress.push("whether the provision goes on could not be read".to_owned());
+                        None
+                    }
+                }
+            };
+            if next_part.is_some() {
+                progress.push(
+                    "the provision goes on in another passage: read_chunk the id in `next_part`"
+                        .to_owned(),
+                );
+            }
             let mut out = json!({
                 "success": true,
                 "op": "read_chunk",
@@ -1820,6 +1839,9 @@ async fn read_chunk(pipe: &Pipeline, args: &Value, limits: Limits) -> Value {
                 "progress": progress,
                 "token_estimate": 0,
             });
+            if let Some(next) = next_part {
+                out["next_part"] = json!(next);
+            }
             if !referrers.is_empty() {
                 out["referred_to_by"] = referrers.iter().map(referrer).collect();
             }

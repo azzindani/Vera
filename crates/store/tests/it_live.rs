@@ -470,5 +470,7 @@ async fn what_refers_to_a_passage_is_bounded_and_never_the_passage_itself() {
         assert!(i64::try_from(found.len()).expect("small") <= total);
         assert!(found.iter().all(|r| r.id != h.id));
         assert_eq!(ops.referring(&h.id, 0).await.expect("off").0, []);
+        let next = ops.next_part(&h.id).await.expect("next_part");
+        assert_ne!(next.as_deref(), Some(h.id.as_str()));
     }
 }

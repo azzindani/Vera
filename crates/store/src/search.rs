@@ -430,6 +430,34 @@ impl SearchOps {
         Ok((out, total))
     }
 
+    /// The passage the provision of `id` goes on in: the next one of its document, when it
+    /// carries the same citation. `None` at a provision's end, and without citations.
+    ///
+    /// ! A long provision is several chunks under one citation, and reading one to its end
+    /// looked like reading it all: an agent read the first of the three parts of `C-26,
+    /// Schedule VI`, and the deadlines it then could not find stand in the second.
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn next_part(&self, id: &str) -> Result<Option<String>, StoreError> {
+        if self.identifier_column().await? != "identifier" {
+            return Ok(None);
+        }
+        let c = self.client().await?;
+        let row = c
+            .query_opt(
+                "SELECT n.id
+                 FROM chunks c
+                 JOIN LATERAL (SELECT id, identifier FROM chunks
+                               WHERE doc_id = c.doc_id AND seq > c.seq
+                               ORDER BY seq LIMIT 1) n ON true
+                 WHERE c.id = $1 AND c.doc_id <> '' AND n.identifier = c.identifier",
+                &[&id],
+            )
+            .await?;
+        Ok(row.map(|r| r.get(0)))
+    }
+
     async fn has_currency(&self) -> Result<bool, StoreError> {
         if let Some(v) = self.currency.get() {
             return Ok(*v);

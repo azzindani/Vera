@@ -2739,6 +2739,14 @@ impl Pipeline {
             .map(|row| page(row, offset, max_chars)))
     }
 
+    /// The passage the provision of chunk `id` goes on in (`next_part`), if any.
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn next_part(&self, id: &str) -> Result<Option<String>, PipelineError> {
+        Ok(self.ops.next_part(id).await?)
+    }
+
     /// The passages that refer to chunk `id` (`referred_to_by`), and how many do in all.
     ///
     /// # Errors
