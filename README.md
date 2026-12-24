@@ -36,7 +36,7 @@ agreements and CNIL decisions; French and EU case law. **9.8M chunks**, 132 GB.
 
 | Recall, one search as an agent asks it | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|
-| 1,897 questions for one article, 13 corpora | 74.0 | 83.1 | 87.9 | 89.9 | **91.6** |
+| 1,897 questions for one article, 13 corpora | 74.1 | 83.1 | 88.0 | 90.0 | **91.6** |
 | 181 situations in a person's own words | 65.7 | 78.5 | 84.0 | 85.6 | **86.7** |
 
 | | |

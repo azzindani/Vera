@@ -121,16 +121,19 @@ the labelled article. **The target is 95% @25 on the fresh questions, on the new
 
 | | n | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|---|
-| **thirteen article sets, as an agent asks** (`all1224cite`) | 1,897 | 74.0 | 83.1 | 87.9 | 89.9 | **91.6** |
+| **thirteen article sets, as an agent asks** (`cap100k`, 2 vCPU / 8 GB) | 1,897 | 74.1 | 83.1 | 88.0 | 90.0 | **91.6** |
 | … the question alone (`all1220art3`) | 1,897 | 73.5 | 82.1 | 86.8 | 88.6 | 90.4 |
 | **human questions, as an agent asks** (`h1224read8k`) | 181 | 65.7 | 78.5 | 84.0 | 85.6 | **86.7** |
 | … the question alone (`h1223fix`) | 181 | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
 
-**On 2 vCPU / 8 GB with the two-step gate** (`gate3`, 2026-12-24 evening), as an agent asks: the human questions
-**65.7 / 78.5 / 84.0 / 85.6 / 86.7**, 180 of 181 at the very same rank; the thirteen sets 73.9 / 83.0 / 87.9 / 89.9 / **91.6**, off-topic
-refused 182 of 236. Two of 2,078 crossed a cut-off (`compare_runs.py`), neither by the gate: with every gate read in full the
-stack gives both the same rank. `jp002` lost its article lookup to the 15 s statement timeout while other programs used
-every core, and is 4th again when asked alone; `us113` is 7th, ✗ 3rd, on the image of the older run too, unexplained.
+**On 2 vCPU / 8 GB, as served** (`cap100k`, 2026-12-24 night: the two-step gate, the titles in an index and
+`NAMED_ARTICLE_CAP=100000`), as an agent asks. The thirteen sets went from 73.9 / 83.0 / 87.9 / 89.9 / 91.6 (`gate3`, the evening's
+run) to **74.1 / 83.1 / 88.0 / 90.0 / 91.6**, off-topic refused 182 of 236 both times. Seven of 1,897 crossed a cut-off
+(`compare_runs.py`): `fr009` 15th → 1st, `jp007` 19th → 3rd, `jp002` 19th → 4th, which name an article; `jp132`, `s595` up and `s765`,
+`tw143` down stand at the same rank on the older engine too, asked again: the database was vacuumed between the runs, ✗ the engine.
+The human questions gave 65.2 / 77.9 / 84.0 / 85.6 / 86.7 in that run, ✗ 65.7 / 78.5 / 84.0 / 85.6 / 86.7: `ca_w09` fell from 1st to 11th
+and is 1st on both engines when asked again. Two statements of the later round inside documents had run past 15 s while other programs
+used every core, the likely cause. `us113`, 7th here and 3rd on the workstation, is unexplained.
 
 *As an agent asks* is the question with rewordings beside it, as 180 of 181 first searches of the agent test had
 (`HUMAN.md` §10). On the human set they are the agents' own, written before Vera had answered
@@ -220,6 +223,7 @@ the settings of its day.
 | `REFERRED_BY_MAX=12`, `next_part` | 12-24 | no search changed (36 of 36 queries); an agent reads the exceptions and the rest of a provision (`HUMAN.md` §12) |
 | case-law gates asked only when named | 12-24 | 18 gates a search, ✗ 20; the same domains |
 | `READ_CONCURRENCY=4` | 12-24 | recall cannot move; `read_chunk` beside six clients 7.9 → 0.3 s, and 1 of 477 calls of two agents refused, ✗ 21 of 460 |
+| `NAMED_ARTICLE_CAP=100000`, with `migrations/0011_article_titles.sql` | 12-24 | 31 questions naming an article number past 20,000 passages, asked alone: 87.1/93.5/96.8/96.8/96.8 → 96.8/96.8/100/100/100, none lower (measured at 130,000) |
 | `GATE_CLUSTERS=1`, `GATE_FULL_DOMAINS=6` | 12-24 | recall the same on 2,078 questions, for half the disk reads (1,311 → 635 MB a search). ! Without the domains of the question's language read in full it lost `de_w03`, `fr_w11` and `fr_h01` |
 
 ### Measured and not served
@@ -239,7 +243,6 @@ the settings of its day.
 | `DOMAIN_NAMED=legal`, floor 0.62 | one question gained, one off-topic question served |
 | `DOMAIN_NAMED_BONUS` 0.1 | Austria @20 90.0 → 86.9: "die EU-Richtlinie" lifts EU law above Austria's |
 | `DOMAINS_PER_QUERY=5`, margin 0.10 | 86.6 → 86.0: more domains admit more that outranks the answer |
-| `NAMED_ARTICLE_CAP` above 20,000 | one question @25, for an index on the title in every schema |
 | a gate that lexical evidence alone may pass | serves 3 refused real questions and 3 more off-topic ones |
 
 `fr_cnil` is served and no set asks it anything: its cost is one French question, its gain unmeasured.

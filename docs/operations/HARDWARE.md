@@ -65,7 +65,9 @@ in all 15 domains that have it (pages of 8 kB, one number, at most 20,000 passag
 
 The indexes take 1.5 GB, 698 MB of it `fr_jorf`'s. Counting which of the question's 23 pairs of characters a title holds took
 1,252 ms over 14,825 titles in memory, 406 since each pair is one `strpos`. The 136 test questions that name an article return the
-same as before (`ab_engines.py`).
+same as before (`ab_engines.py`). So the cap could go from 20,000 to 100,000 and still read less than before: jp's 一 543 →
+2,222 pages, 114 → 388 ms; fr_legi's 2 346 → 1,561, 69 → 268 ms; fr_jorf's 1, 324,084 passages of which it sees 100,000,
+1,139 → 5,952, 158 → 827 ms.
 
 **Opening a passage waits for no search** (`READ_CONCURRENCY`). Two agents at work (`HUMAN.md` §11) had 21 of 460 calls
 refused at capacity, 8 of them `read_chunk`, which costs little and waited in the searches' queue. With 6 clients searching

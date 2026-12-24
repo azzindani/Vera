@@ -109,6 +109,9 @@ services:
       JURISDICTIONS_FILE: /cfg/jurisdictions.json
       LANGUAGES_FILE: /cfg/languages.json
       CITATIONS_FILE: /cfg/citations.json
+      # Every article number the tests ask for is seen whole (fr_legi's article 2: 92,288 passages). Cheap
+      # only where migration 0011 is applied, as in all of std; the engine's own default stays 20,000.
+      NAMED_ARTICLE_CAP: ${NAMED_ARTICLE_CAP:-100000}
       GUIDE_FILE: /cfg/guide.md
       MAX_CONCURRENCY: ${MAX_CONCURRENCY:-4}
       QUEUE_WAIT_MS: "15000"
