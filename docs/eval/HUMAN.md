@@ -393,3 +393,23 @@ with its reason and the full answer, is in `advisory/runs/rounds20-2cpu-conclusi
 ! **Read this as a first pass, ✗ as 100%.** The reader is a language model of the same family as the agent, ✗ a lawyer,
 and shares its blind spots; no case law was read. With none wrong in 40, up to about 7% wrong is still consistent. An
 expert's review of the same file is what would settle it (`ROADMAP.md`).
+
+### The two omissions, traced and closed (2026-12-24)
+
+Neither was the agent's to find. Three gaps in what Vera returns, each closed for every corpus:
+
+| the agent missed | because | now |
+|---|---|---|
+| the home-loan exception, s. 509 | an exception names its rule, ✗ the rule its exceptions. Ten searches of a later run never returned s. 509; s. 500, which it read, said nothing of it | `read_chunk` lists `referred_to_by`, what points back to a passage, by heading: "509. Exception for home loan" |
+| the Convention, asked for as "C-26, Carriage by Air Act, Schedule VI" | the citation lookup knew sections and articles, ✗ schedules, nor a title between number and article | both are looked up (`config/citations.json`, `annexes`) |
+| its deadlines, arts. 31 and 35 | the schedule is three passages; the first ended with no word that it goes on | `read_chunk` names the `next_part` |
+
+- **Worth more than two cases.** Of the 169 provisions that belong with another in one answer (67 of the 181 questions),
+  32 are reached by references as served before, **60 with both directions**. Half the labelled provisions are referred to
+  by three or fewer passages, nine in ten by twelve or fewer. Provisions stored as several passages: 2-5% in Canada,
+  Germany, Hong Kong, the UK and the US, 19% in the EU.
+- **Asked again**, two new sessions, as §11 (`advisory/runs/reask-1224.jsonl`): s. 509 with all its conditions **2 of 2**,
+  found through s. 500's list; the cap 2 of 2; the deadlines missed before `next_part` existed and found with it, 1 of 1.
+  ! The morning's run found all three without any of this, so four answers show how it works, ✗ how often it helps.
+- **No search changed:** the old and new engine return the same 25 results on 36 of 36 queries: the 2 of 3,636 set
+  questions the lookup could touch, 20 drawn at random, 12 citations, 2 on case law.

@@ -34,7 +34,7 @@ embedder, `load_test.py std2cpu-1c 1 60`:
 | served | 60 / 60 |
 | p50 / p90 / p95 / max | **6.3 / 8.8 / 9.5 / 12.0 s** |
 | memory at most: database, embedder, engine | 3,122, 2,722, 122 MiB of 3,584, 3,584, 512; none killed or restarted |
-| read from the database's files, a search (`harness/search_reads.py`, 4 questions) | **1.2-1.4 GB**, 89-94% of it vectors |
+| read from the database's files, a search (`harness/search_reads.py`, 4 questions) | **1.2-1.4 GB**, 89-94% of it vectors; 1.1-1.3 GB since the two case-law gates are asked only when named (3 questions) |
 
 **The work is the gates', ✗ the answer's.** The pages are spread almost evenly over the 20 domains (40-103 MB each),
 though at most 3 are searched: every gate reads the vectors of 12 clusters to find its nearest chunk. That is what to

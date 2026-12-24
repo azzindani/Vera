@@ -77,7 +77,8 @@ embedding model (one model, very limited hardware).
 4. **The advisory set's L2 and L4,** lower than on 2026-12-19 while L5 rose (`HUMAN.md` §7): which setting did it.
 5. **Pages to open** for Canada, the French bulk archives and Indonesia's dataset paths (`HUMAN.md` §8).
 6. **Case-law questions,** so that serving judgments can be measured at all, and questions for the CNIL's decisions.
-7. **`std` on 2 pinned vCPU**, and the 20 gates' share of its latency.
+7. **The gates' share of a search**: nine tenths of the 1.1-1.3 GB it reads; whether they need all 12 clusters
+   (`harness/gate_clusters.py`), and shorter vectors.
 8. **Reviewed by a domain expert**: the conclusions (`rounds20-2cpu-conclusions.jsonl`, 40 answers) and the labels
    (`review-001.csv`, 120 cases); 0 reviewed.
 9. **PostgreSQL 19** (`POSTGRES.md`).

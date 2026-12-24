@@ -208,6 +208,8 @@ the settings of its day.
 | `REWORDING_COSINE=best` | 12-23 | human as an agent asks 85.1 → 86.7, thirteen sets 91.5 → 91.6 |
 | `CITED_CHUNKS=10` | 12-24 | a citation found 220 → 277 of 279, first 161 → 277 |
 | `QUEUE_WAIT_MS=15000` | 12-24 | refused 52 → 16 of 60 at twelve clients |
+| `REFERRED_BY_MAX=12`, `next_part` | 12-24 | no search changed (36 of 36 queries); an agent reads the exceptions and the rest of a provision (`HUMAN.md` §12) |
+| case-law gates asked only when named | 12-24 | 18 gates a search, ✗ 20; the same domains |
 
 ### Measured and not served
 
