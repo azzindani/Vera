@@ -135,6 +135,7 @@ articles), `doc_rescore_sim.py` and `doc_support_sim.py` (regulation-level evide
 | `studies/cluster_layout.py` | does row order decide the cold cost of the dense arm |
 | `studies/lexical_prune.py` | the global lexical arms with fewer query terms |
 | `studies/mrl_recall.py` | Matryoshka truncation: 1024 vs 512 vs 256 |
+| `studies/short_vectors.py` | does a short copy (512, 256, 128 dimensions, or one bit each) shortlist the passages the full vector finds |
 | `studies/bm25_compare.py`, `studies/fused_bm25.py` | ParadeDB `pg_search` BM25 against the lexical arms |
 | `studies/pdb_vector_compare.py` | ParadeDB's IVF index against Vera's routing |
 | `studies/recall_at_k.py` | recall at the width a caller is handed, not just k=5 |

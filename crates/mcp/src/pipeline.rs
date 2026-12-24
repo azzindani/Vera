@@ -1881,10 +1881,19 @@ impl Pipeline {
                 break;
             }
             searched.extend(docs.iter().cloned());
-            let hits = self
+            // ! A failed round (a statement timeout on a law of thousands of passages, on a busy
+            // box) drops the round, ✗ the search: what round 1 found already answers.
+            let hits = match self
                 .ops
                 .within_documents(&docs, qvec, query, self.cfg.round_scan)
-                .await?;
+                .await
+            {
+                Ok(h) => h,
+                Err(e) => {
+                    progress.push(format!("round {round}: skipped, {e}"));
+                    break;
+                }
+            };
             let chosen = self.pick_in_documents(&docs, &hits, &distance);
             if chosen.is_empty() {
                 progress.push(format!(

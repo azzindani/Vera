@@ -266,6 +266,13 @@ with other programs on every core, that ran past 15 s eight times. The search go
 第三条, fell from 4th to 19th, and asked alone it is 4th again. **Stopped by** reading less, ✗ waiting longer: the titles stand in
 an index (`migrations/0011_article_titles.sql`), 458 pages, and each is compared without opening an array for it (`title_score`).
 
+! **A cut-off refinement threw away the search it refines.** The later round (`ROUNDS`) opens the best law found and ranks every
+passage of it: 13,629 in France's public health code. Past the bound, its error became the domain's: every result of that
+country was dropped, where round 1 had already answered. `ca_w09` fell from 1st to 11th that way, most likely, in the evaluation
+of 2026-12-24. **Stopped by** `later_rounds` keeping what it has and saying `round 2: skipped`. Forced, with the timeout at
+160 ms and two questions about French law: 0 results before, 25 now. The rule for every arm: a failed addition is left out and
+named in `progress`, ✗ the search.
+
 ---
 
 ## 13. CI tests a different text arm than production runs

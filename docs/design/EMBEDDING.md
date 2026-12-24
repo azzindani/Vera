@@ -158,6 +158,21 @@ returns 1024, so the engine must truncate and renormalise the **query** to the d
 width before `validate_against` checks it, exactly as the corpus was. Half a Matryoshka
 operation is a different space (§1), so this is a correctness requirement.
 
+**A short copy that only shortlists** (`dev_tools/eval/studies/short_vectors.py`, `std`, 9.8M chunks, 2026-12-25). 77-87% of what a
+search reads are the full vectors (three questions, `search_reads.py`). Here a short copy picks the candidates and their full vectors
+give the order, so the only loss is what the shortlist leaves out. 66 questions, 40 of them human, each in its own domain's 12 clusters:
+
+| copy | size | the best passage is in the first 20 / 60 / 120 | the best 60 are in the first 120 / 240 / 480 |
+|---|---|---|---|
+| 512 dimensions | 1/2 | 100 / 100 / 100% | 95.4 / 99.4 / 100% |
+| 256 dimensions | 1/4 | 97.0 / 97.0 / 98.5% | 81.8 / 92.7 / 97.6% |
+| 128 dimensions | 1/8 | 90.9 / 92.4 / 97.0% | 69.1 / 82.2 / 91.0% |
+| **one bit a dimension** | **1/16** | 95.5 / **100 / 100%** | 81.5 / 92.8 / 98.0% |
+
+One bit beats 128 dimensions at half the size. A **gate** asks only for the best passage, and gates are most of the reading: a
+shortlist of 60 found it for all 66. The **arm** returns 60 and wants 480 or more, or the full vectors as now. ! Designed, ✗ built,
+and no recall is measured yet.
+
 ! The `dense_512` and `dense_256` columns this was measured from have been
 **dropped**. The measurement is the asset; the columns were 525 MB of page cache
 serving no query, and either is one statement to regenerate. Do not keep an

@@ -80,10 +80,10 @@ embedding model (one model, very limited hardware).
 4. **The advisory set's L2 and L4,** lower than on 2026-12-19 while L5 rose (`HUMAN.md` §7): which setting did it.
 5. **Pages to open** for Canada, the French bulk archives and Indonesia's dataset paths (`HUMAN.md` §8).
 6. **Case-law questions,** so that serving judgments can be measured at all, and questions for the CNIL's decisions.
-7. **Less work a search, on 2 vCPU / 8 GB.** The two-step gate halved what it reads. Next, the later round inside documents: it
-   reads the vector and the word list of every passage of the law it opens, up to thousands, and ran past 15 s on a busy box;
-   shorter vectors; and four clients at once, p50 15-20 s before the gate and 12-15 after, still too long for an agent that
-   sends several searches together.
+7. **Less work a search, on 2 vCPU / 8 GB.** Full vectors are 77-87% of what a search reads, most of it for the gates. Next: a copy
+   with one bit a dimension, 1/16 of the size, that shortlists 60 passages a gate, whose full vectors then decide; it kept the
+   best passage for 66 of 66 questions (`EMBEDDING.md` §6). Then four clients at once, p50 12-15 s, still too long for an
+   agent that sends several searches together.
 8. **Reviewed by a domain expert**: the conclusions (`rounds20-gate3-conclusions.jsonl`, 40 answers) and the labels
    (`review-001.csv`, 120 cases); 0 reviewed.
 9. **PostgreSQL 19** (`POSTGRES.md`).
