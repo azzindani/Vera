@@ -37,6 +37,17 @@ def test_a_question_no_gate_serves_is_searched_nowhere() -> None:
     assert pick(rows, near(rows)) == []
 
 
+def test_a_gate_ranked_too_low_to_be_read_in_full_may_still_find_the_question_legal() -> None:
+    rows = [dom("best", [0.7], serves=False), dom("low", [0.4])]
+    assert pick(rows, {"best": 0.7}) == ["best"]
+
+
+def test_two_steps_read_a_named_domain_in_full_wherever_it_ranks() -> None:
+    rows = [dom(f"d{i}", [0.7 - i / 100] * 12) for i in range(9)] + [dom("named", [0.1] * 12, named=True, holds=False)]
+    near_, width = rules(rows)["1 clusters, then 12 in the best 6"]
+    assert width["named"] == 12 and width["d5"] == 12 and width["d6"] == 1 and "d6" not in near_
+
+
 def test_a_domain_searched_only_when_named_is_read_by_the_served_gate_alone() -> None:
     rows = [dom("a", [0.7] * 12), dom("case_law", [0.9] * 12, when_named=True)]
     all_ = rules(rows)

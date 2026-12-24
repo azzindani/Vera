@@ -63,10 +63,12 @@ def nearest(row: dict, width: int) -> float:
 
 
 def pick(rows: list[dict], near: dict[str, float]) -> list[str]:
-    """`domains::pick_by_evidence` over the domains in `near`, best first."""
-    rows = [r for r in rows if r["domain"] in near]
-    if not any(r["serves"] for r in rows):
+    """`domains::pick_by_evidence` over the domains in `near`, best first.
+
+    ! Any gate asked may find the question legal, also one ranked too low to be read in full."""
+    if not any(r["serves"] for r in rows if not r["when_named"] or r["named"]):
         return []
+    rows = [r for r in rows if r["domain"] in near]
     stand = {
         r["domain"]: near[r["domain"]]
         + LEXICAL * r["lexical"]
@@ -96,10 +98,12 @@ def rules(rows: list[dict]) -> dict[str, tuple[dict[str, float], dict[str, int]]
     out = {"served: 12 clusters, all domains": ({r["domain"]: nearest(r, PROBED) for r in live}, {r["domain"]: PROBED for r in rows})}
     for w in (PROBED, 8, 6, 4, 3, 2, 1):
         out[f"{w} clusters"] = ({r["domain"]: nearest(r, w) for r in live}, {r["domain"]: w for r in live})
-    # Two steps: a narrow look everywhere, then the full width in the domains it ranks first.
-    for w, keep in ((1, 6), (2, 4), (2, 6), (3, 5)):
+    # Two steps: a narrow look everywhere, then the full width in the domains it ranks first
+    # and in those the question names, which are searched wherever they rank.
+    for w, keep in ((1, 3), (1, 4), (1, 5), (1, 6), (1, 8), (2, 4), (2, 6)):
         near = {r["domain"]: nearest(r, w) for r in live}
-        top = pick_order(live, near)[:keep]
+        order = pick_order(live, near)
+        top = order[:keep] + [r["domain"] for r in live if r["named"] and r["domain"] not in order[:keep]]
         width = {r["domain"]: PROBED if r["domain"] in top else w for r in live}
         out[f"{w} clusters, then 12 in the best {keep}"] = (
             {r["domain"]: nearest(r, width[r["domain"]]) for r in live if r["domain"] in top},
@@ -109,9 +113,11 @@ def rules(rows: list[dict]) -> dict[str, tuple[dict[str, float], dict[str, int]]
 
 
 def pick_order(rows: list[dict], near: dict[str, float]) -> list[str]:
+    """Every domain asked, by what the narrow look says of it."""
+
     def standing(r: dict) -> float:
         bonus = LEXICAL * r["lexical"] + LANGUAGE * r["same_language"] - BASELINE * r["baseline"]
-        return near[r["domain"]] + bonus + (1.0 if r["named"] else 0.0)
+        return near[r["domain"]] + bonus
 
     return [r["domain"] for r in sorted(rows, key=lambda r: (not r["holds"], -standing(r)))]
 
