@@ -31,11 +31,11 @@ operator knows, and each fails *silently* if guessed wrong rather than loudly.
 | `GUIDE_FILE` | *(unset)* | How an agent should work with what the engine returns (`config/guide.md`), sent to every client as MCP `instructions` on connect: what a plain agent given nothing but this server reads first. Written for any domain; a deployment words its own. Read once at startup; unreadable or empty refuses the start. |
 | `BUNDLES_DIR` | `./config/.bundles` (empty) | Host directory mounted read-only at `/bundles`, where each domain's `vocab` is read: Ravel's `work/`. |
 | `DOMAIN_SELECT_LEXICAL` | `0.2` | Of the domains that would serve, one whose own top documents hold less than this share of the question (lexical evidence) answers only if none holds it; the nearest centroid decides among the rest. Chosen on the training questions: every value from 0.20 to 0.30 selected all 670 correctly, and the lowest a right domain scored was 0.24 (`SCALING.md` §4). 0 to 1, checked at startup. |
-| `DOMAINS_PER_QUERY` | `1` | How many domains one query searches (`domains::select`). 1 is the domain that answers, alone, as every number before 2026-12-05 was measured. Above 1: the domains the query names (each domain's `jurisdiction` in `DOMAINS_FILE`), then those within `DOMAIN_MARGIN`, never past this cap and only when the winner serves (`SCALING.md` §6). Each is a full search. On 16 domains, 3 with `DOMAIN_MARGIN` 0.05 lost no set, lifted @25 by 4 to 7 points (`EVAL.md` §3, 2026-12-10), and cost no measurable latency. Positive, checked at startup. |
-| `DOMAIN_LEXICAL_WEIGHT` | `0.0` | Added, times a domain's lexical evidence, to its nearest chunk where domains are ranked and `DOMAIN_MARGIN` is measured (`domains::gates`). 0 is the nearest chunk alone, as every number before 2026-12-12 was measured. On 2,305 questions over 17 sets with near ties searched, 0.05 put the right domain among those searched for 96.1% against 95.8% while searching fewer (1.28 against 1.33 a query), and raised @25 on five of six sets measured (`EVAL.md` §3). 0 to 1, checked at startup. |
+| `DOMAINS_PER_QUERY` | `1` | How many domains one query searches (`domains::select`). 1 is the domain that answers, alone. Above 1: the domains the query names (each domain's `jurisdiction` in `DOMAINS_FILE`), then those within `DOMAIN_MARGIN`, never past this cap and only when the winner serves (`SCALING.md` §5). Each is a full search. `std` serves 3 with `DOMAIN_MARGIN` 0.05 (`EVAL.md` §3). Positive, checked at startup. |
+| `DOMAIN_LEXICAL_WEIGHT` | `0.0` | Added, times a domain's lexical evidence, to its nearest chunk where domains are ranked and `DOMAIN_MARGIN` is measured (`domains::gates`). 0 is the nearest chunk alone. `std` serves 0.05; 0.3 loses (`EVAL.md` §3). 0 to 1, checked at startup. |
 | `DOMAIN_MARGIN` | `0.0` | A domain that serves the query and whose nearest chunk is within this cosine of the winner's is searched too. 1 takes every domain that serves: the "blind" search across all data. 0 to 1, checked at startup. |
 | `DOMAIN_MERGE` | `dense` | `dense`: one list of `top_k`, each domain's own order kept, the next result taken from the domain whose next result is nearest by dense cosine (the one score that compares across corpora). `grouped`: each domain's list whole, winner first, for comparing jurisdictions. `ranks`: one list of `top_k`, the domains taking turns, winner first. |
-| `DOMAIN_CONCURRENCY` | `1` | How many of one query's domains are gated and searched at once. The first gate runs alone, so the embedder's query cache answers the rest; the verdicts are the same at any number. On 16 domains, 3 took one client's p50 from 2.7 to 1.9 s (`EVAL.md` §3, 2026-12-11). 1 keeps a request to one search's connections and CPU (2 vCPU); more trades connections for latency. Positive, checked at startup. |
+| `DOMAIN_CONCURRENCY` | `1` | How many of one query's domains are gated and searched at once. The first gate runs alone, so the embedder's query cache answers the rest; the verdicts are the same at any number. 3 took one client's p50 from 2.7 to 1.9 s (`EVAL.md` §3). 1 keeps a request to one search's connections and CPU (2 vCPU); more trades connections for latency. Positive, checked at startup. |
 
 ! The file names environment variables, never connection strings: a DSN carries a password
 (`CLAUDE.md` §7.14). Every domain must declare the same vector space; one that does not
@@ -58,7 +58,7 @@ queue, so `QUEUE_WAIT_MS` has no effect there.
 ## 3. Concurrency — the OOM guarantee
 
 ```
-engine   30 MB @ 1.7M, 74 MB @ 13 domains / 5.1M   the delta is the hot centroid
+engine   30 MB @ 1.7M, 120 MB @ 20 domains / 9.8M   the delta is the hot centroid
          table, O(k), and k grows with the corpus. Per-REQUEST it is flat:
          14/12/14 MB at CLUSTER_BATCH 1/2/5, and 39->42 MB under a burst.
 postgres bounded by shared_buffers + work_mem + its container limit
@@ -123,14 +123,14 @@ safe.
 | `EXPAND_SEEDS` | `5` | Top-ranked candidates sibling expansion walks from, de-duplicated by regulation. Only consulted when a caller passes `expand: ["siblings"]`. Seeds, ✗ the whole pool: expanding 60 candidates at up to 1,313 chunks each is a different query. |
 | `EXPAND_PER_SEED` | `40` | Sibling rows read per seed, before the relevance gate admits any. p50 is 22 chunks per regulation and p95 is 210, so this takes the common case whole and bounds the tail. Measured cost of the widest possible walk — 10 seeds from the 10 largest regulations — is 11,750 rows in 24 ms. |
 | `REFERS_TO_MAX` | `5` | Articles of its own law listed beside each result as `refers_to`, from Ravel's `chunk_refs`; `0` is off. A chunk names about three (`references_sim.py`, 1,553 from 455 results), so five keeps the common case whole. Pointers only: ranked in, references were zero-sum (`HUMAN.md` §7). |
-| `DENSE_TAIL_FROM` | `0` | Below this rank, results are ordered by dense distance to the question. `0` is off, the order every number before 2026-11-19 was measured with. The ranking above keeps its regulations slot by slot. Measured through the engine in `ROADMAP.md` Stage 3, "Later rounds". |
+| `DENSE_TAIL_FROM` | `0` | Below this rank, results are ordered by dense distance to the question. `0` is off. The ranking above keeps its regulations slot by slot. `std` serves 10. |
 | `ROUNDS` | `1` | Search rounds per question. Each round after the first searches inside the next `ROUND_DOCUMENTS` regulations of the ranking with the same query vector (no second embedding), and the loop stops when a round adds nothing. Needs `DENSE_TAIL_FROM`; startup refuses `ROUNDS` > 1 without it. Simulated to 6 rounds, only the second pays (`dev_tools/eval/studies/loop_sim.py`). |
 | `ROUND_DOCUMENTS` | `3` | Regulations one later round searches inside. Chosen on train from 3 / 5 / 8 (`dev_tools/eval/studies/rounds_sim.py`). |
 | `ROUND_PER_DOCUMENT` | `2` | Chunks of operative text a later round keeps per regulation, ranked by RRF over their dense and text ranks inside it. Chosen on train from 2 / 3 / 5. |
 | `ROUND_SCAN` | `30` | Rows per regulation, per signal, a later round ranks before fusing. A regulation is 21 chunks at the median and 8,028 at most. |
-| `MAX_REWORDINGS` | `3` | Rewordings of one question a caller may send with `search_knowledge` (`rewordings`); more are ignored and reported in `progress`. Each is searched to the whole pool and the replies are fused by RRF; the original question keeps its domain gate and exact matches. `0` turns it off. Each costs one more embedding and one more search. `ROADMAP.md` Stage 3. |
+| `MAX_REWORDINGS` | `3` | Rewordings of one question a caller may send with `search_knowledge` (`rewordings`); more are ignored and reported in `progress`. Each is searched to the whole pool and the replies are fused by RRF; the original question keeps its domain gate and exact matches. `0` turns it off. Each costs one more embedding and one more search. `ROADMAP.md`. |
 | `REWORDING_WEIGHT` | `1.0` | A rewording's vote in that fusion against the question's own, which is 1. Below 1 the person's words decide the top and the rewordings fill in behind. Positive; to turn rewordings off use `MAX_REWORDINGS=0`. |
-| `REWORDING_COSINE` | `best` | The dense cosine a result found by several wordings carries into `DOMAIN_MERGE=dense`: `best`, the highest any wording gave it; `first`, the question's own when the question found it (`EVAL.md`, 2026-12-23). Never changes the order inside one corpus. |
+| `REWORDING_COSINE` | `best` | The dense cosine a result found by several wordings carries into `DOMAIN_MERGE=dense`: `best`, the highest any wording gave it; `first`, the question's own when the question found it (`EVAL.md` §3). Never changes the order inside one corpus. |
 | `CITED_CHUNKS` | `10` | A provision the query cites word for word as Vera prints it (`Cap. 571 s. 270`) comes back first, up to this many of its parts, and is never refused; its corpus is always searched. Needs `chunks_citation_idx` (`migrations/0009_citation_index.sql`); off without it, and at `0`. |
 | `CANDIDATE_POOL` | `60` | candidates carried into scoring. **Metadata is fetched for this many, not for `TOP_K`** — a candidate whose metadata was never loaded cannot be reordered. Must be ≥ `TOP_K`; a smaller pool would silently cap the reply. 60 is where the "regulation absent" bucket stops falling (`SCORING.md` §7). |
 | `SNIPPET_CHARS` | `280` | preview length per result |
@@ -141,11 +141,11 @@ safe.
 
 | Variable | Default | |
 |---|---|---|
-| `DENSE_WEIGHT` | `2.0` | fitted 2026-09-19 · `EVAL.md` §3 |
+| `DENSE_WEIGHT` | `2.0` | fitted below |
 | `SPARSE_WEIGHT` | `1.0` | |
-| `TEXT_WEIGHT` | `0.0` | the tsvector arm · an arm at weight 0 is **not run** · off since 2026-11-14: 2.1 s of a 3.2 s query at 1.7M rows for one case of 42 in Recall@5 (`HARDWARE.md` §4) · also empties `mode: keyword` down to BM25 alone |
-| `RRF_K` | `60` | the `k` of fusion, `weight / (k + rank)` · read from the environment since 2026-11-15, ✗ compiled in · on the regulation corpus `k` 2 and `k` 60 rank within a point of each other once the currency rule is mirrored (`ROADMAP.md` Stage 3), so 60 stands |
-| `REGION_WEIGHT` | `2.0` | fusion weight of the region arm: BM25 within the region a question names, region words stripped (`crates/mcp/src/region.rs`) · runs only when the question names a region in `corpus_regions` and `chunks_bm25` carries `enacting_body` (migration 0007), otherwise off whatever the weight · `0` turns it off · fitted on train over 0–6 (peak 2), holdout Recall@5 54.2 → 57.7% (`ROADMAP.md` Stage 3) |
+| `TEXT_WEIGHT` | `0.0` | the tsvector arm · an arm at weight 0 is **not run** · off: 2.1 s of a 3.2 s query at 1.7M rows for one case of 42 in Recall@5 (`HARDWARE.md` §4) · also empties `mode: keyword` down to BM25 alone |
+| `RRF_K` | `60` | the `k` of fusion, `weight / (k + rank)` · `k` 2 and `k` 60 rank within a point of each other, so the paper's 60 stands |
+| `REGION_WEIGHT` | `2.0` | fusion weight of the region arm: BM25 within the region a question names, region words stripped (`crates/mcp/src/region.rs`) · runs only when the question names a region in `corpus_regions` and `chunks_bm25` carries `enacting_body` (migration 0007), otherwise off whatever the weight · `0` turns it off · fitted on train over 0–6 (peak 2), holdout Recall@5 54.2 → 57.7% (`ROADMAP.md`) |
 | `TEXT_MIN_IDF` | `0` (off) | corpus IDF below which a query term is withheld from the `text` arm only · `2.0` took that arm alone from 6.2 s to 1.4 s at 5.0M rows (`HARDWARE.md` §4), but through the whole engine it cost Recall@5 63.6% -> 59.1% at 355K and saved only 3-6% of latency at 5M (§8.5) · leave it off · never prunes a query to nothing |
 
 ! These are properties of the **corpus**, not of the engine, and a corpus is
@@ -157,8 +157,8 @@ while the offline harness reported 50.0%, because the harness fused with its own
 weights. Stale weights are silent: every arm still runs and the results still look
 reasonable.
 
-Measured through the deployed server, 44 retrievable cases, **re-measured
-2026-09-19 after the re-embed** (`EMBEDDING.md` §5):
+Measured through the deployed server on Indonesia's first corpus, 44 retrievable cases (on `std`, no other
+balance won more than one corpus: `EVAL.md` §5):
 
 | dense | sparse | text | Recall@5 | Recall@10 | MRR |
 |---|---|---|---|---|---|
@@ -173,8 +173,8 @@ so every gap in the Recall@5 column is one or two cases and it moves
 non-monotonically. MRR rises monotonically across the whole range and Recall@10
 moves +13.6 points, which is 6 cases and clear of the noise.
 
-! **And do not fit it at k=5 at all.** `EVAL.md` §3 measures the same corpus at the
-width a caller actually receives: fusion *loses* to dense-alone at k=5 and *wins*
+! **And do not fit it at k=5 at all.** Measured on the same corpus at the
+width a caller actually receives, fusion *loses* to dense-alone at k=5 and *wins*
 from k=20 up (82.1% at k=20, 94.9% at k=100). A k=5 fit therefore over-weights
 dense for the way the engine is used. `2.0` is shipped rather than `8.0` for that
 reason.
@@ -294,8 +294,8 @@ dimensions and returns plausible nonsense rather than failing.
 | Variable | Default | Effect |
 |---|---|---|
 | `CANARY_MIN_COSINE` | `0.98` | startup vector-space check |
-| `DOMAIN_FLOOR` | `0.52` | nearest-centroid similarity below which the query is refused · refitted 2026-11-14 on 193 real + 46 off-topic questions: 0/193 real and 35/46 off-topic refused (`EVAL.md` §3) · a property of the vector space, refit with the corpus |
-| `DOMAIN_LEXICAL_FLOOR` | `0.0` (off) | minimum IDF-mass of the query the evidence must account for · off since 2026-11-14: AUC 0.52 against off-topic questions with pg_search, and the cause of every false refusal (`EVAL.md` §3) · still reported in `progress` |
+| `DOMAIN_FLOOR` | `0.52` | nearest-centroid similarity below which the query is refused, for a corpus whose `corpus_meta.gate` holds no calibrated floor; on `std` that is all 20 (`SCALING.md` §4) · a property of the vector space, refit with the corpus |
+| `DOMAIN_LEXICAL_FLOOR` | `0.0` (off) | minimum IDF-mass of the query the evidence must account for · off: it separates off-topic questions no better than a coin (AUC 0.52) and caused every false refusal · still reported in `progress` |
 | `GATE_SAMPLE` | `5` | how many sparse hits the lexical evidence pools over |
 
 ! Loosening the canary is a deliberate, visible act. There is no code path that
@@ -335,7 +335,7 @@ corpus. Each covers the other's blind spot.
 
 | Variable | Default | |
 |---|---|---|
-| `READ_CHUNK_CHARS` | `8000` | ceiling on `read_chunk`; a caller's `max_chars` may lower it, never raise it. 4000 until 2026-12-24 (`MCP_ENGINE.md`) |
+| `READ_CHUNK_CHARS` | `8000` | ceiling on `read_chunk`; a caller's `max_chars` may lower it, never raise it. Why 8,000: `MCP_ENGINE.md` §2 |
 | `MAX_PROVENANCE_IDS` | `50` | ids honoured per `get_provenance` call |
 
 ! `MAX_PROVENANCE_IDS` is the one place a read-only server can still be made to

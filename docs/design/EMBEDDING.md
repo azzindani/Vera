@@ -95,7 +95,7 @@ that skips it.
 ## 4. The model and the two embedders
 
 **Qwen3-Embedding-0.6B**, 1024 dimensions, last-token pooling, normalised, stored as
-`halfvec`. All 13 corpora in `std` declare it, so the engine embeds a query once for all.
+`halfvec`. All 20 corpora in `std` declare it, so the engine embeds a query once for all.
 
 - **Corpus side: Ravel**, offline, on a GPU through vLLM (`Ravel/docs/pipeline/EMBEDDING.md`).
   Each bundle carries a reference sentence and its vector, and Ravel's own verification

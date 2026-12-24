@@ -3,7 +3,7 @@
 -- A question that names a region ("retribusi reklame di Kabupaten Bangka Tengah") is
 -- answered by that region's regulation, and the global arms rarely find it: hundreds of
 -- regions enact near-identical clauses, and the region's name in the query pulls in that
--- region's OTHER chunks. Measured on the 1.7M corpus, 604 cases (`ROADMAP.md` Stage 3):
+-- region's OTHER chunks. Measured on the 1.7M corpus, 604 cases (`ROADMAP.md`):
 -- 137 cases name the answer's region and only 54 have it in the top 5, against 62% for the
 -- rest; in 73 of the 83 misses the named region IS in the top 10, with the wrong clause.
 -- A search restricted to the region puts the answer in the top 5 for 29 of the 83.

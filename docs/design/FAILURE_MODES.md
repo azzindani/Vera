@@ -18,9 +18,9 @@ top of that, a query naming a regulation identifier bypasses routing entirely an
 reported separately as `exact_matches`, so the agent can tell a high-trust global hit
 from a routed one.
 
-**Residual risk.** A conceptual query whose answer shares no vocabulary with it depends
-on the dense arm alone — which currently carries zero weight (`EMBEDDING.md` §5). This
-is the sharpest open edge in the system.
+**Residual risk.** A conceptual query whose answer shares no vocabulary with it depends on the dense arm alone, and so
+on the probed clusters. Of the human questions' 283 provisions, 265 (93.6%) lie in the 12 clusters `std` probes
+(`dev_tools/eval/studies/cluster_rank.py`). A rewording in the law's words is what closes it (`TOOL_SURFACE.md` §3).
 
 ---
 
@@ -68,17 +68,13 @@ does not exist, or the engine forces a query that fits nothing into the nearest 
 a query and nothing else, with `additionalProperties: false`. Below either floor of the
 domain gate the engine returns `detected_domain: null` and an empty result set.
 
-The gate needs both halves. Measured on the 50-case set, with identifier queries exempt,
-it rejects 6 of 6 out-of-domain queries and 0 of 39 real ones. Centroid similarity alone
-cannot reject a plumbing question asked in Indonesian (0.717, above the in-domain mean)
-because it tracks language, not subject. Lexical evidence alone cannot reject an English
-general-knowledge question (0.789), because English function words do occur in this
-corpus.
+The two halves see different things. Centroid similarity alone cannot reject a plumbing question asked in Indonesian,
+because it tracks language, not subject. Lexical evidence alone cannot reject an English general-knowledge
+question, because English function words occur in every corpus. ! Neither separates cleanly: on `std` the gate
+refuses 182 of 236 off-topic questions and 7 of 181 real ones asked in a person's own words (`EVAL.md` §3).
 
 **A question about a country no domain serves** passes both halves: "What is the minimum
-wage in Australia?" is a legal question, and every labour code holds its words. Measured
-on four std sets (2026-12-09, `eval_corpus.py std_<c> --label sets_2612`), the eight
-foreign-law questions of each were answered 7, 6, 8 and 6 times. **Stopped by**
+wage in Australia?" is a legal question, and every labour code holds its words. **Stopped by**
 `JURISDICTIONS_FILE` (`config/jurisdictions.json`): the world's jurisdictions, one group of
 names each in every language the corpora are asked in. A group none of whose names a served
 domain lists is foreign, and every domain's gate, in `explain` (so selection across domains
@@ -113,14 +109,8 @@ requests run together. Their product is connections, and Postgres's `max_connect
 fixed when the database starts. Nothing in the engine reports the shortfall: a statement
 waits for a connection and the request is simply slow, or fails at its pool timeout.
 
-Met on 2026-12-05: the blind search over 13 domains needed more than the 32 connections the
-database was started with. `vera-db` runs with `max_connections=120`, and the eval harness
-starts it the same way (`eval_corpus.py`).
-
-Met again on 2026-12-09, from the other side: the engine opened one pool per domain, each
-keeping the connections its busiest moment needed, so 16 domains of one database could hold
-16 × (`MAX_CONCURRENCY` × 3 + 2) = 320. Measured 119 open, all idle, of the server's 120,
-and a second engine on the same database refused to serve (`pool: db error`).
+Met twice: a search over 13 domains needed more than the 32 connections the database was started with, and one pool
+per domain held 119 of the server's 120 idle, so a second engine was refused.
 
 **Stopped by** one pool per database, shared by its domains (`main.rs::Pools`), each
 checkout setting its domain's `search_path` (`SearchOps::in_schema`; safe because no
@@ -146,17 +136,8 @@ rows under a `LIMIT`; Postgres does the scanning. Engine peak RSS is flat across
 12-way burst, so probe width cannot drag it anywhere. Corpus size can, through
 the hot centroid table — a different term, measured in `HARDWARE.md` §3.
 
-! **This failure mode was mis-attributed, and the fix was real for the wrong reason.**
-The concern was that loading all probed clusters at once would put `CLUSTERS_PROBED ×
-one cluster` in the engine. It would not — the engine receives addresses, never
-vectors. The coupling that does exist is between probe width and how many pages
-**Postgres** touches, which is bounded by its own configuration and is not something
-an engine dial can overrun.
-
-! What survives unchanged: `CLUSTER_BATCH=1` costs 187 ms at the arm level (268 ms
-against 81 ms), and raising it recovers 182 ms end to end. That is a latency trade
-with no measured memory cost — so on this axis there is no longer a trade at all,
-only a default that is conservative for reasons §4 no longer supports.
+The coupling that does exist is between probe width and how many pages **Postgres** touches, which its own
+configuration bounds. `CLUSTER_BATCH` is a latency trade with no measured memory cost.
 
 ---
 
@@ -169,11 +150,7 @@ wrong, or invented at query time, collapses that.
 and where ingestion recorded no URL the field is omitted rather than filled with an
 empty string that would render as a link leading nowhere.
 
-! **"Immutably" was a claim, ✗ an enforcement.** The trigger meant to forbid UPDATEs to
-provenance named `locator_page` and `locator_section` — columns this schema does not
-have — so it could never have been applied, and nothing in the repo applies migrations
-anyway. It now guards the real columns (`source_url`, `source_title`, `chapter`,
-`article`) and must be applied by hand:
+! The trigger that enforces it (`source_url`, `source_title`, `chapter`, `article`) must be applied by hand:
 
 ```bash
 psql "$DATABASE_URL" -f migrations/0002_provenance_immutable.sql
@@ -214,40 +191,25 @@ happen at startup, before the orchestrator has been told anything is healthy.
 Incremental inserts, splits or re-clusters running during a query could let it read a
 half-updated cluster.
 
-**Not currently reachable**: cluster maintenance is offline and manual, and nothing
-writes while the engine serves. The design for when it becomes reachable —
-copy-on-write with an atomic version swap, a query pinning one version for its lifetime
-— is in `dev_tools/CLUSTER_MAINTENANCE.md` and is **not implemented**.
+**Not currently reachable**: a corpus is prepared offline as a schema of its own and swapped in, and nothing writes
+while the engine serves. In-place maintenance would need copy-on-write with an atomic version swap
+(`dev_tools/CLUSTER_MAINTENANCE.md`), which is **not implemented**.
 
 ---
 
 ## 11. A signal the contract promises and never sends
 
 The output contract exists so an agent can act on more than the results themselves.
-Four of its fields do not carry the information they claim, and every one of them fails
-*quietly* — the agent reads a plausible value and draws a wrong conclusion.
-
-| Field | Promised | Was |
-|---|---|---|
-| `truncated` (search) | the result set was cut | always `false`; `TOP_K` dropped candidates silently |
-| `token_estimate` | measured response size | hardcoded 60 / 120 on `list_domains` and `explain_routing`, `rows × 40` on `get_provenance`, `body.len() / 4` on `read_chunk` |
-| `detected_domain: null` | the corpus does not cover this | *also* returned when the domain matched and fusion simply found nothing |
-| `explain_routing.detected_domain` | what the gate decided | the corpus id, unconditionally — it never ran the gate |
-
-The third was the sharpest: an agent told `detected_domain: null` stops asking. It could
-not distinguish "wrong knowledge base" from "right knowledge base, no match", and the
-response could even carry `exact_matches` beside a null domain.
-
-The fourth made the transparency tool disagree with the tool it explains. Asked about a
-query `search_knowledge` would refuse, `explain_routing` reported a matched domain — so
-the one tool built to make routing falsifiable could not falsify the gate.
+A field that does not carry what it claims fails *quietly*: the agent reads a plausible value and draws a wrong
+conclusion. Four once did. The sharpest: `detected_domain: null` was also returned when the domain matched and
+nothing was found, and an agent told that stops asking.
 
 **Stopped by** filling each field from the thing it describes:
 
 - `truncated` is `scored > returned`, counted **before** the cut to `top_k` — after
   `truncate` the number that would have said so is gone.
 - `token_estimate` is measured by `tools::sized`, which serialises the response and
-  applies the same `len / 4` rule `SearchResponse::estimate_tokens` uses, so all five
+  applies the same `len / 4` rule `SearchResponse::estimate_tokens` uses, so all the
   tools are comparable. It costs one extra serialisation per reply.
 - A matched domain with an empty pool now returns `SearchResponse::no_match_in_domain`
   — `detected_domain` set, `clusters_probed` reported, and a hint that says *rephrase*
@@ -266,27 +228,17 @@ that each returns something plausible, because plausible is exactly what all fou
 
 ## 12. A slow query holds its permit forever
 
-`QUEUE_WAIT_MS` bounds how long a request may **wait**. Nothing bounds how long one may
-**run**.
+`QUEUE_WAIT_MS` bounds how long a request may **wait**. What bounds how long one may
+**run** is a separate limit.
 
 ```
 admission   QUEUE_WAIT_MS = 2000 ms      bounded
 embed       reqwest timeout = 30 s       bounded
-every SQL query                          UNBOUNDED
+every SQL query  STATEMENT_TIMEOUT_MS = 15 s   bounded
 ```
 
-No `statement_timeout` is set by the engine, by `docker-compose.yml`, or by the VPS
-overlay. A query that takes minutes holds its semaphore permit for minutes. Four of
-those and the server is wedged: `permits_available: 0` indefinitely, and every
-subsequent caller is refused after two seconds.
-
-! **Reachable, ✗ hypothetical.** The text arm ORs every lexeme of its input; a query
-built from a whole chunk body matched 98.7% of the corpus and took **48 seconds**,
-measured. `ts_rank` cannot be served from an index, so all 351K matches are scored and
-sorted. A long enough user query walks toward the same plan.
-
-`OPERATIONS.md` §2 already tells an operator that `permits_available: 0` with nothing
-completing means wedged — so the state is diagnosable, and nothing prevents it.
+A query that takes minutes would hold its semaphore permit for minutes; as many of those as there are slots and
+every caller is refused. Reachable, ✗ hypothetical: a text query built from a whole chunk body took 48 seconds.
 
 **Stopped by** `STATEMENT_TIMEOUT_MS` (default 15,000), applied as a connection
 **option** rather than a `SET` per checkout — libpq installs it when the session is
@@ -294,9 +246,7 @@ established, so it costs no round trip and no code path can forget to issue it. 
 disables it. An operator's existing `options` in the connection string are appended to,
 never replaced.
 
-The concurrency story is now complete: bounded queue, bounded wait, bounded memory,
-**bounded duration**. Duration is what `SCORING.md` §6 proposes to start spending
-deliberately, so the bound had to exist before the tiers do.
+Bounded queue, bounded wait, bounded memory, **bounded duration**.
 
 Tested against a live corpus — `a_runaway_query_is_killed_rather_than_held` asserts a
 10-second sleep dies under a 250 ms timeout, and on SQLSTATE `57014` rather than the
@@ -314,18 +264,8 @@ RUM present   ORDER BY tsv <=> q.tq        one ordered index scan   ← what shi
 RUM absent    ORDER BY ts_rank(...) DESC   score and sort every match
 ```
 
-CI runs `pgvector/pgvector:pg16`, which has no RUM extension, so **every integration
-test exercises the fallback**. The deployment runs `vera-db:pg16-rum`. The SQL that
-actually serves queries is never executed by the gate.
-
-The two paths are believed equivalent — measured at 98.9% top-20 overlap and identical
-rank-1 on 44/44 eval queries — but that was a manual measurement taken once, ✗ a check
-that runs. A change to the RUM query, or a RUM version whose operator behaves
-differently, passes CI green.
-
-! Neither container image is built in CI either. `docker/Dockerfile.db` and
-`docker/Dockerfile.engine` are only built at deploy time, so a broken image is
-discovered by the deployment rather than by the pull request.
+The plain integration job runs on `pgvector/pgvector`, which has no RUM extension, so it exercises the fallback: a
+change to the RUM query would pass it green.
 
 **Stopped by** a second integration job, `integration-rum`, which builds
 `docker/Dockerfile.db` and runs the same `--ignored` tests against it.

@@ -16,7 +16,7 @@ extversion FROM pg_extension`, 2026-12-13):
 | RUM | 1.3 (tag 1.3.15) | the text arm ordered by the index: p50 404 ms against 750 ms on `ts_rank` (`docker/Dockerfile.db`) |
 | pg_search | 0.25.9 | the BM25 lexical arm: 1,858 ms against 6,282 ms on the sparsevec scan at 5M (`HARDWARE.md` §6) |
 
-`std` has one RUM and one BM25 index per corpus, 17 of each. The engine runs without
+`std` has one RUM and one BM25 index per corpus, 20 of each. The engine runs without
 either (`SearchOps::has_rum()`, `has_bm25()`), slower, so a major whose extensions are
 missing is a regression in latency, ✗ an outage.
 
@@ -58,9 +58,8 @@ scored rows. That is all that was run locally; the engine's own tests on 19 are 
   rankings on its own. Before `std` serves from 19, the eval and the bench run on it
   with the std settings and must reproduce the PG 16 numbers (`EVAL.md`); a difference
   is attributed before it is accepted.
-- **Disk decides the route.** `std` is 141 GB (`df` in `vera-db`, 2026-12-13) and the
-  laptop's C: has ~79 GB free, so a second copy beside the first — dump and restore, or
-  `pg_upgrade` in copy mode — does not fit. The routes that do: `pg_upgrade --link` in
+- **Disk decides the route.** `std` is 132 GB (2026-12-24). A second copy beside the first (dump and restore, or
+  `pg_upgrade` in copy mode) needs that much free again. The routes that do not: `pg_upgrade --link` in
   place (needs both majors' binaries *and* the extensions in both, in one image, and
   RUM 1.3 → 1.4 is an `ALTER EXTENSION` across a major nobody has tested), or reloading
   every corpus from Ravel's chunk and vector stores into a fresh 19 volume, after

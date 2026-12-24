@@ -1,12 +1,9 @@
 # CITATIONS — one provision, found through another source
 
-**Status: designed, ✗ built.** What happens when the right provision reaches the
-caller through a *different* document: a gazette copy, or a court decision that says
-"on the basis of article L. 761-1 of the code de justice administrative". How the eval
-scores it today, how the engine would follow such a citation to the provision itself,
-and how that sits beside what the agent already does (rewordings, HyDE). It generalizes
-`TOOL_SURFACE.md` §6 (`expand: ["citations"]`, designed for Indonesia, parsed at query
-time) to citations across corpora, resolved at ingest.
+**Status: the scoring (§2) is built; following a citation across corpora (§3) is designed, ✗ built.** What happens
+when the right provision reaches the caller through a *different* document: a gazette copy, or a court decision
+that says "on the basis of article L. 761-1 of the code de justice administrative". Built since, inside one corpus:
+`refers_to`, the articles of its own law a result names, as pointers (`OUTPUT_CONTRACT.md` §2).
 
 ## 1. The scenario
 
@@ -22,21 +19,13 @@ holds the law (`fr_legi`, `at_ris` …). The same provision also lives elsewhere
 The context is right in all three; only the source differs. A strict score counts all
 three a miss, and the engine may rank the other source above the law:
 
-- Adding `fr_jorf` to `std` took `fr_legi`'s set from 52.8% to 39.2% Recall@5
-  (2026-12-12, `e2e.same_text_hits`): 69 of its 125 questions were answered by `fr_jorf`'s
-  copy. Retrieval had not got worse.
-- `fr_juri`, queued for `std`: 1,124,398 of its 1,444,545 chunks (77.8%) cite an article
-  of a code, and 390,602 (27.0%) a text by number (`ravel build fr_juri`, signals stage,
-  `work/fr_juri/build.log`). `at_judikatur`: 335,769 of 2,571,122 (13.1%) cite the
-  gazette (2026-12-13). Once they are served, a decision citing the provision will often
-  outrank the provision.
+- France's official journal (`fr_jorf`) took questions from its codes (`fr_legi`) until each domain's own noise was
+  subtracted from its standing (`DOMAIN_BASELINE_WEIGHT`, `EVAL.md` §3).
+- Of French case law's 1,444,545 chunks 77.8% cite an article of a code and 27.0% a text by number. Served like any
+  domain it outranked the statutes, so it is searched only when a question asks for judgments (`when_named`).
 
-Collapsing the copies has been tried twice and dropped. Regional twins in the Indonesian
-corpus (commit 943bec0, 2026-11-15): moving twins below the first copy cost Recall@5,
-because the twin pushed down is often the copy from the right region. And migration 0009
-on `fr_jorf` (2026-12-12), reverted without closing the gap; its run was not written down,
-and it is not in `migrations/`. Which copy is "the" answer is the caller's question, so
-the engine returns them and the eval scores them (§2).
+Collapsing the copies has been tried twice and dropped: the twin pushed down is often the copy from the right region.
+Which copy is "the" answer is the caller's question, so the engine returns them and the eval scores them (§2).
 
 ## 2. What the eval does today · built
 
@@ -46,7 +35,7 @@ Every run reports two Recalls at @5 … @25 (`EVAL.md` §4):
 - **same text in any corpus** (`e2e.same_text`): a returned chunk carrying the labelled
   provision's text, from any corpus. Equal once normalized, or wholly inside the other
   when it is at least 40 words or a quarter of it, so a formula shared by 69,447 acts is
-  not a match. `fr_legi`: 39.2 strict, 48.0 same text at @5.
+  not a match.
 
 That covers the gazette copy and the decision that **quotes** the provision. It does not
 cover the decision that only **cites** it, and should not: that chunk does not carry the
@@ -94,7 +83,7 @@ The engine never rewrites a query, and the agent already can:
 
 | the agent's move | what it fixes | built |
 |---|---|---|
-| `rewordings`, best a hypothetical answer in statute style (HyDE) | a question in lay words that no arm matches; the statute-style passage pulls the **law** itself, ✗ a decision about it | ✔, +3 points Recall@25 for a writer who does not know the answer (`TOOL_SURFACE.md` §3) |
+| `rewordings`, best a hypothetical answer in statute style (HyDE) | a question in lay words that no arm matches; the statute-style passage pulls the **law** itself, ✗ a decision about it | ✔ (`TOOL_SURFACE.md` §3, `EVAL.md` §3) |
 | read `cites`, then `read_chunk` the target | a decision ranked first: the agent opens the provision it rests on | designed |
 | `expand: ["citations"]` | the same, in one round, for an agent that wants it done | designed |
 
@@ -107,11 +96,7 @@ of them is.
 
 ## 5. How it is measured
 
-Not before a corpus of decisions is in `std`; `fr_juri` is the first.
-
-1. After `fr_juri` loads: the `fr_legi` set and the French issue set, strict and same
-   text, with the std settings (`EVAL.md` §1), against the same sets before the load.
-   That is the size of the problem.
-2. The same runs with `expand: ["citations"]`, gate on and off. Strict Recall counts a
-   cited provision the engine returned, because it is the labelled chunk.
+1. A set of questions a judgment answers: none exists, so what case law adds is not measured.
+2. The French article and issue sets with `expand: ["citations"]`, gate on and off, against the same without. Strict
+   Recall counts a cited provision the engine returned, because it is the labelled chunk.
 3. Default on only if strict Recall rises and no other set loses at @25.

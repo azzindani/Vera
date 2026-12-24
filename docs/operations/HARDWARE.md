@@ -22,37 +22,29 @@ Ravel corpus declares: canary cosine 1.00000.
 
 ---
 
-## 2. Today · `std`, 13 domains, 5,127,705 chunks · 2026-12-05
+## 2. Today · `std`, 20 domains, 9.8M chunks · 2026-12-24
 
-The deployed stack: `vera-std` (engine) on `vera-db` (Postgres 16, 4 GB limit,
-`shared_buffers` 512 MB, `max_connections` 120) and `vera-embed`. **Unpinned**, with a Ravel
-extraction running on the same box. Engine settings: `TOP_K` 60, `CANDIDATE_POOL` 200,
-`CLUSTERS_PROBED` 12, `MAX_CONCURRENCY` 6, one domain per query.
+The deployed stack, **unpinned**, with a GPU embedding job on the same box: `vera-std` (engine), `vera-db` (Postgres 16,
+`shared_buffers` 4 GB, `docker-compose.std.yml`) and `vera-embed`. The served settings: up to 3 domains a query, 12
+clusters each, `TOP_K` 60, `CANDIDATE_POOL` 200, a second round, `MAX_CONCURRENCY` 6. The human questions, 60 requests, warm
+(the questions in the embedder's cache too: a new one adds its embedding, `EMBEDDING.md`):
 
 ```
-VERA_HTTP=http://127.0.0.1:8082 python -X utf8 dev_tools/eval/harness/load_test.py std-5.1M-1c 1 30
-VERA_HTTP=http://127.0.0.1:8082 python -X utf8 dev_tools/eval/harness/load_test.py std-5.1M-4c 4 40
+VERA_HTTP=http://127.0.0.1:8082 LOAD_QUERIES='sets/human/*.json' \
+  python -X utf8 dev_tools/eval/harness/load_test.py <label> <clients> 60
 ```
 
-| | 1 client, 30 requests | 4 clients, 40 requests |
+| | 1 client | 4 clients |
 |---|---|---|
-| served | 30 / 30 | 40 / 40 |
-| p50 / p90 / p95 | **2,381 / 2,668 / 3,518 ms** | **4,773 / 5,541 / 6,275 ms** |
-| throughput | 0.39 q/s | **0.83 q/s** |
-| peak CPU · db / embed / engine | 65% / 268% / 3% | 136% / 208% / 7% |
-| peak memory · db / embed / engine | 3.6 GB / 2.9 GB / 70 MB | 3.8 GB / 3.0 GB / 70 MB |
+| served | 60 / 60 | 60 / 60 |
+| p50 / p90 / p95 | **919 / 1,072 / 1,140 ms** | **1,536 / 2,028 / 2,156 ms** |
+| throughput | 1.09 q/s | **2.51 q/s** |
 
-The engine's own cgroup `memory.peak`, read after the runs: **74 MB** (77,307,904 bytes),
-with 2,564 centroids hot across 13 domains.
+Memory: engine 120 MB (peak 143 MB) with 4,906 centroids hot across 20 domains; embedder peak 4.7 GB; the database
+takes what the page cache gives it, 17 GB here.
 
-! These questions come from `queries.json`, which earlier evals have embedded, so some may
-have hit the embedder's cache. With a ~300 ms CPU embedding per question
-(`EMBEDDING.md`), a miss adds about that much.
-
-! **This is not the pinned 2-vCPU figure.** `std` has not been measured pinned. A single
-corpus at 1.7M answered in 430 ms warm p50 pinned (§4). `std` asks **13 gates** per query
-(a nearest-chunk read in each domain) and runs at probe 12 and pool 200, against 1 gate,
-probe 5 and pool 60 there. How much of the 5× each term is worth is not yet measured.
+! **This is not the 2-vCPU figure.** `std` has not been measured pinned. A single corpus at 1.7M answered in 430 ms
+warm p50 pinned (§4); `std` asks **20 gates** per query, a nearest-chunk read in each domain.
 
 ---
 
@@ -63,13 +55,12 @@ probe 5 and pool 60 there. How much of the 5× each term is worth is not yet mea
 `CLUSTER_BATCH` 1, 2 and 5: 14 / 12 / 14 MB peak (`cluster_batch_sweep.py`, 355K). On a
 5.1M replica it went 39 MB idle → 42 MB under a 12-way burst (`hardware_profile.py`).
 
-**Its fixed cost is O(k).** Centroids are held hot and `k ∝ n`: 2,564 centroids × 1,024 ×
-f32 is 10.5 MB. Across the measured sizes the engine is 30 MB at 1.7M (one domain), 74 MB at
-5.1M (13 domains), 184 MB at 20.6M with one level, and **15 MB at 20.6M with two levels**
-(`SCALING.md` §2).
+**Its fixed cost is O(k).** Centroids are held hot and `k ∝ n`: 4,906 centroids × 1,024 × f32 is 20 MB. Across the
+measured sizes the engine is 30 MB at 1.7M (one domain), 120 MB at 9.8M (20 domains), 184 MB at 20.6M with one level,
+and **15 MB at 20.6M with two levels** (`SCALING.md` §2).
 
 **The database is the ceiling.** Its page working set is what decides how large a corpus a
-box serves: 1.8 GB at 1.7M and 3.5 GB at 20.6M (§4), 3.8 GB of a 4 GB limit on `std` (§2).
+box serves: 1.8 GB at 1.7M and 3.5 GB at 20.6M (§4); on `std` 26.8 GB of vectors compete for it (below).
 `docker stats` counts reclaimable page cache. Split by `memory.stat`, the db's `anon` is
 tens of MB and the rest is cache.
 
@@ -131,8 +122,7 @@ queue. Throughput is set by the CPU embedder (150-199% of the two cores, Postgre
 | `chunk_vectors` on disk | 4.6 GB | 54 GB | 2.7 KB a row |
 
 ! Replicas are valid for **latency and memory only**. Every answer exists 3-12 times and the
-centroids are copies, so recall at scale needs a real corpus that size. `std` is the first
-real 5M, and its recall is in `EVAL.md` §3.
+centroids are copies. Recall at a real 9.8M is `std`'s, in `EVAL.md` §3.
 
 ---
 
@@ -143,7 +133,8 @@ probe 5 against 20 is +5.1 points @20 for 6.5× the total latency (639 → 4,187
 is cache locality, ✗ rows: on a warm cache over the same clusters 20 costs 3.5× of 5, but
 across a stream of different queries the dense arm goes 53 → 3,604 ms, because the union
 of probed clusters stops fitting the cache. A benchmark that repeats one query will
-recommend widening; a stream will not. The `std` eval runs 12 for recall; its latency is §2.
+recommend widening; a stream will not. `std` runs 12 for recall; 24 adds 0.4 points
+@25 for 2.1-2.4× the latency (`EVAL.md` §3).
 
 **`CLUSTER_BATCH`** (`cluster_batch_sweep.py`): one statement over all probed clusters
 against one per cluster is −182 ms p50 at batch 5, engine memory unchanged (14 / 12 / 14 MB).
@@ -172,9 +163,8 @@ bounds how many of its domains run at once, each taking a connection.
 
 ## 7. Disk
 
-`std`: 64 GB for 5,127,705 chunks, about 12.5 KB a chunk all in (`chunks` with its TOAST,
-`chunk_vectors`, the BM25, RUM and GIN indexes, relations). Per domain in `ARCHITECTURE.md`
-§6. US FR is the outlier at 16 GB for 532K chunks: long Federal Register bodies. The model
+`std`: 132 GB for 9.8M chunks, about 13.4 KB a chunk all in (`chunks` with its TOAST, `chunk_vectors`, the BM25, RUM
+and GIN indexes, relations). Per domain in `ARCHITECTURE.md` §6. French case law is the outlier: 37 GB for 1.4M chunks. The model
 weights add 1.2 GB and the engine binary 5 MB.
 
 ! A bulk `UPDATE` bloats every index. After one, `VACUUM (FULL, ANALYZE)` is not optional.

@@ -6,10 +6,9 @@ How a calling agent steers Vera, and what it is deliberately not allowed to stee
 defines the **arguments** — the knobs an agent may turn per request, the ones the
 server keeps, and the reasoning for each side of that line.
 
-> **Status.** §3 (retrieval controls) and §5 (profiles) are **built**. §4 (effort),
-> §7's `viewpoints` argument is **dropped, ✗ pending** — see `SCORING.md` §5.
-> §6's `citations` is **designed, not
-> implemented**. §8 is the ledger.
+> **Status.** §3 (retrieval controls), §5 (profiles) and §6's `siblings` are **built**. §4 (effort) is designed, ✗
+> built; §7 (`viewpoints`) is **dropped** (`SCORING.md` §5); §6's `citations` is designed (`CITATIONS.md`).
+> §8 is the ledger.
 
 ---
 
@@ -29,7 +28,7 @@ the cap is doing work: six tools with rich arguments compose into one loop an
 agent can learn (`ROUTE → SEARCH → READ → VERIFY`); twelve tools is a menu nobody
 reads to the end.
 
-So: **the tool count stays at five. Capability arrives as arguments.**
+So: **the tool count stays at six. Capability arrives as arguments.**
 
 ---
 
@@ -84,14 +83,9 @@ search_knowledge(
 Which arms run. `hybrid` fuses all three; `keyword` runs sparse + text only;
 `semantic` runs the dense arm alone.
 
-! ~~**`semantic` is measurably broken on this corpus and says so.**~~ **Fixed
-2026-09-19.** The corpus was re-embedded with the model's reference implementation
-and the dense arm now scores **61.4% Recall@5** alone — the strongest of the three
-— shipping at `DENSE_WEIGHT=2.0` (`EVAL.md` §3, `EMBEDDING.md` §5). The
-weak-arm `hint` no longer applies. The text below is kept because the reasoning
-about the argument surface still holds: it was not reshaped while the space was
-broken, which is why nothing had to change when it was fixed. Offering a
-capability we measured as absent, silently, would be the worse option.
+`hybrid` is what is measured and served: the dense arm alone wins at k=5 and loses from k=20 up
+(`CONFIGURATION.md` §5). The text arm's weight is 0, so
+`keyword` is BM25 alone.
 
 ### `top_k` and `candidate_pool`
 
@@ -116,22 +110,17 @@ still calls no model: the rewording is the agent's job.
 
 * The original decides the gate. A question it refuses stays refused, and the refusal's `hint`
   says to send a rewording as the `query`: a rewording that passed the gate by itself would also
-  let off-topic questions in (`EVAL.md`, 2026-12-23).
+  let off-topic questions in (`EVAL.md` §3).
 * Empty strings and copies of the query are dropped; past the ceiling, the rest are
   ignored, and `progress` says how many were given and used.
-* Measured on the holdout (`ROADMAP.md`, "A swarm of questions"): Recall@5 65.5 → 75.0%,
-  Recall@10 75.6 → 81.5%, MRR 0.526 → 0.585. Cost: about 4× the latency (p50 470 →
-  1,804 ms, one caller, cache off).
+* **What it is worth** (`EVAL.md` §3): on questions in a person's own words, an agent's rewordings lift
+  Recall@25 from 49.2 to 86.7; on questions already in the law's words, one blind sentence lifts it 90.4 → 91.6.
+  Each costs one more embedding and one more search.
 * **The best single wording is a hypothetical answer** (HyDE): the article the agent
   expects to find, in statute style, with facts the question does not give left
-  generic. Three such passages from other angles (another level of law, the definitions)
-  did worse than one (`ROADMAP.md`).
-* ! **How much it helps depends on what the writer knows.** Written without knowing the
-  clauses (100 train questions): Recall@5 69 → 72%, Recall@25 88 → 91%. Written by
-  someone who had read the clauses (the holdout; the fresh set): +12 to +13 points, which
-  is a leak, ✗ a gain. Expect the first figure from an agent that does not know the answer.
-* Formal paraphrases and keyword lines help less. A rewording that guesses a fact the
-  question does not state can only mislead.
+  generic. Formal paraphrases and keyword lines help less.
+* ! **How much it helps depends on what the writer knows.** One written by someone who had read the
+  answer is a leak, ✗ a gain. A rewording that guesses a fact the question does not state can only mislead.
 
 ---
 
@@ -152,7 +141,7 @@ will set it high, because more looks better — and a query answered confidently
 one round will be made to spend thirty seconds proving it.
 
 ! **The concurrency conflict is unresolved and is the reason this is not built
-yet.** `MAX_CONCURRENCY=4` with `QUEUE_WAIT_MS=2000` was sized for ~1 s requests.
+yet.** `MAX_CONCURRENCY=4` with `QUEUE_WAIT_MS=2000` is sized for ~1 s requests.
 Four callers each spending 30 s occupy the server for half a minute and the fifth
 is refused after two. Peak RAM is `ceiling × working set`, and a longer request
 holds its working set longer. Shipping `max_rounds` before that is resolved turns
@@ -181,11 +170,10 @@ ranking for reasons nothing in the response explains.
 
 So the agent selects **intent**; Vera keeps the **numbers**:
 
-| profile | fitted for | weights |
+| profile | for | weights |
 |---|---|---|
-| `balanced` | the general case — the fitted default | authority 0.5 · structural 0.25 · completeness 0.25 |
-| `authority_first` | "what is the governing rule?" — leans on the hierarchy | *to be fitted* |
-| `operative_only` | obligations and sanctions; suppresses annex material hard | *to be fitted* |
+| `balanced` | the general case, the fitted default | the deployment's algorithms file (`std`: all metadata weights 0) |
+| `literal` | the arms' own order | none |
 
 ! **A profile is not a preset someone chose.** Each is fitted against the eval
 subset for the query shapes it targets, and a profile that does not beat
@@ -255,20 +243,11 @@ corpus that admits thousands of topically unrelated chunks (`SCORING.md` §7).
 
 ---
 
-## 7. Consensus  · designed, ✗ built
+## 7. Consensus  · dropped
 
-```
-    viewpoints: int = 1,
-```
-
-Several weight vectors over **one** candidate pool (`SCORING.md` §5). Agreement
-across viewpoints becomes `confidence`, and disagreement is the signal that
-triggers §4's extra rounds.
-
-! One pool, ✗ one retrieval per viewpoint. `06_ID_Legal` runs a separate search
-per persona, which makes "this viewpoint ranked it low" and "this viewpoint never
-retrieved it" indistinguishable, and pays N× for candidates that are mostly the
-same. Sharing the pool is what keeps the vote meaningful *and* cheap.
+Several weight vectors over one candidate pool, their agreement as `confidence`. The prior is bounded so that relevance
+dominates, so the vectors either agree trivially or break that bound (`SCORING.md` §5). An agent that judges a
+ranking unfit calls again naming another profile.
 
 ---
 
@@ -277,17 +256,14 @@ same. Sharing the pool is what keeps the vote meaningful *and* cheap.
 | Argument | Status |
 |---|---|
 | `query` | ✔ |
-| `mode` | ✔ — `semantic` hinted as non-contributing |
+| `mode` | ✔ |
 | `top_k`, `candidate_pool` | ✔ clamped to server ceilings |
-| `profile` | ✔ `balanced` only; others unfitted, so unlisted |
+| `profile` | ✔ `balanced`, `literal`; an unfitted one is not listed |
 | `factor_weights` | ✔ experimental, echoed back |
 | `max_rounds`, `budget_ms` | ✗ blocked on the §4 concurrency conflict |
 | `expand` | ✔ `siblings` built, off by default, +1 case measured · `citations` not built |
-| `rewordings` | ✔ opt-in, up to `MAX_REWORDINGS`; measured through the engine on the holdout |
-| `viewpoints` | ✗ |
+| `rewordings` | ✔ opt-in, up to `MAX_REWORDINGS`; agents send them with 99% of first searches (`HUMAN.md` §10) |
+| `viewpoints` | ✗ dropped |
 
-! **No argument here has been measured through the engine yet.** The factor layer
-itself is fitted offline against one arm; `e2e.py` is the only thing that scores
-what ships (`EVAL.md` §1), and every default above is the value that was measured
-without these arguments existing. Adding knobs does not change the number — it
-changes what can be attributed when the number moves.
+Every default is the value measured through the engine (`EVAL.md` §1). An argument that changes the ranking is echoed
+in the response, so a result can be reproduced.

@@ -1,6 +1,6 @@
 //! The region a free-text question names · the scope of the region arm.
 //!
-//! ! Why an arm exists for this (`ROADMAP.md` Stage 3): hundreds of regions enact
+//! ! Why an arm exists for this (`ROADMAP.md`): hundreds of regions enact
 //! near-identical clauses, so a question naming one ("retribusi reklame di Kabupaten
 //! Bangka Tengah") is answered by that region's regulation and by no other. The global
 //! arms rarely find it. Measured on the 1.7M corpus, 604 cases: 137 name the answer's

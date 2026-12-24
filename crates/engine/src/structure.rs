@@ -60,7 +60,7 @@ pub fn operative_above_annex<T, K: PartialEq>(
 /// definitions provision ([`crate::factors::Definitions`]), that provision sits after the
 /// law's other operative text unless the question asks for a meaning.
 ///
-/// ! Why (`ROADMAP.md` Stage 3, `dev_tools/eval/studies/article_sim.py`): of 91 right-law,
+/// ! Why (`ROADMAP.md`, `dev_tools/eval/studies/article_sim.py`): of 91 right-law,
 /// wrong-article misses, the same law's explanation outranked the answer in 37, its preamble
 /// in 35. The structural ladder scores both low, but a bounded prior moves a score by
 /// ~20% while fusion keeps the pool within ~13%, so a strong explanation still wins. This

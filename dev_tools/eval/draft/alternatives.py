@@ -4,7 +4,7 @@
     PGPASSWORD=... python -I dev_tools/eval/draft/alternatives.py import --dsn ... \
         --sheet sheet.csv --reviewer "<name or role>"
 
-! Why (`ROADMAP.md` Stage 3). Each label names one clause, and Indonesian regulation repeats
+! Why (`ROADMAP.md`). Each label names one clause, and Indonesian regulation repeats
 itself: the same retribution clause sits in many regencies' PERDA, the same text in a law
 and the older law it replaced. In a read of 30 misses about a quarter of the engine's first
 results answered the question as well as the label. Whether one does is a lawyer's call,

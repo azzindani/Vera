@@ -24,7 +24,7 @@ name alone (`SCORING.md` §3) is unambiguous; this page says where it lives.
 | [`SCORING.md`](design/SCORING.md) | how Vera ranks: the relevance floor, the factors, named algorithms |
 | [`EMBEDDING.md`](design/EMBEDDING.md) | the vector space, declared by the corpus; the startup canary |
 | [`FAILURE_MODES.md`](design/FAILURE_MODES.md) | the ways the design can be wrong without saying so |
-| [`CITATIONS.md`](design/CITATIONS.md) | one provision found through another source: same-text scoring, following a citation to the law, the agent's part (designed) |
+| [`CITATIONS.md`](design/CITATIONS.md) | one provision found through another source: same-text scoring (built), following a citation to the law (designed) |
 
 ## operations/ — running it
 
@@ -42,7 +42,7 @@ name alone (`SCORING.md` §3) is unambiguous; this page says where it lives.
 |---|---|
 | [`EVAL.md`](eval/EVAL.md) | the question sets, how they are made, the current results |
 | [`BEIR.md`](eval/BEIR.md) | public benchmarks, against pgvector and Qdrant |
-| [`HUMAN.md`](eval/HUMAN.md) | questions as people ask them: citizen to enterprise, every language (designed) |
+| [`HUMAN.md`](eval/HUMAN.md) | questions as people ask them: citizen to enterprise, every language; an agent answering them through Vera |
 
 The per-corpus serving, the question sets and every eval script are in `dev_tools/eval/`,
 indexed by [`../dev_tools/eval/README.md`](../dev_tools/eval/README.md).

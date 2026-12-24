@@ -4,8 +4,8 @@
 and government corpora that returns ranked, **source-cited** results for an AI agent to
 summarize and a human to verify.
 
-Runs on **2 vCPU / 8 GB** with no GPU on the query path. One engine serves 13 jurisdictions
-and 5.1M chunks today, and one corpus has been served at 20.6M rows. Every number below
+Runs on **2 vCPU / 8 GB** with no GPU on the query path. One engine serves 14 jurisdictions
+and 9.8M chunks today, and one corpus has been served at 20.6M rows. Every number below
 is measured; see [docs/operations/HARDWARE.md](docs/operations/HARDWARE.md).
 
 ---
@@ -27,22 +27,27 @@ picks a corpus; the engine decides, and returns nothing rather than guess.
 - Not an assistant. It never calls an LLM, never summarizes, never reranks with a model.
 - Not generative. It surfaces what exists and returns the receipt.
 
-## Current state · 2026-12-05
+## Current state · 2026-12-24
 
-Database `std`: 13 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
-each. Indonesia, France, US Federal Register, Spain, Japan, EU, US CFR, UK, Taiwan, Canada,
-Germany, Norway, Hong Kong: **5,127,705 chunks**, 64 GB.
+Database `std`: 20 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
+each. Legislation of Indonesia, France, Spain, Japan, the EU, the UK, Taiwan, Austria, Canada, Germany,
+Norway, Hong Kong and Finland; the US CFR and Federal Register; France's official journal, collective
+agreements and CNIL decisions; French and EU case law. **9.8M chunks**, 132 GB.
 
-| 1,288 questions over 8 corpora, 156 off-topic | |
+| Recall, one search as an agent asks it | @5 | @10 | @15 | @20 | @25 |
+|---|---|---|---|---|---|
+| 1,897 questions for one article, 13 corpora | 74.0 | 83.1 | 87.9 | 89.9 | **91.6** |
+| 181 situations in a person's own words | 65.7 | 78.5 | 84.0 | 85.6 | **86.7** |
+
+| | |
 |---|---|
-| Recall @5 / @10 / @15 / @20 / @25, routed | **68.9 / 78.3 / 81.7 / 83.2 / 87.3** (MRR 0.549) |
-| same, blind (all 13 corpora behind every question) | 66.8 / 75.5 / 79.1 / 80.7 / 81.4 |
-| right corpus chosen | 1,249 / 1,288 |
-| off-topic refused | 74 / 156 |
-| p50 / p95, 1 client · throughput, 4 clients | 2,381 / 3,518 ms · 0.83 q/s (unpinned) |
-| engine resident | 74 MB |
+| an agent working through Vera cites | **86.9%** of the 283 provisions the 181 answers rest on |
+| and quotes them | 602 of 604 passages word for word (20 cases) |
+| off-topic questions refused | 182 / 236 |
+| p50 / p95, 1 client · 4 clients | 919 / 1,140 ms · 1,536 / 2,156 ms (unpinned) |
+| engine resident | 120 MB |
 
-The target is 95% at @25 ([docs/project/ROADMAP.md](docs/project/ROADMAP.md)).
+How each was measured: [docs/eval/EVAL.md](docs/eval/EVAL.md), [docs/eval/HUMAN.md](docs/eval/HUMAN.md). The target is 95% at @25 ([docs/project/ROADMAP.md](docs/project/ROADMAP.md)).
 
 ### One corpus at scale
 
@@ -97,7 +102,7 @@ Configuration is environment-driven and validated at startup
 ## Architecture at a glance
 
 - **Engine**: stateless Rust MCP server, stdio and HTTP. Holds only centroids.
-- **Domains**: a corpus each, a Postgres schema each, a calibrated gate each. One query is
+- **Domains**: a corpus each, a Postgres schema each, a gate each. One query is
   searched in one domain, or in several merged by dense cosine or grouped by corpus.
 - **Store**: PostgreSQL with pgvector (`halfvec`), pg_search (BM25) and RUM. No global ANN
   index: routing prunes, and vectors are stored in cluster order so a probe reads

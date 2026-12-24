@@ -68,10 +68,9 @@ read_chunk(id: str, max_chars: int = <server cap>, offset: int = 0) -> dict
 it actually needs. `max_chars` may lower the server's cap, never raise it. A chunk longer
 than the cap comes in pages: the reply carries `offset`, `total_chars` and `next_offset`
 (`null` at the end), and `truncated` is true while a page remains. Each page is bounded;
-paging was added after an agent could not read past the cap of § 105 ArbVG, IRPR s. 2
-and Cap. 112 s. 12, where the deciding sentence lay (`HUMAN.md` §6, 2026-12-17). The cap is 8,000
-characters (2026-12-24): at 4,000 the agent of `HUMAN.md` §10 met 274 cut passages among the 1,551 it
-opened and read on in 117; 8,000 holds 92.5% of them whole, ✗ 82.3%, for 28% more text. `source`
+the deciding sentence is often late in a long one (`HUMAN.md` §6). The cap is 8,000
+characters: of the 1,551 passages an agent opened in `HUMAN.md` §10, that holds 92.5% whole,
+✗ the 82.3% of 4,000, for 28% more text. `source`
 names the provision's `citation` and the publisher's `page` as a result's does, each absent
 where ingestion recorded none.
 
@@ -219,7 +218,7 @@ to test is a guarantee nobody tests.
 **Engine peak RSS is flat per request** — 14 / 12 / 14 MB measured at `CLUSTER_BATCH`
 1 / 2 / 5 (`HARDWARE.md` §5). It does not scale with the batch or with
 `CLUSTERS_PROBED`. It **does** scale with the corpus through the hot centroid
-table (30 MB at 1.7M, 74 MB for 13 domains and 5.1M chunks, 184 MB at 20.6M), which is a
+table (30 MB at 1.7M, 120 MB for 20 domains and 9.8M chunks, 184 MB at 20.6M), which is a
 startup cost, ✗ a per-request one, and two-level routing removes most of it
 (`HARDWARE.md` §3).
 
@@ -231,7 +230,7 @@ SELECT id, 1.0 - (dense <=> $1::text::halfvec) AS sim ... LIMIT k × OVERFETCH
 ```
 
 — so a few hundred `(id, f64)` pairs cross the wire and Postgres does the scanning.
-What the engine holds is the 177 hot centroids (~725 KB), the candidate pool's
+What the engine holds is the hot centroids (4,906 on `std`, 20 MB), the candidate pool's
 metadata and the outgoing snippets. None is a function of `n`.
 
 The cluster-sized cost is real but lives in the **database**:

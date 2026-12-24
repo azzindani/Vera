@@ -15,7 +15,7 @@ What lives here is what a corpus needs *after* ingestion, applied by hand:
 | `0004_bm25_index.sql` | the optional pg_search BM25 index for the sparse arm |
 | `0005_corpus_canary.sql` | the corpus's own canary: a sentence and its vector, from the Ravel bundle |
 | `0006_gate_foreign.sql` | the foreign jurisdictions the domain gate refuses unless retrieved text names them (`ROADMAP.md` Stage 1) |
-| `0007_region_scope.sql` | `enacting_body` as a filterable field of `chunks_bm25`, and `corpus_regions`, the region names a question is matched against: the region arm (`ROADMAP.md` Stage 3) |
+| `0007_region_scope.sql` | `enacting_body` as a filterable field of `chunks_bm25`, and `corpus_regions`, the region names a question is matched against: the region arm (`ROADMAP.md`) |
 | `0008_article_key.sql` | `public.vera_article_key` and an index on it: the named-article lookup in every language (`CITATIONS_FILE`, `crates/mcp/src/articles.rs`); per schema, ✗ applied by `ravel db prepare` yet |
 | `0009_citation_index.sql` | `chunks_citation_idx`, a hash index on the whole citation: the word-for-word lookup (`CITED_CHUNKS`); optional, per schema, ✗ applied by `ravel db prepare` yet |
 

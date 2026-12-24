@@ -42,7 +42,7 @@
 
 ## v0.1.1 · 2026-11-18 · ranking inside the regulation, a faster embedder
 
-A point release. The v0.2.0 accuracy targets (`docs/project/ROADMAP.md` Stage 3) are **not**
+A point release. The v0.2.0 accuracy targets (`docs/project/ROADMAP.md`) are **not**
 reached, so this is not v0.2.0. The Stage 4 performance targets are reached against
 revised thresholds, with the originals kept in brackets in the roadmap. Same model
 (Qwen3-Embedding-0.6B), same corpus vectors, no re-embed.

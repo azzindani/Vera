@@ -10,7 +10,7 @@
 ## 1. What Vera is
 
 **Vera** is an MCP retrieval server: a routed, hybrid search engine over a large
-document corpus (today: the law and government records of 13 jurisdictions) that returns **ranked,
+document corpus (today: the law and government records of 14 jurisdictions) that returns **ranked,
 source-cited results** for an AI agent to reason over and a human to independently
 verify.
 
@@ -71,7 +71,7 @@ short:
 | path | holds |
 |---|---|
 | `crates/` | `contract/` (domain types + wire contract; zero I/O), `embed/` (provider trait, space validation), `store/` (Postgres: corpus meta, centroids, the arms), `engine/` (routing, fusion, factors), `mcp/` (the binary: settings, transports, tools) |
-| `config/` | the algorithms (`algorithms.json`, `algorithms.no_prior.json`) and scoring vocabularies, mounted read-only |
+| `config/` | the algorithms (`algorithms.json`, `algorithms.no_prior.json`, `algorithms.rules.json`, which `std` runs) and scoring vocabularies, mounted read-only |
 | `migrations/` | post-ingest SQL, applied **by hand**; ✗ the schema, which Ravel generates (`migrations/README.md`) |
 | `docker/`, `docker-compose*.yml` | the images; the stack, its VPS profile, and the eval overlay |
 | `dev_tools/` | offline: `pre_embed/`, `cluster_maint/`, `eval/` (the harness that gates quality, `corpora.json`), `fixtures/` |
@@ -108,7 +108,7 @@ Vera reads.
    cluster-sized working set is the **database's**. Measured 14/12/14 MB at
    `CLUSTER_BATCH` 1/2/5, and 39 → 42 MB from idle to a 12-way burst at 5.1M rows.
    ! Its **fixed** cost is O(k), ✗ constant: centroids are held hot and `k ∝ n`, so
-   the engine is 30 MB at 1.7M, 74 MB serving 13 domains and 5.1M chunks, and 184 MB at
+   the engine is 30 MB at 1.7M, 120 MB serving 20 domains and 9.8M chunks, and 184 MB at
    20.6M, until two-level routing holds √k of them (15 MB at 20.6M).
    `docs/operations/HARDWARE.md` §3.
 5. **Provenance is captured at ingestion and immutable.** Never synthesize a source link

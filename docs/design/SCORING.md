@@ -86,7 +86,7 @@ over them would be noise wearing a coefficient.
 region arm (`REGION_WEIGHT`, migration 0007) searches within the region a question
 names. That uses the column as a filter on real place names (`corpus_regions` drops the
 two-letter artefacts and generic words like `KABUPATEN`), ✗ as a weight, and it is fused
-as an arm before scoring, so nothing in this formula changed (`ROADMAP.md` Stage 3).
+as an arm before scoring, so nothing in this formula changed (`ROADMAP.md`).
 
 ### structural
 
@@ -502,10 +502,10 @@ strong? return", and they are cheap to evaluate.
 | ties | each arm over-reads 3× and settles ties on id (`store::search::settle`): the same query ranks the same twice |
 | per-query-type weights, viewpoints, consensus, effort tiers | ✗: §4 designed, §5 and §6 dropped |
 
-! **On `std` every domain is ranked by `algorithms.no_prior.json`**, Indonesia included:
-the Ravel 1.0 bundles do not declare authority or structural tables yet, so the relevance
-floor, the named lookup and the currency rule order the pool, and no metadata prior does.
-Declaring the tables is Ravel's (`Ravel/docs/pipeline/ENRICHMENT.md`).
+! **On `std` every domain is ranked by `algorithms.rules.json`**: every metadata weight 0, `relevance_floor` 0.01, and the
+structure rules on (currency, the in-document order, later rounds). Only Indonesia's bundle declares an
+authority table, so a metadata prior would rank one corpus of twenty by it (`EVAL.md` §3 for what the rules are worth).
+With `algorithms.no_prior.json`, whose weights are all zero and whose floor is too, that whole layer is off.
 
 ## 9. What the factors are worth, measured
 
@@ -598,7 +598,7 @@ named `89 FR 101884 (2024-12-17): <title> — <action>`. It labels only: the par
 revoked, and which section the rule touched is in the rule, which the agent reads.
 
 Why: a plain agent applied 29 CFR 531.56(f), the 2021 "dual jobs" limits, as in force, though
-89 FR 101884 had removed it and both were in Vera (`HUMAN.md`, 2026-12-19). Measured: 2,037
+89 FR 101884 had removed it and both were in Vera (`HUMAN.md` §7). Measured: 2,037
 rules on 660 of 8,443 parts (75,432 of 275,628 chunks); 100 of 100 advisory scenarios keep
 their top 25 (`advisory.py vera scenarios_levels.json`).
 
@@ -613,10 +613,9 @@ still the right answer to "what did the 2008 rule say".
 
 - *A named regulation is not reordered.* "UU 22 tahun 2009" asked for that instrument, so
   when the query is an identifier match nothing moves. The label still shows.
-- *Factors off means off.* ! Every `std` domain ranks with `algorithms.no_prior.json`, so there
-  the rule never runs and currency only labels (es_boe, `HUMAN.md` §7). With the factor weights zeroed the order is exactly fusion's
-  (`zeroed_factor_weights_are_the_identity_on_the_fused_order`); the ordering rule is part of
-  ranking and honours the switch. Labels stay.
+- *Ranking off means off.* Under an algorithm that is inert (`Composition::is_inert`: every weight and the floor
+  0, `algorithms.no_prior.json`) the order is exactly fusion's
+  (`zeroed_factor_weights_are_the_identity_on_the_fused_order`) and currency only labels. Labels stay.
 - *A partially revoked regulation is not demoted.* It is partly in force, and its amender
   has no claim to outrank it.
 - *A mutual pair is left alone.* The Ravel corpus holds one (a bad link between a regulation

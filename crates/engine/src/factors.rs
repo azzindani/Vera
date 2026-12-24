@@ -144,7 +144,7 @@ pub struct Vocabulary {
 
 /// A definitions provision ("In this Regulation, X means ...") and the questions it answers.
 ///
-/// ! Why it is declared (`ROADMAP.md` Stage 3, `dev_tools/eval/studies/definition_sim.py`): a law's
+/// ! Why it is declared (`ROADMAP.md`, `dev_tools/eval/studies/definition_sim.py`): a law's
 /// definitions article mentions every term the law uses, so it matches nearly any question
 /// about that law and takes the law's first slot. Within one regulation's slots it now goes
 /// after the law's other operative text, ✗ before, unless the question asks what something

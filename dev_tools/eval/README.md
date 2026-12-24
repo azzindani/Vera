@@ -43,18 +43,18 @@ beir/           public benchmarks
 | `sets/articles/queries.json` | the Indonesian set, 604 cases with out-of-domain ones (its `_README`) |
 | `sets/articles/queries_fresh.json` | the Indonesian fresh set, drafted after the levers were chosen; nothing is tuned on it (`EVAL.md` §2) |
 | `sets/articles/queries_ca_laws.json` | Canada, citation-labelled |
-| `sets/articles/queries_us_cfr.json` | the US CFR, citation-labelled; 115 + 16, gate calibrated on its training split (floor 0.48) |
-| `sets/articles/queries_de_gii.json` | Germany (gesetze-im-internet), citation-labelled; 121 + 16, gate calibrated on its training split (floor 0.45) |
-| `sets/articles/queries_jp_egov.json` | Japan (e-Gov), citation-labelled, drafted in Japanese; 135 + 16, gate calibrated on its training split (floor 0.60). The leakage check reads Japanese since 2026-11-28 (a CJK character counts as half a word): it found 21 drafts copying their clause, reworded under the same ids |
-| `sets/articles/queries_fr_legi.json` | France (Légifrance LEGI), citation-labelled, drafted in French; 125 + 16, gate calibrated on its training split (floor 0.54) |
-| `sets/articles/queries_no_lovdata.json` | Norway (Lovdata), citation-labelled, drafted in Norwegian; 123 + 16, of which 9 hard negatives and 6 underspecified. Gate calibrated in `std` (floor 0.48, `calibration/`) |
-| `sets/articles/queries_es_boe.json` | Spain (BOE consolidated law), citation-labelled, drafted in Spanish; 87 + 16. A citation names no region (`Ley 7/2002, Artículo 12`), so regional laws sharing a number share a label (6-18 chunks). Gate calibrated in `std` (floor 0.51) |
-| `sets/articles/queries_us_fr.json` | the US Federal Register, citation-labelled; 98 + 16. Gate calibrated in `std` (floor 0.47, `calibration/`); ✗ yet in `std_all` |
-| `sets/articles/queries_eu_lex.json` | the EU (EUR-Lex), citation-labelled; 88 + 16, of which 4 hard negatives and 4 underspecified. Training split in `calibration/`; ✗ yet in `std_all` |
-| `sets/articles/queries_hk_elegislation.json` | Hong Kong (e-Legislation), citation-labelled; 131 + 16, of which 10 hard negatives and 6 underspecified. A tax treaty is cited as one schedule section, so its labels span 16-46 chunks. Training split in `calibration/`; ✗ yet in `std_all` |
-| `sets/articles/queries_tw_law.json` | Taiwan (National Laws Database), citation-labelled, drafted in Traditional Chinese; 143 + 16, of which 10 hard negatives and 6 underspecified. Training split in `calibration/`; ✗ yet in `std_all` |
-| `sets/articles/queries_uk_legislation.json` | the UK (legislation.gov.uk Acts), citation-labelled; 117 + 16, no hard negatives or underspecified (none sampled). Training split in `calibration/`; ✗ yet in `std_all` |
-| `sets/articles/queries_at_ris.json` | Austria (RIS federal law and treaties), citation-labelled, drafted in German; 130 + 16, of which 10 hard negatives and 2 underspecified (Patientencharta articles, 8-9 chunks). Training split in `calibration/`; ✗ yet in `std_all` |
+| `sets/articles/queries_us_cfr.json` | the US CFR, citation-labelled; 115 + 16. |
+| `sets/articles/queries_de_gii.json` | Germany (gesetze-im-internet), citation-labelled; 121 + 16. |
+| `sets/articles/queries_jp_egov.json` | Japan (e-Gov), citation-labelled, drafted in Japanese; 135 + 16. The leakage check reads Japanese since 2026-11-28 (a CJK character counts as half a word): it found 21 drafts copying their clause, reworded under the same ids |
+| `sets/articles/queries_fr_legi.json` | France (Légifrance LEGI), citation-labelled, drafted in French; 125 + 16. |
+| `sets/articles/queries_no_lovdata.json` | Norway (Lovdata), citation-labelled, drafted in Norwegian; 123 + 16, of which 9 hard negatives and 6 underspecified. |
+| `sets/articles/queries_es_boe.json` | Spain (BOE consolidated law), citation-labelled, drafted in Spanish; 87 + 16. A citation names no region (`Ley 7/2002, Artículo 12`), so regional laws sharing a number share a label (6-18 chunks). |
+| `sets/articles/queries_us_fr.json` | the US Federal Register, citation-labelled; 98 + 16; ✗ in `std_all` |
+| `sets/articles/queries_eu_lex.json` | the EU (EUR-Lex), citation-labelled; 88 + 16, of which 4 hard negatives and 4 underspecified. Training split in `calibration/` |
+| `sets/articles/queries_hk_elegislation.json` | Hong Kong (e-Legislation), citation-labelled; 131 + 16, of which 10 hard negatives and 6 underspecified. A tax treaty is cited as one schedule section, so its labels span 16-46 chunks. Training split in `calibration/` |
+| `sets/articles/queries_tw_law.json` | Taiwan (National Laws Database), citation-labelled, drafted in Traditional Chinese; 143 + 16, of which 10 hard negatives and 6 underspecified. Training split in `calibration/` |
+| `sets/articles/queries_uk_legislation.json` | the UK (legislation.gov.uk Acts), citation-labelled; 117 + 16, no hard negatives or underspecified (none sampled). Training split in `calibration/` |
+| `sets/articles/queries_at_ris.json` | Austria (RIS federal law and treaties), citation-labelled, drafted in German; 130 + 16, of which 10 hard negatives and 2 underspecified (Patientencharta articles, 8-9 chunks). Training split in `calibration/` |
 
 **`sets/issues/`**: lay questions drawn from court decisions and guides, labelled with the provisions applied.
 
@@ -71,10 +71,13 @@ every provision an expert answer rests on (`HUMAN.md`); pooled as `std_human`.
 `hyde_train100.json`, `hyde_holdout.json`, `hyde2_holdout.json`, `hyde_fresh.json`,
 `hyde_fresh_blind.json` (HyDE drafts), `loop_train100.json`, `loop_holdout.json` (round-2 drafts),
 `rewrites_holdout.json` (rewordings), and `unified_all_blind_hyde.json`: one HyDE-style rewording per
-real question of six sets (1078/1078), written from the question alone, for `EVAL_REWRITES`; with six
-corpora loaded it lifted @25 from 87.7 to 91.0 (2026-11-28), ✗ yet re-measured on `std`.
+real question of six sets (1078/1078), written from the question alone, for `EVAL_REWRITES`;
+`human_agent_first.json`: the rewordings an agent sent with its first search for each of the 181 human questions;
+`offtopic_answers.json`: a blind answer per refused off-topic question, for testing the gate (`EVAL.md` §3).
 
-**`sets/calibration/`**: each set's training split (`holdout: false`), as `ravel db calibrate <corpus> --queries calibration/<corpus>.train.json` read it for database `std` on 2026-12-05 (`SCALING.md` §4). Norway's holds 9 off-topic questions and the calibration needs 10: 6 general off-topic training questions of the Canadian, German and Spanish sets are added to it, off-topic for every domain
+**`sets/calibration/`**: each set's training split (`holdout: false`), read by `ravel db calibrate <corpus>` and by
+`studies/domain_baselines.py`. Norway's holds 9 off-topic questions and the calibration needs 10: 6 general off-topic
+training questions of other sets are added to it, off-topic for every domain.
 
 ## `studies/`: one-off experiments
 
@@ -147,6 +150,6 @@ articles), `doc_rescore_sim.py` and `doc_support_sim.py` (regulation-level evide
 | | |
 |---|---|
 | `draft/` | drafting a set: `sample.py` / `sample_corpus.py` (+ `corpus_*.json`, one per corpus) sample clauses and write `_view.txt` to draft from (`--view` rebuilds it alone), `check.py` / `check_citation.py` label and merge, `review.py` and `alternatives.py` export and import domain review; `issues.py` samples and checks issue sets (`issues_<corpus>.json` candidates, `.drafts*.json` drafts; `precheck` flags leaking drafts without a database, `test_issues.py` tests the rules) |
-| `advisory/` | the advisory test: an agent session answers 36 lay questions through the MCP tools (`BRIEF.md`), and `advisory.py score` counts the labelled provisions it cited; `scenarios --human` draws the human sets, `scenarios --levels` the levelled set `sets/advisory/advisory_levels.json` (100 questions, 20 per level, L1 one fact to L5 cross-border, 75 in English, labels naming their corpus; `HUMAN.md` §7) |
+| `advisory/` | the advisory test: agent sessions answer people's questions through the MCP tools, and `advisory.py score` counts the labelled provisions it cited; `scenarios --human` draws the human sets, `scenarios --levels` the levelled set `sets/advisory/advisory_levels.json` (100 questions, 20 per level, L1 one fact to L5 cross-border, 75 in English, labels naming their corpus; `HUMAN.md` §7) |
 | `review/` | the legal reviewers' sheets and their instructions (`review/README.md`) |
 | `beir/` | `sources.py` turns a BEIR corpus into Ravel's input, `bench.py` runs Vera, pgvector and Qdrant on it with `algorithms.json`, and `results/` holds what they scored (`BEIR.md`) |

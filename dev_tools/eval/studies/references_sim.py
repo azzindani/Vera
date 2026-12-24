@@ -14,7 +14,7 @@ Read-only. The reference patterns are this study's, a measurement: a built featu
 from each corpus file (Ravel), ✗ from here.
 
     python references_sim.py ../sets/advisory/advisory_levels.json \
-        ../advisory/runs/levels-1219-vera.jsonl --seeds 5 --per-seed 4
+        ../advisory/runs/levels-1224-vera.jsonl --seeds 5 --per-seed 4
 """
 
 from __future__ import annotations

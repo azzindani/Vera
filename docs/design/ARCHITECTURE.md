@@ -1,6 +1,6 @@
 # ARCHITECTURE.md
 
-How Vera is built, as it runs today (2026-12-05). The tool contract is in `MCP_ENGINE.md`,
+How Vera is built, as it runs today (2026-12-24). The tool contract is in `MCP_ENGINE.md`,
 the response schema in `OUTPUT_CONTRACT.md`, ranking in `SCORING.md`, the measured costs in
 `HARDWARE.md`, and the road past one box in `SCALING.md`.
 
@@ -15,30 +15,32 @@ the response schema in `OUTPUT_CONTRACT.md`, ranking in `SCORING.md`, the measur
                                   │
 DOMAINS      every domain's gate (the first alone, then DOMAIN_CONCURRENCY at once):
              nearest chunk in its probed clusters + lexical
-             evidence, against its own calibrated floor → serve or refuse
+             evidence, against its floor → serve or refuse
              select: the winner, + domains the query names, + domains within
-             DOMAIN_MARGIN, at most DOMAINS_PER_QUERY (default 1)       [built]
+             DOMAIN_MARGIN, at most DOMAINS_PER_QUERY (default 1, `std` 3)
                                   │  per selected domain, concurrently (DOMAIN_CONCURRENCY)
 CLUSTERS     the domain's k-means centroids, held hot → CLUSTERS_PROBED nearest
-             (two levels past TWO_LEVEL_FROM leaves)                    [built]
+             (two levels past TWO_LEVEL_FROM leaves)
                                   │
 ARMS         dense   chunk_vectors, cluster-ordered halfvec, probed clusters only
              sparse  BM25 (pg_search), global
-             exact   a named identifier, global, routing bypassed
+             exact   a named regulation, a named article (CITATIONS_FILE), a citation as
+                     Vera prints it (CITED_CHUNKS): global, routing bypassed
              region  BM25 inside the region a question names (Indonesia)
              text    tsvector/RUM, global, OFF (TEXT_WEIGHT=0: not run)
                                   │
 FUSION       RRF over ranks → candidate pool (CANDIDATE_POOL)
 SCORING      relevance floor, then the named algorithm's factors   (SCORING.md)
+ROUNDS       a second search inside the first law found (ROUNDS, on in `std`)
 EXPAND       siblings, opt-in, admitted by the same floor
                                   │
-MERGE        several domains → one reply: `dense` (by cosine) or `grouped`  [built]
+MERGE        several domains → one reply: `dense` (by cosine), `ranks` or `grouped`
                                   │
              top-k results, each with snippet, scores, domain and provenance
 ```
 
-**What it serves today:** database `std`, 13 domains, **5,127,705 chunks**, 2,564 clusters,
-64 GB (§6). One engine, one Postgres, one embedder.
+**What it serves today:** database `std`, 20 domains, **9,814,226 chunks**, 4,906 clusters,
+132 GB (§6). One engine, one Postgres, one embedder.
 
 ---
 
@@ -46,8 +48,8 @@ MERGE        several domains → one reply: `dense` (by cosine) or `grouped`  [b
 
 Retrieval over a large corpus is usually accurate and heavy (a global ANN index that must
 stay resident) or light and shallow. Vera replaces the global index with **routing**: the
-work is in knowing where *not* to look. The engine holds 74 MB while serving 5.1M chunks in
-13 corpora (`HARDWARE.md` §2).
+work is in knowing where *not* to look. The engine holds 120 MB while serving 9.8M chunks in
+20 corpora (`HARDWARE.md` §2).
 
 Retrieval alone does not rank legal text. Similarity can say a passage addresses the
 question. It cannot say whether the instrument binds, is in force, or is an operative
@@ -70,18 +72,23 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
   is unqualified, so every domain reads its own rows through its own indexes. Several
   databases (one per corpus) or one database with a schema each are the same configuration.
 - **Every domain has a startup canary.** A domain whose canary fails, or that declares
-  another vector space, refuses the start (§7.3). All 13 declare Qwen3-Embedding-0.6B, so a
+  another vector space, refuses the start (§7.3). All 20 declare Qwen3-Embedding-0.6B, so a
   query is embedded once.
 - **Every domain's gate judges every query.** Two signals, both load-bearing: the
   **nearest chunk** in the domain's probed clusters (a passage that could answer; a
   centroid is an average whose height depends on how the corpus was clustered) and
-  **lexical evidence** (the share of the question the domain's top documents hold). Each
-  floor is calibrated on the domain's own training questions by `ravel db calibrate` and
-  stored in its `corpus_meta`. A domain with no question set keeps `DOMAIN_FLOOR` (0.52).
-- **Selection** (`domains::select`): the winner is the serving domain with the nearest
-  chunk. A domain whose lexical evidence is below `DOMAIN_SELECT_LEXICAL` (0.2) wins only if
-  none reaches it. If nothing serves, the reply is empty with `detected_domain: null`.
-  Nothing is guessed.
+  **lexical evidence** (the share of the question the domain's top documents hold). The floor
+  is the domain's own when its `corpus_meta.gate` holds one (`ravel db calibrate`), else
+  `DOMAIN_FLOOR`. ! No `std` domain holds one since the rebuild of 2026-12-12, so all 20 use 0.52
+  (`SCALING.md` §4).
+- **Selection** (`domains::select`). If no domain serves, the reply is empty with
+  `detected_domain: null`; nothing is guessed. On `std` (`DOMAIN_RANK=evidence`) the gates decide only
+  that, and the domains are ranked by their evidence: nearest chunk, plus lexical evidence × 0.05,
+  plus 0.05 for the question's language, minus 0.75 × the domain's `baseline`, how near it lies to
+  questions that are not its own (`EVAL.md` §3).
+- **Case law answers when asked for.** A domain with `when_named` (`fr_juri`, `eu_curia`) is left out
+  unless the query names it ("jurisprudence", "Court of Justice"): judgments quote the statutes and
+  would outrank them.
 - **One query, several domains** (`DOMAINS_PER_QUERY` > 1). After the winner come the
   domains the query **names** (`"jurisdiction": ["Japan", "Japanese", "日本"]`), searched
   even when their own gate refuses, then the domains within `DOMAIN_MARGIN` of the winner's
@@ -100,7 +107,7 @@ the engine reads that.
 
 Each domain is clustered by k-means at about 2,000 rows a cluster (`k ∝ n`). Its centroids
 are held hot in the engine, and a query takes the `CLUSTERS_PROBED` nearest (default 5;
-the `std` eval runs 12, `SCALING.md` §4). It is IVF with the index in the engine, where
+`std` runs 12, `HARDWARE.md` §5). It is IVF with the index in the engine, where
 `explain_routing` can show it and the probe width is a request-time dial.
 
 - **The dense arm scans only the probed clusters**, from `chunk_vectors (cluster_id, id,
@@ -110,7 +117,7 @@ the `std` eval runs 12, `SCALING.md` §4). It is IVF with the index in the engin
 - **Two levels** past `TWO_LEVEL_FROM` leaves (8,192, about 16M rows): the engine holds
   √k parents, reads the leaves of the `PARENTS_PROBED` nearest from Postgres, and ranks
   them exactly. The engine's memory then grows with √k (`SCALING.md` §2). No `std` domain
-  is that large (the largest has 643 clusters), so all run one level.
+  is that large (the largest has 1,289 clusters), so all run one level.
 
 **Why no global ANN index.** Routing already prunes. An HNSW graph is one structure over
 all `n` rows and must be resident in Postgres to beat a scan. That memory competes with the
@@ -124,7 +131,7 @@ page cache every arm depends on. Vera trades an index it cannot bound for a scan
 |---|---|---|---|
 | dense | `halfvec` cosine, flat scan of `chunk_vectors` | probed clusters | paraphrase, concept |
 | sparse | BM25 from a `pg_search` index (fallback: `sparsevec` scan) | global | term overlap weighted by IDF |
-| exact | identifier match | global, routing bypassed | a named regulation or article (§7.4) |
+| exact | identifier match; an index on the article's normalised name and on the citation (migrations 0008, 0009) | global, routing bypassed | a named regulation or article, in any language a domain declares; a citation word for word (§7.4) |
 | region | BM25 restricted to the region a question names | global | regional instruments (Indonesia, migration 0007) |
 | text | `tsvector` ordered by RUM | global | exact wording · **off**: `TEXT_WEIGHT=0` and a weight-0 arm is not run |
 
@@ -137,8 +144,8 @@ page cache every arm depends on. Vera trades an index it cannot bound for a scan
   the same ranking every time.
 - **No model reranker.** It would put a model on the query path (principle 1).
 - **Rewordings.** A caller may send up to `MAX_REWORDINGS` rewordings of its question. Each
-  is searched and fused with the question (`TOOL_SURFACE.md`). Later rounds (`ROUNDS`) are
-  built and off by default.
+  is searched and fused with the question (`TOOL_SURFACE.md`). A later round (`ROUNDS`) searches
+  inside the first laws found: on in `std`, off by default.
 
 ---
 
@@ -147,33 +154,40 @@ page cache every arm depends on. Vera trades an index it cannot bound for a scan
 The pool is ordered by the multi-factor model in `SCORING.md`: a **relevance floor**
 first, then the factors of the **named algorithm** the caller picks (`config/algorithms.json`).
 The tables a factor reads are the corpus's, declared in `corpus_meta.scoring_vocabulary`.
-A corpus that declares no authority or structural table is ranked by
-`config/algorithms.no_prior.json`. In `std` every domain is ranked that way today, because
-the Ravel 1.0 bundles do not yet declare those tables.
+A corpus that declares no authority or structural table is ranked without them. In `std` every
+domain runs `config/algorithms.rules.json`: every metadata weight 0, the structure rules on
+(a revoked law below its revoker, an article above its own explanation).
 
 ---
 
-## 6. What `std` holds · 2026-12-05
+## 6. What `std` holds · 2026-12-24
 
-| domain | jurisdiction | chunks | clusters | size |
+| domain | holds | chunks | clusters | size |
 |---|---|---|---|---|
-| id_reg_markdown | Indonesia | 1,286,238 | 643 | 12 GB |
-| fr_legi | France | 787,485 | 394 | 7.8 GB |
-| us_fr | US Federal Register | 532,017 | 266 | 16 GB |
-| es_boe | Spain | 525,866 | 263 | 6.7 GB |
-| jp_egov | Japan | 519,066 | 260 | 5.5 GB |
-| eu_lex | European Union | 290,367 | 145 | 4.2 GB |
-| us_cfr | US CFR | 275,628 | 138 | 4.0 GB |
+| fr_jorf | France · official journal | 2,578,614 | 1,289 | 26 GB |
+| fr_juri | France · case law, when named | 1,444,545 | 722 | 37 GB |
+| id_reg_markdown | Indonesia | 1,286,238 | 643 | 11 GB |
+| fr_legi | France · codes and laws | 787,485 | 394 | 7.4 GB |
+| us_fr | US Federal Register | 532,017 | 266 | 14 GB |
+| es_boe | Spain | 525,866 | 263 | 6.1 GB |
+| jp_egov | Japan | 519,066 | 260 | 5.2 GB |
+| eu_lex | European Union | 290,367 | 145 | 3.7 GB |
+| us_cfr | US CFR | 275,628 | 138 | 3.7 GB |
 | uk_legislation | United Kingdom | 250,244 | 125 | 2.4 GB |
-| tw_law | Taiwan | 170,329 | 85 | 1.5 GB |
+| fr_kali | France · collective agreements | 216,697 | 108 | 2.2 GB |
+| eu_curia | EU · case law, when named | 210,871 | 105 | 3.3 GB |
+| at_ris | Austria | 173,875 | 87 | 1.9 GB |
+| tw_law | Taiwan | 170,329 | 85 | 1.4 GB |
 | ca_laws | Canada | 154,094 | 77 | 1.4 GB |
-| de_gii | Germany | 126,041 | 63 | 1.4 GB |
-| no_lovdata | Norway | 116,807 | 58 | 1.2 GB |
+| de_gii | Germany | 126,041 | 63 | 1.3 GB |
+| no_lovdata | Norway | 116,807 | 58 | 1.1 GB |
 | hk_elegislation | Hong Kong | 93,523 | 47 | 0.9 GB |
-| **13 domains** | | **5,127,705** | **2,564** | **64 GB** |
+| fi_finlex | Finland | 47,244 | 24 | 0.4 GB |
+| fr_cnil | France · CNIL decisions | 14,675 | 7 | 0.3 GB |
+| **20 domains** | **14 jurisdictions** | **9,814,226** | **4,906** | **132 GB** |
 
 Counted from each schema's `chunks` and `clusters`; sizes are `pg_total_relation_size` of
-each schema's tables, and the database total is `pg_database_size('std')`.
+each schema's tables, and the total is `pg_database_size('std')`.
 
 ---
 
@@ -186,7 +200,7 @@ each schema's tables, and the database total is `pg_database_size('std')`.
 │  MCP: stdio / http │ SQL │  pgvector · RUM ·    │     │  transformers, CPU │
 │  centroids HOT     │     │  pg_search (BM25)    │     │  float32           │
 │  gates, RRF, merge │     │  a schema per domain │◀────│  no completions    │
-│  74 MB at 5.1M     │     │  read-only at query  │     │  2.9 GB            │
+│  120 MB at 9.8M    │     │  read-only at query  │     │  2.9 GB            │
 │  read-only rootfs  │     │                      │     │                    │
 └────────────────────┘     └──────────────────────┘     └────────────────────┘
    replicate for QPS          cores + disk for size        shared by replicas
@@ -220,6 +234,6 @@ mutated in place (§7.9).
  8. agent  → writes prose, appends the citation block
 ```
 
-Measured on `std` (13 domains, 5.1M chunks, unpinned): p50 2,381 ms and p95 3,518 ms for one
-client; p50 4,773 ms and 0.83 q/s for four (`HARDWARE.md` §2). Asking all 13 gates is part of
+Measured on `std` (20 domains, 9.8M chunks, unpinned): p50 919 ms and p95 1,140 ms for one client;
+p50 1,536 ms and p95 2,156 ms for four (`HARDWARE.md` §2). Asking every gate is part of
 every query, so latency grows with the number of domains (`SCALING.md` §4).

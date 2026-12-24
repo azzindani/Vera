@@ -115,7 +115,7 @@ pub struct Config {
     /// arms' ranks (rank 1 and rank 10 differ by 13% at 60) and leaves the ordering
     /// to the metadata prior; a small one lets each arm's own top ranks decide. On
     /// the regulation corpus `k` 2 and 60 rank within a point of each other through
-    /// the engine, so 60 stands (`ROADMAP.md` Stage 3).
+    /// the engine, so 60 stands (`ROADMAP.md`).
     pub rrf_k: f32,
     /// Fusion weight of the region arm: BM25 within the region the question names
     /// (`region.rs`, migration 0007). `0.0` turns it off.
@@ -177,7 +177,7 @@ pub struct Config {
     /// ! The ranking above it keeps its regulations slot by slot. The rules that hold
     /// inside one regulation run again afterwards, so a kept slot can take a better chunk
     /// of the same regulation, which moves Recall@5 by a case or two either way. Through
-    /// the engine: `ROADMAP.md` Stage 3, "Later rounds".
+    /// the engine: `ROADMAP.md`.
     pub dense_tail_from: usize,
     /// Search rounds per question. `1` is the single search every number was measured
     /// with; each further round searches inside the next `round_documents`
@@ -270,7 +270,7 @@ impl Default for Config {
             sparse_weight: 1.0,
             text_weight: 0.0,
             rrf_k: DEFAULT_K,
-            // ! Fitted on train, scored once on the holdout (`ROADMAP.md` Stage 3):
+            // ! Fitted on train, scored once on the holdout (`ROADMAP.md`):
             // 0 / 0.5 / 1 / 2 / 3 / 4 / 6 gave train Recall@5 61.0 / 61.7 / 63.8 /
             // 65.8 / 65.6 / 65.1 / 64.0%; holdout 54.2 -> 57.7% at 2.
             region_weight: 2.0,
@@ -1267,7 +1267,7 @@ impl Pipeline {
     /// ! The engine still calls no model. A rewording is the AGENT's work (`CLAUDE.md`
     /// §2); what the engine adds is searching each to the whole pool and fusing the
     /// lists by RRF, `rrf_k`, each rewording voting `rewording_weight`. Measured with rewordings written from the
-    /// question alone (`ROADMAP.md` Stage 3): holdout Recall@5 65.5 -> 75.6%, Recall@10
+    /// question alone (`ROADMAP.md`): holdout Recall@5 65.5 -> 75.6%, Recall@10
     /// 77.4 -> 83.3%, MRR 0.539 -> 0.581.
     /// ! The original decides. Its domain gate and its exact matches stand: a refused
     /// question stays refused whatever a rewording would admit, and a rewording that is
@@ -1735,7 +1735,7 @@ impl Pipeline {
     }
 
     /// An explanation never above the article it explains (`engine::structure`).
-    /// The orderings inside one regulation, when ranking is on (`ROADMAP.md` Stage 3).
+    /// The orderings inside one regulation, when ranking is on (`ROADMAP.md`).
     ///
     /// 1. An explanation never above its own article (both retrieved).
     /// 2. An explanation in the pool pulls in its article's operative text, fetched if
@@ -2036,7 +2036,7 @@ impl Pipeline {
     /// answer whenever the revoker ranked low: questions are often worded like the older
     /// text, so the revoked chunk is what matched. Lifting instead, all 604 [holdout]:
     /// Recall@5 67.2 -> 68.5% [64.9 -> 65.5%], Recall@10 75.8 -> 78.5% [72.0 -> 75.6%],
-    /// 23 wins and 7 losses at 10 (`ROADMAP.md` Stage 3, "Later rounds").
+    /// 23 wins and 7 losses at 10 (`ROADMAP.md`).
     fn order_by_currency(
         ranked: &mut Vec<Candidate<'_>>,
         currency: &std::collections::HashMap<String, store::Currency>,
@@ -2360,7 +2360,7 @@ impl Pipeline {
             // ! Operative text before an annex of the same article, by the corpus's own
             // structural ladder; stable, so distance to the query orders within each.
             // The explanation of `Pasal 6` is also stored as `Pasal 6`, and was the chunk
-            // promoted to rank 1 for 2 of 51 named-article queries (`ROADMAP.md` Stage 3).
+            // promoted to rank 1 for 2 of 51 named-article queries (`ROADMAP.md`).
             let vocab = &self.cfg.vocabulary;
             let structural = |h: &store::ExactHit| {
                 engine::factors::structural(
