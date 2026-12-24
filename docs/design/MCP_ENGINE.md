@@ -74,6 +74,10 @@ characters: of the 1,551 passages an agent opened in `HUMAN.md` §10, that holds
 names the provision's `citation` and the publisher's `page` as a result's does, each absent
 where ingestion recorded none.
 
+The first page also carries `referred_to_by`, `[{ id, citation, heading }]`: the passages of the corpus that refer to
+this one, nearest first, at most `REFERRED_BY_MAX`; `progress` says how many there are in all. An exception names its
+rule, ✗ the rule its exceptions (`HUMAN.md` §12). Absent when none does.
+
 ### `get_provenance`
 ```
 get_provenance(ids: list[str]) -> dict

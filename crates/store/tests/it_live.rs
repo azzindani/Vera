@@ -457,3 +457,18 @@ async fn a_corpus_without_ravels_sidecar_serves_with_no_currency() {
     }
     assert!(ops.currency(&[]).await.expect("empty").is_empty());
 }
+
+#[tokio::test]
+#[ignore = "needs a live corpus"]
+async fn what_refers_to_a_passage_is_bounded_and_never_the_passage_itself() {
+    // ! Holds for BOTH corpora: without `chunk_refs` nothing refers to anything, ✗ an error.
+    let ops = ops();
+    let hits = ops.text("lalu lintas", 5).await.expect("text");
+    for h in &hits {
+        let (found, total) = ops.referring(&h.id, 3).await.expect("referring");
+        assert!(found.len() <= 3);
+        assert!(i64::try_from(found.len()).expect("small") <= total);
+        assert!(found.iter().all(|r| r.id != h.id));
+        assert_eq!(ops.referring(&h.id, 0).await.expect("off").0, []);
+    }
+}

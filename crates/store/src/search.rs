@@ -85,6 +85,15 @@ impl<'a> SiblingKey<'a> {
     }
 }
 
+/// A passage that refers to another one (`SearchOps::referring`): its citation as the
+/// publisher writes it, and its heading ("509. Exception for home loan"), which says why.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Referrer {
+    pub id: String,
+    pub citation: Option<String>,
+    pub heading: Option<String>,
+}
+
 /// A hit from the global exact-identifier path.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ExactHit {
@@ -371,6 +380,54 @@ impl SearchOps {
             out.entry(r.get(0)).or_default().push((r.get(1), r.get(2)));
         }
         Ok(out)
+    }
+
+    /// The passages that refer to `id`, nearest in the document first, at most `k`, each
+    /// provision once; and how many refer to it in all. Empty without `chunk_refs`.
+    ///
+    /// ! The other direction of [`Self::references`]. An exception names the rule, ✗ the rule
+    /// its exceptions: `Cap. 622 s. 509` (a home loan) says "not prohibited by section 500",
+    /// and s. 500 says nothing of it. Of 169 provisions that belong together in an answer, 32
+    /// are reached by a sibling's own references, 60 by both directions (`HUMAN.md` §12).
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn referring(&self, id: &str, k: usize) -> Result<(Vec<Referrer>, i64), StoreError> {
+        if k == 0 || !self.has_refs().await? {
+            return Ok((Vec::new(), 0));
+        }
+        let ident = self.identifier_column().await?;
+        let c = self.client().await?;
+        // ! More rows than are kept: a long provision is several chunks under one citation.
+        let rows = c
+            .query(
+                &format!(
+                    "SELECT c.id, {ident}, c.locator_section, count(*) OVER ()
+                     FROM chunk_refs r
+                     JOIN chunks c ON c.id = r.chunk_id
+                     WHERE r.target_id = $1 AND r.chunk_id <> $1
+                     ORDER BY abs(coalesce(c.seq, 0)
+                                  - coalesce((SELECT t.seq FROM chunks t WHERE t.id = $1), 0)),
+                              c.seq, c.id
+                     LIMIT $2"
+                ),
+                &[&id, &i64::try_from(k * 4).unwrap_or(i64::MAX)],
+            )
+            .await?;
+        let total = rows.first().map_or(0, |r| r.get(3));
+        let mut out: Vec<Referrer> = Vec::new();
+        for r in &rows {
+            let one = Referrer {
+                id: r.get(0),
+                citation: r.get(1),
+                heading: r.get(2),
+            };
+            let seen = one.citation.is_some() && out.iter().any(|o| o.citation == one.citation);
+            if !seen && out.len() < k {
+                out.push(one);
+            }
+        }
+        Ok((out, total))
     }
 
     async fn has_currency(&self) -> Result<bool, StoreError> {

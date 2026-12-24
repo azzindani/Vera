@@ -29,6 +29,10 @@ use regex::Regex;
 pub(crate) struct ArticleForms {
     strip: Regex,
     patterns: Vec<Regex>,
+    /// How a question names an annex, and the words a corpus may store it under. Read by
+    /// [`Self::citation_phrases`] alone: "Schedule 1" is in half the laws, so it names nothing
+    /// without the law beside it.
+    annexes: Vec<(Regex, Vec<String>)>,
 }
 
 /// `CITATIONS_FILE`, parsed: the shared `strip` and every language's patterns.
@@ -36,12 +40,23 @@ pub(crate) struct ArticleForms {
 pub(crate) struct Citations {
     strip: String,
     languages: std::collections::BTreeMap<String, Vec<String>>,
+    annexes: std::collections::BTreeMap<String, Annex>,
 }
 
 #[derive(serde::Deserialize)]
 struct File {
     strip: String,
     languages: std::collections::BTreeMap<String, Vec<String>>,
+    #[serde(default)]
+    annexes: std::collections::BTreeMap<String, Annex>,
+}
+
+/// One language's annexes: the pattern a question names one by, whose group is its number, and
+/// the words a corpus may store before that number.
+#[derive(Debug, serde::Deserialize)]
+struct Annex {
+    pattern: String,
+    words: Vec<String>,
 }
 
 impl Citations {
@@ -55,8 +70,14 @@ impl Citations {
     pub(crate) fn parse(body: &str) -> Result<Self, String> {
         let f: File = serde_json::from_str(body).map_err(|e| e.to_string())?;
         Regex::new(&format!("(?i){}", f.strip)).map_err(|e| format!("strip: {e}"))?;
-        for (lang, pats) in &f.languages {
-            for p in pats {
+        let annexes = f.annexes.iter().map(|(l, a)| (l, vec![a.pattern.clone()]));
+        for (lang, pats) in f
+            .languages
+            .iter()
+            .map(|(l, p)| (l, p.clone()))
+            .chain(annexes)
+        {
+            for p in &pats {
                 let re = Regex::new(&format!("(?i){p}")).map_err(|e| format!("{lang}: {e}"))?;
                 // ! A pattern with no group would make the whole match the designation:
                 // "article D615-28" would be looked up as `articled615-28`, found nowhere.
@@ -68,6 +89,7 @@ impl Citations {
         Ok(Self {
             strip: f.strip,
             languages: f.languages,
+            annexes: f.annexes,
         })
     }
 
@@ -83,9 +105,18 @@ impl Citations {
         if patterns.is_empty() {
             return None;
         }
+        let annexes = languages
+            .iter()
+            .filter_map(|l| self.annexes.get(&l.to_lowercase()))
+            .filter_map(|a| {
+                let re = Regex::new(&format!("(?i){}", a.pattern)).ok()?;
+                Some((re, a.words.clone()))
+            })
+            .collect();
         Some(Arc::new(ArticleForms {
             strip: Regex::new(&format!("(?i){}", self.strip)).ok()?,
             patterns,
+            annexes,
         }))
     }
 }
@@ -135,6 +166,9 @@ impl ArticleForms {
     /// the human set three times slower (measured 2026-12-24).
     /// ! Lowercased twice, as Unicode and as ASCII alone: `lower()` in a database of locale
     /// `C` leaves `Ü` as it is, and `§ 1 AÜG` was never found.
+    /// ! The law's title may stand between its number and the article: an agent asked for
+    /// "C-26, Carriage by Air Act, Schedule VI" and the corpus writes `C-26, Schedule VI`. So
+    /// the article is also tried right after the nearest number before it (`after_number`).
     pub(crate) fn citation_phrases(&self, query: &str) -> Vec<String> {
         let mut out = BTreeSet::new();
         let mut add = |run: &str| {
@@ -151,6 +185,24 @@ impl ArticleForms {
             // Where `w` stands: `split_whitespace` returns slices of `query`.
             words.push((w.as_ptr() as usize - query.as_ptr() as usize, w));
         }
+        let word_at = |byte: usize| {
+            words
+                .partition_point(|(at, _)| *at <= byte)
+                .saturating_sub(1)
+        };
+        for (re, stored) in &self.annexes {
+            for c in re.captures_iter(query) {
+                let (Some(m), Some(number)) = (c.get(0), c.get(1)) else {
+                    continue;
+                };
+                for word in stored {
+                    let annex = format!("{word} {}", number.as_str());
+                    for run in after_number(&words[..word_at(m.start())], &annex) {
+                        add(&run);
+                    }
+                }
+            }
+        }
         for m in self.patterns.iter().flat_map(|p| p.find_iter(query)) {
             if m.as_str().contains(['条', '條']) {
                 let before: Vec<usize> = query[..m.start()]
@@ -162,11 +214,6 @@ impl ArticleForms {
                 }
                 continue;
             }
-            let word_at = |byte: usize| {
-                words
-                    .partition_point(|(at, _)| *at <= byte)
-                    .saturating_sub(1)
-            };
             let (first, last) = (word_at(m.start()), word_at(m.end().saturating_sub(1)));
             let from_it = (last..words.len().min(first + PHRASE_WORDS)).map(|j| (first, j));
             let to_it = ((last + 1).saturating_sub(PHRASE_WORDS)..=first).map(|i| (i, last));
@@ -181,9 +228,43 @@ impl ArticleForms {
                     .trim_start_matches(|c: char| "\"'«“„‘([{,;:".contains(c))
                     .trim_end_matches(|c: char| "\"'»”“’)]},;:.?!".contains(c)));
             }
+            let article = words[first..=last]
+                .iter()
+                .map(|(_, w)| *w)
+                .collect::<Vec<_>>()
+                .join(" ");
+            let article = article.trim_end_matches(|c: char| "\"'»”“’)]},;:.?!".contains(c));
+            for run in after_number(&words[..first], article) {
+                add(&run);
+            }
         }
         out.into_iter().collect()
     }
+}
+
+/// `article` set right after the last number among the words `before` it, with and without the
+/// word before that number (`Cap. 622`, `C-26`) and a comma: how a corpus writes a citation
+/// whose law the question also named by its title. Nothing without a number near enough.
+fn after_number(before: &[(usize, &str)], article: &str) -> Vec<String> {
+    let far = before.len().saturating_sub(PHRASE_WORDS);
+    let Some(at) = (far..before.len())
+        .rev()
+        .find(|i| before[*i].1.chars().any(|c| c.is_ascii_digit()))
+    else {
+        return Vec::new();
+    };
+    let clean = |w: &str| {
+        w.trim_matches(|c: char| "\"'«»“”„‘’([{}]),;:".contains(c))
+            .to_owned()
+    };
+    let number = clean(before[at].1);
+    let mut laws = vec![number.clone()];
+    if at > 0 {
+        laws.push(format!("{} {number}", clean(before[at - 1].1)));
+    }
+    laws.iter()
+        .flat_map(|law| [format!("{law} {article}"), format!("{law}, {article}")])
+        .collect()
 }
 
 /// What a law's title may share with the question, as `SearchOps::named_articles` scores
@@ -269,6 +350,22 @@ mod tests {
                 "Quote Directive 93/13/EEC, Article 3 please",
                 "directive 93/13/eec, article 3",
             ),
+            // The law's title between its number and the article, as agents write it.
+            (
+                "en",
+                "C-26, Carriage by Air Act, Schedule VI",
+                "c-26, schedule vi",
+            ),
+            (
+                "en",
+                "Carriage by Air Act Canada, C-26, Sch. VI: liability for baggage",
+                "c-26, schedule vi",
+            ),
+            (
+                "en",
+                "Cap. 622 Companies Ordinance s. 509",
+                "cap. 622 s. 509",
+            ),
             ("de", "Was sagt § 14 SGB 11 genau?", "§ 14 sgb 11"),
             (
                 "de",
@@ -324,6 +421,7 @@ mod tests {
                 "ja",
                 "副業で年に15万円くらいの利益があります。確定申告は必要ですか？",
             ),
+            ("en", "Can my boss change my work schedule 3 days before?"),
         ] {
             assert!(forms(lang).citation_phrases(q).is_empty(), "{q}");
         }

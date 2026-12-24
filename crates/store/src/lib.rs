@@ -17,7 +17,7 @@ pub mod search;
 use std::fmt::Write as _;
 
 pub use search::{
-    ChunkRow, Cited, Currency, DocHit, ExactHit, NamedRef, Scored, SearchOps, SiblingKey,
+    ChunkRow, Cited, Currency, DocHit, ExactHit, NamedRef, Referrer, Scored, SearchOps, SiblingKey,
 };
 
 /// Connection pooling and the corpus contract.

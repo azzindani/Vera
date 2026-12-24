@@ -171,6 +171,9 @@ pub struct Config {
     pub expand_per_seed: i64,
     /// Articles of its own law listed beside each result (`refers_to`). `0` is off.
     pub refers_to_max: i64,
+    /// Passages that refer to the one `read_chunk` opens, listed beside it
+    /// (`referred_to_by`). `0` is off.
+    pub referred_by_max: usize,
     /// Below this rank, the ranking is ordered by dense distance to the question. `0`
     /// is off: the order every number before 2026-11-19 was measured with.
     ///
@@ -304,6 +307,9 @@ impl Default for Config {
             // ! A chunk names about three of its law's articles (`references_sim.py`, 1,553
             // from 455 results): five keeps the common case whole, at a few ids per result.
             refers_to_max: 5,
+            // ! Of 279 provisions the human set is labelled with, half are referred to by three
+            // or fewer and nine in ten by twelve or fewer (2026-12-24, `HUMAN.md` §12).
+            referred_by_max: 12,
             dense_tail_from: 0,
             rounds: 1,
             // ! Chosen on train in `rounds_sim.py` (3 of 3/5/8, 2 of 2/3/5), holdout read
@@ -2731,6 +2737,14 @@ impl Pipeline {
             .into_iter()
             .next()
             .map(|row| page(row, offset, max_chars)))
+    }
+
+    /// The passages that refer to chunk `id` (`referred_to_by`), and how many do in all.
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn referring(&self, id: &str) -> Result<(Vec<store::Referrer>, i64), PipelineError> {
+        Ok(self.ops.referring(id, self.cfg.referred_by_max).await?)
     }
 
     /// Provenance bundle for result ids · `get_provenance`.

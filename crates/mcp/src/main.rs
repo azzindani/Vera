@@ -430,6 +430,8 @@ impl Settings {
                 expand_per_seed: parsed("EXPAND_PER_SEED", "positive integer", d.expand_per_seed)?,
                 // ! 0 is valid and means off: no `refers_to` on any result.
                 refers_to_max: parsed("REFERS_TO_MAX", "integer", d.refers_to_max)?,
+                // ! 0 is valid and means off: no `referred_to_by` on a read.
+                referred_by_max: parsed("REFERRED_BY_MAX", "integer", d.referred_by_max)?,
                 // ! 0 is valid and means off: the order every number before 2026-11-19
                 // was measured with.
                 dense_tail_from: parsed("DENSE_TAIL_FROM", "integer", d.dense_tail_from)?,
@@ -1783,7 +1785,28 @@ async fn read_chunk(pipe: &Pipeline, args: &Value, limits: Limits) -> Value {
                 ),
                 None => "read 1 chunk".to_owned(),
             };
-            tools::sized(json!({
+            // ! On the first page only, and never the reason a read fails: the text is what
+            // was asked for.
+            let mut progress = vec![progress];
+            let (referrers, total) = if p.offset > 0 {
+                (Vec::new(), 0)
+            } else {
+                match pipe.referring(&p.row.id).await {
+                    Ok(found) => found,
+                    Err(e) => {
+                        eprintln!("read_chunk \u{b7} referred_to_by \u{b7} {e}");
+                        progress.push("`referred_to_by` could not be read".to_owned());
+                        (Vec::new(), 0)
+                    }
+                }
+            };
+            if !referrers.is_empty() {
+                progress.push(format!(
+                    "{} of {total} passage(s) that refer to this one, in `referred_to_by`",
+                    referrers.len()
+                ));
+            }
+            let mut out = json!({
                 "success": true,
                 "op": "read_chunk",
                 "id": p.row.id,
@@ -1794,9 +1817,13 @@ async fn read_chunk(pipe: &Pipeline, args: &Value, limits: Limits) -> Value {
                 "truncated": p.next_offset.is_some(),
                 "truncated_at_source": p.row.truncated_at_source,
                 "source": p.source(),
-                "progress": [progress],
+                "progress": progress,
                 "token_estimate": 0,
-            }))
+            });
+            if !referrers.is_empty() {
+                out["referred_to_by"] = referrers.iter().map(referrer).collect();
+            }
+            tools::sized(out)
         }
         Ok(None) => tools::error(
             "read_chunk",
@@ -1805,6 +1832,18 @@ async fn read_chunk(pipe: &Pipeline, args: &Value, limits: Limits) -> Value {
         ),
         Err(e) => tools::error("read_chunk", &e.to_string(), "check the database"),
     }
+}
+
+/// One entry of `referred_to_by`: what is not known is left out.
+fn referrer(r: &store::Referrer) -> Value {
+    let mut one = json!({ "id": r.id });
+    if let Some(c) = &r.citation {
+        one["citation"] = json!(c);
+    }
+    if let Some(h) = &r.heading {
+        one["heading"] = json!(h);
+    }
+    one
 }
 
 /// The ids a `get_provenance` call asks for, capped.
