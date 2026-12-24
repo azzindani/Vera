@@ -30,6 +30,7 @@ beir/           public benchmarks
 | `harness/run.py` | label resolution shared by everything (`resolve_targets`), and the arms scored with fusion reimplemented in Python |
 | `harness/load_test.py` | the bench: concurrency and latency through the deployed HTTP server, on any sets (`LOAD_QUERIES`) |
 | `harness/search_reads.py` | the work of one search: MB read from the database, by table, index and domain |
+| `harness/gate_clusters.py` | which domains a gate of fewer clusters would choose, and what it would read, replayed from one scan |
 | `harness/hardware_profile.py` | cold start to steady state, the whole stack |
 | `harness/e2e_sweep.py` | several factor configurations through one server process |
 | `harness/domain_verdicts.py` | every domain's `explain_routing` verdict per question; `simulate` replays a domain-selection rule over them |

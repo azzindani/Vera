@@ -1264,9 +1264,9 @@ async fn admit_within(
     }
 }
 
-/// Every domain's gate on `q`, ranked, under the engine's limits (`domains::gates`).
+/// The gate of each of `domains` on `q`, ranked, under the engine's limits (`domains::gates`).
 async fn verdicts_for<'a>(
-    domains: &'a [domains::Domain],
+    domains: &[&'a domains::Domain],
     q: &str,
     limits: Limits,
     languages: &domains::Languages,
@@ -1347,10 +1347,9 @@ async fn dispatch(
                 return search_knowledge(&domains[0].pipe, &args).await;
             };
             let lower = q.to_lowercase();
-            let mut verdicts = verdicts_for(domains, q, limits, languages).await;
-            // ! Before selection and the refusal: a domain searched only when named is, for a
-            // query that does not name it, not there at all (`Entry::when_named`).
-            verdicts.retain(|v| domains::may_search(v.domain.when_named, &v.domain.names, &lower));
+            // ! Before the gates, selection and the refusal: a domain searched only when named
+            // is, for a query that does not name it, not there at all (`Entry::when_named`).
+            let verdicts = verdicts_for(&domains::asked(domains, q), q, limits, languages).await;
             let chosen = domains::select(&verdicts, q, limits.selection);
             // ! A query no domain serves is refused by the winner's own gate, as before,
             // unless `DOMAIN_NAMED=only` and a domain it names holds it.
@@ -1376,7 +1375,8 @@ async fn dispatch(
             let Some(q) = args.get("query").and_then(Value::as_str) else {
                 return explain_routing(&domains[0].pipe, &args).await;
             };
-            let verdicts = verdicts_for(domains, q, limits, languages).await;
+            let every: Vec<_> = domains.iter().collect();
+            let verdicts = verdicts_for(&every, q, limits, languages).await;
             let mut out = explain_routing(&verdicts[0].domain.pipe, &args).await;
             note(&mut out, &verdicts);
             if let Some(obj) = out.as_object_mut() {

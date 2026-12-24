@@ -416,6 +416,19 @@ pub(crate) enum Named {
     Legal,
 }
 
+/// The domains whose gate a search of `query` asks: those that may search it (`may_search`).
+///
+/// ! Before the gates, ✗ after: a gate reads the vectors of every cluster it probes, nine
+/// tenths of what a search reads (`HARDWARE.md` §2), and until 2026-12-24 two of `std`'s 20
+/// were asked on every query only for their verdicts to be dropped. The choice is the same.
+pub(crate) fn asked<'a>(domains: &'a [Domain], query: &str) -> Vec<&'a Domain> {
+    let lower = query.to_lowercase();
+    domains
+        .iter()
+        .filter(|d| may_search(d.when_named, &d.names, &lower))
+        .collect()
+}
+
 /// Whether a domain may search `query_lower`: always, unless it is searched only when named
 /// (`Entry::when_named`) and the query names none of its names.
 pub(crate) fn may_search(when_named: bool, names_of: &[String], query_lower: &str) -> bool {
@@ -691,7 +704,7 @@ pub(crate) struct Verdict<'a> {
 /// At 1 they run one after another, as every number before 2026-12-11 was measured; the
 /// verdicts and their order are the same at any number.
 pub(crate) async fn gates<'a>(
-    domains: &'a [Domain],
+    domains: &[&'a Domain],
     query: &str,
     min_lexical: f32,
     weights: Weights,
@@ -720,7 +733,7 @@ pub(crate) async fn gates<'a>(
     let mut out: Vec<Verdict<'a>> = domains
         .iter()
         .zip(replies)
-        .map(|(domain, reply)| {
+        .map(|(&domain, reply)| {
             let same_language = language.is_some_and(|l| domain.languages.iter().any(|d| d == l));
             let bonus = if same_language {
                 weights.language_bonus
