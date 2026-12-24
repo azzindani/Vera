@@ -327,6 +327,9 @@ struct Settings {
     /// merge, as before 2026-12-20.
     domain_named_bonus: f32,
     max_concurrency: usize,
+    /// `READ_CONCURRENCY`: calls in flight that do not search (`searches`), beside
+    /// `MAX_CONCURRENCY`.
+    read_concurrency: usize,
     transport: Transport,
     http_addr: String,
     queue_wait: std::time::Duration,
@@ -398,6 +401,7 @@ impl Settings {
             domain_named_bonus: parsed("DOMAIN_NAMED_BONUS", "number", 0.0f32)?,
 
             max_concurrency: parsed("MAX_CONCURRENCY", "positive integer", 4usize)?,
+            read_concurrency: parsed("READ_CONCURRENCY", "positive integer", 4usize)?,
             transport: parsed("TRANSPORT", "transport (stdio|http)", Transport::Stdio)?,
             http_addr: std::env::var("HTTP_ADDR").unwrap_or_else(|_| "0.0.0.0:8081".into()),
             queue_wait: millis("QUEUE_WAIT_MS", 2000)?,
@@ -616,6 +620,7 @@ impl Settings {
     fn validate(&self) -> Result<(), ConfigError> {
         let positive = [
             ("MAX_CONCURRENCY", self.max_concurrency),
+            ("READ_CONCURRENCY", self.read_concurrency),
             ("READ_CHUNK_CHARS", self.read_chunk_chars),
             ("MAX_PROVENANCE_IDS", self.max_provenance_ids),
             ("CLUSTERS_PROBED", self.pipeline.clusters_probed),
@@ -777,6 +782,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
     // ! Bounded concurrency (`CLAUDE.md` \u{a7}7.6). Peak RAM is fixed costs plus
     // this ceiling times the per-request ceiling, and both terms are bounded.
     let permits = Arc::new(Semaphore::new(s.max_concurrency));
+    let read_permits = Arc::new(Semaphore::new(s.read_concurrency));
     let limits = Limits {
         read_chunk_chars: s.read_chunk_chars,
         max_provenance_ids: s.max_provenance_ids,
@@ -831,6 +837,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
                 domains: domain_list.clone(),
                 registry,
                 permits,
+                read_permits,
                 queue_wait: Some(s.queue_wait),
                 limits,
                 languages: languages.clone(),
@@ -853,6 +860,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
                 domains: domain_list.clone(),
                 registry,
                 permits,
+                read_permits,
                 queue_wait: None,
                 limits,
                 languages: languages.clone(),
@@ -958,7 +966,7 @@ fn dsn_of(s: &Settings, entry: &domains::Entry) -> Result<String, String> {
 /// Connections the engine may hold to one database serving `domains` of its domains.
 ///
 /// ! `MAX_CONCURRENCY` requests, each searching `DOMAIN_CONCURRENCY` domains at once, each
-/// search holding its `ARM_FANOUT` arms; +2 for the startup canary and health probes, which
+/// search holding its `ARM_FANOUT` arms; `READ_CONCURRENCY` reads, one each; +2 for the startup canary and health probes, which
 /// must not wait behind a full queue. ✗ times the domains: a request gates its domains one
 /// after another (`domains::gates`), so a database's domains share what its requests hold.
 /// `DB_POOL_SIZE` overrides it.
@@ -971,7 +979,7 @@ fn pool_size(s: &Settings, domains: usize) -> usize {
     } else {
         s.max_concurrency
     };
-    searches * ARM_FANOUT + 2
+    searches * ARM_FANOUT + s.read_concurrency + 2
 }
 
 /// One pool per database, shared by the domains (schemas) it holds.
@@ -1196,6 +1204,8 @@ pub(crate) struct Server {
     /// Every domain's algorithms, merged: what `tools/list` advertises.
     pub(crate) registry: contract::Registry,
     pub(crate) permits: Arc<Semaphore>,
+    /// What the calls that do not search wait on (`READ_CONCURRENCY`).
+    pub(crate) read_permits: Arc<Semaphore>,
     /// How long a call may wait for a permit. `None` waits forever, which is
     /// correct only for a serial transport.
     pub(crate) queue_wait: Option<std::time::Duration>,
@@ -1252,7 +1262,7 @@ impl Server {
                 // ! The permit is taken BEFORE dispatch and dropped after, so
                 // the ceiling bounds work in flight rather than requests
                 // accepted.
-                let Some(permit) = self.admit().await else {
+                let Some(permit) = self.admit(&params).await else {
                     return Some(protocol::busy(id.as_ref(), self.queue_wait));
                 };
                 let out = dispatch(
@@ -1273,9 +1283,26 @@ impl Server {
     }
 
     /// Take a concurrency permit, or refuse.
-    async fn admit(&self) -> Option<OwnedSemaphorePermit> {
-        admit_within(&self.permits, self.queue_wait).await
+    ///
+    /// ! Searches and the rest wait apart. Opening a passage is a few index reads; behind the
+    /// searches of two agents it waited its whole 15 s and was refused, 8 of 224 times on
+    /// 2 vCPU (2026-12-24, `HARDWARE.md` §2). Both queues are bounded, in depth and in time.
+    async fn admit(&self, params: &Value) -> Option<OwnedSemaphorePermit> {
+        let lane = if searches(params) {
+            &self.permits
+        } else {
+            &self.read_permits
+        };
+        admit_within(lane, self.queue_wait).await
     }
+}
+
+/// Whether a call reads clusters. One no tool answers counts as a search: the narrower door.
+fn searches(params: &Value) -> bool {
+    !matches!(
+        params.get("name").and_then(Value::as_str),
+        Some("read_chunk" | "get_provenance" | "list_domains" | "list_algorithms")
+    )
 }
 
 /// Take a permit, waiting at most `wait`.
@@ -2025,6 +2052,7 @@ mod tests {
             domain_baseline_weight: 0.0,
             domain_named_bonus: 0.0,
             max_concurrency: 4,
+            read_concurrency: 4,
             transport: Transport::Http,
             http_addr: "0.0.0.0:8081".into(),
             queue_wait: std::time::Duration::from_secs(2),
@@ -2057,13 +2085,13 @@ mod tests {
         // a server's 120 connections, and a second engine could not start (2026-12-09).
         let s = settings();
         let one = pool_size(&s, 1);
-        assert_eq!(one, 4 * ARM_FANOUT + 2);
+        assert_eq!(one, 4 * ARM_FANOUT + 4 + 2);
         assert_eq!(pool_size(&s, 16), one);
         let mut wide = settings();
         wide.domain_concurrency = 3;
-        assert_eq!(pool_size(&wide, 16), 4 * 3 * ARM_FANOUT + 2);
+        assert_eq!(pool_size(&wide, 16), 4 * 3 * ARM_FANOUT + 4 + 2);
         // A database of two domains cannot use more than two at once.
-        assert_eq!(pool_size(&wide, 2), 4 * 2 * ARM_FANOUT + 2);
+        assert_eq!(pool_size(&wide, 2), 4 * 2 * ARM_FANOUT + 4 + 2);
     }
 
     #[test]
@@ -2133,6 +2161,27 @@ mod tests {
         s.max_concurrency = 0;
         let e = s.validate().unwrap_err();
         assert!(e.to_string().contains("MAX_CONCURRENCY"), "{e}");
+        let mut s = settings();
+        s.read_concurrency = 0;
+        let e = s.validate().unwrap_err();
+        assert!(e.to_string().contains("READ_CONCURRENCY"), "{e}");
+    }
+
+    #[test]
+    fn a_read_does_not_wait_behind_searches_and_an_unknown_call_does() {
+        let call = |name: &str| json!({ "name": name, "arguments": {} });
+        for name in [
+            "read_chunk",
+            "get_provenance",
+            "list_domains",
+            "list_algorithms",
+        ] {
+            assert!(!searches(&call(name)), "{name}");
+        }
+        for name in ["search_knowledge", "explain_routing", "drop_tables"] {
+            assert!(searches(&call(name)), "{name}");
+        }
+        assert!(searches(&json!({})), "a call without a name");
     }
 
     #[test]

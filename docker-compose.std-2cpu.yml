@@ -54,7 +54,7 @@ services:
       - random_page_cost=1.1
       - -c
       - log_min_duration_statement=1000
-      # The engine's pool: MAX_CONCURRENCY x DOMAIN_CONCURRENCY x 4 arms + 2 = 50.
+      # The engine's pool: MAX_CONCURRENCY x DOMAIN_CONCURRENCY x 4 arms + READ_CONCURRENCY + 2 = 54.
       - -c
       - max_connections=64
     ports: ["127.0.0.1:25432:5432"]

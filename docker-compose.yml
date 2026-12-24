@@ -146,6 +146,7 @@ services:
       # (CLAUDE.md §5.4). Raising this raises the memory limit the target
       # overlay sets; the two are one decision, ✗ two.
       MAX_CONCURRENCY: ${MAX_CONCURRENCY:-4}
+      READ_CONCURRENCY: ${READ_CONCURRENCY:-4}
       QUEUE_WAIT_MS: ${QUEUE_WAIT_MS:-2000}
       CLUSTERS_PROBED: ${CLUSTERS_PROBED:-5}
       # Two-level routing when the database has a parent level (Ravel `db prepare`);

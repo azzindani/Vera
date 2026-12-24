@@ -71,11 +71,12 @@ The engine never materialises the corpus — arms return `(id, score)` under a `
 
 | Variable | Default | Notes |
 |---|---|---|
-| `MAX_CONCURRENCY` | `4` | the hard ceiling on in-flight requests |
+| `MAX_CONCURRENCY` | `4` | the hard ceiling on in-flight searches (`search_knowledge`, `explain_routing`) |
+| `READ_CONCURRENCY` | `4` | the ceiling on every other call in flight (`read_chunk`, `get_provenance`, the lists): a lane of their own, so opening a passage does not wait behind searches (8 of 224 reads refused before it, `HARDWARE.md` §2). Same `QUEUE_WAIT_MS` |
 | `CLUSTER_BATCH` | `1` | clusters per statement. A **latency** dial (−182 ms at 5), ✗ a memory one — see §4 and the note below |
 | `QUEUE_WAIT_MS` | `2000` | how long a call may wait for a slot before being refused |
 | `STATEMENT_TIMEOUT_MS` | `15000` | how long a query may **run** before Postgres cancels it; `0` disables. Also how long a request waits for a free connection before it fails |
-| `DB_POOL_SIZE` | `0` | connections the engine may hold to one database, shared by every domain (schema) it serves there. `0` sizes it as `MAX_CONCURRENCY × min(DOMAIN_CONCURRENCY, domains) × 4 + 2`; a pool larger than the database accepts is refused at startup (`FAILURE_MODES.md` §5b) |
+| `DB_POOL_SIZE` | `0` | connections the engine may hold to one database, shared by every domain (schema) it serves there. `0` sizes it as `MAX_CONCURRENCY × min(DOMAIN_CONCURRENCY, domains) × 4 + READ_CONCURRENCY + 2`; a pool larger than the database accepts is refused at startup (`FAILURE_MODES.md` §5b) |
 
 ! **Neither `MAX_CONCURRENCY` nor `CLUSTER_BATCH` measurably moves engine RAM.** An
 earlier version of this file said they multiplied into a 102 MB budget; that was

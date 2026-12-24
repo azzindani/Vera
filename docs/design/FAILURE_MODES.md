@@ -115,7 +115,7 @@ per domain held 119 of the server's 120 idle, so a second engine was refused.
 **Stopped by** one pool per database, shared by its domains (`main.rs::Pools`), each
 checkout setting its domain's `search_path` (`SearchOps::in_schema`; safe because no
 statement is prepared once and reused). It holds what the engine's requests can use at
-once, `MAX_CONCURRENCY × min(DOMAIN_CONCURRENCY, domains) × 4 + 2` (`DB_POOL_SIZE`
+once, `MAX_CONCURRENCY × min(DOMAIN_CONCURRENCY, domains) × 4 + READ_CONCURRENCY + 2` (`DB_POOL_SIZE`
 overrides it): a request gates its domains one after another, so its domains share it. A
 pool larger than the database accepts is **refused at startup**, with what is open now
 logged; a request that finds every connection busy fails after `STATEMENT_TIMEOUT_MS`
