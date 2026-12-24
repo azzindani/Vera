@@ -138,8 +138,8 @@ off-topic questions and 104 of the article sets (`explain_routing`), replayed at
 
 The nearest chunk, instead of the centroid or beside it, separates worse. Evaluated at 0.51 with rewordings: the four come back at 1st, 1st, 3rd and
 5th, `hk014` and `no029` too, nothing else falls below a cut-off, and off-topic refused goes from 182 to 177 of 236: a piano, coconut
-water, a camera lens, a ski race and learning Japanese are now answered with law. Questions on Singapore's and Australia's law come
-through as well, among those counted above. ! Chosen on these questions: it wants fresh ones.
+water, a camera lens, a ski race and learning Japanese are now answered with law. The replay counts the centroid alone: four of its ten,
+on Singapore's and Australia's law, are still refused for the jurisdiction they name. ! Chosen on these questions: it wants fresh ones.
 
 **On 2 vCPU / 8 GB** (`cap100k`, 2026-12-24 night; the shortlists served since, `dense60`, give the same at every cut-off: the two-step gate, the titles in an index and
 `NAMED_ARTICLE_CAP=100000`), as an agent asks. The thirteen sets went from 73.9 / 83.0 / 87.9 / 89.9 / 91.6 (`gate3`, the evening's
@@ -206,11 +206,10 @@ wait of 15 s, 52 at 2 s.
 
 ### Where the human misses are
 
-The 24 questions missed @25 as an agent asks (`h1224read8k`):
+The 20 questions missed @25 as an agent asks (`floor51`):
 
-- **7 refused at the gate**: `at_w06`, `ca_w11`, `eu_w01`, `eu_w05`, `eu_w09`, `hk_w12`, `tw_w08`. The floor reads the question
-  alone, and a person's words lie at 0.44-0.52 from the nearest cluster. All but `hk_w12`, which names a country no corpus
-  serves, are served when a rewording is sent as the query; the refusal's `hint` and rule 7 of the guide say so.
+- **3 refused at the gate**: `eu_w01`, `eu_w05`, `eu_w09`. The floor reads the question alone, and a person's words can lie as far as 0.44
+  from the nearest cluster. They are served when a rewording is sent as the query; the refusal's `hint` and rule 7 of the guide say so.
 - **8 answered first from another corpus**: `ca_w05`, `ca_w06`, `hk_w02`, `hk_w07`, `uk_w01`, `uk_w09`, `uk_w10`, `us_w02`.
 - **9 answered from their own**, the labelled provision deeper (`de_w09` 27, `tw_w03` 39, `id_w01` 45, `hk_w01` 58) or not in the
   pool (`eu_w04`, `fr_w01`, `fr_w08`, `hk_w11`, `uk_w13`).
