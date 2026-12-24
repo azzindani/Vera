@@ -90,6 +90,8 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
   unless the query names it ("jurisprudence", "Court of Justice"): judgments quote the statutes and
   would outrank them. Its gate is
   not even asked then: a gate reads the vectors of 12 clusters (`HARDWARE.md` §2).
+- **A gate may look twice** (`GATE_CLUSTERS`, off). The nearest cluster of every domain first, then all twelve in the
+  best `GATE_FULL_DOMAINS` and in those the query names: the choice rests on fewer pages (`HARDWARE.md` §2).
 - **One query, several domains** (`DOMAINS_PER_QUERY` > 1). After the winner come the
   domains the query **names** (`"jurisdiction": ["Japan", "Japanese", "日本"]`), searched
   even when their own gate refuses, then the domains within `DOMAIN_MARGIN` of the winner's

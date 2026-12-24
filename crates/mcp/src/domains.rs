@@ -259,6 +259,16 @@ pub(crate) struct Weights {
     pub(crate) baseline: f32,
 }
 
+/// How far a gate looks (`gates`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct Looks {
+    /// `GATE_CLUSTERS`: of the clusters a gate probes, how many its first look reads. 0: all,
+    /// and there is no second look.
+    pub(crate) clusters: usize,
+    /// `GATE_FULL_DOMAINS`: how many domains, best first by that look, are then read in full.
+    pub(crate) full: usize,
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct LanguagesFile {
@@ -476,6 +486,7 @@ pub(crate) fn select<'a, 'v>(
             standing: v.standing,
             named: v.domain.names.iter().any(|n| names(&lower, n)),
             cites: v.cites,
+            narrow: v.narrow,
             nearest_chunk: v.nearest_chunk,
         })
         .collect();
@@ -493,6 +504,7 @@ struct Seen {
     standing: f32,
     named: bool,
     cites: bool,
+    narrow: bool,
     nearest_chunk: f32,
 }
 
@@ -618,7 +630,14 @@ fn pick_by_evidence(seen: &[Seen], sel: Selection) -> Vec<usize> {
     if !seen.iter().any(|v| v.serves && !v.failed) {
         return vec![0];
     }
-    let mut order: Vec<usize> = (0..seen.len()).filter(|&i| !seen[i].failed).collect();
+    // ! ✗ a domain only looked at narrowly: its nearest chunk is a lower bound, and it does
+    // not compare with one read in full (`GATE_CLUSTERS`).
+    let mut order: Vec<usize> = (0..seen.len())
+        .filter(|&i| !seen[i].failed && !seen[i].narrow)
+        .collect();
+    if order.is_empty() {
+        return vec![0];
+    }
     // ! Stable: ties keep the order `gates` ranked them in.
     order.sort_by(|&a, &b| {
         seen[b]
@@ -657,6 +676,8 @@ pub(crate) struct Verdict<'a> {
     pub(crate) cites: bool,
     /// The gate could not be asked (the embedder or the database failed).
     pub(crate) failed: bool,
+    /// Its nearest chunk was looked for in the first `GATE_CLUSTERS` clusters alone.
+    pub(crate) narrow: bool,
     /// The domain declares the language the query was detected in (`Languages`).
     pub(crate) same_language: bool,
     /// What ranks domains that serve and hold the query alike, and what `DOMAIN_MARGIN` is
@@ -703,18 +724,30 @@ pub(crate) struct Verdict<'a> {
 /// centroids, one lexical probe and one dense probe of the probed clusters, `LIMIT 1`.
 /// At 1 they run one after another, as every number before 2026-12-11 was measured; the
 /// verdicts and their order are the same at any number.
+///
+/// ! In two steps with `GATE_CLUSTERS`: the nearest cluster or two everywhere, then all of
+/// them in the `GATE_FULL_DOMAINS` domains that look ranks first and in those the query names.
+/// Twenty gates reading twelve clusters each are nine tenths of what a search reads, for one
+/// number a domain, and at most three are searched (`HARDWARE.md` §2). Every gate still says
+/// whether it serves: that rests on the centroid and the words, ✗ on the nearest chunk.
 pub(crate) async fn gates<'a>(
     domains: &[&'a Domain],
     query: &str,
     min_lexical: f32,
     weights: Weights,
     concurrency: usize,
+    looks: Looks,
     language: Option<&str>,
 ) -> Vec<Verdict<'a>> {
+    let width = if looks.clusters == 0 {
+        usize::MAX
+    } else {
+        looks.clusters
+    };
     let mut replies: Vec<Option<Result<_, _>>> = Vec::with_capacity(domains.len());
     replies.resize_with(domains.len(), || None);
     if let Some(first) = domains.first() {
-        replies[0] = Some(first.pipe.explain(query).await);
+        replies[0] = Some(first.pipe.explain_within(query, width).await);
     }
     let permits = Arc::new(tokio::sync::Semaphore::new(concurrency.max(1)));
     let mut tasks = tokio::task::JoinSet::new();
@@ -722,7 +755,7 @@ pub(crate) async fn gates<'a>(
         let (permits, pipe, query) = (permits.clone(), domain.pipe.clone(), query.to_owned());
         tasks.spawn(async move {
             let _permit = permits.acquire_owned().await;
-            (i, pipe.explain(&query).await)
+            (i, pipe.explain_within(&query, width).await)
         });
     }
     while let Some(joined) = tasks.join_next().await {
@@ -730,6 +763,14 @@ pub(crate) async fn gates<'a>(
             replies[i] = Some(reply);
         }
     }
+    // What the first look left unread, by domain.
+    let unread: Vec<Vec<i32>> = replies
+        .iter()
+        .map(|r| match r {
+            Some(Ok(r)) => r.clusters_probed[r.clusters_scanned..].to_vec(),
+            _ => Vec::new(),
+        })
+        .collect();
     let mut out: Vec<Verdict<'a>> = domains
         .iter()
         .zip(replies)
@@ -750,6 +791,7 @@ pub(crate) async fn gates<'a>(
                     holds: r.lexical_evidence >= min_lexical,
                     cites: r.cites,
                     failed: false,
+                    narrow: r.clusters_scanned < r.clusters_probed.len(),
                     same_language,
                     standing: standing(r.nearest_chunk, r.lexical_evidence, weights.lexical)
                         + bonus,
@@ -763,14 +805,92 @@ pub(crate) async fn gates<'a>(
                     holds: false,
                     cites: false,
                     failed: true,
+                    narrow: false,
                     same_language,
                     standing: f32::NEG_INFINITY,
                 },
             }
         })
         .collect();
+    look_again(&mut out, &unread, query, looks.full, &permits).await;
     rank(&mut out);
     out
+}
+
+/// The second look of a two-step gate: the clusters the first one left `unread`, in the
+/// domains `read_in_full` picks. `verdicts` still in the order of the domains asked.
+async fn look_again(
+    verdicts: &mut [Verdict<'_>],
+    unread: &[Vec<i32>],
+    query: &str,
+    full: usize,
+    permits: &Arc<tokio::sync::Semaphore>,
+) {
+    let lower = query.to_lowercase();
+    let looks: Vec<Look> = verdicts
+        .iter()
+        .map(|v| Look {
+            failed: v.failed,
+            holds: v.holds,
+            standing: v.standing,
+            named: v.domain.names.iter().any(|n| names(&lower, n)),
+        })
+        .collect();
+    let mut again = tokio::task::JoinSet::new();
+    for i in read_in_full(&looks, full) {
+        if !unread[i].is_empty() {
+            let (permits, pipe) = (permits.clone(), verdicts[i].domain.pipe.clone());
+            let (query, clusters) = (query.to_owned(), unread[i].clone());
+            again.spawn(async move {
+                let _permit = permits.acquire_owned().await;
+                (i, pipe.nearest_in(&query, &clusters).await)
+            });
+        }
+    }
+    while let Some(joined) = again.join_next().await {
+        match joined {
+            Ok((i, Ok(found))) => verdicts[i].widen(found),
+            Ok((i, Err(_))) => verdicts[i].failed = true,
+            Err(_) => {}
+        }
+    }
+}
+
+impl Verdict<'_> {
+    /// Take in the nearest chunk of the clusters the first look left out.
+    fn widen(&mut self, found: Option<f32>) {
+        let nearer = found.map_or(0.0, |f| (f - self.nearest_chunk).max(0.0));
+        self.nearest_chunk += nearer;
+        self.standing += nearer;
+        self.narrow = false;
+    }
+}
+
+/// What the choice of domains to read in full rests on (`read_in_full`).
+#[derive(Debug, Clone, Copy)]
+struct Look {
+    failed: bool,
+    holds: bool,
+    standing: f32,
+    named: bool,
+}
+
+/// The domains a two-step gate reads in full: the `full` best by the first look, ordered as
+/// `pick_by_evidence` orders them, and every one the query names, wherever it ranks.
+///
+/// ! The named too: they are searched before the merely close, and a Canadian question naming
+/// its province was sent elsewhere without them (`ca_w07`, replayed 2026-12-24).
+fn read_in_full(looks: &[Look], full: usize) -> Vec<usize> {
+    let mut order: Vec<usize> = (0..looks.len()).filter(|&i| !looks[i].failed).collect();
+    order.sort_by(|&a, &b| {
+        looks[b]
+            .holds
+            .cmp(&looks[a].holds)
+            .then(looks[b].standing.total_cmp(&looks[a].standing))
+    });
+    let rest = order.split_off(full.min(order.len()));
+    order.extend(rest.into_iter().filter(|&i| looks[i].named));
+    order
 }
 
 /// `nearest_chunk + weight × lexical` (`Verdict::standing`).
@@ -1025,6 +1145,7 @@ mod tests {
             standing,
             named,
             cites: false,
+            narrow: false,
             nearest_chunk: standing,
         }
     }
@@ -1532,6 +1653,63 @@ mod tests {
         assert!(
             (out.results[0].scores.dense - 0.66).abs() < 1e-6,
             "the cosine, unchanged"
+        );
+    }
+
+    #[test]
+    fn a_two_step_gate_reads_the_best_and_the_named_in_full() {
+        let look = |holds, standing, named| Look {
+            failed: false,
+            holds,
+            standing,
+            named,
+        };
+        let mut looks = vec![
+            look(true, 0.30, false),
+            look(false, 0.90, false),
+            look(true, 0.50, false),
+            look(false, 0.10, true),
+            look(true, 0.40, false),
+        ];
+        assert_eq!(
+            read_in_full(&looks, 2),
+            [2, 4, 3],
+            "those that hold it, then the named"
+        );
+        assert_eq!(read_in_full(&looks, 9), [2, 4, 0, 1, 3], "each once");
+        looks[2].failed = true;
+        assert_eq!(read_in_full(&looks, 1), [4, 3], "never one that failed");
+    }
+
+    #[test]
+    fn a_domain_only_looked_at_narrowly_is_not_chosen_but_may_find_the_question_legal() {
+        let sel = Selection {
+            max: 3,
+            margin: 0.05,
+            by_evidence: true,
+            named: Named::Off,
+            named_floor: 0.0,
+        };
+        let at = |serves, standing, narrow| Seen {
+            serves,
+            holds: true,
+            failed: false,
+            standing,
+            named: false,
+            cites: false,
+            narrow,
+            nearest_chunk: standing,
+        };
+        assert_eq!(
+            pick(
+                &[
+                    at(true, 0.7, true),
+                    at(false, 0.7, false),
+                    at(false, 0.68, false)
+                ],
+                sel
+            ),
+            [1, 2]
         );
     }
 

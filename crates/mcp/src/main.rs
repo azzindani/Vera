@@ -141,6 +141,20 @@ fn domain_rank() -> Result<bool, ConfigError> {
     }
 }
 
+/// A duration set in milliseconds.
+fn millis(key: &'static str, default: u64) -> Result<std::time::Duration, ConfigError> {
+    let ms = parsed(key, "duration in milliseconds", default)?;
+    Ok(std::time::Duration::from_millis(ms))
+}
+
+/// `GATE_CLUSTERS`, `GATE_FULL_DOMAINS`.
+fn gate_looks() -> Result<domains::Looks, ConfigError> {
+    Ok(domains::Looks {
+        clusters: parsed("GATE_CLUSTERS", "integer", 0usize)?,
+        full: parsed("GATE_FULL_DOMAINS", "positive integer", 6usize)?,
+    })
+}
+
 /// `DOMAIN_MERGE`: `dense`, `grouped` or `ranks`; empty is unset, as for every other knob (`parsed`).
 fn domain_merge() -> Result<domains::Merge, ConfigError> {
     let raw = std::env::var("DOMAIN_MERGE")
@@ -331,6 +345,8 @@ struct Settings {
     domain_merge: domains::Merge,
     /// `DOMAIN_CONCURRENCY`: how many of a query's domains are searched at once.
     domain_concurrency: usize,
+    /// `GATE_CLUSTERS`, `GATE_FULL_DOMAINS` (`domains::Looks`).
+    looks: domains::Looks,
     statement_timeout: u64,
     /// `DB_POOL_SIZE`: connections the engine may hold to one database, across every
     /// domain it serves there. `0` sizes it from the concurrency (`pool_size`).
@@ -384,11 +400,7 @@ impl Settings {
             max_concurrency: parsed("MAX_CONCURRENCY", "positive integer", 4usize)?,
             transport: parsed("TRANSPORT", "transport (stdio|http)", Transport::Stdio)?,
             http_addr: std::env::var("HTTP_ADDR").unwrap_or_else(|_| "0.0.0.0:8081".into()),
-            queue_wait: std::time::Duration::from_millis(parsed(
-                "QUEUE_WAIT_MS",
-                "duration in milliseconds",
-                2000u64,
-            )?),
+            queue_wait: millis("QUEUE_WAIT_MS", 2000)?,
             read_chunk_chars: parsed("READ_CHUNK_CHARS", "positive integer", 8000usize)?,
             max_provenance_ids: parsed("MAX_PROVENANCE_IDS", "positive integer", 50usize)?,
             domain_select_lexical: parsed("DOMAIN_SELECT_LEXICAL", "number", 0.2f32)?,
@@ -396,6 +408,7 @@ impl Settings {
             selection: domain_selection()?,
             domain_merge: domain_merge()?,
             domain_concurrency: parsed("DOMAIN_CONCURRENCY", "positive integer", 1usize)?,
+            looks: gate_looks()?,
             // ! The third concurrency bound. The semaphore caps what runs and
             // QUEUE_WAIT_MS caps what waits; without this nothing caps how LONG
             // a request runs, and a slow query holds its permit for its whole
@@ -543,6 +556,22 @@ impl Settings {
                 key: "DOMAIN_LANGUAGE_BONUS",
                 value: self.domain_language_bonus.to_string(),
                 kind: "number from 0 to 1",
+            });
+        }
+        // ! A narrow look is a lower bound, and only `pick_by_evidence` leaves the domains it
+        // stopped at out of the choice.
+        if self.looks.clusters > 0 && !self.selection.by_evidence {
+            return Err(ConfigError::Invalid {
+                key: "GATE_CLUSTERS",
+                value: self.looks.clusters.to_string(),
+                kind: "0 unless DOMAIN_RANK=evidence",
+            });
+        }
+        if self.looks.clusters > 0 && self.looks.full < self.selection.max {
+            return Err(ConfigError::Invalid {
+                key: "GATE_FULL_DOMAINS",
+                value: self.looks.full.to_string(),
+                kind: "number of at least DOMAINS_PER_QUERY",
             });
         }
         if !(0.0..=1.0).contains(&self.domain_baseline_weight) {
@@ -756,6 +785,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         selection: s.selection,
         domain_merge: s.domain_merge,
         domain_concurrency: s.domain_concurrency,
+        looks: s.looks,
         domain_language_bonus: s.domain_language_bonus,
         domain_baseline_weight: s.domain_baseline_weight,
         domain_named_bonus: s.domain_named_bonus,
@@ -1195,6 +1225,8 @@ pub(crate) struct Limits {
     pub(crate) domain_merge: domains::Merge,
     /// `DOMAIN_CONCURRENCY` (`search_many`).
     pub(crate) domain_concurrency: usize,
+    /// `GATE_CLUSTERS`, `GATE_FULL_DOMAINS` (`domains::Looks`).
+    pub(crate) looks: domains::Looks,
     /// `DOMAIN_LANGUAGE_BONUS` (`domains::gates`).
     pub(crate) domain_language_bonus: f32,
     /// `DOMAIN_BASELINE_WEIGHT` (`domains::gates`).
@@ -1283,6 +1315,7 @@ async fn verdicts_for<'a>(
             baseline: limits.domain_baseline_weight,
         },
         limits.domain_concurrency,
+        limits.looks,
         languages.detect(q),
     )
     .await
@@ -1377,8 +1410,12 @@ async fn dispatch(
             let Some(q) = args.get("query").and_then(Value::as_str) else {
                 return explain_routing(&domains[0].pipe, &args).await;
             };
+            // ! Every gate, each read in full: this tool shows what a narrower look skips
+            // (`dev_tools/eval/harness/looks.clusters.py` rests on it).
             let every: Vec<_> = domains.iter().collect();
-            let verdicts = verdicts_for(&every, q, limits, languages).await;
+            let mut full = limits;
+            full.looks.clusters = 0;
+            let verdicts = verdicts_for(&every, q, full, languages).await;
             let mut out = explain_routing(&verdicts[0].domain.pipe, &args).await;
             note(&mut out, &verdicts);
             if let Some(obj) = out.as_object_mut() {
@@ -2004,6 +2041,10 @@ mod tests {
             },
             domain_merge: domains::Merge::Dense,
             domain_concurrency: 1,
+            looks: domains::Looks {
+                clusters: 0,
+                full: 6,
+            },
             statement_timeout: 15_000,
             db_pool_size: 0,
             pipeline: Config::default(),
@@ -2050,6 +2091,19 @@ mod tests {
         let e = s.validate().unwrap_err();
         assert!(e.to_string().contains("DOMAIN_BASELINE_WEIGHT"), "{e}");
         s.domain_baseline_weight = 1.0;
+        s.looks.clusters = 1;
+        s.selection.by_evidence = false;
+        assert!(
+            s.validate().is_err(),
+            "a narrow look needs DOMAIN_RANK=evidence"
+        );
+        s.selection.by_evidence = true;
+        s.looks.full = s.selection.max - 1;
+        assert!(
+            s.validate().is_err(),
+            "fewer read in full than are searched"
+        );
+        s.looks.full = 6;
         assert!(s.validate().is_ok());
     }
 

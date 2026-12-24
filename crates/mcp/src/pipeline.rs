@@ -954,6 +954,22 @@ impl Pipeline {
     /// # Errors
     /// Embedding or database failure.
     pub async fn explain(&self, query: &str) -> Result<RouteExplain, PipelineError> {
+        self.explain_within(query, usize::MAX).await
+    }
+
+    /// [`Self::explain`], its nearest chunk looked for in the `width` nearest of the probed
+    /// clusters alone (`GATE_CLUSTERS`); [`Self::nearest_in`] reads the rest.
+    ///
+    /// ! In all of them when the query names a jurisdiction nobody serves: whether a retrieved
+    /// text names it decides a refusal, and a narrower look would refuse more.
+    ///
+    /// # Errors
+    /// Embedding or database failure.
+    pub async fn explain_within(
+        &self,
+        query: &str,
+        width: usize,
+    ) -> Result<RouteExplain, PipelineError> {
         let q = self.embed_query(query).await?;
         let scores = self.probe(&q).await?;
         let top_cluster = scores.first().map_or(0.0, |(_, s)| *s);
@@ -978,10 +994,17 @@ impl Pipeline {
         // is an average whose height depends on how its corpus was clustered, and a chunk
         // is a passage that could answer. Domain selection ranks by it (`domains::gates`).
         let probed: Vec<i32> = scores.iter().map(|(id, _)| *id).collect();
+        let foreign_named =
+            foreign_unanswered(query, &[], &self.cfg.gate_foreign, &self.cfg.gate_served).is_some();
+        let scanned = if foreign_named {
+            probed.len()
+        } else {
+            width.clamp(1, probed.len().max(1)).min(probed.len())
+        };
         let nearest = self
             .ops
             .dense_in_clusters(
-                &probed,
+                &probed[..scanned],
                 &q,
                 i64::try_from(self.cfg.gate_sample.max(1)).unwrap_or(i64::MAX),
             )
@@ -1024,7 +1047,8 @@ impl Pipeline {
             // ! `None` when the gate would refuse, matching what
             // `search_knowledge` puts on the wire for the same query.
             domain: passes.then(|| self.meta.id.clone()),
-            clusters_probed: scores.iter().map(|(id, _)| *id).collect(),
+            clusters_probed: probed,
+            clusters_scanned: scanned,
             cluster_scores: scores,
             total_clusters: self.leaves,
             lexical_evidence: lexical,
@@ -1038,6 +1062,21 @@ impl Pipeline {
             identifiers,
             provider: self.provider.describe(),
         })
+    }
+
+    /// How near `query`'s nearest chunk lies in `clusters`: the second look of a two-step gate
+    /// (`GATE_FULL_DOMAINS`), in the clusters the first one left out. `None` without a chunk.
+    ///
+    /// # Errors
+    /// Embedding or database failure.
+    pub async fn nearest_in(
+        &self,
+        query: &str,
+        clusters: &[i32],
+    ) -> Result<Option<f32>, PipelineError> {
+        let q = self.embed_query(query).await?;
+        let found = self.ops.dense_in_clusters(clusters, &q, 1).await?;
+        Ok(found.first().map(|s| s.score))
     }
 
     /// The algorithms this engine will accept, for the tool schema and for
@@ -2826,6 +2865,8 @@ pub struct RouteExplain {
     /// reports for this query, ✗ the corpus id unconditionally.
     pub domain: Option<String>,
     pub clusters_probed: Vec<i32>,
+    /// How many of them, nearest first, `nearest_chunk` was looked for in.
+    pub clusters_scanned: usize,
     pub cluster_scores: Vec<(i32, f32)>,
     pub total_clusters: usize,
     /// Both halves of the gate, with the thresholds they were compared to, so
