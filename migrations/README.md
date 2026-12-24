@@ -20,6 +20,7 @@ What lives here is what a corpus needs *after* ingestion, applied by hand:
 | `0009_citation_index.sql` | `chunks_citation_idx`, a hash index on the whole citation: the word-for-word lookup (`CITED_CHUNKS`); optional, per schema, ✗ applied by `ravel db prepare` yet |
 | `0010_refs_target_index.sql` | `chunk_refs_target_idx`: which passages refer to one (`REFERRED_BY_MAX`); optional, per schema, ✗ applied by `ravel db prepare` yet |
 | `0011_article_titles.sql` | `chunks_article_title_idx`: the titles of the passages carrying an article number, so the named-article lookup reads them from the index alone, 1/14 to 1/50 of the pages; optional, per schema, ✗ applied by `ravel db prepare` yet |
+| `0012_chunk_bits.sql` | `chunk_bits`: one bit a dimension of every row of `chunk_vectors`, in the same order, 1/13 of its size, on which a gate shortlists (`GATE_SHORTLIST`); optional, per schema, made again whenever `chunk_vectors` is, ✗ applied by `ravel db prepare` yet |
 
 `ravel db prepare` (Ravel) applies the same guard and indexes as part of making a database ready; these files remain the manual path for a corpus loaded some other way.
 

@@ -81,6 +81,10 @@ pub struct Config {
     /// Chunks a citation written word for word as the corpus stores it may return, every
     /// part of a long provision among them (`CITED_CHUNKS`). `0` turns the lookup off.
     pub cited_chunks: usize,
+    /// `GATE_SHORTLIST`: a gate reads the full vectors of this many chunks a cluster, the nearest
+    /// by one bit a dimension (`migrations/0012_chunk_bits.sql`), ✗ of every chunk in them.
+    /// `0`, or a corpus without `chunk_bits`: all of them.
+    pub gate_shortlist: usize,
     /// How many probed clusters go into one statement.
     ///
     /// ! A **latency** dial, ✗ a memory one. Measured engine peak RSS is flat
@@ -240,6 +244,7 @@ impl Default for Config {
             named_article_pool: 30,
             named_article_chunks: 2,
             cited_chunks: 10,
+            gate_shortlist: 0,
             cluster_batch: 1,
             per_cluster_k: 20,
             per_arm_k: 20,
@@ -1003,10 +1008,17 @@ impl Pipeline {
         };
         let nearest = self
             .ops
-            .dense_in_clusters(
+            .nearest_in_clusters(
                 &probed[..scanned],
                 &q,
                 i64::try_from(self.cfg.gate_sample.max(1)).unwrap_or(i64::MAX),
+                // ! A query naming a foreign jurisdiction is judged on the texts of the sample,
+                // ✗ on its best chunk alone: those are the full vectors' own.
+                if foreign_named {
+                    0
+                } else {
+                    self.gate_shortlist()
+                },
             )
             .await?;
         let nearest_chunk = nearest.first().map_or(0.0, |s| s.score);
@@ -1075,8 +1087,15 @@ impl Pipeline {
         clusters: &[i32],
     ) -> Result<Option<f32>, PipelineError> {
         let q = self.embed_query(query).await?;
-        let found = self.ops.dense_in_clusters(clusters, &q, 1).await?;
+        let found = self
+            .ops
+            .nearest_in_clusters(clusters, &q, 1, self.gate_shortlist())
+            .await?;
         Ok(found.first().map(|s| s.score))
+    }
+
+    fn gate_shortlist(&self) -> i64 {
+        i64::try_from(self.cfg.gate_shortlist).unwrap_or(i64::MAX)
     }
 
     /// The algorithms this engine will accept, for the tool schema and for

@@ -169,9 +169,21 @@ give the order, so the only loss is what the shortlist leaves out. 66 questions,
 | 128 dimensions | 1/8 | 90.9 / 92.4 / 97.0% | 69.1 / 82.2 / 91.0% |
 | **one bit a dimension** | **1/16** | 95.5 / **100 / 100%** | 81.5 / 92.8 / 98.0% |
 
-One bit beats 128 dimensions at half the size. A **gate** asks only for the best passage, and gates are most of the reading: a
-shortlist of 60 found it for all 66. The **arm** returns 60 and wants 480 or more, or the full vectors as now. ! Designed, ✗ built,
-and no recall is measured yet.
+One bit beats 128 dimensions at half the size. A **gate** asks only for the best passage, and gates are most of the reading. In
+its own domain a question's best passage was among the first 60 for all 66; in the 17 others, which the gates are compared on,
+60 is too few. 26 other questions, 18 gates each, twelve clusters:
+
+| shortlist | the same cosine, of 468 | worst gap | pages a gate |
+|---|---|---|---|
+| 60 | 436 | 0.036 | 888 |
+| 120 | 453 | 0.036 | 1,120 |
+| **240** | **463** | 0.009 | 1,600 |
+| 480 | 466 | 0.002 | 2,560 |
+
+`GATE_SHORTLIST` counts them by the cluster: 20, so that a first look at one cluster reads 20 and a full gate 240. The copy is
+`chunk_bits` (`migrations/0012_chunk_bits.sql`): 2.0 GB for `std`, beside 25.5 GB. A search then reads 272 MB, ✗ 613 (six questions in five
+languages, `search_reads.py`), and 287 questions returned the very same results (`ab_engines.py`). The **arm** returns 60 and would want 480
+or more: it reads the full vectors, as before.
 
 ! The `dense_512` and `dense_256` columns this was measured from have been
 **dropped**. The measurement is the asset; the columns were 525 MB of page cache

@@ -175,6 +175,8 @@ pub struct SearchOps {
     /// Whether this corpus carries `chunk_vectors`, the dense column stored again
     /// in cluster order. Same contract: probed once, cached, absence costs latency.
     vectors: std::sync::OnceLock<bool>,
+    /// Whether `chunk_bits` exists (`migrations/0012_chunk_bits.sql`). Probed once, cached.
+    bits: std::sync::OnceLock<bool>,
     /// Run on every checkout, when the pool is shared by several schemas: the
     /// `SET search_path` that makes this corpus's tables the ones every unqualified query
     /// reads. `None` for a pool of this corpus alone, whose connections carry the path.
@@ -195,6 +197,7 @@ impl SearchOps {
             refs: std::sync::OnceLock::new(),
             changes: std::sync::OnceLock::new(),
             vectors: std::sync::OnceLock::new(),
+            bits: std::sync::OnceLock::new(),
             path: None,
         }
     }
@@ -250,6 +253,25 @@ impl SearchOps {
             .await?;
         let found: bool = row.get(0);
         let _ = self.vectors.set(found);
+        Ok(found)
+    }
+
+    /// Whether the gate can shortlist on `chunk_bits` here: one bit a dimension of every row of
+    /// `chunk_vectors`, in the same order, at 1/13 of its pages.
+    async fn has_bits(&self) -> Result<bool, StoreError> {
+        if let Some(v) = self.bits.get() {
+            return Ok(*v);
+        }
+        let c = self.client().await?;
+        let row = c
+            .query_one(
+                "SELECT to_regclass('chunk_bits') IS NOT NULL
+                    AND to_regclass('chunk_vectors') IS NOT NULL",
+                &[],
+            )
+            .await?;
+        let found: bool = row.get(0);
+        let _ = self.bits.set(found);
         Ok(found)
     }
 
@@ -754,6 +776,45 @@ impl SearchOps {
             .query(
                 sql,
                 &[&dense_literal(query), &cluster_ids, &(k * OVERFETCH)],
+            )
+            .await?;
+        Ok(settle(rows.iter().map(scored_f64).collect(), k))
+    }
+
+    /// The `k` chunks of `cluster_ids` nearest `query`, as [`Self::dense_in_clusters`], out of the
+    /// `per_cluster` times as many nearest by one bit a dimension as there are clusters: what a gate asks, which wants the best chunk
+    /// of each domain and would read every full vector of its clusters to find it.
+    ///
+    /// ! The score is the full vector's cosine, the same number, so a gate's floor and the ranking
+    /// of domains mean what they did. Only a best chunk outside the shortlist is missed.
+    /// ! A cluster, ✗ in all: a shortlisted chunk costs about 4 pages, so the 240 that suit twelve
+    /// clusters (8,000 pages of full vectors) would read more than the 667 of one.
+    /// ! `per_cluster` 0, too few for `k`, or a corpus without `chunk_bits`: the full vectors.
+    ///
+    /// # Errors
+    /// Database failure.
+    pub async fn nearest_in_clusters(
+        &self,
+        cluster_ids: &[i32],
+        query: &[f32],
+        k: i64,
+        per_cluster: i64,
+    ) -> Result<Vec<Scored>, StoreError> {
+        let shortlist =
+            per_cluster.saturating_mul(i64::try_from(cluster_ids.len()).unwrap_or(i64::MAX));
+        if cluster_ids.is_empty() || shortlist < k.max(1) || !self.has_bits().await? {
+            return self.dense_in_clusters(cluster_ids, query, k).await;
+        }
+        let c = self.client().await?;
+        let rows = c
+            .query(
+                "SELECT v.id, 1.0 - (v.dense <=> $1::text::halfvec) AS sim
+                   FROM (SELECT id FROM chunk_bits
+                          WHERE cluster_id = ANY($2)
+                          ORDER BY bits <~> binary_quantize($1::text::halfvec)
+                          LIMIT $3) s
+                   JOIN chunk_vectors v USING (id)",
+                &[&dense_literal(query), &cluster_ids, &shortlist],
             )
             .await?;
         Ok(settle(rows.iter().map(scored_f64).collect(), k))
