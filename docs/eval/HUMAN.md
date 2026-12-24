@@ -328,27 +328,33 @@ beside it. Runs `advisory/runs/rounds20-sonnet55.jsonl`, `-sonnet56.jsonl` and `
 (`advisory.py harvest`, `score --rounds rounds_human20.json`). Vera alone is each message searched
 once as written (`advisory.py vera`, first k):
 
-| provisions cited | Vera @5 | @10 | @15 | @20 | @25 | Sonnet 5.5 | Sonnet 5.6 | 5.6, 2 vCPU / 8 GB |
-|---|---|---|---|---|---|---|---|---|
-| question (33) | 24.2 | 36.4 | 42.4 | 42.4 | 48.5 | 93.9 (31) | 90.9 (30) | 90.9 (30) |
-| follow-up (29) | 3.4 | 6.9 | 6.9 | 6.9 | 6.9 | 96.6 (28) | 93.1 (27) | 96.6 (28) |
-| both (62) | 14.5 | 22.6 | 25.8 | 25.8 | 29.0 | **95.2** (59) | **91.9** (57) | **93.5** (58) |
+| provisions cited | Vera @5 | @10 | @15 | @20 | @25 | Sonnet 5.5 | Sonnet 5.6 | 5.6, 2 vCPU, mis-set † | **5.6, 2 vCPU / 8 GB** |
+|---|---|---|---|---|---|---|---|---|---|
+| question (33) | 24.2 | 36.4 | 42.4 | 42.4 | 48.5 | 93.9 (31) | 90.9 (30) | 90.9 (30) | 93.9 (31) |
+| follow-up (29) | 3.4 | 6.9 | 6.9 | 6.9 | 6.9 | 96.6 (28) | 93.1 (27) | 96.6 (28) | 96.6 (28) |
+| both (62) | 14.5 | 22.6 | 25.8 | 25.8 | 29.0 | **95.2** (59) | **91.9** (57) | 93.5 (58) | **95.2** (59) |
 
-| | Sonnet 5.5 | Sonnet 5.6 | 5.6, 2 vCPU / 8 GB |
-|---|---|---|---|
-| answers citing one or more, of 40 | 40 | 39 | 40 |
-| quoted passages word for word (`quotes.py`) | 628 of 634 | 602 of 604 | **758 of 758** |
-| the 61 provisions, quoted / from end to end | **59 / 35** | 52 / 21 | 55 / 28 |
-| searches, reads per answer | 1.8, 3.3 | 4.7, 6.0 | 5.6, 5.8 |
-| a search as the agent waits for it, p50 / p95 | | 4.9 / 8.9 s | 13.5 / 35.7 s |
-| calls refused, at capacity | none | none | 21 of 460 |
-| sources outside Vera | none | none | none |
+| | Sonnet 5.5 | Sonnet 5.6 | 5.6, 2 vCPU, mis-set † | **5.6, 2 vCPU / 8 GB** |
+|---|---|---|---|---|
+| answers citing one or more, of 40 | 40 | 39 | 40 | 40 |
+| quoted passages word for word (`quotes.py`) | 628 of 634 | 602 of 604 | 758 of 758 | **513 of 513** |
+| the 61 provisions, quoted / from end to end | **59 / 35** | 52 / 21 | 55 / 28 | 48 / 18 |
+| searches, reads per answer | 1.8, 3.3 | 4.7, 6.0 | 5.6, 5.8 | 4.7, 7.1 |
+| a search as the agent waits for it, p50 / p95 | | 4.9 / 8.9 s | 13.5 / 35.7 s | 14.8 / 36.1 s |
+| calls refused, at capacity | none | none | 21 of 460 | **1 of 477** |
+| sources outside Vera | none | none | none | none |
 
-- **The small box costs waiting, ✗ answers.** 58 and 57 of 62 are the same result, and three of the four misses are the
-  same provisions (`fr_w02.2`, `at_w02.1`, `id_w07.1`); the fourth is § 15 UrhG in `de_w09`. ! This run's Vera ranked
-  without its dense arm, by a setting the 2 vCPU file left out (`HARDWARE.md` §2): not the ranking `std` serves, and
-  the agent made up for it, with 5.6 searches an answer. It is to be run again. The 21 refused calls (13
-  searches, 8 reads) came when both agents sent bursts to 4 slots; each case still got its answer.
+† Its Vera ranked without its dense arm, by a setting the 2 vCPU file left out (`HARDWARE.md` §2). The last column is the
+run after that was put right, the same evening and the same 60 messages, on the two-step gate, with reads in a lane of their
+own and `referred_to_by` (`rounds20-gate3-sonnet56.jsonl`).
+
+- **The small box costs waiting, ✗ answers.** 59 of 62, as the best run on the whole workstation. The three misses are the same
+  as in the morning: art. L1234-9 (`fr_w02.2`, quoted a message later), § 94 GewO (`at_w02.1`), Pasal 60 (`id_w07.1`). With a
+  ranking that lacked its dense arm the agent still cited 58: it searched more, 5.6 times an answer, ✗ 4.7.
+- **One call in 477 was refused, ✗ 21 in 460**, and no read. A search still took 14.8 s at p50 as the agent waits for it: two
+  agents send up to four at once to two cores, beside Unreal and Blender. A faster gate did not shorten that.
+- **The third message was answered more narrowly**: 48 of the 61 provisions quoted, ✗ 55, since this agent more often quoted
+  only what its last answer rests on, and offered the rest. Every passage it did quote is the law's, word for word.
 
 - **The two find the law alike.** 57 and 59 of 62 are not told apart by 20 cases, and one of 5.6's five is the
   scorer's: `ca_w08` writes "(s. 19)" after naming two laws that each have one, and only the reader sees that the
@@ -372,30 +378,32 @@ cases in the language of the first, 5.6's did not.
 
 ## 12. Is the advice right? The conclusions of the 20 cases (2026-12-24)
 
-Everything above counts whether the right law was *found*. A person acts on the *conclusion*. So the 40 answers of
-the 2 vCPU / 8 GB run (§11, rounds 1 and 2) were read whole against the law as Vera stores it: the labelled
-provisions, and the others an answer rests its figures and deadlines on where they were in doubt. Every verdict,
-with its reason and the full answer, is in `advisory/runs/rounds20-2cpu-conclusions.jsonl`. ! They were written from
-the weaker ranking named in §11.
+Everything above counts whether the right law was *found*. A person acts on the *conclusion*. So the 40 answers of each
+2 vCPU / 8 GB run (§11, rounds 1 and 2) were read whole, and the provisions their figures and deadlines rest on looked up
+in Vera where they were in doubt. Every verdict, with its reason and the full answer: `advisory/runs/rounds20-2cpu-conclusions.jsonl`
+(morning, the ranking without its dense arm) and `rounds20-gate3-conclusions.jsonl` (evening, as served).
 
-| verdict | answers, of 40 |
-|---|---|
-| the main conclusion holds against the stored law | **40** |
-| … and nothing to add (`right`) | **34** |
-| … but a rule that matters is left out (`incomplete`): `hk_w05.1`, `ca_w08.2` | 2 |
-| … but a side remark is wrong (`slip`): `es_w08.1`, `es_w08.2` | 2 |
-| … and the law has changed since the corpus ends, as the answer warns (`dated`): `id_w07.1`, `id_w07.2` | 2 |
+| verdict | morning, of 40 | **evening, as served** |
+|---|---|---|
+| the main conclusion holds against the stored law | 40 | **40** |
+| … and nothing to add (`right`) | 34 | **37** |
+| … but a rule that matters is left out (`incomplete`): `hk_w05.1`, `ca_w08.2` | 2 | **0** |
+| … but a side remark is wrong (`slip`): `es_w08.1`, `es_w08.2` | 2 | 1 (`es_w08.1`) |
+| … and the law has changed since the corpus ends, as the answer warns (`dated`): `id_w07.1`, `id_w07.2` | 2 | 2 |
 
 - **A missed article did not make a wrong answer.** The four answers that cite one provision less than labelled (§11)
   all conclude rightly.
-- **What fails is completeness.** Asked for a company loan to buy a flat, the agent gave the 5% exception and not the
+- **Both omissions are gone in the evening run**: s. 509 with all its conditions, and the Convention's cap and deadlines (the three
+  gaps closed below). What is left is one side remark on how a deadline is counted, and law newer than the corpus.
+- **What failed in the morning was completeness.** Asked for a company loan to buy a flat, the agent gave the 5% exception and not the
   one for a director's home (Cap. 622 s. 509). Asked about a lost suitcase, it did not find the Convention's cap and
   deadlines. Vera holds both, and the run of the same morning found both: it depends on which searches an agent makes.
 - **It says what it does not know.** Both omissions are named in the answer's own list of what was not checked.
 
 ! **Read this as a first pass, ✗ as 100%.** The reader is a language model of the same family as the agent, ✗ a lawyer,
-and shares its blind spots; no case law was read. With none wrong in 40, up to about 7% wrong is still consistent. An
-expert's review of the same file is what would settle it (`ROADMAP.md`).
+and shares its blind spots; no case law was read. With none wrong in 40, up to about 7% wrong is still consistent; the evening's 40 are the same
+questions, ✗ 40 more. An
+expert's review of the same files is what would settle it (`ROADMAP.md`).
 
 ### The two omissions, traced and closed (2026-12-24)
 

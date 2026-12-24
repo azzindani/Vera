@@ -44,8 +44,10 @@ def norm(s: str) -> str:
 
 def unlabelled(p: str) -> str:
     """`p` without the place the agent writes before it: a section number in bold (`**85.04** (1) A
-    person …`), or the paragraphs above its own (`(e)(3)(ii) A resident …`, stored as `(ii) A resident …`)."""
-    p = re.sub(r"^\s*\*\*(?:§\s*)?\d+[\w.-]*\*\*(?=\s)", "", p)
+    person …`, `**31(2)** In the case …`), the paragraphs above its own (`(e)(3)(ii) A resident …`, stored
+    as `(ii) A resident …`), or the dash of a list it set the paragraphs in (`- (b) give a guarantee …`)."""
+    p = re.sub(r"^\s*-\s+(?=\S)", "", p)
+    p = re.sub(r"^\s*\*\*(?:§\s*)?\d+[\w.-]*(?:\(\w{1,5}\))*\*\*(?=\s)", "", p)
     return re.sub(r"^\s*(?:\(\w{1,5}\))+(?=\(\w{1,5}\)\s)", "", p)
 
 

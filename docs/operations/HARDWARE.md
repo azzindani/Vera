@@ -46,8 +46,8 @@ that fell in a busy stretch.
 
 ! **Everything measured on this stack before 2026-12-24 15:20 ran with `DENSE_WEIGHT` 0, ✗ the 2.0 served.** The compose
 file left it out, the engine's built-in default took its place, and the dense arm counted for nothing in the ranking:
-the human set as an agent asks fell from 86.7 to 71.8% @25. The answers of the multi-round run (`HUMAN.md` §11, §12) came
-from that weaker ranking. `dev_tools/check_compose.py` fails CI on a setting left out. With it stated, the box answers as
+the human set as an agent asks fell from 86.7 to 71.8% @25. The multi-round run of the morning came
+from that weaker ranking and was run again (`HUMAN.md` §11). `dev_tools/check_compose.py` fails CI on a setting left out. With it stated, the box answers as
 the workstation does: `EVAL.md` §3.
 
 **The work is the gates', ✗ the answer's.** The pages are spread almost evenly over the 20 domains (40-103 MB each),

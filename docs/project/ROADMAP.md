@@ -34,9 +34,9 @@ is not sure. ✗ 100%: some legal questions have no single right answer. How far
 | Vera alone, the person's own words, @25 | 49.2 | ✗ the target: an agent rewords |
 | Vera alone, with an agent's rewordings, @25 | 86.7 | item 1 below |
 | the agent finds the law, 181 questions | **86.9** of 283 provisions (85.2 before five labels were corrected); 94% of the answers cite one or more, 83% all | 23 of the 37 it misses, mostly supporting articles |
-| the same, 20 cases with a follow-up, 2 vCPU / 8 GB | **93.5** (58 of 62), ranked without the dense arm by mistake (`HARDWARE.md` §2) | run it again; too few cases to call it reached |
-| its quotations are the law's words | **100** (758 of 758) | hold it |
-| its conclusions are right | 40 of 40, 34 with nothing to add; read by a model | an expert's review, then more cases |
+| the same, 20 cases with a follow-up, 2 vCPU / 8 GB | **95.2** (59 of 62) | too few cases to call it reached |
+| its quotations are the law's words | **100** (513 of 513) | hold it |
+| its conclusions are right | 40 of 40, 37 with nothing to add; read by a model | an expert's review, then more cases |
 
 **What better search cannot fix:** law Vera does not hold (Indonesia ends 2017/18, no Slovenian law, UK Acts without most
 regulations); there the agent has to say so. No person has been given these questions, so nothing here compares it
@@ -79,7 +79,7 @@ embedding model (one model, very limited hardware).
 6. **Case-law questions,** so that serving judgments can be measured at all, and questions for the CNIL's decisions.
 7. **The gates' share of a search**: nine tenths of the 1.1-1.3 GB it reads; whether they need all 12 clusters
    (`harness/gate_clusters.py`), and shorter vectors.
-8. **Reviewed by a domain expert**: the conclusions (`rounds20-2cpu-conclusions.jsonl`, 40 answers) and the labels
+8. **Reviewed by a domain expert**: the conclusions (`rounds20-gate3-conclusions.jsonl`, 40 answers) and the labels
    (`review-001.csv`, 120 cases); 0 reviewed.
 9. **PostgreSQL 19** (`POSTGRES.md`).
 

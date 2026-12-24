@@ -85,6 +85,18 @@ def test_only_the_quote_round_is_read_and_for_its_own_case() -> None:
     assert got == {"a": "\n> text A", "b": "\n> text B"} and seen == ["B"]
 
 
+def test_a_list_dash_and_an_article_with_its_paragraph_are_labels_and_a_changed_word_is_not():
+    law = {"a": "(b) give a guarantee or provide security in connection with a loan made by any person to a director."}
+    said = "> - (b) give a guarantee or provide security in connection with a loan made by any person to a director."
+    assert judge(said, law, [])["wrong"] == []
+    assert len(judge(said.replace("give", "grant"), law, [])["wrong"]) == 1
+    law = {"a": "(2) In the case of delay, the complaint must be made at the latest within twenty-one days."}
+    said = "> **31(2)** In the case of delay, the complaint must be made at the latest within twenty-one days."
+    law = {"a": law["a"][4:]}
+    assert judge(said, law, [])["wrong"] == []
+    assert len(judge(said.replace("twenty-one", "thirty"), law, [])["wrong"]) == 1
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
