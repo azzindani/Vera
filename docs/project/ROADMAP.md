@@ -15,11 +15,32 @@
 | 181 human questions, as an agent asks | **65.7 / 78.5 / 84.0 / 85.6 / 86.7** (the question alone 49.2 @25) |
 | best and worst article set @25 | Taiwan 99.3 · Germany 96.7 · EU 84.1 · France 80.0 |
 | an agent through Vera cites | 86.9% of the provisions of the 181 (`HUMAN.md` §10); in rounds 92-95%, its quotations 99% word for word (§11) |
+| its conclusions, 40 answers read against the stored law | none wrong, 34 with nothing to add: a first pass, no lawyer (`HUMAN.md` §12) |
 | off-topic refused | 182 / 236 |
 | a search on `std`, 2 vCPU / 8 GB, 1 client | p50 6.3 s, 1.2-1.4 GB read (`HARDWARE.md` §2); 919 ms on the whole workstation |
 | engine resident | 120 MB |
 
 Per set, and what each setting was worth: `EVAL.md` §3.
+
+---
+
+## The goal · what a legal advisor should give
+
+Asked a legal question, an agent working through Vera should be right **95% of the time**, and say so plainly when it
+is not sure. ✗ 100%: some legal questions have no single right answer. How far each part is:
+
+| part | now | to reach 95% |
+|---|---|---|
+| Vera alone, the person's own words, @25 | 49.2 | ✗ the target: an agent rewords |
+| Vera alone, with an agent's rewordings, @25 | 86.7 | item 1 below |
+| the agent finds the law, 181 questions | **86.9** of 283 provisions (85.2 before five labels were corrected); 94% of the answers cite one or more, 83% all | 23 of the 37 it misses, mostly supporting articles |
+| the same, 20 cases with a follow-up, 2 vCPU / 8 GB | **93.5** (58 of 62) | too few cases to call it reached |
+| its quotations are the law's words | **100** (758 of 758) | hold it |
+| its conclusions are right | 40 of 40, 34 with nothing to add; read by a model | an expert's review, then more cases |
+
+**What better search cannot fix:** law Vera does not hold (Indonesia ends 2017/18, no Slovenian law, UK Acts without most
+regulations); there the agent has to say so. No person has been given these questions, so nothing here compares it
+with a human advisor.
 
 ---
 
@@ -57,7 +78,8 @@ embedding model (one model, very limited hardware).
 5. **Pages to open** for Canada, the French bulk archives and Indonesia's dataset paths (`HUMAN.md` §8).
 6. **Case-law questions,** so that serving judgments can be measured at all, and questions for the CNIL's decisions.
 7. **`std` on 2 pinned vCPU**, and the 20 gates' share of its latency.
-8. **Labels reviewed by a domain expert**: `review-001.csv` (120 cases) is open, 0 reviewed.
+8. **Reviewed by a domain expert**: the conclusions (`rounds20-2cpu-conclusions.jsonl`, 40 answers) and the labels
+   (`review-001.csv`, 120 cases); 0 reviewed.
 9. **PostgreSQL 19** (`POSTGRES.md`).
 
 ---

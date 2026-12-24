@@ -2,7 +2,8 @@
 
 **Status, 2026-12-24: 181 questions in 13 corpora, 283 provisions. One search as an agent asks it finds a
 labelled provision for 86.7% @25, the question alone for 49.2% (§6). An agent working through Vera cites 86.9%
-of the provisions (§10), and in rounds 92-95% (§11).**
+of the provisions (§10), and in rounds 92-95% (§11); of 40 answers read against the law, none concluded wrongly and
+34 left nothing to add (§12).**
 
 The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
@@ -366,3 +367,29 @@ longer than the new cap, ✗ 35. **Still open:** Canada's results have no page t
 
 ! 20 cases, all from the 181. Five people's cases shared a session; two of 5.5's sessions answered some later
 cases in the language of the first, 5.6's did not.
+
+## 12. Is the advice right? The conclusions of the 20 cases (2026-12-24)
+
+Everything above counts whether the right law was *found*. A person acts on the *conclusion*. So the 40 answers of
+the 2 vCPU / 8 GB run (§11, rounds 1 and 2) were read whole against the law as Vera stores it: the labelled
+provisions, and the others an answer rests its figures and deadlines on where they were in doubt. Every verdict,
+with its reason and the full answer, is in `advisory/runs/rounds20-2cpu-conclusions.jsonl`.
+
+| verdict | answers, of 40 |
+|---|---|
+| the main conclusion holds against the stored law | **40** |
+| … and nothing to add (`right`) | **34** |
+| … but a rule that matters is left out (`incomplete`): `hk_w05.1`, `ca_w08.2` | 2 |
+| … but a side remark is wrong (`slip`): `es_w08.1`, `es_w08.2` | 2 |
+| … and the law has changed since the corpus ends, as the answer warns (`dated`): `id_w07.1`, `id_w07.2` | 2 |
+
+- **A missed article did not make a wrong answer.** The four answers that cite one provision less than labelled (§11)
+  all conclude rightly.
+- **What fails is completeness.** Asked for a company loan to buy a flat, the agent gave the 5% exception and not the
+  one for a director's home (Cap. 622 s. 509). Asked about a lost suitcase, it did not find the Convention's cap and
+  deadlines. Vera holds both, and the run of the same morning found both: it depends on which searches an agent makes.
+- **It says what it does not know.** Both omissions are named in the answer's own list of what was not checked.
+
+! **Read this as a first pass, ✗ as 100%.** The reader is a language model of the same family as the agent, ✗ a lawyer,
+and shares its blind spots; no case law was read. With none wrong in 40, up to about 7% wrong is still consistent. An
+expert's review of the same file is what would settle it (`ROADMAP.md`).
