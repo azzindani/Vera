@@ -90,7 +90,7 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
   unless the query names it ("jurisprudence", "Court of Justice"): judgments quote the statutes and
   would outrank them. Its gate is
   not even asked then: a gate reads the vectors of 12 clusters (`HARDWARE.md` §2).
-- **A gate may look twice** (`GATE_CLUSTERS`, off). The nearest cluster of every domain first, then all twelve in the
+- **A gate may look twice** (`GATE_CLUSTERS`; `std` serves 1). The nearest cluster of every domain first, then all twelve in the
   best `GATE_FULL_DOMAINS` and in those the query names or whose language it is in: the choice rests on fewer pages (`HARDWARE.md` §2).
 - **One query, several domains** (`DOMAINS_PER_QUERY` > 1). After the winner come the
   domains the query **names** (`"jurisdiction": ["Japan", "Japanese", "日本"]`), searched
@@ -237,6 +237,6 @@ mutated in place (§7.9).
  8. agent  → writes prose, appends the citation block
 ```
 
-Measured on `std` (20 domains, 9.8M chunks), one client: p50 3.8 s and p95 5.1 s on 2 vCPU / 8 GB, where a search
-asks the disk for about 1.2 GB (0.5 with `GATE_CLUSTERS=1`); 919 ms and 1,140 ms on the whole workstation (`HARDWARE.md` §2). Asking every gate is part of
+Measured on `std` (20 domains, 9.8M chunks), one client: p50 2.8 s and p95 3.6 s on 2 vCPU / 8 GB, 8.1 and 13.0 s beside programs on every core, where a search
+asks the disk for about 635 MB (1.3 GB with every gate in full); 919 ms and 1,140 ms on the whole workstation (`HARDWARE.md` §2). Asking every gate is part of
 every query, so latency grows with the number of domains (`SCALING.md` §4).

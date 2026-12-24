@@ -126,6 +126,12 @@ the labelled article. **The target is 95% @25 on the fresh questions, on the new
 | **human questions, as an agent asks** (`h1224read8k`) | 181 | 65.7 | 78.5 | 84.0 | 85.6 | **86.7** |
 | … the question alone (`h1223fix`) | 181 | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
 
+**On 2 vCPU / 8 GB with the two-step gate** (`gate3`, 2026-12-24 evening), as an agent asks: the human questions
+**65.7 / 78.5 / 84.0 / 85.6 / 86.7**, 180 of 181 at the very same rank; the thirteen sets 73.9 / 83.0 / 87.9 / 89.9 / **91.6**, off-topic
+refused 182 of 236. Two of 2,078 crossed a cut-off (`compare_runs.py`), neither by the gate: with every gate read in full the
+stack gives both the same rank. `jp002` lost its article lookup to the 15 s statement timeout while other programs used
+every core, and is 4th again when asked alone; `us113` is 7th, ✗ 3rd, on the image of the older run too, unexplained.
+
 *As an agent asks* is the question with rewordings beside it, as 180 of 181 first searches of the agent test had
 (`HUMAN.md` §10). On the human set they are the agents' own, written before Vera had answered
 (`rewrites/human_agent_first.json`); on six article sets one blind sentence (`unified_all_blind_hyde.json`), the
@@ -137,7 +143,8 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
   python -X utf8 dev_tools/eval/eval_corpus.py std_human --label mine \
   --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3 --set DOMAIN_LEXICAL_WEIGHT=0.05 \
   --set DOMAIN_RANK=evidence --set DOMAIN_LANGUAGE_BONUS=0.05 --set DOMAIN_BASELINE_WEIGHT=0.75 \
-  --set DENSE_TAIL_FROM=10 --set ROUNDS=2 --set ROUND_DOCUMENTS=1 --set CITATIONS_FILE=/cfg/citations.json
+  --set DENSE_TAIL_FROM=10 --set ROUNDS=2 --set ROUND_DOCUMENTS=1 --set CITATIONS_FILE=/cfg/citations.json \
+  --set GATE_CLUSTERS=1
 ```
 
 **Per corpus**, both as an agent asks. Right domain 1,804 of 1,890 and 140 of 174; off-topic refused 182 of 236.
@@ -164,9 +171,9 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
 found, all 277 first**. Left: a schedule stored without an article (`Cap. 112 Sch. 8`) and `UU 25/2007 Pasal 12`,
 which the Indonesian lookup misses.
 
-**Speed and work** (`harness/load_test.py`, human questions, 60 requests, 2026-12-24), on 2 vCPU / 8 GB, p50
-/ p95 **3.8 / 5.1 s** at 1 client and **15.2 / 33.6 s** at 4, none refused, about 1.2 GB asked of the disk a search; with the
-two-step gate 2.8 / 3.6 s, 11.6 / 28.3 s and 0.5 GB (`HARDWARE.md` §2). On the whole workstation,
+**Speed and work** (`harness/load_test.py`, human questions, 60 requests, 2026-12-24), on 2 vCPU / 8 GB about 635 MB
+asked of the disk a search, p50 / p95 **2.8 / 3.6 s** at 1 client on a fairly quiet machine and 8.1 / 13.0 s beside programs on every
+core, none refused (`HARDWARE.md` §2). On the whole workstation,
 warm: **919 / 1,140 ms** at 1 client, **1,536 / 2,156 ms** at 4, none refused. When the machine is short of memory
 the same engine took 4 s (`HARDWARE.md` §3). Twelve clients asking without pause: 16 of 60 refused at the served
 wait of 15 s, 52 at 2 s.
@@ -212,6 +219,7 @@ the settings of its day.
 | `QUEUE_WAIT_MS=15000` | 12-24 | refused 52 → 16 of 60 at twelve clients |
 | `REFERRED_BY_MAX=12`, `next_part` | 12-24 | no search changed (36 of 36 queries); an agent reads the exceptions and the rest of a provision (`HUMAN.md` §12) |
 | case-law gates asked only when named | 12-24 | 18 gates a search, ✗ 20; the same domains |
+| `GATE_CLUSTERS=1`, `GATE_FULL_DOMAINS=6` | 12-24 | recall the same on 2,078 questions, for half the disk reads (1,311 → 635 MB a search). ! Without the domains of the question's language read in full it lost `de_w03`, `fr_w11` and `fr_h01` |
 
 ### Measured and not served
 
