@@ -54,6 +54,19 @@ the workstation does: `EVAL.md` §3.
 though at most 3 are searched: every gate reads the vectors of 12 clusters to find its nearest chunk. The two-step gate
 reads one cluster everywhere and all twelve only in the six domains that may win, and in those the question names or whose language it is in.
 
+**Looking up a common article number** (`migrations/0011_article_titles.sql`, that evening). The lookup scores the title of every
+passage with that number, up to `NAMED_ARTICLE_CAP`. Read from an index that holds the titles, ✗ from each row, the same rows
+in all 15 domains that have it (pages of 8 kB, one number, at most 20,000 passages):
+
+| | id | EU | fr_jorf | fr_legi | jp | es | uk | at | de | ca |
+|---|---|---|---|---|---|---|---|---|---|---|
+| from the rows | 19,622 | 18,049 | 15,822 | 14,559 | 14,420 | 9,755 | 8,990 | 6,929 | 4,529 | 4,099 |
+| from the index | **458** | **981** | **1,146** | **346** | **458** | **332** | **179** | **198** | **122** | **79** |
+
+The indexes take 1.5 GB, 698 MB of it `fr_jorf`'s. Counting which of the question's 23 pairs of characters a title holds took
+1,252 ms over 14,825 titles in memory, 406 since each pair is one `strpos`. The 136 test questions that name an article return the
+same as before (`ab_engines.py`).
+
 **Opening a passage waits for no search** (`READ_CONCURRENCY`). Two agents at work (`HUMAN.md` §11) had 21 of 460 calls
 refused at capacity, 8 of them `read_chunk`, which costs little and waited in the searches' queue. With 6 clients searching
 and a passage opened every 2 s, 36 searches an engine, taking turns (14:29):

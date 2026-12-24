@@ -260,11 +260,11 @@ Tested against a live corpus — `a_runaway_query_is_killed_rather_than_held` as
 error text, since tokio-postgres renders a server error as the bare string "db error".
 `zero_disables_the_timeout` holds the escape hatch honest.
 
-! **The bound cuts real lookups on a busy box.** 14,825 passages of `jp_egov` are a 第三条, and the lookup of a named article
-reads the title of each to find the law it belongs to. In the evaluation of 2026-12-24, with other programs on every core,
-that lookup ran past 15 s eight times, four of them while Japan's questions were asked and four in a later set. The search goes
-on without that arm: `jp002`, which names a 第三条, fell from 4th to 19th, and asked alone it is 4th again. The lookup has to
-read less: `ROADMAP.md`, item 7.
+! **The bound cut real lookups on a busy box.** 14,825 passages of `jp_egov` are a 第三条, and the lookup of a named article
+read the title of each from its row to find the law it belongs to: 14,420 scattered pages. In the evaluation of 2026-12-24,
+with other programs on every core, that ran past 15 s eight times. The search goes on without that arm: `jp002`, which names a
+第三条, fell from 4th to 19th, and asked alone it is 4th again. **Stopped by** reading less, ✗ waiting longer: the titles stand in
+an index (`migrations/0011_article_titles.sql`), 458 pages, and each is compared without opening an array for it (`title_score`).
 
 ---
 

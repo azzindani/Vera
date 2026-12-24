@@ -19,6 +19,7 @@ What lives here is what a corpus needs *after* ingestion, applied by hand:
 | `0008_article_key.sql` | `public.vera_article_key` and an index on it: the named-article lookup in every language (`CITATIONS_FILE`, `crates/mcp/src/articles.rs`); per schema, ✗ applied by `ravel db prepare` yet |
 | `0009_citation_index.sql` | `chunks_citation_idx`, a hash index on the whole citation: the word-for-word lookup (`CITED_CHUNKS`); optional, per schema, ✗ applied by `ravel db prepare` yet |
 | `0010_refs_target_index.sql` | `chunk_refs_target_idx`: which passages refer to one (`REFERRED_BY_MAX`); optional, per schema, ✗ applied by `ravel db prepare` yet |
+| `0011_article_titles.sql` | `chunks_article_title_idx`: the titles of the passages carrying an article number, so the named-article lookup reads them from the index alone, 1/14 to 1/50 of the pages; optional, per schema, ✗ applied by `ravel db prepare` yet |
 
 `ravel db prepare` (Ravel) applies the same guard and indexes as part of making a database ready; these files remain the manual path for a corpus loaded some other way.
 

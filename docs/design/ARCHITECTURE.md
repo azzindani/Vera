@@ -135,7 +135,7 @@ page cache every arm depends on. Vera trades an index it cannot bound for a scan
 |---|---|---|---|
 | dense | `halfvec` cosine, flat scan of `chunk_vectors` | probed clusters | paraphrase, concept |
 | sparse | BM25 from a `pg_search` index (fallback: `sparsevec` scan) | global | term overlap weighted by IDF |
-| exact | identifier match; an index on the article's normalised name and on the citation (migrations 0008, 0009) | global, routing bypassed | a named regulation or article, in any language a domain declares; a citation word for word (§7.4) |
+| exact | identifier match; an index on the article's normalised name and on the citation (migrations 0008, 0009; 0011 answers it from the index alone) | global, routing bypassed | a named regulation or article, in any language a domain declares; a citation word for word (§7.4) |
 | region | BM25 restricted to the region a question names | global | regional instruments (Indonesia, migration 0007) |
 | text | `tsvector` ordered by RUM | global | exact wording · **off**: `TEXT_WEIGHT=0` and a weight-0 arm is not run |
 

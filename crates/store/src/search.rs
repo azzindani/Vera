@@ -1130,6 +1130,11 @@ impl SearchOps {
     /// Only the best-scoring `pool` are ranked by meaning, and none when no match scores
     /// and there are more than `pool`.
     ///
+    /// ! With `migrations/0011_article_titles.sql` the titles come from an index alone, without it
+    /// from the rows: 14,825 passages of `jp_egov` are a 第三条, on 14,420 scattered pages.
+    /// Its predicate and this statement's are the same words: `octet_length(article) <= 200` leaves
+    /// out headings ("ANNEX II" in 23 languages, 2,728 bytes) no question's designation can equal.
+    ///
     /// ! Scored by title, ✗ all ranked by meaning: "section 7" is 2,161 chunks in `ca_laws`,
     /// and ordering them by distance read every vector from disk, 11.8 s cold (measured
     /// 2026-12-20), past the statement timeout. A title is read from the row; a vector
@@ -1151,35 +1156,39 @@ impl SearchOps {
         if keys.is_empty() {
             return Ok(Vec::new());
         }
+        // A title is padded with a space at each end, so a word is found whole by its spaces.
+        let terms: Vec<String> = words
+            .iter()
+            .map(|w| format!(" {w} "))
+            .chain(cjk.iter().cloned())
+            .collect();
+        let score = title_score(terms.len());
         let c = self.client().await?;
         let rows = c
             .query(
-                "WITH m AS (
+                &format!(
+                    "WITH m AS (
                      SELECT id, ' ' || lower(regexp_replace(
                                 coalesce(about, '') || ' ' || coalesce(identifier, ''),
                                 '[][(),;:\"«»]|\\.(\\s|$)', ' ', 'g')) || ' ' AS t
                        FROM chunks
                       WHERE article IS NOT NULL AND public.vera_article_key(article) = ANY($1)
-                        AND indexable AND dense IS NOT NULL
-                      LIMIT $7::bigint
+                        AND indexable AND dense IS NOT NULL AND octet_length(article) <= 200
+                      LIMIT $6::bigint
                  ), s AS (
-                     SELECT id,
-                            (SELECT count(*) FROM unnest($2::text[]) w
-                              WHERE t LIKE '% ' || w || ' %')
-                          + (SELECT count(*) FROM unnest($3::text[]) w
-                              WHERE t LIKE '%' || w || '%') AS sc
-                       FROM m
+                     SELECT id, {score} AS sc FROM m
                  ), p AS (
                      SELECT id FROM s
                       WHERE sc = (SELECT max(sc) FROM s)
-                        AND (sc > 0 OR (SELECT count(*) FROM s) <= $6::bigint)
-                      LIMIT $6::bigint
+                        AND (sc > 0 OR (SELECT count(*) FROM s) <= $5::bigint)
+                      LIMIT $5::bigint
                  )
                  SELECT c.id, c.article, c.chapter, c.identifier
                    FROM p JOIN chunks c USING (id)
-                  ORDER BY c.dense <=> $4::text::halfvec, c.id
-                  LIMIT $5::bigint",
-                &[&keys, &words, &cjk, &dense_literal(query), &k, &pool, &cap],
+                  ORDER BY c.dense <=> $3::text::halfvec, c.id
+                  LIMIT $4::bigint"
+                ),
+                &[&keys, &terms, &dense_literal(query), &k, &pool, &cap],
             )
             .await?;
         Ok(rows
@@ -1875,9 +1884,38 @@ fn parse_vector(text: &str) -> Vec<f32> {
         .collect()
 }
 
+/// How many of the `$2` terms a title `t` holds, for `n` of them.
+///
+/// ! One `strpos` a term, ✗ `count(*) FROM unnest($2) WHERE t LIKE ...`: that opens a scan of the
+/// array for every title, 1,252 ms against 497 over 14,825 titles and 23 terms, same counts.
+fn title_score(n: usize) -> String {
+    if n == 0 {
+        return "0 * cardinality($2::text[])".to_owned();
+    }
+    let each: Vec<String> = (1..=n)
+        .map(|i| format!("(strpos(t, ($2::text[])[{i}]) > 0)::int"))
+        .collect();
+    // ! In groups: one long sum nests as deep as it has terms, and Postgres refuses 2,000 of them.
+    let groups: Vec<String> = each
+        .chunks(64)
+        .map(|g| format!("({})", g.join(" + ")))
+        .collect();
+    groups.join(" + ")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_title_s_score_counts_each_term_once_and_always_names_its_parameter() {
+        assert_eq!(title_score(2).matches("strpos").count(), 2);
+        assert!(title_score(2).contains("[1]") && title_score(2).contains("[2]"));
+        assert!(
+            title_score(0).contains("$2"),
+            "Postgres cannot type a parameter nothing uses"
+        );
+    }
 
     #[test]
     fn vectors_round_trip_through_their_text_form() {
