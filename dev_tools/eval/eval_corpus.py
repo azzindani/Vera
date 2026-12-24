@@ -4,6 +4,7 @@
     python dev_tools/eval/eval_corpus.py id_reg_markdown --split fresh --label v6
     python dev_tools/eval/eval_corpus.py ca_laws --set DOMAIN_FLOOR=0.45   # sweep a knob
     python dev_tools/eval/eval_corpus.py std_all                           # every corpus, one engine
+    python dev_tools/eval/eval_corpus.py std_all --engine http://127.0.0.1:8082   # the one running there
 
 Everything a run depends on is in git: how the corpus is served (`corpora.json`), the
 algorithms (`config/`), the overlay (`docker-compose.eval.yml`) and the question set. The
@@ -17,6 +18,9 @@ data is not: the database volume and the Ravel bundle it was prepared from are n
 3. `e2e.py` scores the question set through the running engine over HTTP; the per-case
    results are written beside the summary in `--out`.
 
+`--engine` skips 1 and 2 and scores a running engine with the settings it was started with: the stack on 2 vCPU /
+8 GB (`docker-compose.std-2cpu.yml`), whose database holds the volume.
+
 ! The connection string carries the password and is never printed (CLAUDE.md §7.14).
 """
 
@@ -28,6 +32,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -126,6 +131,16 @@ def _engine(env: dict[str, str]) -> None:
             print("  engine:", line[-160:], file=sys.stderr)
 
 
+def _running(url: str) -> None:
+    """Say which engine answers at `url`, or stop."""
+    try:
+        with urllib.request.urlopen(f"{url}/health", timeout=10) as r:
+            health = json.load(r)
+    except OSError as e:
+        sys.exit(f"{url}: no engine answers ({e})")
+    print(f"engine at {url} as it runs · {health['domains']} domains · {health['clusters']} clusters", flush=True)
+
+
 def _score(stem: Path, set_corpus: dict, split: str, harness_base: dict[str, str],
            ravel: Path, password: str) -> int:
     """Run `e2e.py` on one question set through the running engine; its exit code."""
@@ -219,7 +234,10 @@ def main() -> None:
     parser.add_argument("--label", default="run")
     parser.add_argument("--out", type=Path, default=ROOT / ".test" / "eval")
     parser.add_argument("--set", action="append", default=[], help="KEY=VALUE for the engine")
+    parser.add_argument("--engine", help="score the engine running at this URL, started by someone else")
     args = parser.parse_args()
+    if args.engine and args.set:
+        sys.exit("--set starts an engine with a setting; --engine scores one already started")
 
     registry = json.loads((HERE / "corpora.json").read_text("utf-8"))["corpora"]
     if args.corpus not in registry:
@@ -233,7 +251,8 @@ def main() -> None:
     db = corpus["db"]
     password = _password()
 
-    _database(db)
+    if not args.engine:
+        _database(db)
     # ! A domain is (database, schema) (`SCALING.md` §4). Unified mode names a schema; the
     # connection's search path reaches it, `public` after it for the extensions' types.
     schema = db.get("schema")
@@ -270,7 +289,11 @@ def main() -> None:
     # the harness already names (`CLUSTERS_PROBED`, `DOMAINS_FILE`) was a TypeError, ✗ an
     # override (2026-12-12).
     engine_env.update(s.split("=", 1) for s in args.set)
-    _engine(engine_env)
+    engine_url = (args.engine or "http://127.0.0.1:8081").rstrip("/")
+    if args.engine:
+        _running(engine_url)
+    else:
+        _engine(engine_env)
     # ! As many questions in flight as the engine serves at once: Recall is the same at any
     # number (`e2e.replies`), and a run of 1,444 questions one at a time took 95 min.
     # EVAL_CLIENTS in the shell overrides it; 1 gives the old one-at-a-time run.
@@ -282,7 +305,7 @@ def main() -> None:
     # scored against its own schema, then reported together. Vera is one engine over many
     # corpora in many languages; this is the measurement of that, ✗ of each alone.
     if corpus.get("sets"):
-        base = dict(os.environ, VERA_HTTP="http://127.0.0.1:8081", EVAL_CLIENTS=clients)
+        base = dict(os.environ, VERA_HTTP=engine_url, EVAL_CLIENTS=clients)
         parts, failed = [], 0
         for entry in corpus["sets"]:
             part = registry[entry["corpus"]]
@@ -297,7 +320,7 @@ def main() -> None:
     harness_env = dict(
         os.environ,
         BM25_VOCAB=str(vocab),
-        VERA_HTTP="http://127.0.0.1:8081",
+        VERA_HTTP=engine_url,
         EVAL_CLIENTS=clients,
         DATABASE_URL=(
             f"host=127.0.0.1 port={db['port']} dbname={db['name']} user={db['user']} "

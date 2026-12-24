@@ -28,7 +28,8 @@ volume another container holds), recreates the eval engine (`vera-mcp`, port 808
 it, waits for its canary, then scores every set through the engine over HTTP with `e2e.py`.
 It writes a summary and per-case results to `.test/eval/<entry>_<label>.*`.
 
-Options: `--set KEY=VAL` (an engine setting for this run), `--label` (names the output),
+Options: `--engine <url>` (score an engine already running, as it was started: the 2 vCPU / 8 GB
+stack, whose database holds the volume), `--set KEY=VAL` (an engine setting for this run), `--label` (names the output),
 `--split fresh|holdout`, `EVAL_REWRITES=<file>` (rewordings sent with each question),
 `EVAL_ARGS='{"expand":["siblings"]}'` (per-request arguments), `EVAL_CLIENTS=<n>` (questions in
 flight at once; the engine's `MAX_CONCURRENCY` by default, 1 for one at a time). Replies are
