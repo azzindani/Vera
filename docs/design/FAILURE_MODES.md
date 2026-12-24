@@ -184,6 +184,13 @@ refuses every request.
 bad value back; values that parse but cannot work are caught by a range check. Both
 happen at startup, before the orchestrator has been told anything is healthy.
 
+**A setting that is missing parses too.** `docker-compose.std-2cpu.yml` is a file of its own and left out `DENSE_WEIGHT`: the
+engine's built-in 0 took the place of the 2.0 served, the dense arm counted for nothing in the ranking, and nothing
+failed. The human set read 71.8% @25, ✗ 86.7, and a day's measurements were taken on it before a full evaluation showed it
+(2026-12-24, `HARDWARE.md` §2). A comparison of two engines that share the fault finds them equal.
+
+**Stopped by** `dev_tools/check_compose.py`, in CI: every setting `docker-compose.yml` gives a value must be stated there.
+
 ---
 
 ## 10. A cluster mutated while a query reads it
@@ -252,6 +259,12 @@ Tested against a live corpus — `a_runaway_query_is_killed_rather_than_held` as
 10-second sleep dies under a 250 ms timeout, and on SQLSTATE `57014` rather than the
 error text, since tokio-postgres renders a server error as the bare string "db error".
 `zero_disables_the_timeout` holds the escape hatch honest.
+
+! **The bound cuts real lookups on a busy box.** 14,825 passages of `jp_egov` are a 第三条, and the lookup of a named article
+reads the title of each to find the law it belongs to. In the evaluation of 2026-12-24, with other programs on every core,
+that lookup ran past 15 s eight times, four of them while Japan's questions were asked and four in a later set. The search goes
+on without that arm: `jp002`, which names a 第三条, fell from 4th to 19th, and asked alone it is 4th again. The lookup has to
+read less: `ROADMAP.md`, item 7.
 
 ---
 

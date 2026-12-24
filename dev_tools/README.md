@@ -17,6 +17,8 @@ pre_embed/       the query embedder (server.py) and the original ingest path the
 cluster_maint/   k-means over the dense vectors; layer-2 centroids
 eval/            the harness that gates retrieval quality (eval/README.md)
 fixtures/        a ~30-row corpus so integration tests can run in CI
+check_docs.py    every path and link in the docs resolves (CI)
+check_compose.py the 2 vCPU stack states every setting docker-compose.yml serves (CI)
 ```
 
 | Doc | |

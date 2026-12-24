@@ -384,8 +384,8 @@
           "corpus": "std_at_ris"
         }
       ],
-      "measured": "2026-11-29, four sets (ca, us_cfr, jp, de), 485: plain 74.2/84.9/87.4/88.9/92.2 (MRR 0.599); blind 79.6/88.5/90.5/91.8/93.6 (MRR 0.663); right domain 474/482, off-topic refused 39/59. Six sets from 2026-12-05 (Indonesia fresh, France added): see SCALING.md §4",
-      "_doc": "The corpora rebuilt to the Ravel 1.0 standard (work/std), in database std. Every domain served competes for each question (config/domains.std.json); six have question sets."
+      "measured": "2026-12-24, the thirteen article sets as an agent asks: 74.0/83.1/87.9/89.9/91.6, off-topic refused 182/236 (all1224cite); with the two-step gate on 2 vCPU / 8 GB 73.9/83.0/87.9/89.9/91.6 (gate3). The served settings are the --set flags of EVAL.md §3",
+      "_doc": "The corpora rebuilt to the Ravel 1.0 standard (work/std), in database std. Every domain served competes for each question (config/domains.std.json); thirteen have question sets."
     },
     "std_de_gii_human": {
       "bundle": "work/std/bundles/de_gii",

@@ -27,8 +27,9 @@ What breaks first, in order:
 
 1. **Memory for the vectors.** The 20 domains' `chunk_vectors` are 26.8 GB, and a search reads
    4,000-9,000 pages in each corpus it gates: when they do not fit the cache, a search takes 4 s,
-   ✗ 1 s (`HARDWARE.md` §3). Every domain's gate reads its nearest chunk for every query, so the cost
-   grows with the number of domains; past a few dozen the gate wants the two-level treatment of §2.
+   ✗ 1 s (`HARDWARE.md` §3). Every domain's gate reads for every query, so the cost grows with the number of
+   domains. The two-step gate halved it on `std`, 1,311 → 635 MB a search (`GATE_CLUSTERS`, `HARDWARE.md` §2): what still
+   grows is one cluster a domain, and the domains that share the question's language, all read in full.
 2. **BM25's index** leaves the page cache on an 8 GB box somewhere past ~30M rows (6.3 GB
    at 20.6M). Then every lexical query pays disk (§3).
 3. **Disk.** 13.4 KB a chunk all in on `std`: 100M chunks is ~1.3 TB. A
@@ -145,6 +146,6 @@ domains' centroids: 4,906 in `std`, 20 MB as f32.
 |---|---|
 | 1 | calibrated gates back in `std` (§4) |
 | 2 | the merge: the right corpus answers first more often (`EVAL.md` §3) |
-| 3 | `std` latency pinned to 2 vCPU, and the gates' share of it (§1) |
+| 3 | done 2026-12-24: `std` pinned to 2 vCPU / 8 GB, the same recall; the gates' share of its reads halved (`HARDWARE.md` §2) |
 | 4 | routing recall and BM25 at the real 10M `std` now holds |
 | 5 | §3 option 1, only if step 4 shows BM25 over budget |

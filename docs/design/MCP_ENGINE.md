@@ -173,7 +173,8 @@ signal a caller has that raising `top_k` would show something new, and it was ha
 incoming request
    │
    ▼
-[ semaphore: MAX_CONCURRENCY ] ── waited > QUEUE_WAIT_MS ──▶ refuse
+[ semaphore: MAX_CONCURRENCY for searches,
+  READ_CONCURRENCY for the rest ] ── waited > QUEUE_WAIT_MS ──▶ refuse
    │                                                          503 + Retry-After
    ▼                                                          JSON-RPC -32000
 embed (network I/O)
@@ -184,6 +185,11 @@ route + windowed cluster scan     ← this is what contends on 2 cores
    ▼
 fuse → return
 ```
+
+**Two lanes.** `search_knowledge` and `explain_routing` wait for one of `MAX_CONCURRENCY` slots; `read_chunk`,
+`get_provenance` and the lists for one of `READ_CONCURRENCY`. A read is a few index pages, and behind the searches of two
+agents it waited its whole 15 s and was refused (8 of 224). Beside six searching clients it now takes 0.3 s at p50, ✗ 7.9
+(`HARDWARE.md` §2).
 
 Two bounds, and both are necessary. The semaphore caps what executes; the wait ceiling
 caps how long anything may queue. A bounded queue alone still lets a caller block
@@ -294,7 +300,7 @@ probe.
   channel and the client sees a protocol error rather than a message.
 - **http** — `POST /mcp` (one JSON-RPC message in, one out) and `GET /health`.
 
-`/health` reports `permits_available`, not just `{"ok": true}`. A server at its ceiling
+`/health` reports `permits_available`, the free slots for searches, not just `{"ok": true}`. A server at its ceiling
 and a server deadlocked on a dead database both fail to answer searches; only this
 distinguishes them, and it is the first thing anyone asks at 3am.
 

@@ -30,6 +30,8 @@ database ran from a compose file kept outside git. Measure latency under the nex
 
 The whole of `std` on the target box, 2 vCPU / 8 GB, is `docker-compose.std-2cpu.yml`: the three containers share one
 pair of cores and 7,680 MB, with no swap. **Every test of Vera runs on it**; tuning the engine may use the workstation.
+It states every setting `docker-compose.yml` serves (`dev_tools/check_compose.py`, in CI), and the two-step gate is on. A full
+evaluation runs against it as it stands: `eval_corpus.py std_human --engine http://127.0.0.1:8083` (`EVAL.md` §1).
 It serves the same volume as `vera-db`, so stop that one first:
 
 ```bash
@@ -64,6 +66,7 @@ curl -s localhost:8081/health
 | `permits_available` = ceiling | idle |
 | `permits_available` = 0, requests completing | at capacity, working |
 | `permits_available` = 0, nothing completing | wedged — check the database |
+| reads answer, searches wait | by design: reads have slots of their own (`READ_CONCURRENCY`), and this field counts the searches' |
 | no response at all | still in startup, or refused to serve; read the logs |
 
 All logs go to **stderr**, one line per event. Startup prints the corpus id, model,

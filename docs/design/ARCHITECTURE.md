@@ -89,9 +89,10 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
 - **Case law answers when asked for.** A domain with `when_named` (`fr_juri`, `eu_curia`) is left out
   unless the query names it ("jurisprudence", "Court of Justice"): judgments quote the statutes and
   would outrank them. Its gate is
-  not even asked then: a gate reads the vectors of 12 clusters (`HARDWARE.md` §2).
+  not even asked then: a gate reads vectors (`HARDWARE.md` §2).
 - **A gate may look twice** (`GATE_CLUSTERS`; `std` serves 1). The nearest cluster of every domain first, then all twelve in the
-  best `GATE_FULL_DOMAINS` and in those the query names or whose language it is in: the choice rests on fewer pages (`HARDWARE.md` §2).
+  best `GATE_FULL_DOMAINS` and in those the query names or whose language it is in: half the disk reads for the same recall on
+  2,078 questions (`EVAL.md` §3). ! The language is no nicety: after one cluster the asker's own country ranked 8th and 13th, and was lost.
 - **One query, several domains** (`DOMAINS_PER_QUERY` > 1). After the winner come the
   domains the query **names** (`"jurisdiction": ["Japan", "Japanese", "日本"]`), searched
   even when their own gate refuses, then the domains within `DOMAIN_MARGIN` of the winner's
@@ -228,7 +229,7 @@ mutated in place (§7.9).
 ```
  1. agent  → search_knowledge(query [, rewordings, algorithm, expand])   no domain argument
  2. engine → embed(query)                          the declared model and instruction
- 3. engine → every domain's gate                   nearest chunk + lexical evidence
+ 3. engine → every domain's gate                   one cluster, then all 12 in those that may win
  4. engine → select domains                        winner [+ named, + margin], or refuse
  5. engine → per domain, at most DOMAIN_CONCURRENCY at once:
                routing → dense ⊕ sparse ⊕ exact ⊕ region → RRF → floor → factors

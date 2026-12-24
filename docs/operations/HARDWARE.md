@@ -28,7 +28,7 @@ Ravel corpus declares: canary cosine 1.00000.
 7,680 MB, no swap; every test runs here). Human questions, new to the embedder. The two gates took turns in blocks of
 5 and of 12 (`harness/ab_engines.py speed`), because other programs were using the workstation: what slows one slows both.
 
-| | every gate in full | two-step gate, served since 19:30 (`GATE_CLUSTERS=1`) |
+| | every gate in full | two-step gate, served since that evening (`GATE_CLUSTERS=1`) |
 |---|---|---|
 | asked for by the database, a search (`harness/search_reads.py`, the same 5 questions) | 1,122-1,502 MB, mean 1,311 | **500-826 MB, mean 635** |
 | read from the disk, read-ahead included, 1 / 4 clients | 2,163 / 2,112 MB | **1,038 / 1,147 MB** |
@@ -188,7 +188,7 @@ plainly. The global BM25 arm recovers much of it end to end.
 
 ## 6. Concurrency
 
-`MAX_CONCURRENCY` requests run; the rest wait at most `QUEUE_WAIT_MS` and are then refused
+`MAX_CONCURRENCY` searches run, and beside them `READ_CONCURRENCY` reads (§2); the rest wait at most `QUEUE_WAIT_MS` and are then refused
 with `503` + `Retry-After`. A refusal says the request was never attempted, so a retry is
 safe. Pinned, `MAX_CONCURRENCY=4`, `QUEUE_WAIT_MS=2000`: 12 concurrent requests gave 8
 served, 4 refused. Latency degrades and the server does not. The wait ceiling is on time
@@ -215,6 +215,11 @@ Corpora are prepared fresh by Ravel, so a served schema starts compact.
 ```bash
 # the stack under the pinned profile
 docker compose -f docker-compose.yml -f docker-compose.vps.yml up -d
+# all of std on 2 vCPU / 8 GB, engine on ENGINE_PORT (§2)
+STD_DB_PASSWORD=… docker compose -f docker-compose.std-2cpu.yml up -d
+# two engines taking turns, and what each reads from the disk; what one search asks of it
+python dev_tools/eval/harness/ab_engines.py speed out.jsonl --old <url> --new <url> --clients 4 --per-block 12 --blocks 8
+python dev_tools/eval/harness/search_reads.py "<question>" "<question>"
 # latency percentiles, served / refused, peak CPU and memory per container
 python dev_tools/eval/harness/load_test.py <label> <clients> <requests>
 # memory as the kernel sees it

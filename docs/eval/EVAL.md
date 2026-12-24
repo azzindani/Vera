@@ -116,7 +116,7 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
-20 domains (`config/domains.std.json`), 9.8M chunks, on the settings `vera-std` serves, 2026-12-24. Recall is of
+20 domains (`config/domains.std.json`), 9.8M chunks, on the settings served on `std`, 2026-12-24. Recall is of
 the labelled article. **The target is 95% @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 | | n | @5 | @10 | @15 | @20 | @25 |
@@ -219,6 +219,7 @@ the settings of its day.
 | `QUEUE_WAIT_MS=15000` | 12-24 | refused 52 → 16 of 60 at twelve clients |
 | `REFERRED_BY_MAX=12`, `next_part` | 12-24 | no search changed (36 of 36 queries); an agent reads the exceptions and the rest of a provision (`HUMAN.md` §12) |
 | case-law gates asked only when named | 12-24 | 18 gates a search, ✗ 20; the same domains |
+| `READ_CONCURRENCY=4` | 12-24 | recall cannot move; `read_chunk` beside six clients 7.9 → 0.3 s, and 1 of 477 calls of two agents refused, ✗ 21 of 460 |
 | `GATE_CLUSTERS=1`, `GATE_FULL_DOMAINS=6` | 12-24 | recall the same on 2,078 questions, for half the disk reads (1,311 → 635 MB a search). ! Without the domains of the question's language read in full it lost `de_w03`, `fr_w11` and `fr_h01` |
 
 ### Measured and not served
@@ -229,6 +230,8 @@ the settings of its day.
 | `DOMAIN_MERGE=ranks` (turns) | 86.2 against 86.7, and loses more questions |
 | a gate that a rewording may pass | 47 of 126 refused off-topic questions served; no floor separates them from the real ones |
 | corpora chosen by the rewordings too | helps 3 of 174 questions for one more gate each |
+| fewer clusters in every gate, 8, 6 or 4 | another choice of domains for 3, 3 and 5 of 91 questions (`harness/gate_clusters.py`) |
+| a two-step gate without the question's language | `de_w03`, `fr_w11` and `fr_h01` lose their own country's law; reading eight domains in full, ✗ six, still loses one of them |
 | `CLUSTERS_PROBED=24` | 90.4 → 90.8 for 2.1-2.4× the latency; for a deployment with spare I/O |
 | `PER_ARM_K` 40, 50, 100 | noise enters faster than answers: 89.5 → 87.8 at 100; at 40 the first four sets lose |
 | `ROUND_SCAN=60`, `ROUND_PER_DOCUMENT=4` | no question moved; one gained |

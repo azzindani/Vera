@@ -2,8 +2,8 @@
 
 **Status, 2026-12-24: 181 questions in 13 corpora, 283 provisions. One search as an agent asks it finds a
 labelled provision for 86.7% @25, the question alone for 49.2% (§6). An agent working through Vera cites 86.9%
-of the provisions (§10), and in rounds 92-95% (§11); of 40 answers read against the law, none concluded wrongly and
-34 left nothing to add (§12).**
+of the provisions (§10), and in rounds, on 2 vCPU / 8 GB as served, 95.2%, every quotation word for word (§11); of
+those 40 answers read against the law, none concluded wrongly and 37 left nothing to add (§12).**
 
 The sets in `EVAL.md` §2 mostly ask
 for one article in the words a lawyer would use. People ask differently: a worker in their
