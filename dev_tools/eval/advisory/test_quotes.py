@@ -58,6 +58,18 @@ def test_a_section_number_set_before_a_passage_is_a_label_and_a_changed_word_sta
     assert len(judge(f"> **84.1** {LAW.replace('schriftlich', 'formlos')}", {"§ 84 SGG": LAW}, [])["wrong"]) == 1
 
 
+def test_the_paragraphs_above_a_passage_are_a_label_and_a_changed_word_stays_wrong() -> None:
+    law = "(2) Denial. If the director denies the joint petition, he or she shall provide written notice."
+    assert judge(f"> (d){law}", {"8 CFR 216.4": law}, [])["wrong"] == []
+    assert len(judge(f"> (d){law.replace('shall', 'may')}", {"8 CFR 216.4": law}, [])["wrong"]) == 1
+    assert len(judge(f"> (d){law.replace('(2)', '(3)')}", {"8 CFR 216.4": law}, [])["wrong"]) == 1
+
+
+def test_a_footnote_mark_inside_a_stored_sentence_is_no_word() -> None:
+    law = "sent since the commencement date^# of section 430, a reference to the accounts"
+    assert judge("> " + law.replace("^#", ""), {"Cap. 622 s. 500": law}, [])["wrong"] == []
+
+
 def test_only_the_quote_round_is_read_and_for_its_own_case() -> None:
     def case(i, q):
         return {"id": i, "corpus": "x", "rounds": [{"kind": "question", "text": q}, {"kind": "quote", "text": "Quote it."}]}

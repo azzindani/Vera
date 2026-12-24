@@ -42,9 +42,9 @@ agreements and CNIL decisions; French and EU case law. **9.8M chunks**, 132 GB.
 | | |
 |---|---|
 | an agent working through Vera cites | **86.9%** of the 283 provisions the 181 answers rest on |
-| and quotes them | 602 of 604 passages word for word (20 cases) |
+| and quotes them | 758 of 758 passages word for word (20 cases, on 2 vCPU / 8 GB) |
 | off-topic questions refused | 182 / 236 |
-| p50 / p95, 1 client · 4 clients | 919 / 1,140 ms · 1,536 / 2,156 ms (unpinned) |
+| p50 / p95, 1 client, 2 vCPU / 8 GB | 6.3 / 9.5 s (919 / 1,140 ms on the whole workstation) |
 | engine resident | 120 MB |
 
 How each was measured: [docs/eval/EVAL.md](docs/eval/EVAL.md), [docs/eval/HUMAN.md](docs/eval/HUMAN.md). The target is 95% at @25 ([docs/project/ROADMAP.md](docs/project/ROADMAP.md)).

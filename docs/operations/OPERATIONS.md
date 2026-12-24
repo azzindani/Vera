@@ -35,7 +35,7 @@ It serves the same volume as `vera-db`, so stop that one first:
 ```bash
 docker stop vera-std vera-mcp vera-embed vera-db
 STD_DB_PASSWORD=… docker compose -f docker-compose.std-2cpu.yml up -d     # 127.0.0.1:8083, or ENGINE_PORT
-docker compose -f docker-compose.std-2cpu.yml down                        # back to the workstation's stack
+STD_DB_PASSWORD=… docker compose -f docker-compose.std-2cpu.yml down      # back to the workstation's stack
 ```
 
 ```bash

@@ -321,23 +321,31 @@ Canada 4 of 14), some refused. The word-for-word lookup built for it is in `EVAL
 **The runs.** Four plain sessions in the empty folder of §10, five cases each, 60 messages sent verbatim, each
 after the answer to the one before; no session was told it is a test. Both at high effort, on 2026-12-24, one
 embedding job running beside them: `claude-sonnet-5-5`, then `claude-sonnet-5-6` after two changes to Vera (a read
-names its citation, and gives 8,000 characters, ✗ 4,000). Runs `advisory/runs/rounds20-sonnet55.jsonl` and
-`-sonnet56.jsonl` (`advisory.py harvest`, `score --rounds rounds_human20.json`). Vera alone is each message searched
+names its citation, and gives 8,000 characters, ✗ 4,000). Then 5.6 again with Vera on **2 vCPU / 8 GB**
+(`docker-compose.std-2cpu.yml`): the same Vera and messages, two sessions of ten cases, the workstation compiling
+beside it. Runs `advisory/runs/rounds20-sonnet55.jsonl`, `-sonnet56.jsonl` and `rounds20-2cpu-sonnet56.jsonl`
+(`advisory.py harvest`, `score --rounds rounds_human20.json`). Vera alone is each message searched
 once as written (`advisory.py vera`, first k):
 
-| provisions cited | Vera @5 | @10 | @15 | @20 | @25 | Sonnet 5.5 | Sonnet 5.6 |
-|---|---|---|---|---|---|---|---|
-| question (33) | 24.2 | 36.4 | 42.4 | 42.4 | 48.5 | 93.9 (31) | 90.9 (30) |
-| follow-up (29) | 3.4 | 6.9 | 6.9 | 6.9 | 6.9 | 96.6 (28) | 93.1 (27) |
-| both (62) | 14.5 | 22.6 | 25.8 | 25.8 | 29.0 | **95.2** (59) | **91.9** (57) |
+| provisions cited | Vera @5 | @10 | @15 | @20 | @25 | Sonnet 5.5 | Sonnet 5.6 | 5.6, 2 vCPU / 8 GB |
+|---|---|---|---|---|---|---|---|---|
+| question (33) | 24.2 | 36.4 | 42.4 | 42.4 | 48.5 | 93.9 (31) | 90.9 (30) | 90.9 (30) |
+| follow-up (29) | 3.4 | 6.9 | 6.9 | 6.9 | 6.9 | 96.6 (28) | 93.1 (27) | 96.6 (28) |
+| both (62) | 14.5 | 22.6 | 25.8 | 25.8 | 29.0 | **95.2** (59) | **91.9** (57) | **93.5** (58) |
 
-| | Sonnet 5.5 | Sonnet 5.6 |
-|---|---|---|
-| answers citing one or more, of 40 | 40 | 39 |
-| quoted passages word for word (`quotes.py`) | 628 of 634 | **602 of 604** |
-| the 61 provisions, quoted / from end to end | **59 / 35** | 52 / 21 |
-| searches, reads per answer | 1.8, 3.3 | 4.7, 6.0 |
-| searches refused, at capacity; sources outside Vera | none | none |
+| | Sonnet 5.5 | Sonnet 5.6 | 5.6, 2 vCPU / 8 GB |
+|---|---|---|---|
+| answers citing one or more, of 40 | 40 | 39 | 40 |
+| quoted passages word for word (`quotes.py`) | 628 of 634 | 602 of 604 | **758 of 758** |
+| the 61 provisions, quoted / from end to end | **59 / 35** | 52 / 21 | 55 / 28 |
+| searches, reads per answer | 1.8, 3.3 | 4.7, 6.0 | 5.6, 5.8 |
+| a search as the agent waits for it, p50 / p95 | | 4.9 / 8.9 s | 13.5 / 35.7 s |
+| calls refused, at capacity | none | none | 21 of 460 |
+| sources outside Vera | none | none | none |
+
+- **The small box costs waiting, ✗ answers.** 58 and 57 of 62 are the same result, and three of the four misses are the
+  same provisions (`fr_w02.2`, `at_w02.1`, `id_w07.1`); the fourth is § 15 UrhG in `de_w09`. The 21 refused calls (13
+  searches, 8 reads) came when both agents sent bursts to 4 slots; each case still got its answer.
 
 - **The two find the law alike.** 57 and 59 of 62 are not told apart by 20 cases, and one of 5.6's five is the
   scorer's: `ca_w08` writes "(s. 19)" after naming two laws that each have one, and only the reader sees that the

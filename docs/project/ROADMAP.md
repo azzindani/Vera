@@ -16,7 +16,7 @@
 | best and worst article set @25 | Taiwan 99.3 · Germany 96.7 · EU 84.1 · France 80.0 |
 | an agent through Vera cites | 86.9% of the provisions of the 181 (`HUMAN.md` §10); in rounds 92-95%, its quotations 99% word for word (§11) |
 | off-topic refused | 182 / 236 |
-| latency on `std`, unpinned, 1 client · 4 clients | p50 919 ms · 1,536 ms, 2.5 q/s (`HARDWARE.md` §2) |
+| a search on `std`, 2 vCPU / 8 GB, 1 client | p50 6.3 s, 1.2-1.4 GB read (`HARDWARE.md` §2); 919 ms on the whole workstation |
 | engine resident | 120 MB |
 
 Per set, and what each setting was worth: `EVAL.md` §3.

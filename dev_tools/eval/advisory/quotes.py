@@ -38,12 +38,15 @@ def norm(s: str) -> str:
     s = unicodedata.normalize("NFKC", CUT.sub("", s)).replace("\u00ad", "")
     s = re.sub(r"[‐‑‒–—−]", "-", s)
     s = re.sub(r"\]\([^)\s]*\)", "]", s)  # a markdown link's target
+    s = s.replace("^#", "")  # the footnote mark Hong Kong's text carries inside a sentence
     return re.sub(rf"[\s*_`\\>\[\]{re.escape(MARKS)}]", "", s)
 
 
 def unlabelled(p: str) -> str:
-    """`p` without the section number the agent sets in bold before it (`**85.04** (1) A person …`)."""
-    return re.sub(r"^\s*\*\*(?:§\s*)?\d+[\w.-]*\*\*(?=\s)", "", p)
+    """`p` without the place the agent writes before it: a section number in bold (`**85.04** (1) A
+    person …`), or the paragraphs above its own (`(e)(3)(ii) A resident …`, stored as `(ii) A resident …`)."""
+    p = re.sub(r"^\s*\*\*(?:§\s*)?\d+[\w.-]*\*\*(?=\s)", "", p)
+    return re.sub(r"^\s*(?:\(\w{1,5}\))+(?=\(\w{1,5}\)\s)", "", p)
 
 
 def passages(answer: str) -> list[str]:
