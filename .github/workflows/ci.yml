@@ -161,6 +161,10 @@ jobs:
       - name: Docs references
         run: python dev_tools/check_docs.py
 
+      # The 2 vCPU stack serves what docker-compose.yml serves.
+      - name: Compose settings
+        run: python dev_tools/check_compose.py
+
       - name: Seed the fixture corpus
         run: python dev_tools/fixtures/seed.py
 

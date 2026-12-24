@@ -13,7 +13,8 @@
 #   embed   3584 MB   float32 levels off at 3.5 GB (docs/operations/HARDWARE.md §3)
 #   engine   512 MB   143 MB at its peak with 20 domains
 #
-# The engine's settings are the ones `vera-std` serves, but for MAX_CONCURRENCY (4, ✗ 6).
+# The engine's settings are the ones `vera-std` serves, but for MAX_CONCURRENCY (4, ✗ 6). ! Before 2026-12-24 15:20
+# they were not: DENSE_WEIGHT was missing, and 0 (`docs/operations/HARDWARE.md` §2).
 name: vera-2cpu
 
 services:
@@ -127,6 +128,35 @@ services:
       ROUNDS: ${ROUNDS:-2}
       ROUND_DOCUMENTS: "1"
       READ_CHUNK_CHARS: "8000"
+      # What docker-compose.yml serves, stated: a setting left out falls to the engine's built-in default
+      # (`dev_tools/check_compose.py`, in CI).
+      READ_CONCURRENCY: ${READ_CONCURRENCY:-4}
+      PARENTS_PROBED: ${PARENTS_PROBED:-8}
+      TWO_LEVEL_FROM: ${TWO_LEVEL_FROM:-8192}
+      NAMED_CHUNKS: ${NAMED_CHUNKS:-5}
+      CLUSTER_BATCH: ${CLUSTER_BATCH:-1}
+      DENSE_WEIGHT: ${DENSE_WEIGHT:-2.0}
+      SPARSE_WEIGHT: ${SPARSE_WEIGHT:-1.0}
+      TEXT_WEIGHT: ${TEXT_WEIGHT:-0.0}
+      RRF_K: ${RRF_K:-60}
+      REGION_WEIGHT: ${REGION_WEIGHT:-2.0}
+      TEXT_MIN_IDF: ${TEXT_MIN_IDF:-0}
+      PER_CLUSTER_K: ${PER_CLUSTER_K:-20}
+      PER_ARM_K: ${PER_ARM_K:-20}
+      SNIPPET_CHARS: ${SNIPPET_CHARS:-280}
+      EXPAND_SEEDS: ${EXPAND_SEEDS:-5}
+      EXPAND_PER_SEED: ${EXPAND_PER_SEED:-40}
+      ROUND_PER_DOCUMENT: ${ROUND_PER_DOCUMENT:-2}
+      ROUND_SCAN: ${ROUND_SCAN:-30}
+      MAX_REWORDINGS: ${MAX_REWORDINGS:-3}
+      REWORDING_WEIGHT: ${REWORDING_WEIGHT:-1.0}
+      REWORDING_COSINE: ${REWORDING_COSINE:-best}
+      CANARY_MIN_COSINE: ${CANARY_MIN_COSINE:-0.98}
+      DOMAIN_FLOOR: ${DOMAIN_FLOOR:-0.52}
+      DOMAIN_LEXICAL_FLOOR: ${DOMAIN_LEXICAL_FLOOR:-0.0}
+      GATE_SAMPLE: ${GATE_SAMPLE:-5}
+      MAX_PROVENANCE_IDS: ${MAX_PROVENANCE_IDS:-50}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-0}
     ports: ["127.0.0.1:${ENGINE_PORT:-8083}:8081"]
     volumes:
       - ./config:/cfg:ro

@@ -39,6 +39,12 @@ None refused. Memory at the end: database 2,905, embedder 2,753, engine 110 MiB 
 disk: the same 60 questions, one gate's whole run after the other's, gave p50 11.2 and 3.4 s an hour earlier, on a disk the
 database waited for 80% of the time. The bytes do not move.
 
+! **Everything measured on this stack before 2026-12-24 15:20 ran with `DENSE_WEIGHT` 0, ✗ the 2.0 served.** The compose
+file left it out, the engine's built-in default took its place, and the dense arm counted for nothing in the ranking:
+the human set as an agent asks fell from 86.7 to 71.8% @25. A gate does not use that weight, and an arm runs whatever it
+weighs, so the speeds and bytes above should hold; they are to be measured again. The answers of the multi-round run
+(`HUMAN.md` §11, §12) came from that weaker ranking. `dev_tools/check_compose.py` fails CI on a setting left out.
+
 **The work is the gates', ✗ the answer's.** The pages are spread almost evenly over the 20 domains (40-103 MB each),
 though at most 3 are searched: every gate reads the vectors of 12 clusters to find its nearest chunk. The two-step gate
 reads one cluster everywhere and all twelve only in the six domains that may win, and in those the question names.

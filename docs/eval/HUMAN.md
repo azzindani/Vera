@@ -345,7 +345,9 @@ once as written (`advisory.py vera`, first k):
 | sources outside Vera | none | none | none |
 
 - **The small box costs waiting, ✗ answers.** 58 and 57 of 62 are the same result, and three of the four misses are the
-  same provisions (`fr_w02.2`, `at_w02.1`, `id_w07.1`); the fourth is § 15 UrhG in `de_w09`. The 21 refused calls (13
+  same provisions (`fr_w02.2`, `at_w02.1`, `id_w07.1`); the fourth is § 15 UrhG in `de_w09`. ! This run's Vera ranked
+  without its dense arm, by a setting the 2 vCPU file left out (`HARDWARE.md` §2): not the ranking `std` serves, and
+  the agent made up for it, with 5.6 searches an answer. It is to be run again. The 21 refused calls (13
   searches, 8 reads) came when both agents sent bursts to 4 slots; each case still got its answer.
 
 - **The two find the law alike.** 57 and 59 of 62 are not told apart by 20 cases, and one of 5.6's five is the
@@ -373,7 +375,8 @@ cases in the language of the first, 5.6's did not.
 Everything above counts whether the right law was *found*. A person acts on the *conclusion*. So the 40 answers of
 the 2 vCPU / 8 GB run (§11, rounds 1 and 2) were read whole against the law as Vera stores it: the labelled
 provisions, and the others an answer rests its figures and deadlines on where they were in doubt. Every verdict,
-with its reason and the full answer, is in `advisory/runs/rounds20-2cpu-conclusions.jsonl`.
+with its reason and the full answer, is in `advisory/runs/rounds20-2cpu-conclusions.jsonl`. ! They were written from
+the weaker ranking named in §11.
 
 | verdict | answers, of 40 |
 |---|---|

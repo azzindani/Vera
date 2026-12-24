@@ -34,7 +34,7 @@ is not sure. ✗ 100%: some legal questions have no single right answer. How far
 | Vera alone, the person's own words, @25 | 49.2 | ✗ the target: an agent rewords |
 | Vera alone, with an agent's rewordings, @25 | 86.7 | item 1 below |
 | the agent finds the law, 181 questions | **86.9** of 283 provisions (85.2 before five labels were corrected); 94% of the answers cite one or more, 83% all | 23 of the 37 it misses, mostly supporting articles |
-| the same, 20 cases with a follow-up, 2 vCPU / 8 GB | **93.5** (58 of 62) | too few cases to call it reached |
+| the same, 20 cases with a follow-up, 2 vCPU / 8 GB | **93.5** (58 of 62), ranked without the dense arm by mistake (`HARDWARE.md` §2) | run it again; too few cases to call it reached |
 | its quotations are the law's words | **100** (758 of 758) | hold it |
 | its conclusions are right | 40 of 40, 34 with nothing to add; read by a model | an expert's review, then more cases |
 
