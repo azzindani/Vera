@@ -26,8 +26,17 @@ The `std` database on the workstation, which every domain is loaded into, runs u
 overlay instead (`docker-compose.std.yml`): all cores, a 4 GB buffer pool, and a 16 GB
 `max_wal_size` so that a load's WAL never forces a checkpoint. Under the VPS overlay a
 2.58M-chunk load took 5.6 h, 350 of 741 checkpoints were forced by the 1 GB default, and the
-database ran from a compose file kept outside git. Measure latency under the VPS overlay,
-not this one.
+database ran from a compose file kept outside git. Measure latency under the next one, not this one.
+
+The whole of `std` on the target box, 2 vCPU / 8 GB, is `docker-compose.std-2cpu.yml`: the three containers share one
+pair of cores and 7,680 MB, with no swap. **Every test of Vera runs on it**; tuning the engine may use the workstation.
+It serves the same volume as `vera-db`, so stop that one first:
+
+```bash
+docker stop vera-std vera-mcp vera-embed vera-db
+STD_DB_PASSWORD=… docker compose -f docker-compose.std-2cpu.yml up -d     # 127.0.0.1:8083, or ENGINE_PORT
+docker compose -f docker-compose.std-2cpu.yml down                        # back to the workstation's stack
+```
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.std.yml up -d db

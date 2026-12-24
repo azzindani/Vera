@@ -1,0 +1,138 @@
+# The whole of `std` (20 corpora) on 2 vCPU / 8 GB: what every test of Vera runs on.
+#
+#   STD_DB_PASSWORD=… docker compose -f docker-compose.std-2cpu.yml up -d     # engine on 127.0.0.1:8083
+#   docker compose -f docker-compose.std-2cpu.yml down                        # the volume is external and stays
+#
+# ! A project of its own, over the same volume as `vera-db`: stop that one first. Two Postgres
+# servers on one data directory corrupt it; both publish port 25432, so the second refuses to start.
+#
+# The three containers share ONE pair of cores (`cpuset`, ✗ a `cpus:` limit each), and their memory
+# adds up to 7,680 MB with no swap, which leaves 512 MB for the OS:
+#
+#   db      3584 MB   shared_buffers 512 MB, the rest page cache
+#   embed   3584 MB   float32 levels off at 3.5 GB (docs/operations/HARDWARE.md §3)
+#   engine   512 MB   143 MB at its peak with 20 domains
+#
+# The engine's settings are the ones `vera-std` serves, but for MAX_CONCURRENCY (4, ✗ 6).
+name: vera-2cpu
+
+services:
+  db:
+    image: vera-db:pg16-rum-bm25
+    container_name: vera-db-2cpu
+    cpuset: "${VPS_CPUSET:-0,1}"
+    mem_limit: 3584m
+    memswap_limit: 3584m
+    shm_size: 512m
+    environment:
+      POSTGRES_USER: vera
+      POSTGRES_DB: vera
+      POSTGRES_PASSWORD: ${STD_DB_PASSWORD:?the password of the std database}
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_search
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - effective_cache_size=2GB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - wal_level=minimal
+      - -c
+      - max_wal_senders=0
+      - -c
+      - max_worker_processes=8
+      - -c
+      - max_parallel_workers=2
+      - -c
+      - max_parallel_workers_per_gather=1
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - log_min_duration_statement=1000
+      # The engine's pool: MAX_CONCURRENCY x DOMAIN_CONCURRENCY x 4 arms + 2 = 50.
+      - -c
+      - max_connections=64
+    ports: ["127.0.0.1:25432:5432"]
+    volumes: ["std:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vera -d std"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  embed:
+    image: ${EMBED_IMAGE:-ravel-job:gpu}
+    container_name: vera-embed-2cpu
+    entrypoint: ["python", "/app/server.py"]
+    cpuset: "${VPS_CPUSET:-0,1}"
+    mem_limit: 3584m
+    memswap_limit: 3584m
+    environment:
+      MODEL_DIR: /data/model
+      DTYPE: float32
+      TORCH_THREADS: "2"
+      MALLOC_ARENAS: "2"
+    volumes:
+      - ./dev_tools/pre_embed/server.py:/app/server.py:ro
+      - ${EMBED_MODEL_DIR:-./.test/Qwen3-Embedding-0.6B}:/data/model:ro
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import json,urllib.request;urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:80/embed',data=json.dumps({'inputs':'ready','truncate':False}).encode(),headers={'Content-Type':'application/json'}),timeout=30)\""]
+      interval: 15s
+      timeout: 40s
+      start_period: 300s
+      retries: 10
+
+  engine:
+    image: vera-engine:${VERA_VERSION:-dev}
+    container_name: vera-std-2cpu
+    cpuset: "${VPS_CPUSET:-0,1}"
+    mem_limit: 512m
+    memswap_limit: 512m
+    read_only: true
+    depends_on:
+      db: { condition: service_healthy }
+      embed: { condition: service_healthy }
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=std user=vera password=${STD_DB_PASSWORD:?}"
+      EMBED_ENDPOINT: http://embed:80
+      BM25_VOCAB: /vocab/corpus.bm25.json
+      TRANSPORT: http
+      HTTP_ADDR: 0.0.0.0:8081
+      ALGORITHMS_PATH: /cfg/algorithms.json
+      DOMAINS_FILE: /cfg/domains.std.json
+      JURISDICTIONS_FILE: /cfg/jurisdictions.json
+      LANGUAGES_FILE: /cfg/languages.json
+      CITATIONS_FILE: /cfg/citations.json
+      GUIDE_FILE: /cfg/guide.md
+      MAX_CONCURRENCY: ${MAX_CONCURRENCY:-4}
+      QUEUE_WAIT_MS: "15000"
+      STATEMENT_TIMEOUT_MS: "15000"
+      TOP_K: "60"
+      CANDIDATE_POOL: "200"
+      CLUSTERS_PROBED: ${CLUSTERS_PROBED:-12}
+      DOMAINS_PER_QUERY: ${DOMAINS_PER_QUERY:-3}
+      DOMAIN_MARGIN: "0.05"
+      DOMAIN_CONCURRENCY: ${DOMAIN_CONCURRENCY:-3}
+      DOMAIN_LEXICAL_WEIGHT: "0.05"
+      DOMAIN_RANK: evidence
+      DOMAIN_LANGUAGE_BONUS: "0.05"
+      DOMAIN_BASELINE_WEIGHT: "0.75"
+      DENSE_TAIL_FROM: "10"
+      ROUNDS: ${ROUNDS:-2}
+      ROUND_DOCUMENTS: "1"
+      READ_CHUNK_CHARS: "8000"
+    ports: ["127.0.0.1:${ENGINE_PORT:-8083}:8081"]
+    volumes:
+      - ./config:/cfg:ro
+      - ${BUNDLES_DIR:-../Ravel/work}:/bundles:ro
+      - ${VOCAB_DIR:-../Ravel/work/bundle_id_reg_markdown_v6}:/vocab:ro
+
+volumes:
+  std:
+    external: true
+    name: ${STD_VOLUME:-vera-v6}
