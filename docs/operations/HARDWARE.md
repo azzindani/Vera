@@ -47,7 +47,8 @@ weighs, so the speeds and bytes above should hold; they are to be measured again
 
 **The work is the gates', ✗ the answer's.** The pages are spread almost evenly over the 20 domains (40-103 MB each),
 though at most 3 are searched: every gate reads the vectors of 12 clusters to find its nearest chunk. The two-step gate
-reads one cluster everywhere and all twelve only in the six domains that may win, and in those the question names.
+reads one cluster everywhere and all twelve only in the six domains that may win, and in those the question names. ! Measured before the domains of the question's
+language were read in full too, which adds about 7% (replayed, 449 → 480 MB of vectors).
 
 **Opening a passage waits for no search** (`READ_CONCURRENCY`). Two agents at work (`HUMAN.md` §11) had 21 of 460 calls
 refused at capacity, 8 of them `read_chunk`, which costs little and waited in the searches' queue. With 6 clients searching

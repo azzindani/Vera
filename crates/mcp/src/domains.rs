@@ -726,7 +726,8 @@ pub(crate) struct Verdict<'a> {
 /// verdicts and their order are the same at any number.
 ///
 /// ! In two steps with `GATE_CLUSTERS`: the nearest cluster or two everywhere, then all of
-/// them in the `GATE_FULL_DOMAINS` domains that look ranks first and in those the query names.
+/// them in the `GATE_FULL_DOMAINS` domains that look ranks first and in those the query names
+/// or whose language it is in.
 /// Twenty gates reading twelve clusters each are nine tenths of what a search reads, for one
 /// number a domain, and at most three are searched (`HARDWARE.md` §2). Every gate still says
 /// whether it serves: that rests on the centroid and the words, ✗ on the nearest chunk.
@@ -833,7 +834,7 @@ async fn look_again(
             failed: v.failed,
             holds: v.holds,
             standing: v.standing,
-            named: v.domain.names.iter().any(|n| names(&lower, n)),
+            always: v.same_language || v.domain.names.iter().any(|n| names(&lower, n)),
         })
         .collect();
     let mut again = tokio::task::JoinSet::new();
@@ -872,14 +873,19 @@ struct Look {
     failed: bool,
     holds: bool,
     standing: f32,
-    named: bool,
+    /// The query names it, or is in its language.
+    always: bool,
 }
 
 /// The domains a two-step gate reads in full: the `full` best by the first look, ordered as
-/// `pick_by_evidence` orders them, and every one the query names, wherever it ranks.
+/// `pick_by_evidence` orders them, and wherever it ranks every one the query names or whose
+/// language it is in.
 ///
 /// ! The named too: they are searched before the merely close, and a Canadian question naming
-/// its province was sent elsewhere without them (`ca_w07`, replayed 2026-12-24).
+/// its province was sent elsewhere without them (`ca_w07`, replayed 2026-12-24). ! And those of
+/// its language: the nearest chunk may lie in a far cluster, and after one cluster the law of
+/// the asker's own country ranked 8th and 13th of 18 (`de_w03`, first with every gate read in
+/// full and lost without; `fr_w11`).
 fn read_in_full(looks: &[Look], full: usize) -> Vec<usize> {
     let mut order: Vec<usize> = (0..looks.len()).filter(|&i| !looks[i].failed).collect();
     order.sort_by(|&a, &b| {
@@ -889,7 +895,7 @@ fn read_in_full(looks: &[Look], full: usize) -> Vec<usize> {
             .then(looks[b].standing.total_cmp(&looks[a].standing))
     });
     let rest = order.split_off(full.min(order.len()));
-    order.extend(rest.into_iter().filter(|&i| looks[i].named));
+    order.extend(rest.into_iter().filter(|&i| looks[i].always));
     order
 }
 
@@ -1657,12 +1663,12 @@ mod tests {
     }
 
     #[test]
-    fn a_two_step_gate_reads_the_best_and_the_named_in_full() {
-        let look = |holds, standing, named| Look {
+    fn a_two_step_gate_reads_the_best_the_named_and_its_languages_own_in_full() {
+        let look = |holds, standing, always| Look {
             failed: false,
             holds,
             standing,
-            named,
+            always,
         };
         let mut looks = vec![
             look(true, 0.30, false),
@@ -1674,7 +1680,7 @@ mod tests {
         assert_eq!(
             read_in_full(&looks, 2),
             [2, 4, 3],
-            "those that hold it, then the named"
+            "those that hold it, then the named and the language's own"
         );
         assert_eq!(read_in_full(&looks, 9), [2, 4, 0, 1, 3], "each once");
         looks[2].failed = true;

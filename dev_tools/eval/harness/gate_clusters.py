@@ -99,11 +99,12 @@ def rules(rows: list[dict]) -> dict[str, tuple[dict[str, float], dict[str, int]]
     for w in (PROBED, 8, 6, 4, 3, 2, 1):
         out[f"{w} clusters"] = ({r["domain"]: nearest(r, w) for r in live}, {r["domain"]: w for r in live})
     # Two steps: a narrow look everywhere, then the full width in the domains it ranks first
-    # and in those the question names, which are searched wherever they rank.
+    # and in those the question names or whose language it is in, wherever they rank.
     for w, keep in ((1, 3), (1, 4), (1, 5), (1, 6), (1, 8), (2, 4), (2, 6)):
         near = {r["domain"]: nearest(r, w) for r in live}
         order = pick_order(live, near)
-        top = order[:keep] + [r["domain"] for r in live if r["named"] and r["domain"] not in order[:keep]]
+        always = [r["domain"] for r in live if r["named"] or r["same_language"]]
+        top = order[:keep] + [d for d in always if d not in order[:keep]]
         width = {r["domain"]: PROBED if r["domain"] in top else w for r in live}
         out[f"{w} clusters, then 12 in the best {keep}"] = (
             {r["domain"]: nearest(r, width[r["domain"]]) for r in live if r["domain"] in top},
@@ -167,7 +168,7 @@ def collect(a: argparse.Namespace) -> None:
     import psycopg
 
     done = {(r["set"], r["id"]) for r in map(json.loads, a.out.read_text("utf-8").splitlines())} if a.out.exists() else set()
-    todo = [q for q in questions(a.articles) if (q["set"], q["id"]) not in done]
+    todo = [q for q in questions(a.articles) if (q["set"], q["id"]) not in done and (not a.ids or q["id"] in a.ids)]
     random.Random(SEED).shuffle(todo)  # a run cut short is still a sample of every set
     conf, lock, wrote = domains(), threading.Lock(), [0]
     dsn = f"host=127.0.0.1 port={os.environ.get('EVAL_DB_PORT', '25432')} dbname=std user=vera"
@@ -230,6 +231,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("do", choices=("collect", "report"))
     p.add_argument("out", type=Path)
+    p.add_argument("--ids", nargs="*", help="only these questions, as `ab_engines.py report` names those that differ")
     p.add_argument("--articles", type=int, default=8)
     p.add_argument("--clients", type=int, default=2)
     p.add_argument("--embedder", default="vera-embed-2cpu")
