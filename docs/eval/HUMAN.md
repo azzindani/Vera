@@ -849,49 +849,43 @@ Before any agent run, what the third round needs of Vera was measured: each of t
 the 181 questions, asked for by the citation Vera prints. **59 were not found** (Hong Kong 3 of 14 found,
 Canada 4 of 14), some refused. The word-for-word lookup built for it is in `EVAL.md` (`CITED_CHUNKS`).
 
-**The run.** Four plain sessions (`claude-sonnet-5-5`, high effort) in the empty folder of §10, five cases
-each, 60 messages sent verbatim, each after the answer to the one before; no session was told it is a
-test. `vera-std` as served, one embedding job running beside it. Run `advisory/runs/rounds20-sonnet55.jsonl`
-(`advisory.py harvest` and `score --rounds rounds_human20.json`); Vera alone is each message searched once
-as written (`advisory.py vera`, first k):
+**The runs.** Four plain sessions in the empty folder of §10, five cases each, 60 messages sent verbatim, each
+after the answer to the one before; no session was told it is a test. Both at high effort, on 2026-12-24, one
+embedding job running beside them: `claude-sonnet-5-5`, then `claude-sonnet-5-6` after two changes to Vera (a read
+names its citation, and gives 8,000 characters, ✗ 4,000). Runs `advisory/runs/rounds20-sonnet55.jsonl` and
+`-sonnet56.jsonl` (`advisory.py harvest`, `score --rounds rounds_human20.json`). Vera alone is each message searched
+once as written (`advisory.py vera`, first k):
 
-| provisions cited | @5 | @10 | @15 | @20 | @25 | the agent | answers citing one or more |
+| provisions cited | Vera @5 | @10 | @15 | @20 | @25 | Sonnet 5.5 | Sonnet 5.6 |
 |---|---|---|---|---|---|---|---|
-| question (33) | 24.2 | 36.4 | 42.4 | 42.4 | 48.5 | **93.9** (31) | 20 of 20 |
-| follow-up (29) | 3.4 | 6.9 | 6.9 | 6.9 | 6.9 | **96.6** (28) | 20 of 20 |
+| question (33) | 24.2 | 36.4 | 42.4 | 42.4 | 48.5 | 93.9 (31) | 90.9 (30) |
+| follow-up (29) | 3.4 | 6.9 | 6.9 | 6.9 | 6.9 | 96.6 (28) | 93.1 (27) |
+| both (62) | 14.5 | 22.6 | 25.8 | 25.8 | 29.0 | **95.2** (59) | **91.9** (57) |
 
-- **A follow-up means nothing alone** ("What if we are divorced by then?"): Vera finds 2 of its 29 provisions
-  from the words as written. The agent carries the case into its own query, and finds 28.
-- **The missing three** are one supporting provision each beside the main one: ET art. 53 (`es_w08`), and one
-  each in the first answers of `de_w09` and `at_w02`.
-- **Less work than §10:** 1.8 searches and 3.3 reads per answer. ! ✗ like for like: another model, and
-  follow-ups that lean on what is already read. On the same 20 first questions the run of §10 cited 32 of 33.
-- **Audit:** 74 searches, none refused, none at capacity, no source outside Vera, no label seen.
+| | Sonnet 5.5 | Sonnet 5.6 |
+|---|---|---|
+| answers citing one or more, of 40 | 40 | 39 |
+| quoted passages word for word (`quotes.py`) | 628 of 634 | **602 of 604** |
+| the 61 provisions, quoted / from end to end | **59 / 35** | 52 / 21 |
+| searches, reads per answer | 1.8, 3.3 | 4.7, 6.0 |
+| searches refused, at capacity; sources outside Vera | none | none |
 
-**The quotations** (`quotes.py`): **628 of 634 passages are the stored text word for word**; 59 of the 61
-provisions were quoted, 35 from end to end. The others were quoted in part, the cuts mostly marked `[…]`.
-! `quoted` flatters a little: ET art. 53 counts through a sentence it shares with art. 55. The six:
+- **The two find the law alike.** 57 and 59 of 62 are not told apart by 20 cases, and one of 5.6's five is the
+  scorer's: `ca_w08` writes "(s. 19)" after naming two laws that each have one, and only the reader sees that the
+  $700 is the regulation's. ! Model and Vera both changed between the runs, so no difference is put down to either.
+- **A follow-up means nothing alone** ("What if we are divorced by then?"): Vera finds 2 of 29 from the words as
+  written. The agent carries the case into its own query.
+- **Quotations can be relied on.** 5.5 left out a comma (会社法第八百三十一条), added a "them" (SOR/2019-150 s. 11) and
+  shortened a table's header; three more were no quotation of a law. 5.6's two are one Indonesian provision whose
+  paragraph numbers a scan moved to the end of the line, and it said that it had put them back.
+- **"The sections you are relying on" is read two ways:** 5.5 went back over the whole case, 5.6 mostly quoted those of
+  its last answer (`uk_w06`, `jp_w09`, `es_w08`), which is why it covers fewer.
+- **5.6 reads more and answers more:** the home-loan exception of `hk_w05`, art. 53 of `es_w08` and Sumedang's own
+  regulation in `id_w07` came unasked, where 5.5 needed the follow-up or missed them.
 
-| passage | what it is |
-|---|---|
-| 会社法第八百三十一条 | one comma left out |
-| SOR/2019-150 s. 11 | one word added: "provide *them* the standard of treatment" |
-| ErbStG § 19 | the table's header, shortened |
-| three more | no quotation of a law: a heading, the agent's own words between two terms, its own earlier answer |
+**What it changed in Vera:** reads name the citation (133 of 133 did not); of the 235 passages 5.6 opened, 14 were
+longer than the new cap, ✗ 35. **Still open:** Canada's results have no page to open (Ravel `PAGES.md` §3), and
+`UU 19/2016 Pasal 45` is stored with its paragraph numbers misplaced.
 
-- **The agent quotes from what it has read:** one search and no read in 20 quote rounds. So the lookup of a
-  cited provision (`CITED_CHUNKS`) was hardly exercised here.
-- **Asking again corrects.** Going back to the text, the agent withdrew a claim of its own in `at_w02` and
-  `id_w07`; the follow-up of `hk_w05` found the home-loan exception (Cap. 622 s. 509) its first answer lacked.
-
-**What Vera has to fix, from the rounds:**
-- **`read_chunk` named no citation** (fixed the same day): 133 of 133 reads returned a title and a link only. The harvest missed a
-  provision for it (fixed, with a test; the 181 run of §10 scores the same), and an agent must remember which id was which.
-- **A read stopped at 4,000 characters** (8,000 since, `MCP_ENGINE.md`): 19 of 133 were cut and not all were
-  continued. `us_w04` answered on half of 8 CFR 216.5 and said so.
-- **Canada has no page to open:** its results link a raw XML file, and the agent gave the publisher's home page.
-  The page rule exists, but the site answers every check with a bot test, so it stays unbuilt (Ravel `PAGES.md` §3).
-
-! 20 cases, all from the 181, by one model: 39 of 40 and 40 of 40 are not told apart here. Five people's cases
-shared a session, and two sessions answered some later cases in the language of the first; that is the test's
-doing, ✗ Vera's.
+! 20 cases, all from the 181. Five people's cases shared a session; two of 5.5's sessions answered some later
+cases in the language of the first, 5.6's did not.

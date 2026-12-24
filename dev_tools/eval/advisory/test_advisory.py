@@ -288,6 +288,16 @@ def test_a_shortened_link_resolves_by_its_page_and_section() -> None:
     assert linked("[531.50](https://g/cfr), [531.54(b)](https://g/cfr)", cfr, on) == ["e", "f"]
 
 
+def test_a_section_after_two_laws_is_the_one_that_has_it() -> None:
+    from advisory import linked
+
+    cites = {"SOR/2019-150, s. 19": "a", "C-10.4, s. 85.04": "b", "SOR/2019-150, s. 1": "c", "C-10.4, s. 1": "d"}
+    pages = {c: "https://l/reg" if c.startswith("SOR") else "https://l/act" for c in cites}
+    text = "The regulations are [SOR/2019-150](https://l/reg) and the Act is [C-10.4](https://l/act): $700 (s. 19), complain (s. 85.04), see s. 99."
+    assert linked(text, cites, pages) == ["a", "b"]
+    assert linked(text + " Also s. 1.", cites, pages) == ["a", "b", "d"]  # both have it: the nearer law
+
+
 def test_a_read_without_a_citation_gives_its_page_to_the_provision_it_is() -> None:
     import json
 

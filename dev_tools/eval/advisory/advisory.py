@@ -339,7 +339,9 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
     written after the link on its line (`[must not be given](https://…) (s. 215)`: an agent
     that links the words it quotes cites beside them). A link that names several provisions
     cites each; one that names only a law (`[Directive 2009/48/EC](https://…)` over a list whose
-    lines end in `(Art. 4)`) cites every section written before the next link."""
+    lines end in `(Art. 4)`) cites every section written before the next link; a section that law
+    does not have is one of the laws linked before it (`The regulations are [A](…) and the Act is
+    [B](…)`, then `(s. 19)`), if exactly one of them has it."""
     plain = {_plain(c): i for c, i in citations.items()}
 
     def on_page(written: str, url: str) -> str | None:
@@ -357,7 +359,13 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
             want = want.rsplit(".", 1)[0] if "." in want else ""
         return None
 
+    def of_law(written: str, url: str) -> str | None:
+        hit = on_page(written, url)
+        before = {h for u in laws if u != url and (h := on_page(written, u))} if hit is None else set()
+        return before.pop() if len(before) == 1 else hit
+
     ids: list[str] = []
+    laws: list[str] = []  # the pages linked by a law's name alone, so far
     text = inline_refs(text)
     found = list(LINK.finditer(text))
     for k, m in enumerate(found):
@@ -378,7 +386,8 @@ def linked(text: str, citations: dict[str, str], pages: dict[str, str | set[str]
         hits = [hit, *(on_page(p, url) for p in named(name))]
         if not _MARK.search(name) and not _CJK.search(name):
             stop = found[k + 1].start() if k + 1 < len(found) else len(text)
-            hits += [on_page(x.group(0), url) for x in LOCATOR.finditer(text[m.end():stop])]
+            hits += [of_law(x.group(0), url) for x in LOCATOR.finditer(text[m.end():stop])]
+            laws.append(url)
         for h in hits:
             if h and h not in ids:
                 ids.append(h)

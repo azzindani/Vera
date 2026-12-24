@@ -53,6 +53,11 @@ def test_short_lines_of_a_block_quote_complete_a_provision_but_are_not_judged() 
     assert (j["passages"], j["wrong"]) == (1, []) and j["covered"]["s. 23"] == 1.0
 
 
+def test_a_section_number_set_before_a_passage_is_a_label_and_a_changed_word_stays_wrong() -> None:
+    assert judge(f"> **84.1** {LAW}", {"§ 84 SGG": LAW}, [])["wrong"] == []
+    assert len(judge(f"> **84.1** {LAW.replace('schriftlich', 'formlos')}", {"§ 84 SGG": LAW}, [])["wrong"]) == 1
+
+
 def test_only_the_quote_round_is_read_and_for_its_own_case() -> None:
     def case(i, q):
         return {"id": i, "corpus": "x", "rounds": [{"kind": "question", "text": q}, {"kind": "quote", "text": "Quote it."}]}

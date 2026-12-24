@@ -41,6 +41,11 @@ def norm(s: str) -> str:
     return re.sub(rf"[\s*_`\\>\[\]{re.escape(MARKS)}]", "", s)
 
 
+def unlabelled(p: str) -> str:
+    """`p` without the section number the agent sets in bold before it (`**85.04** (1) A person …`)."""
+    return re.sub(r"^\s*\*\*(?:§\s*)?\d+[\w.-]*\*\*(?=\s)", "", p)
+
+
 def passages(answer: str) -> list[str]:
     """What `answer` presents as quotation, a cut passage as its parts, short ones left out."""
     lines = answer.splitlines()
@@ -75,6 +80,8 @@ def judge(answer: str, labels: dict[str, str], seen: list[str]) -> dict:
     said = passages(answer)
     for p in said:
         n, hit = norm(p), False
+        if not any(n in b for b in [*bodies.values(), *others]):
+            n = norm(unlabelled(p))
         for k, body in bodies.items():
             if n in body:
                 spans[k] += every(n, body)
