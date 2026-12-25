@@ -1,0 +1,279 @@
+{
+ "_README": [
+  "Human questions on se_sfs, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "se_w01",
+   "type": "human",
+   "query": "Jag hyr en lägenhet i Umeå och har fått jobb på annan ort. Hur lång tid i förväg måste jag säga upp kontraktet?",
+   "answer_identifiers": [
+    "SFS 1970:994 12 kap. 5 §",
+    "SFS 1970:994 12 kap. 4 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w02",
+   "type": "human",
+   "query": "Jag började på ett lager i Borås i våras. Hur många semesterdagar per år har jag rätt till?",
+   "answer_identifiers": [
+    "SFS 1977:480 4 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w03",
+   "type": "human",
+   "query": "Min chef på verkstaden i Skövde vill säga upp mig för att vi inte kommer överens. Får han det, och hur lång uppsägningstid har jag efter fem år?",
+   "answer_identifiers": [
+    "SFS 1982:80 7 §",
+    "SFS 1982:80 11 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w04",
+   "type": "human",
+   "query": "Min man och jag bor i Falun och har två gemensamma barn, han har också en dotter sedan tidigare. Vem ärver när han går bort?",
+   "answer_identifiers": [
+    "SFS 1958:637 3 kap. 1 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w05",
+   "type": "human",
+   "query": "Pappa i Växjö har skrivit testamente och gett allt till en förening. Kan vi barn ändå kräva något?",
+   "answer_identifiers": [
+    "SFS 1958:637 7 kap. 1 §",
+    "SFS 1958:637 7 kap. 3 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w06",
+   "type": "human",
+   "query": "Min sambo och jag köpte ett radhus i Gävle tillsammans utan att vara gifta. Vad händer med huset och möblerna om hon dör?",
+   "answer_identifiers": [
+    "SFS 2003:376 18 §",
+    "SFS 2003:376 3 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w07",
+   "type": "human",
+   "query": "Diskmaskinen jag köpte i en butik i Kalmar slutade fungera efter två år. Är det fortfarande säljarens ansvar?",
+   "answer_identifiers": [
+    "SFS 2022:260 4 kap. 14 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w08",
+   "type": "human",
+   "query": "Jag beställde en jacka på nätet hem till Östersund men ångrar mig. Hur länge kan jag skicka tillbaka den, och när får jag pengarna?",
+   "answer_identifiers": [
+    "SFS 2005:59 2 kap. 10 §",
+    "SFS 2005:59 2 kap. 14 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w09",
+   "type": "human",
+   "query": "Vi väntar barn i Luleå. Hur många dagar med föräldrapenning får vi dela på?",
+   "answer_identifiers": [
+    "SFS 2010:110 12 kap. 12 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w10",
+   "type": "human",
+   "query": "Jag blev sjuk en vecka från mitt jobb på ett café i Visby. Hur mycket av lönen får jag, och varför dras det av på första dagen?",
+   "answer_identifiers": [
+    "SFS 1991:1047 6 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w11",
+   "type": "human",
+   "query": "Mitt ex och jag bor båda i Norrköping och är oense om var vår son ska bo och vem som bestämmer. Hur avgör domstolen vårdnaden?",
+   "answer_identifiers": [
+    "SFS 1949:381 6 kap. 5 §",
+    "SFS 1949:381 6 kap. 2 a §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w12",
+   "type": "human",
+   "query": "Jag vill skiljas men min fru i Karlstad vägrar. Går det ändå, och måste vi vänta?",
+   "answer_identifiers": [
+    "SFS 1987:230 5 kap. 2 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w13",
+   "type": "human",
+   "query": "Vårt byggbolag i Sundsvall går dåligt och jag sitter i styrelsen. När måste vi ta fram en kontrollbalansräkning, och kan jag bli personligt ansvarig för skulderna?",
+   "answer_identifiers": [
+    "SFS 2005:551 25 kap. 13 §",
+    "SFS 2005:551 25 kap. 18 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w14",
+   "type": "human",
+   "query": "Jag blåste 0,4 promille på väg hem från en fest i Halmstad. Vad riskerar jag?",
+   "answer_identifiers": [
+    "SFS 1951:649 4 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w15",
+   "type": "human",
+   "query": "Vi har en stuga vid en sjö utanför Mora och vill bygga en bastu nära vattnet. Är det tillåtet?",
+   "answer_identifiers": [
+    "SFS 1998:808 7 kap. 13 §",
+    "SFS 1998:808 7 kap. 15 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w16",
+   "type": "human",
+   "query": "Jag äger en bostadsrätt i Västerås och ska jobba utomlands ett år. Får jag hyra ut den, och vad gör jag om styrelsen säger nej?",
+   "answer_identifiers": [
+    "SFS 1991:614 7 kap. 10 §",
+    "SFS 1991:614 7 kap. 11 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w17",
+   "type": "human",
+   "query": "Ett gym i Örebro kräver mig plötsligt på en avgift från sju år sedan. Måste jag betala en så gammal skuld?",
+   "answer_identifiers": [
+    "SFS 1981:130 2 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w18",
+   "type": "human",
+   "query": "Kommunen i Kiruna har avslagit min ansökan och jag fick brevet igår. Hur lång tid har jag på mig att överklaga?",
+   "answer_identifiers": [
+    "SFS 2017:900 44 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "se_w19",
+   "type": "human",
+   "query": "Jag vill bygga ett litet förråd på tomten i Lidköping, tjugofem kvadratmeter. Behöver jag bygglov?",
+   "answer_identifiers": [
+    "SFS 2010:900 9 kap. 4 §",
+    "SFS 2010:900 9 kap. 5 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "se_w20",
+   "type": "human",
+   "query": "En polsk batteritillverkare ska öppna fabrik i Skellefteå genom ett nytt aktiebolag. Vilket aktiekapital krävs, vem måste sitta i styrelsen, och vilket tillstånd kräver en miljöfarlig verksamhet?",
+   "answer_identifiers": [
+    "SFS 2005:551 1 kap. 5 §",
+    "SFS 2005:551 8 kap. 1 §",
+    "SFS 1998:808 9 kap. 6 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 4,
+   "label_provisions": 3,
+   "overlap": true
+  }
+ ]
+}

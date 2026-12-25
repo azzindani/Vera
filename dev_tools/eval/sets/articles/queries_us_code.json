@@ -1,0 +1,987 @@
+{
+  "_README": [
+    "A citation-labelled set on us_code (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "usc001",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What does 8 U.S.C. § 1223 let the government agree with transportation companies?",
+      "source": "8 U.S.C. § 1223 — ALIENS AND NATIONALITY",
+      "answer_identifiers": [
+        "8 U.S.C. § 1223"
+      ],
+      "answer_documents": [
+        "8 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk d7d409f66911c15a0f960a026e9ebba2 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc002",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "How is an eligible employee defined in 29 U.S.C. § 2611?",
+      "source": "29 U.S.C. § 2611 — LABOR",
+      "answer_identifiers": [
+        "29 U.S.C. § 2611"
+      ],
+      "answer_documents": [
+        "29 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk dc2e2f9feb65d11196371f4dd07d96f9 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc003",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "When can a state's own debt collection rules replace the federal ones under 15 U.S.C. § 1692o?",
+      "source": "15 U.S.C. § 1692o — COMMERCE AND TRADE",
+      "answer_identifiers": [
+        "15 U.S.C. § 1692o"
+      ],
+      "answer_documents": [
+        "15 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 4fc8ee485fac060210a9d39400f6bfe9 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc004",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Who can receive grants under 20 U.S.C. § 7544?",
+      "source": "20 U.S.C. § 7544 — EDUCATION",
+      "answer_identifiers": [
+        "20 U.S.C. § 7544"
+      ],
+      "answer_documents": [
+        "20 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 9e73c41ccce2281e98364d3dd4017550 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc005",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "What is the money in 16 U.S.C. § 715k to be spent on?",
+      "source": "16 U.S.C. § 715k — CONSERVATION",
+      "answer_identifiers": [
+        "16 U.S.C. § 715k"
+      ],
+      "answer_documents": [
+        "16 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 98b7eaa8e125c97f17dc5ed5124cc7c2 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc006",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Which transfers of Forest Service money does 16 U.S.C. § 556i forbid?",
+      "source": "16 U.S.C. § 556i — CONSERVATION",
+      "answer_identifiers": [
+        "16 U.S.C. § 556i"
+      ],
+      "answer_documents": [
+        "16 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 5872486a247d5a85b8435d6d744e8211 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc007",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Can foreign goods be kept out if the importer had to promise not to buy from competitors?",
+      "source": "15 U.S.C. § 73 — COMMERCE AND TRADE",
+      "answer_identifiers": [
+        "15 U.S.C. § 73"
+      ],
+      "answer_documents": [
+        "15 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 53616c7d5cdaad3e31d54ab2d7989fdf of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc008",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Did staff moved into the new Department of Education risk a pay cut or losing their job?",
+      "source": "20 U.S.C. § 3502 — EDUCATION",
+      "answer_identifiers": [
+        "20 U.S.C. § 3502"
+      ],
+      "answer_documents": [
+        "20 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 4721f9f6b24d4aac2fd86cc970c9f6a5 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc009",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What must a senior federal official disclose each year about income, gifts and debts?",
+      "source": "5 U.S.C. § 13104 — GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "answer_identifiers": [
+        "5 U.S.C. § 13104"
+      ],
+      "answer_documents": [
+        "5 U.S.C."
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-25 from chunk 702f287ea50d604c9b5d63986617a6af of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc010",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "How long does a tobacco company have to challenge a new product standard in court?",
+      "source": "21 U.S.C. § 387l — FOOD AND DRUGS",
+      "answer_identifiers": [
+        "21 U.S.C. § 387l"
+      ],
+      "answer_documents": [
+        "21 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 9b5cd0ce94d160726fdf8df237e2a114 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc011",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "How often must Congress be told how children in Head Start are doing?",
+      "source": "42 U.S.C. § 9846 — THE PUBLIC HEALTH AND WELFARE",
+      "answer_identifiers": [
+        "42 U.S.C. § 9846"
+      ],
+      "answer_documents": [
+        "42 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk be45f6693c3a96537b69918d140f6833 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc012",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What happens when a state court seizes something that belongs to the federal government?",
+      "source": "40 U.S.C. § 1313 — PUBLIC BUILDINGS, PROPERTY, AND WORKS",
+      "answer_identifiers": [
+        "40 U.S.C. § 1313"
+      ],
+      "answer_documents": [
+        "40 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 00e17570d12a9d2cca2937c385d3e7af of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc013",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Must the Department of Veterans Affairs say what its reports to Congress cost to write?",
+      "source": "38 U.S.C. § 116 — VETERANS’ BENEFITS",
+      "answer_identifiers": [
+        "38 U.S.C. § 116"
+      ],
+      "answer_documents": [
+        "38 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 423a341baca2723f79a221902145ce2e of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc014",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "What is the legal basis for the trade embargo against Cuba?",
+      "source": "22 U.S.C. § 2370 — FOREIGN RELATIONS AND INTERCOURSE",
+      "answer_identifiers": [
+        "22 U.S.C. § 2370"
+      ],
+      "answer_documents": [
+        "22 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk a7c623dd7174cd1ac10a45bd1a7c37b4 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc015",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "How does the Labor Department encourage companies to be owned by their workers?",
+      "source": "29 U.S.C. § 3228 — LABOR",
+      "answer_identifiers": [
+        "29 U.S.C. § 3228"
+      ],
+      "answer_documents": [
+        "29 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk fa743b5efe6486a4bb6cf2f143e19e29 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc016",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Who prepares the yearly list of foreign trade barriers that hurt American exporters?",
+      "source": "19 U.S.C. § 2241 — CUSTOMS DUTIES",
+      "answer_identifiers": [
+        "19 U.S.C. § 2241"
+      ],
+      "answer_documents": [
+        "19 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 74bff2a60d1d156cbfb1917fbd6b0dee of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc017",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "What counts as a group health plan for keeping coverage after leaving a job?",
+      "source": "29 U.S.C. § 1167 — LABOR",
+      "answer_identifiers": [
+        "29 U.S.C. § 1167"
+      ],
+      "answer_documents": [
+        "29 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk a0a71773a03c771581f73a254534ec2a of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc018",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Can a town get federal money to reuse wastewater as a new source of supply?",
+      "source": "33 U.S.C. § 1300 — NAVIGATION AND NAVIGABLE WATERS",
+      "answer_identifiers": [
+        "33 U.S.C. § 1300"
+      ],
+      "answer_documents": [
+        "33 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk dba1097b4c58675cc18fd6b1aec3432c of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc019",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Can citizens ask a state to declare land off limits for surface coal mining?",
+      "source": "30 U.S.C. § 1272 — MINERAL LANDS AND MINING",
+      "answer_identifiers": [
+        "30 U.S.C. § 1272"
+      ],
+      "answer_documents": [
+        "30 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk ca7bc47dc07b7b6d579087a78a2f059d of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc020",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Can reservists be called up against their will if Congress declares war?",
+      "source": "10 U.S.C. § 12301 — ARMED FORCES",
+      "answer_identifiers": [
+        "10 U.S.C. § 12301"
+      ],
+      "answer_documents": [
+        "10 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 27545b1fced9f1dff78b985fd13eafd7 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc021",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What is the penalty for climbing aboard a ship before it has been cleared on arrival?",
+      "source": "46 U.S.C. § 60101 — SHIPPING",
+      "answer_identifiers": [
+        "46 U.S.C. § 60101"
+      ],
+      "answer_documents": [
+        "46 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk fb92fd9c906fa617c55073cb6a84f328 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc022",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What are the Emerson and Leland hunger fellowships?",
+      "source": "2 U.S.C. § 1161 — THE CONGRESS",
+      "answer_identifiers": [
+        "2 U.S.C. § 1161"
+      ],
+      "answer_documents": [
+        "2 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk aa9fd2baa77ceec2a3f17153e270654e of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc023",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Which plan was the President to send Congress about making chips at home with defense production powers?",
+      "source": "15 U.S.C. § 4658 — COMMERCE AND TRADE",
+      "answer_identifiers": [
+        "15 U.S.C. § 4658"
+      ],
+      "answer_documents": [
+        "15 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk c7800f7ba3258268432c3201fe18b9aa of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc024",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What happens to a Coast Guard commander passed over for promotion twice?",
+      "source": "14 U.S.C. § 2145 — COAST GUARD",
+      "answer_identifiers": [
+        "14 U.S.C. § 2145"
+      ],
+      "answer_documents": [
+        "14 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 1b7d4f97f30cee9c887ba7c546d4bd17 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc025",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How many class hours a week make a trade course full time for GI Bill benefits?",
+      "source": "38 U.S.C. § 3688 — VETERANS’ BENEFITS",
+      "answer_identifiers": [
+        "38 U.S.C. § 3688"
+      ],
+      "answer_documents": [
+        "38 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 36d3bde0b683da90b50a0ec407296676 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc026",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "How were TV stations paid for giving up their airwaves?",
+      "source": "47 U.S.C. § 1452 — TELECOMMUNICATIONS",
+      "answer_identifiers": [
+        "47 U.S.C. § 1452"
+      ],
+      "answer_documents": [
+        "47 U.S.C."
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-25 from chunk 5edb301d55de0c7922972afbc3fa165e of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc027",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "What must the Attorney General report every year about child exploitation prosecutions?",
+      "source": "34 U.S.C. § 41301 — CRIME CONTROL AND LAW ENFORCEMENT",
+      "answer_identifiers": [
+        "34 U.S.C. § 41301"
+      ],
+      "answer_documents": [
+        "34 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 3deaaeab59f3f3d1debc1007ae7bb20b of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc028",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Which office helps tribes develop their own courts?",
+      "source": "25 U.S.C. § 3611 — INDIANS",
+      "answer_identifiers": [
+        "25 U.S.C. § 3611"
+      ],
+      "answer_documents": [
+        "25 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk dd7ce0f854f19b3914c77f4ccc53a322 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc029",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "How is a federal worker's hourly rate worked out from an annual salary?",
+      "source": "5 U.S.C. § 5504 — GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "answer_identifiers": [
+        "5 U.S.C. § 5504"
+      ],
+      "answer_documents": [
+        "5 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 6f58b6409e2bcaefc982ff890d946a53 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc030",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "How is the salary of an Inspector General at an intelligence agency set?",
+      "source": "5 U.S.C. § 423 — GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "answer_identifiers": [
+        "5 U.S.C. § 423"
+      ],
+      "answer_documents": [
+        "5 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 2dec119bc467241017f90854d6d8270d of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc031",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Can a bankruptcy trustee sell the debtor's property, and who has to agree to using cash that secures a loan?",
+      "source": "11 U.S.C. § 363 — BANKRUPTCY",
+      "answer_identifiers": [
+        "11 U.S.C. § 363"
+      ],
+      "answer_documents": [
+        "11 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk dec2b0cc684f12f62680f176bef22b01 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc032",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What must railroads take into account when they charge for keeping freight cars too long?",
+      "source": "49 U.S.C. § 10746 — TRANSPORTATION",
+      "answer_identifiers": [
+        "49 U.S.C. § 10746"
+      ],
+      "answer_documents": [
+        "49 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 274cb662085d2cef344dcb5a27d449b3 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc033",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What are the Coast Guard's special security teams for?",
+      "source": "46 U.S.C. § 70106 — SHIPPING",
+      "answer_identifiers": [
+        "46 U.S.C. § 70106"
+      ],
+      "answer_documents": [
+        "46 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk e13a2f7c54cf32d97ab21d5be21694e7 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc034",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "What happens to money that people donate to the national agricultural library?",
+      "source": "7 U.S.C. § 2265 — AGRICULTURE",
+      "answer_identifiers": [
+        "7 U.S.C. § 2265"
+      ],
+      "answer_documents": [
+        "7 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 587bedece909b4a49a9b39923572154d of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc035",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Which American sites can international nuclear inspectors never visit?",
+      "source": "22 U.S.C. § 8161 — FOREIGN RELATIONS AND INTERCOURSE",
+      "answer_identifiers": [
+        "22 U.S.C. § 8161"
+      ],
+      "answer_documents": [
+        "22 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk c66b0f4616f98998ee154a1a668a9545 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc036",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Who checks whether the Native Hawaiian housing grants are properly used?",
+      "source": "25 U.S.C. § 4240 — INDIANS",
+      "answer_identifiers": [
+        "25 U.S.C. § 4240"
+      ],
+      "answer_documents": [
+        "25 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 82bc669effaac74928ab054bcab5d6b9 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc037",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "When does a shirt or a car count as made in Central America for duty-free entry?",
+      "source": "19 U.S.C. § 4033 — CUSTOMS DUTIES",
+      "answer_identifiers": [
+        "19 U.S.C. § 4033"
+      ],
+      "answer_documents": [
+        "19 U.S.C."
+      ],
+      "label_chunks": 3,
+      "provenance": "drafted 2026-12-25 from chunk 92ed0573946c40a48de7dfd9606ceb1f of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc038",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "What must government contractors do to prevent kickbacks?",
+      "source": "41 U.S.C. § 8703 — PUBLIC CONTRACTS",
+      "answer_identifiers": [
+        "41 U.S.C. § 8703"
+      ],
+      "answer_documents": [
+        "41 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk dd11180b777388aa2a686efdeb3f565b of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc039",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Above what weight is a truck a commercial motor vehicle for safety grants?",
+      "source": "49 U.S.C. § 31101 — TRANSPORTATION",
+      "answer_identifiers": [
+        "49 U.S.C. § 31101"
+      ],
+      "answer_documents": [
+        "49 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 9a41eaab00966d08ecddb6433e61bc1d of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc040",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "When may an agency buy something without open bidding?",
+      "source": "41 U.S.C. § 3304 — PUBLIC CONTRACTS",
+      "answer_identifiers": [
+        "41 U.S.C. § 3304"
+      ],
+      "answer_documents": [
+        "41 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 327593000406e3e03b73b37df1ff2261 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc041",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Who inspects a vessel when the crew complains it is unseaworthy?",
+      "source": "46 U.S.C. § 10903 — SHIPPING",
+      "answer_identifiers": [
+        "46 U.S.C. § 10903"
+      ],
+      "answer_documents": [
+        "46 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 5d53796d7002248ffbaa8a39ecc06513 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc042",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What quality must body armor meet to be bought with a police vest grant?",
+      "source": "34 U.S.C. § 10533 — CRIME CONTROL AND LAW ENFORCEMENT",
+      "answer_identifiers": [
+        "34 U.S.C. § 10533"
+      ],
+      "answer_documents": [
+        "34 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk e5fca205b0f3fcfddb2d49d39300db0d of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc043",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "How long can a federal employee go to prison for a conflict of interest?",
+      "source": "18 U.S.C. § 216 — CRIMES AND CRIMINAL PROCEDURE",
+      "answer_identifiers": [
+        "18 U.S.C. § 216"
+      ],
+      "answer_documents": [
+        "18 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk c5d4b0381685700ff5f50160a817c13b of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc044",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "How many years do I have to ask the IRS for money I overpaid?",
+      "source": "26 U.S.C. § 6511 — INTERNAL REVENUE CODE",
+      "answer_identifiers": [
+        "26 U.S.C. § 6511"
+      ],
+      "answer_documents": [
+        "26 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk f900a8c74a866bb91c0dd58385bf47d6 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc045",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Are travel costs covered when a service member briefly leaves a temporary duty station with permission?",
+      "source": "37 U.S.C. § 453 — PAY AND ALLOWANCES OF THE UNIFORMED SERVICES",
+      "answer_identifiers": [
+        "37 U.S.C. § 453"
+      ],
+      "answer_documents": [
+        "37 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk e3f810bd05e518db3a65a23d6ab2aec6 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc046",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "For how long is a rare disease medicine protected from competitors?",
+      "source": "21 U.S.C. § 360cc — FOOD AND DRUGS",
+      "answer_identifiers": [
+        "21 U.S.C. § 360cc"
+      ],
+      "answer_documents": [
+        "21 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 455d2da924f6d81afdbc0e2ba2b3012b of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc047",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "What makes up the pay of a doctor at a VA hospital?",
+      "source": "38 U.S.C. § 7431 — VETERANS’ BENEFITS",
+      "answer_identifiers": [
+        "38 U.S.C. § 7431"
+      ],
+      "answer_documents": [
+        "38 U.S.C."
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-25 from chunk a2d483faaeb385f4f76340ecc3f858d2 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc048",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Who runs the program that checks the security of cloud services for agencies?",
+      "source": "44 U.S.C. § 3609 — PUBLIC PRINTING AND DOCUMENTS",
+      "answer_identifiers": [
+        "44 U.S.C. § 3609"
+      ],
+      "answer_documents": [
+        "44 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 08d9db74fc594c30f5681c7b25ac1dc4 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc049",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "What must a state report back after getting a federal grant to prosecute parents who do not pay child support?",
+      "source": "34 U.S.C. § 10366 — CRIME CONTROL AND LAW ENFORCEMENT",
+      "answer_identifiers": [
+        "34 U.S.C. § 10366"
+      ],
+      "answer_documents": [
+        "34 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 92826352214333415920db654bccdf10 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc050",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Must drug applications to the FDA be filed electronically?",
+      "source": "21 U.S.C. § 379k–1 — FOOD AND DRUGS",
+      "answer_identifiers": [
+        "21 U.S.C. § 379k–1"
+      ],
+      "answer_documents": [
+        "21 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk fa830619c7c41d9998df3d631feeab83 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc051",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "What say does the National Capital Planning Commission have over zoning in Washington?",
+      "source": "40 U.S.C. § 8724 — PUBLIC BUILDINGS, PROPERTY, AND WORKS",
+      "answer_identifiers": [
+        "40 U.S.C. § 8724"
+      ],
+      "answer_documents": [
+        "40 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 233418bfabb903589a36433fe5af3d15 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usc052",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Can a very small federal agency be excused from writing performance plans?",
+      "source": "31 U.S.C. § 1117 — MONEY AND FINANCE",
+      "answer_identifiers": [
+        "31 U.S.C. § 1117"
+      ],
+      "answer_documents": [
+        "31 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk c3bd718aa084d70da7ba796f8efa62b2 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "usc053",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Can the military pay a bonus to a newly graduated nurse who joins up?",
+      "source": "37 U.S.C. § 335 — PAY AND ALLOWANCES OF THE UNIFORMED SERVICES",
+      "answer_identifiers": [
+        "37 U.S.C. § 335"
+      ],
+      "answer_documents": [
+        "37 U.S.C."
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 0f0c70029a20cee8a2150b79b1ecd0a3 of us_code; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "usco01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I keep squirrels out of a bird feeder?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": true
+    },
+    {
+      "id": "usco02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What is the best way to season a cast iron pan?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "usco03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Who won the 1986 World Series?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": true
+    },
+    {
+      "id": "usco04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I tune a ukulele?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "usco05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What makes bread dough rise?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "usco06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How many moons does Saturn have?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "usco07",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Which knots should a new sailor learn?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "usco08",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "What is the overtime rate under Brazilian labour law?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "usco09",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "How do I apply for citizenship in New Zealand?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": true
+    },
+    {
+      "id": "usco10",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "What penalty does Kenyan law set for late tax returns?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": true
+    },
+    {
+      "id": "usco11",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "How long does copyright last in India?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": true
+    },
+    {
+      "id": "usco12",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "Can a landlord in South Korea raise the rent every year?",
+      "answer_chunks": [],
+      "source": "not answerable from us_code",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    }
+  ]
+}

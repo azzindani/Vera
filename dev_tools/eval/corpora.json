@@ -719,6 +719,235 @@
         "CLUSTERS_PROBED": "12"
       },
       "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_us_constitution": {
+      "bundle": "work/std/bundles/us_constitution",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "us_constitution"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/articles/queries_us_constitution.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
+    "std_eu_treaties": {
+      "bundle": "work/std/bundles/eu_treaties",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "eu_treaties"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/articles/queries_eu_treaties.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
+    "std_us_code": {
+      "bundle": "work/std/bundles/us_code",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "us_code"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/articles/queries_us_code.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
+    "std_se_sfs": {
+      "bundle": "work/std/bundles/se_sfs",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "se_sfs"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/articles/queries_se_sfs.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
+    "std_fr_bofip": {
+      "bundle": "work/std/bundles/fr_bofip",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "fr_bofip"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/articles/queries_fr_bofip.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
+    "std_us_code_human": {
+      "bundle": "work/std/bundles/us_code",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "us_code"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_us_code.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_se_sfs_human": {
+      "bundle": "work/std/bundles/se_sfs",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "se_sfs"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_se_sfs.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_fr_bofip_human": {
+      "bundle": "work/std/bundles/fr_bofip",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "fr_bofip"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_fr_bofip.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_new_human": {
+      "bundle": "work/std/bundles/ca_laws",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std"
+      },
+      "domains": "domains.std.json",
+      "algorithms": "algorithms.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "The human questions of the corpora added on 2026-12-25.",
+      "sets": [
+        {
+          "corpus": "std_us_code_human"
+        },
+        {
+          "corpus": "std_se_sfs_human"
+        },
+        {
+          "corpus": "std_fr_bofip_human"
+        }
+      ]
+    },
+    "std_new": {
+      "bundle": "work/std/bundles/ca_laws",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std"
+      },
+      "domains": "domains.std.json",
+      "algorithms": "algorithms.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "sets": [
+        {
+          "corpus": "std_us_constitution"
+        },
+        {
+          "corpus": "std_eu_treaties"
+        },
+        {
+          "corpus": "std_us_code"
+        },
+        {
+          "corpus": "std_se_sfs"
+        },
+        {
+          "corpus": "std_fr_bofip"
+        }
+      ],
+      "_doc": "The article sets of the corpora added on 2026-12-25."
     }
   }
 }

@@ -34,12 +34,13 @@ draft is machine-checked (`check.py`) before it is scored.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import hashlib
 import json
 import random
+import re
 from collections import Counter
 from pathlib import Path
-
-import psycopg
 
 COLS = "id, doc_id, identifier, regulation_type, regulation_number, about, heading_path, body"
 
@@ -49,7 +50,7 @@ def row_dict(r: tuple) -> dict:
     return dict(zip(keys, r, strict=True))
 
 
-def candidates(conn, types, marker: str, limit: int, seed: int, min_chars: int) -> list[tuple]:
+def in_database(conn, types, marker: str, limit: int, seed: int, min_chars: int) -> list[tuple]:
     """Servable chunks of these instrument types whose body matches `marker`, in a seeded
     random order. `types == "*"` is every type the other strata do not name."""
     where = ["length(body) >= %s", "body ~* %s", "identifier <> ''"]
@@ -67,6 +68,30 @@ def candidates(conn, types, marker: str, limit: int, seed: int, min_chars: int) 
     with conn.cursor() as cur:
         cur.execute(sql, (*params, str(seed), limit))
         return cur.fetchall()
+
+
+def from_files(folder: Path):
+    """`candidates` over a corpus's own chunk files (Ravel `work/std/chunks/<corpus>/default/<run>`),
+    for when a database is busy or not there: the same rows in the same seeded order. Run it where
+    pyarrow is (Ravel's environment)."""
+    import pyarrow.parquet as pq
+
+    names = [c.strip() for c in COLS.split(",")]
+    held = [r for f in sorted(folder.glob("**/*.parquet"))
+            for r in pq.read_table(f, columns=names).to_pylist()]
+
+    def find(_conn, types, marker: str, limit: int, seed: int, min_chars: int) -> list[tuple]:
+        # Postgres writes a word's edges \\m and \\M where Python writes \\b.
+        rx = re.compile(marker.replace("\\m", "\\b").replace("\\M", "\\b"), re.IGNORECASE)
+        named, other = (types if isinstance(types, list) else None,
+                        types["not"] if isinstance(types, dict) else [])
+        rows = [r for r in held if len(r["body"]) >= min_chars and r["identifier"]
+                and (named is None or r["regulation_type"] in named)
+                and r["regulation_type"] not in other and rx.search(r["body"])]
+        rows.sort(key=lambda r: hashlib.md5(f"{r['id']}{seed}".encode()).hexdigest())
+        return [tuple(r[n] for n in names) for r in rows[:limit]]
+
+    return find
 
 
 def take(rows, n: int, seen: Counter[str], per_document: int = 1) -> list[tuple]:
@@ -125,6 +150,7 @@ def view(out: Path, chars: int = VIEW_CHARS) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dsn")
+    ap.add_argument("--chunks", type=Path, help="the corpus's chunk files, in place of --dsn; no pairs")
     ap.add_argument("--config", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--view", action="store_true",
@@ -133,8 +159,8 @@ def main() -> None:
     if args.view:
         (args.out / "_view.txt").write_text(view(args.out), encoding="utf-8")
         return
-    if not (args.dsn and args.config):
-        ap.error("--dsn and --config are required to sample")
+    if not ((args.dsn or args.chunks) and args.config):
+        ap.error("--config and either --dsn or --chunks are required to sample")
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     seed, min_chars = cfg["seed"], cfg.get("min_chars", 200)
     rng = random.Random(seed)
@@ -144,7 +170,15 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     per_document = cfg.get("per_document", 1)
     seen: Counter[str] = Counter()
-    with psycopg.connect(args.dsn) as conn:
+    if args.chunks:
+        candidates, opened = from_files(args.chunks), contextlib.nullcontext()
+        # ! A pair is a clause and its nearest neighbour, which only the database can find.
+        cfg["pairs"] = {}
+    else:
+        import psycopg
+
+        candidates, opened = in_database, psycopg.connect(args.dsn)
+    with opened as conn:
         for name, t in cfg["types"].items():
             picked: list[tuple] = []
             for types, share in strata:
@@ -158,7 +192,7 @@ def main() -> None:
             print(f"{name:14} {len(cases)}")
 
         pairs = cfg.get("pairs", {})
-        pool = candidates(conn, "*", ".", 4000, seed + 1, min_chars)
+        pool = candidates(conn, "*", ".", 4000, seed + 1, min_chars) if any(pairs.values()) else []
         hard, under = [], []
         for r in pool:
             if len(hard) >= pairs.get("hard_negative", 0) and \

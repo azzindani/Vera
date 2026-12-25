@@ -2027,7 +2027,7 @@
       "type": "out_of_domain",
       "subtype": "other_jurisdiction",
       "difficulty": "hard",
-      "query": "How long is parental leave in Sweden?",
+      "query": "How long is parental leave in Denmark?",
       "answer_chunks": [],
       "source": "not answerable from us_cfr",
       "provenance": "written 2026-11-27",

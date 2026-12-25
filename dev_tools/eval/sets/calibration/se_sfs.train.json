@@ -1,0 +1,562 @@
+{
+ "_README": [
+  "The training split (holdout: false) of queries_se_sfs.json."
+ ],
+ "queries": [
+  {
+   "id": "sfs001",
+   "type": "exact_ref",
+   "difficulty": "medium",
+   "query": "Vad säger 1 kap. 6 § lagen (2023:457) om när Utbetalningsmyndigheten får hantera personuppgifter?",
+   "source": "SFS 2023:457 1 kap. 6 § — Lag (2023:457) om behandling av personuppgifter vid Utbetalningsmyndigheten",
+   "answer_identifiers": [
+    "SFS 2023:457 1 kap. 6 §"
+   ],
+   "answer_documents": [
+    "2023:457"
+   ],
+   "label_chunks": 2,
+   "provenance": "drafted 2026-12-25 from chunk 79a3637f6ee553d7861b00fcf1a9be33 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs002",
+   "type": "exact_ref",
+   "difficulty": "medium",
+   "query": "Hur lång tid ska Regelrådet få på sig enligt 2 § förordningen (2008:530)?",
+   "source": "SFS 2008:530 2 § — Förordning (2008:530) om myndigheters inhämtande av yttrande från Regelrådet",
+   "answer_identifiers": [
+    "SFS 2008:530 2 §"
+   ],
+   "answer_documents": [
+    "2008:530"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 40aa26513430916eaf74f19976458498 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs004",
+   "type": "exact_ref",
+   "difficulty": "medium",
+   "query": "Vad kräver 18 b § zoonosförordningen (1999:660) av en kontrollmyndighet?",
+   "source": "SFS 1999:660 18 b § — Zoonosförordning (1999:660)",
+   "answer_identifiers": [
+    "SFS 1999:660 18 b §"
+   ],
+   "answer_documents": [
+    "1999:660"
+   ],
+   "label_chunks": 1,
+   "near_duplicates": 1,
+   "provenance": "drafted 2026-12-25 from chunk 2c0cf399d63870bee78ee3ca9ee611fe of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs006",
+   "type": "exact_ref",
+   "difficulty": "medium",
+   "query": "Vilka måste medverka i totalförsvarets planering enligt 1 § lagen (1982:1004)?",
+   "source": "SFS 1982:1004 1 § — Lag (1982:1004) om skyldighet för näringsidkare, arbetsmarknadsorganisationer m.fl. att delta i totalförsvarsplaneringen",
+   "answer_identifiers": [
+    "SFS 1982:1004 1 §"
+   ],
+   "answer_documents": [
+    "1982:1004"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 3fdb11e485528fed8eb7a7f204e3e975 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs010",
+   "type": "conceptual",
+   "difficulty": "medium",
+   "query": "Hur stor blir den tillfälliga skattelättnaden för den som tjänar mellan 240 000 och 300 000 kronor?",
+   "source": "SFS 2021:930 4 § — Lag (2021:930) om tillfällig skattereduktion för arbetsinkomster",
+   "answer_identifiers": [
+    "SFS 2021:930 4 §"
+   ],
+   "answer_documents": [
+    "2021:930"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk eb251bd78699f65b7c699c75c0f7692e of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs013",
+   "type": "conceptual",
+   "difficulty": "medium",
+   "query": "Är pensionen från en försäkring skattefri om jag aldrig fick dra av premierna?",
+   "source": "SFS 1999:1229 11 kap. 43 § — Inkomstskattelag (1999:1229)",
+   "answer_identifiers": [
+    "SFS 1999:1229 11 kap. 43 §"
+   ],
+   "answer_documents": [
+    "1999:1229"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 2b6c2b24981ac69a02522a7926521f8a of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs014",
+   "type": "definitional",
+   "difficulty": "medium",
+   "query": "Vad räknas som ett fastighetsinvesteringsföretag vid tilläggsskatten?",
+   "source": "SFS 2023:875 2 kap. 40 § — Lag (2023:875) om tilläggsskatt",
+   "answer_identifiers": [
+    "SFS 2023:875 2 kap. 40 §"
+   ],
+   "answer_documents": [
+    "2023:875"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk cef941398644848c5ce4415a497ae17f of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs015",
+   "type": "definitional",
+   "difficulty": "medium",
+   "query": "Vad är ett oberoende barnombud, och hur gammal måste personen vara?",
+   "source": "SFS 2025:119 2 § — Förordning (2025:119) om statsbidrag till försöksverksamhet med oberoende barnombud",
+   "answer_identifiers": [
+    "SFS 2025:119 2 §"
+   ],
+   "answer_documents": [
+    "2025:119"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 437264a9ea93fc62d4bf8c395fb326e4 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs018",
+   "type": "numeric",
+   "difficulty": "medium",
+   "query": "Vad händer med beslagtagna saker om åklagaren inte väcker åtal i tid?",
+   "source": "SFS 1942:740 27 kap. 8 § — Rättegångsbalk (1942:740)",
+   "answer_identifiers": [
+    "SFS 1942:740 27 kap. 8 §"
+   ],
+   "answer_documents": [
+    "1942:740"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk d7a5898904a65076c4dc5aa5509dfae3 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs021",
+   "type": "numeric",
+   "difficulty": "medium",
+   "query": "Efter hur lång tid begränsas åtkomsten till flygpassagerares namn och adress hos polisen?",
+   "source": "SFS 2018:1180 3 kap. 11 § — Lag (2018:1180) om flygpassageraruppgifter i brottsbekämpningen",
+   "answer_identifiers": [
+    "SFS 2018:1180 3 kap. 11 §"
+   ],
+   "answer_documents": [
+    "2018:1180"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 3808eb524c39f7f053bcfd48477a1c38 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs024",
+   "type": "procedural",
+   "difficulty": "medium",
+   "query": "Behöver en revisor ha ansvarsförsäkring?",
+   "source": "SFS 2001:883 27 § — Revisorslag (2001:883)",
+   "answer_identifiers": [
+    "SFS 2001:883 27 §"
+   ],
+   "answer_documents": [
+    "2001:883"
+   ],
+   "label_chunks": 2,
+   "provenance": "drafted 2026-12-25 from chunk 31a975b49d312a2773cfb7915ec64d86 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs026",
+   "type": "procedural",
+   "difficulty": "medium",
+   "query": "Får ett universitet ta olika betalt av utländska studenter på samma program?",
+   "source": "SFS 2010:543 6 § — Förordning (2010:543) om anmälningsavgift och studieavgift vid universitet och högskolor",
+   "answer_identifiers": [
+    "SFS 2010:543 6 §"
+   ],
+   "answer_documents": [
+    "2010:543"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk fcc5b1d36b8ce4caa2945233aee87ee0 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs027",
+   "type": "procedural",
+   "difficulty": "medium",
+   "query": "Hur söker en förening det särskilda coronastödet från Myndigheten för ungdoms- och civilsamhällesfrågor?",
+   "source": "SFS 2021:134 8 § — Förordning (2021:134) om statsbidrag med anledning av covid-19 till vissa organisationer som bedriver verksamhet som riktar sig till människor i socialt särskilt utsatta situationer",
+   "answer_identifiers": [
+    "SFS 2021:134 8 §"
+   ],
+   "answer_documents": [
+    "2021:134"
+   ],
+   "label_chunks": 1,
+   "near_duplicates": 2,
+   "provenance": "drafted 2026-12-25 from chunk 194c00c97664c0dcadb867c07834b561 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs028",
+   "type": "obligation",
+   "difficulty": "medium",
+   "query": "Vad måste jag göra på plats när jag ansöker om ID-kort hos Skatteverket?",
+   "source": "SFS 2015:899 2 § — Lag (2015:899) om identitetskort för folkbokförda i Sverige",
+   "answer_identifiers": [
+    "SFS 2015:899 2 §"
+   ],
+   "answer_documents": [
+    "2015:899"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 9825b98e0080569ee5b0f3c0d6ef33e9 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs029",
+   "type": "obligation",
+   "difficulty": "medium",
+   "query": "Hur stor del av utbudet på en streamingtjänst måste komma från Europa?",
+   "source": "SFS 2010:696 5 kap. 8 § — Radio- och tv-lag (2010:696)",
+   "answer_identifiers": [
+    "SFS 2010:696 5 kap. 8 §"
+   ],
+   "answer_documents": [
+    "2010:696"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk e7f1cc556d6b7617152fe9b227d28c1f of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs033",
+   "type": "exception",
+   "difficulty": "medium",
+   "query": "Vem får ändra ett beslut om övervakning av en misstänkt som kommer från ett annat EU-land?",
+   "source": "SFS 2015:485 2 kap. 8 § — Lag (2015:485) om erkännande och uppföljning av beslut om övervakningsåtgärder inom Europeiska unionen",
+   "answer_identifiers": [
+    "SFS 2015:485 2 kap. 8 §"
+   ],
+   "answer_documents": [
+    "2015:485"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk ce373ee61f4ac1b6002c8294b0e2f6dc of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs034",
+   "type": "exception",
+   "difficulty": "medium",
+   "query": "Vem bestämmer vilka uppgifter en kommunal nämnd ska ha?",
+   "source": "SFS 2017:725 6 kap. 2 § — Kommunallag (2017:725)",
+   "answer_identifiers": [
+    "SFS 2017:725 6 kap. 2 §"
+   ],
+   "answer_documents": [
+    "2017:725"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 5550de05f21201aa0b44473a8bda0c54 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs035",
+   "type": "exception",
+   "difficulty": "medium",
+   "query": "Kan jag få skadestånd om ett kreditupplysningsföretag har spridit fel uppgifter om mig?",
+   "source": "SFS 1973:1173 21 § — Kreditupplysningslag (1973:1173)",
+   "answer_identifiers": [
+    "SFS 1973:1173 21 §"
+   ],
+   "answer_documents": [
+    "1973:1173"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 21e810df2be7b3516aea874619df3c15 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs036",
+   "type": "exception",
+   "difficulty": "medium",
+   "query": "I vilka fall kan en professor få en tidsbegränsad anställning?",
+   "source": "SFS 1992:1434 3 kap. 3 § — Högskolelag (1992:1434)",
+   "answer_identifiers": [
+    "SFS 1992:1434 3 kap. 3 §"
+   ],
+   "answer_documents": [
+    "1992:1434"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 2dfc8bf7a98eb86ddf2c4bea778c4ee5 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs037",
+   "type": "exception",
+   "difficulty": "medium",
+   "query": "Vem ska ta initiativ till förhandlingar om ett företagsråd i en koncern som verkar i flera EU-länder?",
+   "source": "SFS 2011:427 20 § — Lag (2011:427) om europeiska företagsråd",
+   "answer_identifiers": [
+    "SFS 2011:427 20 §"
+   ],
+   "answer_documents": [
+    "2011:427"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 0db0ce713822bd38760b9f487cd9858c of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs039",
+   "type": "sanction",
+   "difficulty": "medium",
+   "query": "Hur snabbt måste ett bussbolag betala avgiften efter att ha missat identitetskontroller vid gränsen?",
+   "source": "SFS 2015:1074 9 § — Förordning (2015:1074) om vissa identitetskontroller vid allvarlig fara för den allmänna ordningen eller den inre säkerheten i landet",
+   "answer_identifiers": [
+    "SFS 2015:1074 9 §"
+   ],
+   "answer_documents": [
+    "2015:1074"
+   ],
+   "label_chunks": 1,
+   "near_duplicates": 3,
+   "provenance": "drafted 2026-12-25 from chunk 8389136f62697d535a71eb8641bfde98 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs040",
+   "type": "sanction",
+   "difficulty": "medium",
+   "query": "Vilket straff riskerar en hundägare som struntar i polisens föreläggande?",
+   "source": "SFS 2007:1150 23 § — Lag (2007:1150) om tillsyn över hundar och katter",
+   "answer_identifiers": [
+    "SFS 2007:1150 23 §"
+   ],
+   "answer_documents": [
+    "2007:1150"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 886d5afa0b5800f33f1f2350c8c1d0d0 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs041",
+   "type": "sanction",
+   "difficulty": "medium",
+   "query": "Är det brottsligt att undersöka om en flicka är oskuld?",
+   "source": "SFS 1962:700 4 kap. 4 f § — Brottsbalk (1962:700)",
+   "answer_identifiers": [
+    "SFS 1962:700 4 kap. 4 f §"
+   ],
+   "answer_documents": [
+    "1962:700"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 40b79c778b347d8fa2d88cccb43c866e of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs043",
+   "type": "authority",
+   "difficulty": "medium",
+   "query": "Vem beslutar om regler för vaccinationsintyg vid internationella smittohot?",
+   "source": "SFS 2007:156 7 § — Förordning (2007:156) om skydd mot internationella hot mot människors hälsa",
+   "answer_identifiers": [
+    "SFS 2007:156 7 §"
+   ],
+   "answer_documents": [
+    "2007:156"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 675266727b755ea5c8549c44b5e36db8 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs044",
+   "type": "authority",
+   "difficulty": "medium",
+   "query": "Kan en kommun få bestämma ordningsreglerna i sin egen hamn?",
+   "source": "SFS 1993:1617 3 kap. 10 § — Ordningslag (1993:1617)",
+   "answer_identifiers": [
+    "SFS 1993:1617 3 kap. 10 §"
+   ],
+   "answer_documents": [
+    "1993:1617"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk d0c037cf0cb9f1f3c44bc0871462e9c9 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs045",
+   "type": "authority",
+   "difficulty": "medium",
+   "query": "Vilken myndighet får bestämma om sterilitet för tatueringsfärg?",
+   "source": "SFS 2012:503 9 § — Förordning (2012:503) om tatueringsfärger",
+   "answer_identifiers": [
+    "SFS 2012:503 9 §"
+   ],
+   "answer_documents": [
+    "2012:503"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 4c079154b0aa29c7e24f2a441d8e3137 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs046",
+   "type": "authority",
+   "difficulty": "medium",
+   "query": "Vem räknar fram vad kommunen ska betala när en färdigbehandlad patient ligger kvar på sjukhus?",
+   "source": "SFS 2017:617 1 § — Förordning (2017:617) om fastställande av belopp för vård av utskrivningsklara patienter",
+   "answer_identifiers": [
+    "SFS 2017:617 1 §"
+   ],
+   "answer_documents": [
+    "2017:617"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk 649f8c19d60cd95ad609118b72b56b6f of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs047",
+   "type": "multi_tier",
+   "difficulty": "medium",
+   "query": "Kan kommuner byta platser med varandra när nyanlända ska fördelas?",
+   "source": "SFS 2026:1330 6 § — Förordning (2026:1330) om bosättning för vissa nyanlända invandrare",
+   "answer_identifiers": [
+    "SFS 2026:1330 6 §"
+   ],
+   "answer_documents": [
+    "2026:1330"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk e4d652c11ea9bcc39fc3c7fea43b19f2 of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfs049",
+   "type": "multi_tier",
+   "difficulty": "medium",
+   "query": "Vem ska Skatteverket kontakta när det beskattar bränsle som skickats från ett annat EU-land?",
+   "source": "SFS 2022:181 5 § — Förordning (2022:181) om skatt på energi",
+   "answer_identifiers": [
+    "SFS 2022:181 5 §"
+   ],
+   "answer_documents": [
+    "2022:181"
+   ],
+   "label_chunks": 1,
+   "provenance": "drafted 2026-12-25 from chunk e5b035f8dc061306ed90d9a87f01c89c of se_sfs; machine-checked; NOT reviewed by a domain expert",
+   "holdout": false
+  },
+  {
+   "id": "sfso01",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Hur bakar jag ett surdegsbröd som inte blir för kompakt?",
+   "answer_chunks": [],
+   "source": "not answerable from se_sfs",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "sfso05",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Hur stickar man en raglantröja?",
+   "answer_chunks": [],
+   "source": "not answerable from se_sfs",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "sfso06",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Vilka blommor trivs bäst i skugga?",
+   "answer_chunks": [],
+   "source": "not answerable from se_sfs",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "sfso07",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Hur byter jag kedja på en mountainbike?",
+   "answer_chunks": [],
+   "source": "not answerable from se_sfs",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "sfso08",
+   "type": "out_of_domain",
+   "subtype": "foreign",
+   "difficulty": "hard",
+   "query": "Vilka regler gäller för skilsmässa i Brasilien?",
+   "answer_chunks": [],
+   "source": "not answerable from se_sfs",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "sfso09",
+   "type": "out_of_domain",
+   "subtype": "foreign",
+   "difficulty": "hard",
+   "query": "Hur hög är momsen i Schweiz?",
+   "answer_chunks": [],
+   "source": "not answerable from se_sfs",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "sfso11",
+   "type": "out_of_domain",
+   "subtype": "foreign",
+   "difficulty": "hard",
+   "query": "Vad säger sydkoreansk lag om övertid?",
+   "answer_chunks": [],
+   "source": "not answerable from se_sfs",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "sfso12",
+   "type": "out_of_domain",
+   "subtype": "foreign",
+   "difficulty": "hard",
+   "query": "Hur registrerar jag ett företag i Kenya?",
+   "answer_chunks": [],
+   "source": "not answerable from se_sfs",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  }
+ ]
+}

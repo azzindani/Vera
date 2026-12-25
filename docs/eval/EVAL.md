@@ -60,9 +60,15 @@ fusion measures itself: the first one reported 50.0% for an engine that delivere
 | `queries_uk_legislation.json` | UK | 117 | 16 | 49 | |
 | `queries_at_ris.json` | Austria | 130 | 16 | 52 | German |
 | `queries_us_fr.json` | US Federal Register | 98 | 16 | 28 | ✗ in `std_all` |
+| `queries_us_code.json` | United States Code | 53 | 12 | 20 | up to four clauses of one title; `std_new` |
+| `queries_se_sfs.json` | Sweden | 50 | 12 | 21 | Swedish; `std_new` |
+| `queries_fr_bofip.json` | France, tax commentary | 53 | 12 | 23 | French; `std_new` |
+| `queries_us_constitution.json` | US Constitution | 50 | 12 | 13 | written question first (`draft/by_label.py`); `std_new` |
+| `queries_eu_treaties.json` | EU treaties and Charter | 50 | 12 | 15 | written question first; `std_new` |
 
 `std_all` is the thirteen without `queries.json` and `queries_us_fr.json`: 1,897 questions, 236 off-topic. The 181
-**human questions** (`sets/human/`, `std_human`) are a person's situation in their own words: `HUMAN.md`.
+**human questions** (`sets/human/`, `std_human`) are a person's situation in their own words: `HUMAN.md`. 56 more, of the US Code, Sweden and the French tax
+commentary, are `std_new_human` (2026-12-25). Four off-topic questions about Swedish law ask about Denmark since Sweden is served.
 
 **How a set is made** (`dev_tools/eval/draft/`):
 
@@ -206,12 +212,12 @@ wait of 15 s, 52 at 2 s.
 
 ### Where the human misses are
 
-The 20 questions missed @25 as an agent asks (`floor51`):
+The 19 questions missed @25 as an agent asks (`real`):
 
 - **3 refused at the gate**: `eu_w01`, `eu_w05`, `eu_w09`. The floor reads the question alone, and a person's words can lie as far as 0.44
   from the nearest cluster. They are served when a rewording is sent as the query; the refusal's `hint` and rule 7 of the guide say so.
 - **8 answered first from another corpus**: `ca_w05`, `ca_w06`, `hk_w02`, `hk_w07`, `uk_w01`, `uk_w09`, `uk_w10`, `us_w02`.
-- **9 answered from their own**, the labelled provision deeper (`de_w09` 27, `tw_w03` 39, `id_w01` 45, `hk_w01` 58) or not in the
+- **8 answered from their own**, the labelled provision deeper (`tw_w03` 39, `id_w01` 45, `hk_w01` 58) or not in the
   pool (`eu_w04`, `fr_w01`, `fr_w08`, `hk_w11`, `uk_w13`).
 
 ### What each served setting was worth

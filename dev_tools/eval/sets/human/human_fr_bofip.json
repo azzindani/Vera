@@ -1,0 +1,234 @@
+{
+ "_README": [
+  "Human questions on fr_bofip, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "frt_w01",
+   "type": "human",
+   "query": "Nous vendons la maison où nous habitons à Limoges, achetée il y a quatre ans. Va-t-on payer de l'impôt sur le bénéfice ?",
+   "answer_identifiers": [
+    "BOI-RFPI-PVI-10-40-10, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "frt_w02",
+   "type": "human",
+   "query": "J'emploie une aide ménagère chez moi à Brest quelques heures par semaine. Quelle part de ce que je dépense puis-je récupérer sur mes impôts, et jusqu'à combien ?",
+   "answer_identifiers": [
+    "BOI-IR-RICI-150-20, § 1",
+    "BOI-IR-RICI-150-20, § 220",
+    "BOI-IR-RICI-150-20, § 120"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "frt_w03",
+   "type": "human",
+   "query": "Mon fils a 22 ans et fait un master à Poitiers. Peut-il encore figurer sur ma déclaration de revenus ?",
+   "answer_identifiers": [
+    "BOI-IR-LIQ-10-10-10-20, § 10"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "frt_w04",
+   "type": "human",
+   "query": "Je loue un studio vide à Angers pour 600 euros par mois. Existe-t-il une façon simple de déclarer ces loyers ?",
+   "answer_identifiers": [
+    "BOI-RFPI-DECLA-10, § 1",
+    "BOI-RFPI-DECLA-10, § 10",
+    "BOI-RFPI-DECLA-10, § 30",
+    "BOI-RFPI-DECLA-10, § 40"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 4,
+   "overlap": false
+  },
+  {
+   "id": "frt_w05",
+   "type": "human",
+   "query": "Je débute comme graphiste indépendante à Metz sans facturer de TVA. Puis-je récupérer celle que j'ai payée sur mon ordinateur ?",
+   "answer_identifiers": [
+    "BOI-TVA-DECLA-40-10-20, § 20"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "frt_w06",
+   "type": "human",
+   "query": "Ma petite société de menuiserie à Colmar fait 60 000 euros de bénéfice. Une partie est-elle taxée moins fort, et à quelles conditions ?",
+   "answer_identifiers": [
+    "BOI-IS-LIQ-20-10, § 1",
+    "BOI-IS-LIQ-20-10, § 10",
+    "BOI-IS-LIQ-20-10, § 30"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "frt_w07",
+   "type": "human",
+   "query": "J'ai donné 300 euros à une association qui restaure le patrimoine de mon village près de Cahors. Combien puis-je déduire ?",
+   "answer_identifiers": [
+    "BOI-IR-RICI-250, § 20"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "frt_w08",
+   "type": "human",
+   "query": "J'ai oublié d'envoyer ma déclaration et le centre des impôts de Dunkerque m'a mis en demeure il y a deux mois. Quelle pénalité m'attend ?",
+   "answer_identifiers": [
+    "BOI-CF-INF-10-20-10, § 20",
+    "BOI-CF-INF-10-20-10, § 90"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "frt_w09",
+   "type": "human",
+   "query": "J'habite à Chartres et travaille à soixante-dix kilomètres de là. Puis-je compter tout le trajet si je choisis les frais réels ?",
+   "answer_identifiers": [
+    "BOI-RSA-BASE-30-50-30-20, § 20",
+    "BOI-RSA-BASE-30-50-30-20, § 30",
+    "BOI-RSA-BASE-30-50-30-20, § 10"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "frt_w10",
+   "type": "human",
+   "query": "Avec notre appartement à Annecy et deux locations, nous possédons environ 1,5 million d'euros d'immobilier. Combien d'impôt sur la fortune cela fait-il ?",
+   "answer_identifiers": [
+    "BOI-PAT-IFI-40-10, § 10",
+    "BOI-PAT-IFI-40-10, § 20"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "frt_w11",
+   "type": "human",
+   "query": "J'ai revendu des bitcoins achetés en 2021, je vis à Perpignan. Comment ce gain est-il imposé ?",
+   "answer_identifiers": [
+    "BOI-RPPM-PVBMC-30-30, § 10",
+    "BOI-RPPM-PVBMC-30-30, § 15",
+    "BOI-RPPM-PVBMC-30, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 3,
+   "overlap": true
+  },
+  {
+   "id": "frt_w12",
+   "type": "human",
+   "query": "Un inspecteur vérifie la comptabilité de mon salon de coiffure à Troyes depuis des semaines. Combien de temps peut-il rester ?",
+   "answer_identifiers": [
+    "BOI-CF-PGR-20-30, § 1",
+    "BOI-CF-PGR-20-30, § 20"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "frt_w13",
+   "type": "human",
+   "query": "J'ouvre un camion de burgers à Bayonne. Quel taux de TVA pour des repas à manger tout de suite ?",
+   "answer_identifiers": [
+    "BOI-TVA-LIQ-30-10-10, § 320",
+    "BOI-TVA-LIQ-30-10-10, § 300"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "frt_w14",
+   "type": "human",
+   "query": "Je donne des cours de maths à domicile autour de Dijon, payée directement par les parents. Dois-je leur compter la TVA ?",
+   "answer_identifiers": [
+    "BOI-TVA-CHAMP-30-10-20-50, § 360"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "frt_w15",
+   "type": "human",
+   "query": "Un groupe coréen installe un laboratoire à Grenoble et y dépensera 12 millions d'euros de recherche par an. Quels justificatifs joindre à la demande de crédit d'impôt, et peut-on faire valider le projet à l'avance par l'administration ?",
+   "answer_identifiers": [
+    "BOI-BIC-RICI-10-10-60, § 80",
+    "BOI-BIC-RICI-10-10-60, § 85",
+    "BOI-SJ-RES-10-20-20-20, § 1",
+    "BOI-SJ-RES-10-20-20-20, § 5"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 4,
+   "label_provisions": 4,
+   "overlap": true
+  },
+  {
+   "id": "frt_w16",
+   "type": "human",
+   "query": "Je viens de voir une erreur dans mon avis d'imposition d'il y a deux ans, j'habite à Tarbes. Est-il trop tard pour réclamer ?",
+   "answer_identifiers": [
+    "BOI-CTX-PREA-10-30, § 1",
+    "BOI-CTX-PREA-10-30, § 120"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  }
+ ]
+}

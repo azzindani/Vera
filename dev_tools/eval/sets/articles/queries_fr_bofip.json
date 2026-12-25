@@ -1,0 +1,987 @@
+{
+  "_README": [
+    "A citation-labelled set on fr_bofip (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "bof001",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Que dit le BOI-TVA-DED-30-30-10 du logement gratuit des gardiens sur un chantier ?",
+      "source": "BOI-TVA-DED-30-30-10, § 10 — TVA - Exclusions du droit à déduction - Limitations concernant certains biens et services - Dépenses de logement",
+      "answer_identifiers": [
+        "BOI-TVA-DED-30-30-10, § 10"
+      ],
+      "answer_documents": [
+        "BOI-TVA-DED-30-30-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 245f72ca18287b45629a60098ddd32b2 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof002",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Quand le service doit-il saisir la commission selon le BOI-CF-CMSS-20-30 ?",
+      "source": "BOI-CF-CMSS-20-30, § 180 — CF - Commissions administratives des impôts - Saisine de la commission départementale des impôts directs et des taxes sur le chiffre d'affaires",
+      "answer_identifiers": [
+        "BOI-CF-CMSS-20-30, § 180"
+      ],
+      "answer_documents": [
+        "BOI-CF-CMSS-20-30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk a6b48bb80a20d9336d9112787fef6bf8 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof003",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Que doit indiquer la facture d'une vente aux enchères d'après le BOI-TVA-SECT-90-80 ?",
+      "source": "BOI-TVA-SECT-90-80, § 30 — TVA - Régimes sectoriels - Biens d'occasion, œuvres d'art, objets de collection ou d'antiquités - Obligations des redevables",
+      "answer_identifiers": [
+        "BOI-TVA-SECT-90-80, § 30"
+      ],
+      "answer_documents": [
+        "BOI-TVA-SECT-90-80"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk ba0ec16bb1952593f4266cce391f173c of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof004",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "À quels droits d'auteur s'applique la franchise décrite au BOI-TVA-DECLA-40-30 ?",
+      "source": "BOI-TVA-DECLA-40-30, § 170 — TVA - Régimes d’imposition et obligations déclaratives et comptables - Franchise de taxe - Franchise en base accordée aux auteurs d’œuvres de l’esprit et aux artistes",
+      "answer_identifiers": [
+        "BOI-TVA-DECLA-40-30, § 170"
+      ],
+      "answer_documents": [
+        "BOI-TVA-DECLA-40-30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk b9a9db6e094334624b2b254e8006c054 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof005",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Quels navires de croisière ouvrent droit à la réduction d'impôt du BOI-BIC-RICI-20-10-10-20 ?",
+      "source": "BOI-BIC-RICI-20-10-10-20, § 430 — BIC - Réductions et crédits d’impôt - Réduction d’impôt pour investissements réalisés en outre-mer - Champ d’application - Nature et localisation des investissements éligibles",
+      "answer_identifiers": [
+        "BOI-BIC-RICI-20-10-10-20, § 430"
+      ],
+      "answer_documents": [
+        "BOI-BIC-RICI-20-10-10-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk d4204ee3c959624c472ebaa8ed93dad0 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof006",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Qui peut devenir associé d'une société coopérative maritime selon le BOI-IS-CHAMP-30-10-20-10 ?",
+      "source": "BOI-IS-CHAMP-30-10-20-10, § 400 — IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives artisanales, maritimes, de transport fluvial et d'entreprises de transport - Champ d'application de l'exonération",
+      "answer_identifiers": [
+        "BOI-IS-CHAMP-30-10-20-10, § 400"
+      ],
+      "answer_documents": [
+        "BOI-IS-CHAMP-30-10-20-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 41afc0913b156714531a4210e92ea528 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof007",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Un artisan qui se déplace chez ses clients peut-il profiter des avantages d'une zone franche urbaine ?",
+      "source": "BOI-BIC-CHAMP-80-10-20-20, § 200 — BIC - Champ d'application et territorialité - Exonérations – Entreprises ou activités implantées dans les zones franches urbaines (ZFU) de première et deuxième générations - Conditions liées à l'implantation de l'activité",
+      "answer_identifiers": [
+        "BOI-BIC-CHAMP-80-10-20-20, § 200"
+      ],
+      "answer_documents": [
+        "BOI-BIC-CHAMP-80-10-20-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk fb23fb11f1d9b88d91f3cb558393af4f of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof008",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "À partir de quelle part des voix une coopérative agricole est-elle réputée contrôler une société ?",
+      "source": "BOI-IS-CHAMP-30-10-10-40, § 130 — IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives agricoles et leurs unions - Opérations réalisées au profit des sociétés dans lesquelles elles détiennent des participations, et relations avec les sociétés d'intérêt agricole (SICA)",
+      "answer_identifiers": [
+        "BOI-IS-CHAMP-30-10-10-40, § 130"
+      ],
+      "answer_documents": [
+        "BOI-IS-CHAMP-30-10-10-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk b882aa1010ef529215fb65041ad9cfcc of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof009",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Quel barème du malus au poids s'applique à une voiture d'occasion importée ?",
+      "source": "BOI-AIS-MOB-10-20-40, § 300 — AIS - Mobilités - Taxes sur les déplacements routiers - Taxes sur l’immatriculation des véhicules - Taxes sur les véhicules de tourisme",
+      "answer_identifiers": [
+        "BOI-AIS-MOB-10-20-40, § 300"
+      ],
+      "answer_documents": [
+        "BOI-AIS-MOB-10-20-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 9dfacebe6f4febf4939839eb2f388b56 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof010",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Une entreprise étrangère sans bureau en France peut-elle faire bénéficier ses salariés du régime des impatriés ?",
+      "source": "BOI-RSA-GEO-40-10-10, § 100 — RSA - Exonération et régimes territoriaux - Salariés « impatriés » - Régime spécial d’imposition - Champ d’application",
+      "answer_identifiers": [
+        "BOI-RSA-GEO-40-10-10, § 100"
+      ],
+      "answer_documents": [
+        "BOI-RSA-GEO-40-10-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 0b473eb2e429fb92790ddae36c897803 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof011",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Un seul de nos établissements est exonéré de CFE : que devient la CVAE ?",
+      "source": "BOI-CVAE-CHAMP-20-10, § 120 — CVAE - Champ d’application - Entreprises bénéficiant d’une exonération ou d’un abattement facultatif - Dispositions communes à tous les dispositifs d’exonération ou d’abattement facultatif",
+      "answer_identifiers": [
+        "BOI-CVAE-CHAMP-20-10, § 120"
+      ],
+      "answer_documents": [
+        "BOI-CVAE-CHAMP-20-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk ce07e5dd3b3bed4f538f484fa4462611 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof012",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Un logement loué comme résidence de vacances compte-t-il comme habitation principale du locataire ?",
+      "source": "BOI-ENR-DMTG-10-20-30-110, § 80 — ENR - Mutations à titre gratuit de meubles ou d'immeubles - Successions - Champ d'application des droits de mutation par décès - Exonérations en raison de la nature des biens transmis - Première transmission à titre gratuit de logements anciens acquis entre le 1er août 1995 et le 31 décembre 1996 et donnés en location",
+      "answer_identifiers": [
+        "BOI-ENR-DMTG-10-20-30-110, § 80"
+      ],
+      "answer_documents": [
+        "BOI-ENR-DMTG-10-20-30-110"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 81e10f5aa837ae884a3b1a8dbb4f7827 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof013",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Un petit commerce hors galerie marchande : quelles exonérations de taxe foncière passent avant l'abattement ?",
+      "source": "BOI-IF-TFB-20-30-70, § 170 — IF - Taxe foncière sur les propriétés bâties - Base d'imposition - Abattements spéciaux - Boutiques et magasins situés hors d'un ensemble commercial et dont la surface principale est inférieure à 400 m2",
+      "answer_identifiers": [
+        "BOI-IF-TFB-20-30-70, § 170"
+      ],
+      "answer_documents": [
+        "BOI-IF-TFB-20-30-70"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk eb7a0f3ccdef82bb0ac494b4ef42ed52 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof014",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Comment traiter pour la TVA des marchandises envoyées de métropole vers La Réunion ?",
+      "source": "BOI-TVA-CHAMP-20-65, § 90 — TVA - Champ d'application et territorialité - Territorialité - Lieu des importations",
+      "answer_identifiers": [
+        "BOI-TVA-CHAMP-20-65, § 90"
+      ],
+      "answer_documents": [
+        "BOI-TVA-CHAMP-20-65"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk bba1a9a2b3e572206276691ad30ec93e of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof015",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Comment amortir un bien dont le prix d'achat dépend d'un événement futur ?",
+      "source": "BOI-BIC-AMT-10-30-30-10, § 190 — BIC - Amortissements - Règles de déduction - Base de l'amortissement - Biens n'ayant fait l'objet d'aucune réévaluation - Biens acquis à titre onéreux",
+      "answer_identifiers": [
+        "BOI-BIC-AMT-10-30-30-10, § 190"
+      ],
+      "answer_documents": [
+        "BOI-BIC-AMT-10-30-30-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk c556daf389db52ef66a978503edffa31 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof016",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Quel chiffre d'affaires une société mère retient-elle pour la CFE dans un groupe intégré ?",
+      "source": "BOI-IF-CFE-10-30-50-10, § 220 — IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville - Zones urbaines sensibles et quartiers prioritaires de la politique de la ville",
+      "answer_identifiers": [
+        "BOI-IF-CFE-10-30-50-10, § 220"
+      ],
+      "answer_documents": [
+        "BOI-IF-CFE-10-30-50-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk f8d9d6374d5050f1b6aa34ee7413dea2 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof017",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "D'où doit partir un colis vendu en ligne à un particulier d'un autre pays européen pour être une vente à distance ?",
+      "source": "BOI-TVA-CHAMP-10-10-40-60, § 30 — TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Opérations concernées - Cas particulier des livraisons du commerce électronique",
+      "answer_identifiers": [
+        "BOI-TVA-CHAMP-10-10-40-60, § 30"
+      ],
+      "answer_documents": [
+        "BOI-TVA-CHAMP-10-10-40-60"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 8567601022b0906e139d7ae16d21c3de of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof018",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Peut-on contrôler une société sans détenir plus de la moitié des voix, au sens de la CFE ?",
+      "source": "BOI-IF-CFE-20-20-20-20, § 86 — IF - Cotisation foncière des entreprises - Base d'imposition - Valeur locative plancher",
+      "answer_identifiers": [
+        "BOI-IF-CFE-20-20-20-20, § 86"
+      ],
+      "answer_documents": [
+        "BOI-IF-CFE-20-20-20-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk ae43047b8639ad17a8eeba8c7cb81d00 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof019",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Quelle part de son actif une holding doit-elle placer en titres éligibles pour respecter la condition d'exclusivité ?",
+      "source": "BOI-IS-BASE-60-20-40-20, § 420 — IS - Base d'imposition – Dispositifs particuliers –Règles spécifiques aux fonds communs de placement dans l'innovation (FCPI) créés à compter du 1er janvier ou avant le 1er janvier 2002 en cas d'option pour le nouveau régime",
+      "answer_identifiers": [
+        "BOI-IS-BASE-60-20-40-20, § 420"
+      ],
+      "answer_documents": [
+        "BOI-IS-BASE-60-20-40-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 42ab48080e340b3f3979f9a7be623c11 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof020",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Un agriculteur peut-il changer la date de fin de son exercice, et avec quel effet sur la TVA ?",
+      "source": "BOI-TVA-SECT-80-20-20, § 40 — TVA - Régimes sectoriels - Agriculture - Option pour l'imposition à la TVA d'après le régime simplifié de l'agriculture (RSA) - Caractéristiques de l'option pour une déclaration selon l’exercice comptable pour les exploitants agricoles relevant du RSA",
+      "answer_identifiers": [
+        "BOI-TVA-SECT-80-20-20, § 40"
+      ],
+      "answer_documents": [
+        "BOI-TVA-SECT-80-20-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk f73fbb3d66e98bb4168fc75fafbf894c of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof021",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Une charge purement fictive peut-elle être déduite du bénéfice ?",
+      "source": "BOI-BIC-CHG-10-20-20, § 20 — BIC - Frais et charges - Conditions générales de déduction - Charges effectives et justifiées - Justification des frais et charges",
+      "answer_identifiers": [
+        "BOI-BIC-CHG-10-20-20, § 20"
+      ],
+      "answer_documents": [
+        "BOI-BIC-CHG-10-20-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk b0e6954bb18f3ce921e865033cc2b88e of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof022",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Comment sont imposés les dividendes et intérêts que touche une association ?",
+      "source": "BOI-ANNX-000167 — ANNEXE - IS - Régime fiscal applicable aux différentes catégories de revenus de capitaux mobiliers perçus par des organismes sans but lucratif et par les caisses de retraite et de prévoyance",
+      "answer_identifiers": [
+        "BOI-ANNX-000167"
+      ],
+      "answer_documents": [
+        "BOI-ANNX-000167"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-25 from chunk 372391286f1a91c5975a885b08321fce of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof023",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Quel est le taux de réduction d'impôt pour un investissement outre-mer rétrocédé à 56 % ?",
+      "source": "BOI-BIC-RICI-20-10-20-20, § 80 — BIC - Réductions et crédits d’impôt - Réduction d’impôt pour investissements réalisés en outre-mer - Modalités d’application - Montant de la réduction d’impôt",
+      "answer_identifiers": [
+        "BOI-BIC-RICI-20-10-20-20, § 80"
+      ],
+      "answer_documents": [
+        "BOI-BIC-RICI-20-10-20-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 91b22ac0242eab0a97251d2d89d253c0 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof024",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Quand je paie une partie de mon impôt en retard, la somme va-t-elle d'abord à la majoration ?",
+      "source": "BOI-REC-PART-10-40, § 240 — REC - Mise en recouvrement et paiement des impôts des particuliers - Impositions établies par voie de rôle - Sanctions encourues en cas de non-respect des dates et des modalités légales de paiement",
+      "answer_identifiers": [
+        "BOI-REC-PART-10-40, § 240"
+      ],
+      "answer_documents": [
+        "BOI-REC-PART-10-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 06d6f349dd21d47ad3be83f039b20fd0 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof025",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Combien de temps l'administration a-t-elle pour répondre à la question d'un organisme de gestion agréé ?",
+      "source": "BOI-DJC-OA-20-40-10, § 40 — DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Rôle de l'administration - Mission d'assistance exercée par l'administration fiscale auprès des organismes agréés",
+      "answer_identifiers": [
+        "BOI-DJC-OA-20-40-10, § 40"
+      ],
+      "answer_documents": [
+        "BOI-DJC-OA-20-40-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk bcdf0cfbfce8b87a6dc7a77e1a350ace of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof026",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Le fisc peut-il faire bloquer mes biens avant même la fin du contrôle ?",
+      "source": "BOI-REC-GAR-20-10-10, § 50 — REC – Sûretés et garanties du recouvrement – Mesures conservatoires prises par les comptables de la DGFIP",
+      "answer_identifiers": [
+        "BOI-REC-GAR-20-10-10, § 50"
+      ],
+      "answer_documents": [
+        "BOI-REC-GAR-20-10-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 3b27288449aa056ccf034bf0a7a54829 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof027",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Qu'est-ce qu'un véhicule d'investissement immobilier pour l'impôt minimum mondial ?",
+      "source": "BOI-IMG-DEF, § 700 — IMG - Définitions",
+      "answer_identifiers": [
+        "BOI-IMG-DEF, § 700"
+      ],
+      "answer_documents": [
+        "BOI-IMG-DEF"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk e6bd537bb7ac4cbd3ee3d6788895aa6f of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof028",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Que se passe-t-il si je cesse de louer trop tôt un logement pour lequel j'ai déduit un amortissement ?",
+      "source": "BOI-RFPI-SPEC-20-20-40, § 170 — RFPI - Revenus fonciers – Déduction au titre de l'amortissement « Robien » - Conséquences sur le régime fiscal du bailleur et cas de remise en cause de l'avantage fiscal",
+      "answer_identifiers": [
+        "BOI-RFPI-SPEC-20-20-40, § 170"
+      ],
+      "answer_documents": [
+        "BOI-RFPI-SPEC-20-20-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 1a5a3ae7e8001761034ea817206273f8 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof029",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Comment prouver que des déchets triés échappent à la taxe sur les activités polluantes ?",
+      "source": "BOI-TCA-POLL-40-10-20, § 150 — TCA - Taxe générale sur les activités polluantes - Déchets - Champ d’application - Exemptions",
+      "answer_identifiers": [
+        "BOI-TCA-POLL-40-10-20, § 150"
+      ],
+      "answer_documents": [
+        "BOI-TCA-POLL-40-10-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 4c70b5e76346fcfb5690060b72373811 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof030",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Un commerçant qui cultive aussi un peu de terre déclare-t-il ces revenus avec son commerce ?",
+      "source": "BOI-BA-BASE-20-30-40-10, § 390 — BA - Base d'imposition - Régimes réels d'imposition - Frais et charges - Charges de personnel - Rémunérations et cotisations sociales obligatoires",
+      "answer_identifiers": [
+        "BOI-BA-BASE-20-30-40-10, § 390"
+      ],
+      "answer_documents": [
+        "BOI-BA-BASE-20-30-40-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk c2143b5b2bd9f7d27351835ad16a20ac of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof031",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "J'utilise ma voiture pour le travail et pour la famille : comment appliquer le barème kilométrique ?",
+      "source": "BOI-RSA-BASE-30-50-30-20, § 440 — RSA - Base d'imposition des traitements, salaires et revenus assimilés - Charges déductibles du revenu brut - Dépenses professionnelles des salariés - Déduction des frais réels - Frais de déplacement et frais de repas",
+      "answer_identifiers": [
+        "BOI-RSA-BASE-30-50-30-20, § 440"
+      ],
+      "answer_documents": [
+        "BOI-RSA-BASE-30-50-30-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 03a8c3d46930d2a767fca906d62dd753 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof032",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Les services de médecine du travail communs à plusieurs entreprises sont-ils soumis à la TVA ?",
+      "source": "BOI-TVA-CHAMP-10-10-60-50, § 580 — TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Autres activités libérales",
+      "answer_identifiers": [
+        "BOI-TVA-CHAMP-10-10-60-50, § 580"
+      ],
+      "answer_documents": [
+        "BOI-TVA-CHAMP-10-10-60-50"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 95edce35bef638f414c9170240535413 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof033",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Quel est le régime fiscal de plusieurs personnes qui possèdent ensemble un cheval de course ?",
+      "source": "BOI-BIC-CHAMP-70-20-80, § 10 — BIC - Champ d'application - Personnes imposables - Sociétés de personnes et assimilées - Copropriétés de navires de commerce, de cheval de course ou d'étalon",
+      "answer_identifiers": [
+        "BOI-BIC-CHAMP-70-20-80, § 10"
+      ],
+      "answer_documents": [
+        "BOI-BIC-CHAMP-70-20-80"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk bd2aefbb90cb86cfd478c5ac5947258d of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof034",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Qui doit déposer un état récapitulatif dans une opération triangulaire ?",
+      "source": "BOI-TVA-DECLA-20-20-40, § 55 — TVA - Régimes d'imposition et obligations déclaratives et comptables - Obligations et formalités déclaratives - Déclaration des opérations réalisées et paiement de l'impôt - États récapitulatifs des clients et déclaration européenne de services entre États membres de l'Union européenne",
+      "answer_identifiers": [
+        "BOI-TVA-DECLA-20-20-40, § 55"
+      ],
+      "answer_documents": [
+        "BOI-TVA-DECLA-20-20-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 5b9600954e378dcb551ed2cbd885c92f of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof035",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Louer des logements meublés à une association exonérée dispense-t-il de TVA ?",
+      "source": "BOI-TVA-CHAMP-10-10-50-20, § 150 — TVA - Champ d’application et territorialité - Opérations imposables en raison de leur nature - Prestations d’hébergement hôtelières et parahôtelières et locations meublées à usage d’habitation",
+      "answer_identifiers": [
+        "BOI-TVA-CHAMP-10-10-50-20, § 150"
+      ],
+      "answer_documents": [
+        "BOI-TVA-CHAMP-10-10-50-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 14d1ed935778cd306eeaedecc7eb4d6b of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof036",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Je vis à l'étranger : suis-je exonéré comme un résident quand je vends mon ancien logement ?",
+      "source": "BOI-RFPI-PVINR-10-20, § 200 — RFPI - Prélèvement sur les plus-values immobilières des non-résidents - Champ d'application - Immeubles ou droits concernés",
+      "answer_identifiers": [
+        "BOI-RFPI-PVINR-10-20, § 200"
+      ],
+      "answer_documents": [
+        "BOI-RFPI-PVINR-10-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 4ae3bb0160208cb3f9056ad19e8dd5e6 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof037",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Une commune en zone de développement prioritaire peut-elle exonérer aussi l'autre moitié de la CFE d'une entreprise nouvelle ?",
+      "source": "BOI-IF-CFE-10-30-47, § 30 — IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit et facultative temporaires accordées pour les entreprises créées dans les zones de développement prioritaire",
+      "answer_identifiers": [
+        "BOI-IF-CFE-10-30-47, § 30"
+      ],
+      "answer_documents": [
+        "BOI-IF-CFE-10-30-47"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 4346885fbac8fcd95189de2c6b611e10 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof038",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "À partir de quand mes dettes d'impôt peuvent-elles être inscrites au greffe et rendues publiques ?",
+      "source": "BOI-REC-GAR-10-10-30-10, § 210 — REC - Sûretés et garanties du recouvrement - Sûretés réelles - Privilèges - Publicité du privilège du Trésor - Champ d'application",
+      "answer_identifiers": [
+        "BOI-REC-GAR-10-10-30-10, § 210"
+      ],
+      "answer_documents": [
+        "BOI-REC-GAR-10-10-30-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk a30b752fd63b7fc61cb8ffdff59f845b of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof039",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Quelle amende risque une holding qui n'informe pas les souscripteurs avant qu'ils investissent ?",
+      "source": "BOI-IR-RICI-90-40, § 90 — IR - Réductions d’impôt au titre des souscriptions en numéraire au capital de petites et moyennes entreprises (RI Madelin) - Obligations déclaratives des sociétés et des souscripteurs",
+      "answer_identifiers": [
+        "BOI-IR-RICI-90-40, § 90"
+      ],
+      "answer_documents": [
+        "BOI-IR-RICI-90-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 562e93918e881c791a6ff78a61a63386 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof040",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Le public peut-il assister au délibéré du tribunal administratif ?",
+      "source": "BOI-CTX-ADM-20-40, § 130 — CTX – Contentieux de l'assiette de l'impôt – Procédure devant la cour administrative d'appel – Jugement de l'affaire",
+      "answer_identifiers": [
+        "BOI-CTX-ADM-20-40, § 130"
+      ],
+      "answer_documents": [
+        "BOI-CTX-ADM-20-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 324afe1aecd7944f244e5d7825d08b48 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof041",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Que risque une entreprise qui oublie de retenir l'impôt à la source sur une somme versée à l'étranger ?",
+      "source": "BOI-CF-INF-20-10-20, § 40 — CF - Infractions et pénalités particulières aux impôts directs et taxes assimilées - Amendes fiscales",
+      "answer_identifiers": [
+        "BOI-CF-INF-20-10-20, § 40"
+      ],
+      "answer_documents": [
+        "BOI-CF-INF-20-10-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 99713ad5eaa9579d5e4cf8b2313c06ac of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof042",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Dans quels cas une facture inexacte pour une borne de recharge de voiture électrique entraîne-t-elle une amende ?",
+      "source": "BOI-IR-RICI-285, § 460 — IR - Crédit d'impôt pour l'acquisition et la pose d'un système de charge pour véhicule électrique (CIBRE)",
+      "answer_identifiers": [
+        "BOI-IR-RICI-285, § 460"
+      ],
+      "answer_documents": [
+        "BOI-IR-RICI-285"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 743140bb7e810cacc7dfe9863418dcda of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof043",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Un petit-enfant peut-il prendre la place de son parent décédé pour calculer les droits de donation ?",
+      "source": "BOI-ENR-DMTG-20-30-20-10, § 40 — ENR – Mutations à titre gratuit – Donations - Assiette, liquidation, paiement des droits et obligations des redevables - Liquidation et paiement des droits - Taxation de la part de chaque ayant droit",
+      "answer_identifiers": [
+        "BOI-ENR-DMTG-20-30-20-10, § 40"
+      ],
+      "answer_documents": [
+        "BOI-ENR-DMTG-20-30-20-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk cff6fdb24e0c534117f9f06ae7c86f68 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof044",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Quelle valeur retenir pour la TVA d'une saillie vendue « poulain vivant » ?",
+      "source": "BOI-TVA-SECT-80-10-30-40, § 130 — TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Activités hippiques - Régime applicable aux copropriétés et syndicats d’étalons",
+      "answer_identifiers": [
+        "BOI-TVA-SECT-80-10-30-40, § 130"
+      ],
+      "answer_documents": [
+        "BOI-TVA-SECT-80-10-30-40"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk ad1e5b0c4ca7ddb1b6476eb5df94f9f9 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof045",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Changer de régime matrimonial fait-il perdre le paiement différé des droits de succession ?",
+      "source": "BOI-ENR-DG-50-20-30, § 225 — ENR - Dispositions générales - Paiement des droits - Exceptions au paiement immédiat - Dispositions particulières",
+      "answer_identifiers": [
+        "BOI-ENR-DG-50-20-30, § 225"
+      ],
+      "answer_documents": [
+        "BOI-ENR-DG-50-20-30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 834745f8400178ad81ca8f8fad949483 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof046",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Comment calculer le total du bilan pour être reconnue jeune entreprise innovante ?",
+      "source": "BOI-BIC-CHAMP-80-20-20-10, § 140 — BIC - Champ d’application et territorialité - Exonérations - Entreprises exerçant une activité particulière - Jeunes entreprises innovantes, jeunes entreprises universitaires, jeunes entreprises de croissance et jeunes entreprises d’innovation à impact - Conditions d’éligibilité",
+      "answer_identifiers": [
+        "BOI-BIC-CHAMP-80-20-20-10, § 140"
+      ],
+      "answer_documents": [
+        "BOI-BIC-CHAMP-80-20-20-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk fdb8b16e7f85d60e331d8fab6e1d4a64 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof047",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Un pêcheur payé à la part est-il exonéré sur ce qu'il gagne en haute mer ?",
+      "source": "BOI-RSA-CHAMP-10-40-20, § 130 — RSA - Champ d'application – Définition des revenus imposables - Revenus considérés comme des salaires par le code général des impôts - Rémunérations « à la part » des artisans pêcheurs et des pêcheurs associés embarqués d'une société de pêche artisanale",
+      "answer_identifiers": [
+        "BOI-RSA-CHAMP-10-40-20, § 130"
+      ],
+      "answer_documents": [
+        "BOI-RSA-CHAMP-10-40-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 64aae756b14ffa7e7c1071c40d8ad68c of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof048",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Comment évaluer la voiture de société qu'un dirigeant utilise aussi le week-end ?",
+      "source": "BOI-RSA-BASE-20-20, § 280 — RSA - Base d'imposition des traitements, salaires et revenus assimilés - Détermination du revenu brut - Évaluation des avantages en nature",
+      "answer_identifiers": [
+        "BOI-RSA-BASE-20-20, § 280"
+      ],
+      "answer_documents": [
+        "BOI-RSA-BASE-20-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 68b8219f60ff187447abe464767c4399 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof049",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Je m'installe en France : mes biens à l'étranger comptent-ils tout de suite pour l'impôt sur la fortune immobilière ?",
+      "source": "BOI-PAT-IFI-10-20-20, § 110 — PAT - IFI - Champ d'application - Personnes imposables - Personnes physiques domiciliées en France",
+      "answer_identifiers": [
+        "BOI-PAT-IFI-10-20-20, § 110"
+      ],
+      "answer_documents": [
+        "BOI-PAT-IFI-10-20-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 533d03613eec437f74a6361c31754739 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof050",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Quelles dépenses refacturées à un client ne peuvent jamais être traitées comme des débours ?",
+      "source": "BOI-TVA-BASE-10-10-30, § 290 — TVA - Base d'imposition - Règles applicables à l'ensemble des opérations imposables - Éléments divers exclus de la base d'imposition",
+      "answer_identifiers": [
+        "BOI-TVA-BASE-10-10-30, § 290"
+      ],
+      "answer_documents": [
+        "BOI-TVA-BASE-10-10-30"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 15c5d45a2bb990abb2133082a7c752e7 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof051",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Que perd une entreprise qui demande trop tard son exonération de CFE après une reprise ?",
+      "source": "BOI-IF-CFE-10-30-40-10, § 300 — IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de l'aménagement du territoire - Entreprises nouvelles (CGI, art. 1464 B et CGI, art. 1464 C)",
+      "answer_identifiers": [
+        "BOI-IF-CFE-10-30-40-10, § 300"
+      ],
+      "answer_documents": [
+        "BOI-IF-CFE-10-30-40-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk d1f94eff15ee78055298bf5fcc76cbee of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "bof052",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Quand le silence de la mairie vaut-il refus d'un permis de construire ?",
+      "source": "BOI-IF-TU-10-40-10, § 50 — IF - Taxes d’urbanisme - Taxe d’aménagement - Liquidation - Fait générateur et liquidation",
+      "answer_identifiers": [
+        "BOI-IF-TU-10-40-10, § 50"
+      ],
+      "answer_documents": [
+        "BOI-IF-TU-10-40-10"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 1fdb97f5a79f748811232f3ae0cfdcb6 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bof053",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "Les travaux de mise en page d'un journal profitent-ils du taux réduit de TVA de la presse ?",
+      "source": "BOI-TVA-SECT-40-20-20, § 80 — TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux fournitures de biens et de services à la presse - Services fournis à la presse",
+      "answer_identifiers": [
+        "BOI-TVA-SECT-40-20-20, § 80"
+      ],
+      "answer_documents": [
+        "BOI-TVA-SECT-40-20-20"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-25 from chunk 57f90add3441ffc8c6475f2c65dbadd3 of fr_bofip; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "bofo01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Comment réussir une pâte feuilletée maison ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Quel est le meilleur moment pour tailler les rosiers ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Combien de joueurs compte une équipe de handball ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": true
+    },
+    {
+      "id": "bofo04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Comment apprendre le violon à quarante ans ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Pourquoi mon levain ne monte-t-il pas ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Quelle est la distance entre la Terre et Mars ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": true
+    },
+    {
+      "id": "bofo07",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Comment enlever une tache de cire sur une nappe ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo08",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "Quel est le taux de la TVA au Brésil ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo09",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "Comment déclare-t-on ses revenus en Australie ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo10",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "Quel impôt paie une société au Kenya ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo11",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "Y a-t-il un impôt sur les successions en Inde ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    },
+    {
+      "id": "bofo12",
+      "type": "out_of_domain",
+      "subtype": "foreign",
+      "difficulty": "hard",
+      "query": "Quelles sont les tranches de l'impôt sur le revenu en Corée du Sud ?",
+      "answer_chunks": [],
+      "source": "not answerable from fr_bofip",
+      "provenance": "written 2026-12-25",
+      "holdout": false
+    }
+  ]
+}

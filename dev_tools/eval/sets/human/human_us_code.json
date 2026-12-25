@@ -1,0 +1,274 @@
+{
+ "_README": [
+  "Human questions on us_code, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "usc_w01",
+   "type": "human",
+   "query": "We sold our house in Tulsa after living there six years and made a profit of about $300,000. Do my wife and I owe income tax on it?",
+   "answer_identifiers": [
+    "26 U.S.C. § 121"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w02",
+   "type": "human",
+   "query": "I run a small bakery in Duluth and my assistant works 50 hours most weeks. Do I have to pay her extra for the last ten?",
+   "answer_identifiers": [
+    "29 U.S.C. § 207"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w03",
+   "type": "human",
+   "query": "My mother in Spokane is dying and I want to stay with her for two months. Can I take time off without losing my job?",
+   "answer_identifiers": [
+    "29 U.S.C. § 2612",
+    "29 U.S.C. § 2614"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "usc_w04",
+   "type": "human",
+   "query": "The manager at the hotel in Savannah told me they don't promote women to night supervisor. Is that legal?",
+   "answer_identifiers": [
+    "42 U.S.C. § 2000e–2"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w05",
+   "type": "human",
+   "query": "A landlord in Toledo refused to rent to us once he heard we have three kids. Can he do that?",
+   "answer_identifiers": [
+    "42 U.S.C. § 3604"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w06",
+   "type": "human",
+   "query": "I use a wheelchair and applied for a desk job in Boise. They said adjusting the desk is too much trouble. What does the law require of them?",
+   "answer_identifiers": [
+    "42 U.S.C. § 12112",
+    "42 U.S.C. § 12111"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "usc_w07",
+   "type": "human",
+   "query": "I filed for bankruptcy in Memphis last week and the credit card company keeps calling. Don't they have to stop?",
+   "answer_identifiers": [
+    "11 U.S.C. § 362"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w08",
+   "type": "human",
+   "query": "Will my student loans go away if I go bankrupt here in Omaha?",
+   "answer_identifiers": [
+    "11 U.S.C. § 523"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w09",
+   "type": "human",
+   "query": "A collection agency calls me at my job in Fresno although I told them my boss does not allow it. Are they allowed to continue?",
+   "answer_identifiers": [
+    "15 U.S.C. § 1692c",
+    "15 U.S.C. § 1692k"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "usc_w10",
+   "type": "human",
+   "query": "There is a debt on my credit report that isn't mine. I live in Baton Rouge. What must the credit bureau do when I dispute it?",
+   "answer_identifiers": [
+    "15 U.S.C. § 1681i"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w11",
+   "type": "human",
+   "query": "My late aunt in Santa Fe wrote novels in the 1980s. How long do we, her heirs, hold the copyright?",
+   "answer_identifiers": [
+    "17 U.S.C. § 302"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w12",
+   "type": "human",
+   "query": "Can I use a two-minute clip of a film in a lesson I post online from my classroom in Akron?",
+   "answer_identifiers": [
+    "17 U.S.C. § 107"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w13",
+   "type": "human",
+   "query": "I got my green card five years ago and live in Tacoma. What do I need to become a citizen?",
+   "answer_identifiers": [
+    "8 U.S.C. § 1427",
+    "8 U.S.C. § 1423"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "usc_w14",
+   "type": "human",
+   "query": "I'd like to see the federal agency's records about the chemical plant near us in Beaumont. How long may they take to answer my request?",
+   "answer_identifiers": [
+    "5 U.S.C. § 552"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w15",
+   "type": "human",
+   "query": "I keep getting recorded sales calls on my cell phone in Lincoln. Can I sue the caller, and for how much?",
+   "answer_identifiers": [
+    "47 U.S.C. § 227"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w16",
+   "type": "human",
+   "query": "My ex-colleague in Raleigh logged into our company server with an old password and deleted files. Is that a federal crime?",
+   "answer_identifiers": [
+    "18 U.S.C. § 1030"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w17",
+   "type": "human",
+   "query": "I was convicted of a felony years ago in Knoxville. May I own a hunting rifle?",
+   "answer_identifiers": [
+    "18 U.S.C. § 922"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w18",
+   "type": "human",
+   "query": "I invented a folding ladder in my garage in Peoria and showed it at a fair last month. How long do I have to apply for a patent, and how long would it last?",
+   "answer_identifiers": [
+    "35 U.S.C. § 102",
+    "35 U.S.C. § 154"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "usc_w19",
+   "type": "human",
+   "query": "I forgot to file my tax return and live in Amarillo. What penalty will I have to pay?",
+   "answer_identifiers": [
+    "26 U.S.C. § 6651"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "usc_w20",
+   "type": "human",
+   "query": "A Danish pump maker wants to buy a competitor in Wichita. When must the merger be notified in advance, what makes a merger unlawful, and can the government stop a foreign purchase for security reasons?",
+   "answer_identifiers": [
+    "15 U.S.C. § 18a",
+    "15 U.S.C. § 18",
+    "50 U.S.C. § 4565"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 4,
+   "label_provisions": 3,
+   "overlap": true
+  }
+ ]
+}

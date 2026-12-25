@@ -2119,7 +2119,7 @@
       "type": "out_of_domain",
       "subtype": "other_jurisdiction",
       "difficulty": "hard",
-      "query": "Wie lange dauert der Elternurlaub in Schweden?",
+      "query": "Wie lange dauert der Elternurlaub in Dänemark?",
       "answer_chunks": [],
       "source": "not answerable from de_gii",
       "provenance": "written 2026-11-27",

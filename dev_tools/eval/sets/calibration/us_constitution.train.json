@@ -1,0 +1,587 @@
+{
+ "_README": [
+  "The training split (holdout: false) of queries_us_constitution.json."
+ ],
+ "queries": [
+  {
+   "id": "uc001",
+   "type": "conceptual",
+   "query": "Can the police search my house in Columbus without a warrant?",
+   "answer_identifiers": [
+    "U.S. Const. amend. IV"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc002",
+   "type": "conceptual",
+   "query": "Do I have to testify against myself in a criminal trial?",
+   "answer_identifiers": [
+    "U.S. Const. amend. V"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc003",
+   "type": "conceptual",
+   "query": "Can someone be tried twice for the same crime after being acquitted?",
+   "answer_identifiers": [
+    "U.S. Const. amend. V"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc005",
+   "type": "conceptual",
+   "query": "Am I entitled to a lawyer if I am charged with a crime?",
+   "answer_identifiers": [
+    "U.S. Const. amend. VI"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc006",
+   "type": "conceptual",
+   "query": "How soon must a criminal trial be held after charges are brought?",
+   "answer_identifiers": [
+    "U.S. Const. amend. VI"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc007",
+   "type": "conceptual",
+   "query": "When do I have a right to a jury in a civil lawsuit over money?",
+   "answer_identifiers": [
+    "U.S. Const. amend. VII"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc008",
+   "type": "conceptual",
+   "query": "Is there a constitutional limit on how high bail may be set?",
+   "answer_identifiers": [
+    "U.S. Const. amend. VIII"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc009",
+   "type": "conceptual",
+   "query": "Can the government punish someone for criticizing the President in a newspaper?",
+   "answer_identifiers": [
+    "U.S. Const. amend. I"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc010",
+   "type": "conceptual",
+   "query": "May a city ban a peaceful protest march outright?",
+   "answer_identifiers": [
+    "U.S. Const. amend. I"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc011",
+   "type": "conceptual",
+   "query": "Does the Constitution protect owning a gun?",
+   "answer_identifiers": [
+    "U.S. Const. amend. II"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc012",
+   "type": "conceptual",
+   "query": "Can the army make me house troops in my home during peacetime?",
+   "answer_identifiers": [
+    "U.S. Const. amend. III"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc013",
+   "type": "conceptual",
+   "query": "Which powers belong to the states rather than to Washington?",
+   "answer_identifiers": [
+    "U.S. Const. amend. X"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc014",
+   "type": "conceptual",
+   "query": "Do people have rights that the Constitution does not list?",
+   "answer_identifiers": [
+    "U.S. Const. amend. IX"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc016",
+   "type": "conceptual",
+   "query": "Which clause forbids a state from treating people unequally under its laws?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XIV, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc017",
+   "type": "conceptual",
+   "query": "Can an official who took part in a rebellion hold public office again?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XIV, § 3"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc018",
+   "type": "conceptual",
+   "query": "May anyone question whether the federal government will honor its debt?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XIV, § 4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc019",
+   "type": "conceptual",
+   "query": "Can prisoners be made to work without pay?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XIII, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc020",
+   "type": "conceptual",
+   "query": "What gives Congress the power to tax personal income?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XVI"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc021",
+   "type": "conceptual",
+   "query": "Who chooses a replacement when a Senate seat falls empty?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XVII"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc024",
+   "type": "conceptual",
+   "query": "What happens if the winner of the presidential election dies before taking office?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XX, § 3"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc025",
+   "type": "conceptual",
+   "query": "How was Prohibition ended?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XXI, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc027",
+   "type": "conceptual",
+   "query": "How many times may the same person be elected President?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XXII, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc029",
+   "type": "conceptual",
+   "query": "Can a state make people pay a fee before voting in a federal election?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XXIV, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc031",
+   "type": "conceptual",
+   "query": "How can the cabinet declare a President unable to do the job?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XXV, § 4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc033",
+   "type": "conceptual",
+   "query": "When does a pay raise that Congress votes for itself start to count?",
+   "answer_identifiers": [
+    "U.S. Const. amend. XXVII"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc034",
+   "type": "conceptual",
+   "query": "How old must you be to serve in the House of Representatives?",
+   "answer_identifiers": [
+    "U.S. Const. art. I, § 2"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc035",
+   "type": "conceptual",
+   "query": "Which chamber conducts impeachment trials, and what majority convicts?",
+   "answer_identifiers": [
+    "U.S. Const. art. I, § 3"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc038",
+   "type": "conceptual",
+   "query": "What lets Congress grant patents and copyrights?",
+   "answer_identifiers": [
+    "U.S. Const. art. I, § 8"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc040",
+   "type": "conceptual",
+   "query": "Can a state sign its own treaty with a foreign country?",
+   "answer_identifiers": [
+    "U.S. Const. art. I, § 10"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc041",
+   "type": "conceptual",
+   "query": "May someone born abroad to non-citizens become President?",
+   "answer_identifiers": [
+    "U.S. Const. art. II, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc043",
+   "type": "conceptual",
+   "query": "For what offenses can a President be removed from office?",
+   "answer_identifiers": [
+    "U.S. Const. art. II, § 4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc044",
+   "type": "conceptual",
+   "query": "How long do federal judges keep their positions?",
+   "answer_identifiers": [
+    "U.S. Const. art. III, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc045",
+   "type": "conceptual",
+   "query": "Which disputes can federal courts decide?",
+   "answer_identifiers": [
+    "U.S. Const. art. III, § 2"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc046",
+   "type": "conceptual",
+   "query": "How many witnesses are needed to convict someone of treason?",
+   "answer_identifiers": [
+    "U.S. Const. art. III, § 3"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc047",
+   "type": "conceptual",
+   "query": "Must Oregon recognize a court judgment from Texas?",
+   "answer_identifiers": [
+    "U.S. Const. art. IV, § 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc048",
+   "type": "conceptual",
+   "query": "What steps are needed to change the Constitution?",
+   "answer_identifiers": [
+    "U.S. Const. art. V"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uc050",
+   "type": "conceptual",
+   "query": "What does Article II, Section 3 of the Constitution require the President to report?",
+   "answer_identifiers": [
+    "U.S. Const. art. II, § 3"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-25 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "answer_documents": [
+    "U.S. Const."
+   ]
+  },
+  {
+   "id": "uco01",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How do I get red wine out of a wool carpet?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "uco04",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Which chess opening suits a beginner?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "uco06",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Why does my bicycle chain keep slipping?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "uco07",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Who painted the Night Watch?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "uco08",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "What does the constitution of Brazil say about indigenous lands?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "uco09",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Which article of India's constitution guarantees equality?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "uco10",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How is the president of Kenya removed from office?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "uco11",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "What does South Africa's bill of rights say about housing?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  },
+  {
+   "id": "uco12",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Can the governor-general of Australia dismiss a prime minister?",
+   "answer_chunks": [],
+   "source": "not answerable from us_constitution",
+   "provenance": "written 2026-12-25",
+   "holdout": false
+  }
+ ]
+}
