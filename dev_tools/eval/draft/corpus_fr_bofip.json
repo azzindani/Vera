@@ -1,0 +1,58 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on fr_bofip (sample_corpus.py). Markers are French, case-insensitive (Postgres ~*). One document is one publication; `multi_tier` samples its worked examples, the figures a taxpayer checks a case against.",
+  "corpus": "fr_bofip",
+  "seed": 20261225,
+  "min_chars": 200,
+  "strata": [
+    {
+      "types": "*",
+      "share": 1.0
+    }
+  ],
+  "types": {
+    "exact_ref": {
+      "marker": ".",
+      "n": 12
+    },
+    "conceptual": {
+      "marker": ".",
+      "n": 20
+    },
+    "definitional": {
+      "marker": "\\ms'entend(ent)? (de|des|du|comme)\\M|\\mon entend par\\M|\\mest considéré(e|s)? comme\\M|\\mdésigne\\M",
+      "n": 14
+    },
+    "numeric": {
+      "marker": "\\m[0-9]+ (jours|mois|ans|années)\\M|[0-9] ?%|\\m[0-9][0-9 ]* (€|euros)",
+      "n": 14
+    },
+    "procedural": {
+      "marker": "\\mdéclaration\\M|\\mformulaire\\M|\\mdemande\\M|\\mdélai\\M|\\mdoi(t|vent) être (déposée|adressée|souscrite)s?\\M",
+      "n": 14
+    },
+    "obligation": {
+      "marker": "\\m(est|sont) tenue?s? de\\M|\\mdoi(t|vent)\\M",
+      "n": 12
+    },
+    "exception": {
+      "marker": "\\mà l'exception\\M|\\mne s'applique(nt)? pas\\M|\\msauf\\M|\\mtoutefois\\M|\\mexonér",
+      "n": 12
+    },
+    "sanction": {
+      "marker": "\\mamende\\M|\\mmajoration\\M|\\mpénalité",
+      "n": 12
+    },
+    "authority": {
+      "marker": "\\m(l'administration|le service) (peut|admet|peut être)\\M|\\mil est admis\\M",
+      "n": 10
+    },
+    "multi_tier": {
+      "marker": "\\mexemple",
+      "n": 8
+    }
+  },
+  "pairs": {
+    "hard_negative": 10,
+    "underspecified": 6
+  }
+}

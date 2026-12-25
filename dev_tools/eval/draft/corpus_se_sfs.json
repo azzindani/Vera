@@ -1,0 +1,58 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on se_sfs (sample_corpus.py). Markers are Swedish, case-insensitive (Postgres ~*). Statutes and ordinances share one regulation_type (SFS), so there is one stratum.",
+  "corpus": "se_sfs",
+  "seed": 20261225,
+  "min_chars": 200,
+  "strata": [
+    {
+      "types": "*",
+      "share": 1.0
+    }
+  ],
+  "types": {
+    "exact_ref": {
+      "marker": ".",
+      "n": 12
+    },
+    "conceptual": {
+      "marker": ".",
+      "n": 20
+    },
+    "definitional": {
+      "marker": "\\mi denna (lag|förordning|balk) (avses|förstås)\\M|\\mmed .{3,60} avses\\M|\\mavses med\\M",
+      "n": 14
+    },
+    "numeric": {
+      "marker": "\\m([0-9]+|två|tre|fyra|sex|tio) (dagar|veckor|månader|år|timmar)\\M|procent|\\m[0-9][0-9 ]* kronor\\M|prisbasbelopp",
+      "n": 14
+    },
+    "procedural": {
+      "marker": "\\mansökan\\M|\\manmäl(an|as)\\M|\\möverklagas?\\M|\\mska (ges in|lämnas|anmälas)\\M|\\minom\\M",
+      "n": 14
+    },
+    "obligation": {
+      "marker": "\\m(är skyldig|är skyldiga|ska se till|skall se till|ska säkerställa)\\M",
+      "n": 12
+    },
+    "exception": {
+      "marker": "\\mundantag\\M|\\mgäller inte\\M|\\mom inte\\M|\\mdispens\\M",
+      "n": 12
+    },
+    "sanction": {
+      "marker": "\\mböter\\M|\\mfängelse\\M|\\mvite\\M|\\msanktionsavgift\\M|\\mdöms\\M",
+      "n": 12
+    },
+    "authority": {
+      "marker": "\\mregeringen (får|kan) (meddela|besluta)\\M|\\mbemyndigas?\\M|\\mfår meddela föreskrifter\\M",
+      "n": 10
+    },
+    "multi_tier": {
+      "marker": "\\m(lagen|förordningen|balken) \\([0-9]{4}:[0-9]+\\)",
+      "n": 8
+    }
+  },
+  "pairs": {
+    "hard_negative": 10,
+    "underspecified": 6
+  }
+}

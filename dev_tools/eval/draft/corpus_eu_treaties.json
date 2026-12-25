@@ -1,0 +1,39 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on eu_treaties (sample_corpus.py). Markers are English, case-insensitive (Postgres ~*). Few documents: the treaties, the Charter, the protocols and annexes.",
+  "corpus": "eu_treaties",
+  "seed": 20261225,
+  "min_chars": 120,
+  "per_document": 6,
+  "strata": [
+    {
+      "types": "*",
+      "share": 1.0
+    }
+  ],
+  "types": {
+    "exact_ref": {
+      "marker": ".",
+      "n": 8
+    },
+    "conceptual": {
+      "marker": ".",
+      "n": 24
+    },
+    "obligation": {
+      "marker": "\\mshall\\M",
+      "n": 10
+    },
+    "exception": {
+      "marker": "\\m(except|unless|shall not apply|without prejudice|notwithstanding)\\M",
+      "n": 10
+    },
+    "authority": {
+      "marker": "\\m(Commission|Council|European Parliament|Court of Justice) (may|shall)\\M",
+      "n": 10
+    }
+  },
+  "pairs": {
+    "hard_negative": 0,
+    "underspecified": 0
+  }
+}

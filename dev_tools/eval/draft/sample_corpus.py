@@ -15,8 +15,8 @@ one reads them from a config file, one per corpus, in that corpus's language:
 It writes one `<type>.json` per type: the clause a drafter turns into a question, with the
 citation (`identifier`) and the instrument number (`regulation_number`) the label names
 (`answer_identifiers`, `answer_documents`; `run.resolve_targets`). As in `sample.py`, one
-clause per document, a type is sampled only where its marker appears, and two types take
-more than one clause:
+clause per document (`"per_document": 4` for a corpus of few large ones, a title of the US
+Code), a type is sampled only where its marker appears, and two types take more than one clause:
 
 * `hard_negative`: a clause and its nearest neighbour in ANOTHER document (cosine distance
   0.02-0.12), so the question must discriminate between them.
@@ -36,7 +36,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
-import re
+from collections import Counter
 from pathlib import Path
 
 import psycopg
@@ -69,12 +69,14 @@ def candidates(conn, types, marker: str, limit: int, seed: int, min_chars: int) 
         return cur.fetchall()
 
 
-def take(rows, n: int, seen: set[str]) -> list[tuple]:
+def take(rows, n: int, seen: Counter[str], per_document: int = 1) -> list[tuple]:
+    """The first `n` rows, at most `per_document` of one document over the whole set, and
+    never one citation twice."""
     out = []
     for r in rows:
-        if r[1] in seen:
+        if seen[r[1]] >= per_document or seen[f"{r[1]} {r[2]}"]:
             continue
-        seen.add(r[1])
+        seen.update((r[1], f"{r[1]} {r[2]}"))
         out.append(r)
         if len(out) == n:
             break
@@ -140,14 +142,15 @@ def main() -> None:
     strata = [({"not": named} if s["types"] == "*" else s["types"], s["share"])
               for s in cfg["strata"]]
     args.out.mkdir(parents=True, exist_ok=True)
-    seen: set[str] = set()
+    per_document = cfg.get("per_document", 1)
+    seen: Counter[str] = Counter()
     with psycopg.connect(args.dsn) as conn:
         for name, t in cfg["types"].items():
             picked: list[tuple] = []
             for types, share in strata:
                 want = max(1, round(t["n"] * share))
                 rows = candidates(conn, types, t["marker"], 40 * want, seed, min_chars)
-                picked += take(rows, want, seen)
+                picked += take(rows, want, seen, per_document)
             rng.shuffle(picked)
             cases = [row_dict(r) for r in picked[: t["n"]]]
             (args.out / f"{name}.json").write_text(
@@ -161,16 +164,16 @@ def main() -> None:
             if len(hard) >= pairs.get("hard_negative", 0) and \
                len(under) >= pairs.get("underspecified", 0):
                 break
-            if r[1] in seen:
+            if seen[r[1]] >= per_document:
                 continue
             near = neighbours(conn, r)
             twins = [n for n in near if n[-1] < 0.03]
             other = next((n for n in near if 0.02 <= n[-1] <= 0.12), None)
             if len(twins) >= 3 and len(under) < pairs.get("underspecified", 0):
-                seen.add(r[1])
+                seen[r[1]] += 1
                 under.append({"clause": row_dict(r), "twins": [row_dict(n[:-1]) for n in twins]})
             elif other and len(hard) < pairs.get("hard_negative", 0):
-                seen.add(r[1])
+                seen[r[1]] += 1
                 hard.append({"clause": row_dict(r), "neighbour": row_dict(other[:-1]),
                              "distance": round(float(other[-1]), 4)})
         for name, cases in (("hard_negative", hard), ("underspecified", under)):
