@@ -39,8 +39,8 @@ MERGE        several domains → one reply: `dense` (by cosine), `ranks` or `gro
              top-k results, each with snippet, scores, domain and provenance
 ```
 
-**What it serves today:** database `std`, 26 domains, **10,875,795 chunks**, 5,440 clusters,
-157 GB (§6). One engine, one Postgres, one embedder.
+**What it serves today:** database `std`, 27 domains, **10,946,597 chunks**, 5,475 clusters,
+158 GB (§6). One engine, one Postgres, one embedder.
 
 ---
 
@@ -86,6 +86,10 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
   that, and the domains are ranked by their evidence: nearest chunk, plus lexical evidence × 0.05,
   plus 0.05 for the question's language, minus 0.75 × the domain's `baseline`, how near it lies to
   questions that are not its own (`EVAL.md` §3).
+- **A tiny collection is asked for its nearest chunk too** (`chunk_floor` in `DOMAINS_FILE`). A corpus of a few hundred chunks has one
+  cluster, whose centroid is the average of all it holds and lies near no question: the poll tax lay 0.377 from the US Constitution's and
+  0.621 from the amendment that forbids it. Where a domain states a `chunk_floor`, a chunk that near serves the question as well
+  (`us_constitution` 0.50, `eu_treaties` 0.54). ✗ For a big corpus: there the nearest chunk separates worse than the centroid.
 - **An agent's rewording helps to choose** (`DOMAIN_CHOICE`; `std` serves `both`). A person tells of a day at work; the agent's first
   rewording is worded as the law is, and lies nearer it. The domains are compared on the question and that rewording as one text, ✗ the
   rewording alone: it leaves out what the question names (`Canada`, `HHS`). Two things stay the question's own: whether to answer at all,
@@ -93,7 +97,11 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
   rewording the question chooses (`EVAL.md` §3).
 - **Partners are searched together** (`beside` in `DOMAINS_FILE`). A country's statutes and regulations can be two domains, and whichever
   lay nearer left the other unsearched: `us_code` and `us_cfr` bring each other, `us_fr` and `eu_treaties` bring the law they belong to,
-  `fr_bofip` the French codes. A partner comes past `DOMAINS_PER_QUERY`.
+  `fr_bofip` the French codes, `uk_hmrc` the UK Acts. A partner comes past `DOMAINS_PER_QUERY`.
+- **Guidance gives way to the law it explains** (`set_back` in `DOMAINS_FILE`). A tax authority's manual answers in plainer words than the
+  Act, lies nearer, and filled the first places. Where the law's best result lies within `DOMAIN_MARGIN` of the manual's, the merge takes
+  the manual's results 0.06 farther than they lie; where the manual is clearly nearer it alone holds the answer, and keeps its place.
+  Its treaty pages name every country, so naming the country a question asks about does not make it an answer (`names_countries`).
 - **Case law answers when asked for.** A domain with `when_named` (`fr_juri`, `eu_curia`) is left out
   unless the query names it ("jurisprudence", "Court of Justice"): judgments quote the statutes and
   would outrank them. Its gate is
@@ -201,12 +209,13 @@ domain runs `config/algorithms.rules.json`: every metadata weight 0, the structu
 | no_lovdata | Norway | 116,807 | 58 | 1.1 GB |
 | fr_bofip | France · official tax commentary | 95,092 | 48 | 0.9 GB |
 | hk_elegislation | Hong Kong | 93,523 | 47 | 0.9 GB |
+| uk_hmrc | United Kingdom · HMRC's manuals on tax | 70,802 | 35 | 0.9 GB |
 | us_code | United States Code | 53,274 | 27 | 0.7 GB |
 | fi_finlex | Finland | 47,244 | 24 | 0.4 GB |
 | fr_cnil | France · CNIL decisions | 14,675 | 7 | 0.3 GB |
 | eu_treaties | EU · treaties and Charter | 809 | 1 | 11 MB |
 | us_constitution | US Constitution | 102 | 1 | 4 MB |
-| **26 domains** | **15 jurisdictions** | **10,875,795** | **5,440** | **157 GB** |
+| **27 domains** | **15 jurisdictions** | **10,946,597** | **5,475** | **158 GB** |
 
 Counted from each schema's `chunks` and `clusters`; sizes are `pg_total_relation_size` of
 each schema's tables, and the total is `pg_database_size('std')`.

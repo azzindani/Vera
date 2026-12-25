@@ -158,8 +158,8 @@ with the embedder's `QUERY_CACHE=0` for a new question's cost (`load_test.py`).
 
 ## 6. Results · Vera alone, one search
 
-Served settings, 26 domains, 2026-12-26 (`eval_corpus.py std_human`, the command in `EVAL.md` §3). *As an agent asks*
-sends the question with the rewordings an agent wrote for it before Vera had answered (`beside`); *the
+Served settings, 27 domains, 2026-12-26 (`eval_corpus.py std_human`, the command in `EVAL.md` §3). *As an agent asks*
+sends the question with the rewordings an agent wrote for it before Vera had answered (`guide`); *the
 question alone* sends the person's words (`h1223fix`).
 
 | | n | as an agent asks @5/10/15/20/25 | the question alone |

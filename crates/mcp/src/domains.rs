@@ -72,6 +72,23 @@ pub(crate) struct Entry {
     /// Absent: 0, never corrected.
     #[serde(default)]
     pub(crate) baseline: Option<f32>,
+    /// How near this domain's nearest chunk must lie for its gate to serve a question that its
+    /// centroid does not (`pipeline::Config::chunk_floor`): for a collection of a few hundred
+    /// chunks, whose one centroid is the average of all it holds. Absent: the centroid alone.
+    #[serde(default)]
+    pub(crate) chunk_floor: Option<f32>,
+    /// How much farther than it lies each of this domain's results is taken when several
+    /// domains' lists are merged (`settle`), where another domain lies about as near. For
+    /// official guidance: it answers in plainer words than the law it explains, lies nearer,
+    /// and filled the first places (`EVAL.md` §3, 2026-12-26). The scores reported are
+    /// unchanged. Absent: 0.
+    #[serde(default)]
+    pub(crate) set_back: f32,
+    /// Its texts name other countries as a matter of course (a tax authority's treaty
+    /// pages), so one that names the country a question asks about is no sign that the
+    /// question is answered here (`pipeline::Config::names_countries`). Absent: false.
+    #[serde(default)]
+    pub(crate) names_countries: bool,
     /// Searched only when the query names it (`jurisdiction`): `true` for a collection of
     /// another kind than the question usually wants, which would otherwise answer it.
     /// ! Measured 2026-12-20 (`EVAL.md` §3): French and EU case law served like any domain
@@ -120,6 +137,15 @@ pub(crate) fn parse(body: &str) -> Result<Vec<Entry>, String> {
         }
     }
     for e in &file.domains {
+        if let Some(f) = e.chunk_floor.filter(|f| !(0.0..=1.0).contains(f)) {
+            return Err(format!("domain {:?} chunk_floor {f}: not in 0..1", e.name));
+        }
+        if !(0.0..=1.0).contains(&e.set_back) {
+            return Err(format!(
+                "domain {:?} set_back {}: not in 0..1",
+                e.name, e.set_back
+            ));
+        }
         for b in &e.beside {
             if b == &e.name || !seen.contains(b.as_str()) {
                 return Err(format!("domain {:?} beside {b:?}: no other domain", e.name));
@@ -195,6 +221,8 @@ pub(crate) struct Domain {
     pub(crate) languages: Vec<String>,
     /// Its off-topic nearest chunk (`Entry::baseline`), 0 when undeclared.
     pub(crate) baseline: f32,
+    /// How much farther than it lies a merge takes its results (`Entry::set_back`).
+    pub(crate) set_back: f32,
     /// Searched only when the query names it (`Entry::when_named`).
     pub(crate) when_named: bool,
     /// The domains it is searched beside (`Entry::beside`).
@@ -1080,6 +1108,41 @@ impl Merge {
     }
 }
 
+/// What moves one domain's results in a merge.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct Lean {
+    /// `DOMAIN_NAMED_BONUS`, when the query names the domain.
+    pub(crate) bonus: f32,
+    /// `Entry::set_back`.
+    pub(crate) set_back: f32,
+}
+
+/// Each reply with the bonus `merge` compares it by: its own, less its `set_back` where a
+/// domain without one lies about as near, its best result less than `margin` farther.
+///
+/// ! Guidance that lies clearly nearer keeps its place: it alone holds the answer then. Set
+/// back always, HMRC's manuals lost 11 of 58 tax questions @25 on the way to the same gain for
+/// the Acts, ✗ 7 (`studies/merge_sim.py`, 2026-12-26).
+pub(crate) fn settle(
+    replies: Vec<(String, Lean, SearchResponse)>,
+    margin: f32,
+) -> Vec<(String, f32, SearchResponse)> {
+    let best = |r: &SearchResponse| r.results.iter().map(|x| x.scores.dense).reduce(f32::max);
+    let law = replies
+        .iter()
+        .filter(|(_, lean, _)| lean.set_back <= 0.0)
+        .filter_map(|(_, _, r)| best(r))
+        .reduce(f32::max);
+    replies
+        .into_iter()
+        .map(|(name, lean, r)| {
+            let near = matches!((best(&r), law), (Some(at), Some(law)) if at - law < margin);
+            let back = if near { lean.set_back } else { 0.0 };
+            (name, lean.bonus - back, r)
+        })
+        .collect()
+}
+
 /// Several domains' replies to one query as one reply, the first domain's (the winner's)
 /// fields kept. Every result is tagged with its domain.
 ///
@@ -1088,8 +1151,8 @@ impl Merge {
 /// only decides which domain's next result comes next.
 ///
 /// Each reply carries a bonus added to its results' cosines when `Dense` compares them
-/// (`DOMAIN_NAMED_BONUS`, given to the domains the query names): a person who names the
-/// place has said whose law they want. The scores reported are the cosines, unchanged.
+/// (`DOMAIN_NAMED_BONUS`, given to the domains the query names, less what `settle` takes
+/// off): a person who names the place has said whose law they want. The scores reported are the cosines, unchanged.
 pub(crate) fn merge(replies: Vec<(String, f32, SearchResponse)>, how: Merge) -> SearchResponse {
     let bonus: Vec<f32> = replies.iter().map(|r| r.1).collect();
     let mut replies = replies.into_iter().map(|(n, _, r)| (n, r));
@@ -1437,6 +1500,35 @@ mod tests {
         .expect("valid");
         assert_eq!(e[0].baseline, Some(0.61));
         assert_eq!(e[1].baseline, None);
+    }
+
+    #[test]
+    fn a_domain_may_declare_a_chunk_floor_that_is_a_cosine() {
+        let e = parse(
+            r#"{"domains": [{"name": "a", "vocab": "/v", "chunk_floor": 0.55}, {"name": "b", "vocab": "/v"}]}"#,
+        )
+        .expect("valid");
+        assert_eq!(e[0].chunk_floor, Some(0.55));
+        assert_eq!(e[1].chunk_floor, None);
+        for bad in ["1.5", "-0.1"] {
+            let file =
+                format!(r#"{{"domains": [{{"name": "a", "vocab": "/v", "chunk_floor": {bad}}}]}}"#);
+            assert!(parse(&file).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn a_domain_may_declare_a_set_back_and_absent_is_none() {
+        let e = parse(
+            r#"{"domains": [{"name": "a", "vocab": "/v", "set_back": 0.04}, {"name": "b", "vocab": "/v"}]}"#,
+        )
+        .expect("valid");
+        assert!((e[0].set_back - 0.04).abs() < 1e-6);
+        assert!(e[1].set_back.abs() < 1e-6);
+        assert!(
+            parse(r#"{"domains": [{"name": "a", "vocab": "/v", "set_back": -0.1}]}"#).is_err(),
+            "a negative one would lift it"
+        );
     }
 
     #[test]
@@ -1887,6 +1979,34 @@ mod tests {
             &n,
             "un arrêt de la cour de cassation sur le préavis"
         ));
+    }
+
+    #[test]
+    fn guidance_is_set_back_only_where_the_law_lies_about_as_near() {
+        let lean = |set_back| Lean {
+            bonus: 0.0,
+            set_back,
+        };
+        let order = |law: f32| {
+            let guide = reply(&[("g1", 0.70), ("g2", 0.69)]);
+            let act = reply(&[("a1", law), ("a2", 0.50)]);
+            let replies = vec![
+                ("uk_hmrc".into(), lean(0.06), guide),
+                ("uk_legislation".into(), lean(0.0), act),
+            ];
+            let out = merge(settle(replies, 0.05), Merge::Dense);
+            let dense = out.results[0].scores.dense;
+            let ids: Vec<String> = out.results.into_iter().map(|r| r.id).collect();
+            (ids, dense)
+        };
+        let (ids, dense) = order(0.66);
+        // Two: a merged reply is as long as the first one was.
+        assert_eq!(ids, ["a1", "g1"]);
+        assert!((dense - 0.66).abs() < 1e-6, "the cosine as it is");
+        assert_eq!(order(0.64).0, ["g1", "g2"], "the manual alone answers");
+        // Guidance without law beside it.
+        let alone = settle(vec![("g".into(), lean(0.06), reply(&[("g1", 0.7)]))], 0.05);
+        assert!(alone[0].1.abs() < 1e-6);
     }
 
     #[test]

@@ -588,7 +588,10 @@
       "languages": [
         "en"
       ],
-      "baseline": 0.721
+      "baseline": 0.721,
+      "beside": [
+        "uk_hmrc"
+      ]
     },
     {
       "name": "tw_law",
@@ -1052,7 +1055,8 @@
       "languages": [
         "en"
       ],
-      "baseline": 0.4988
+      "baseline": 0.4988,
+      "chunk_floor": 0.5
     },
     {
       "name": "eu_treaties",
@@ -1076,7 +1080,8 @@
       "languages": [
         "en"
       ],
-      "baseline": 0.6321
+      "baseline": 0.6321,
+      "chunk_floor": 0.54
     },
     {
       "name": "se_sfs",
@@ -1150,6 +1155,32 @@
         "fr"
       ],
       "baseline": 0.7111
+    },
+    {
+      "name": "uk_hmrc",
+      "country": "United Kingdom",
+      "collection": "HMRC's internal manuals on tax",
+      "publisher": "HM Revenue & Customs (gov.uk)",
+      "kind": "official guidance",
+      "schema": "uk_hmrc",
+      "vocab": "/bundles/std/bundles/uk_hmrc/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.rules.json",
+      "jurisdiction": [
+        "HMRC",
+        "HM Revenue",
+        "HMRC manual",
+        "United Kingdom",
+        "UK",
+        "U.K.",
+        "Britain",
+        "British"
+      ],
+      "languages": [
+        "en"
+      ],
+      "baseline": 0.7133,
+      "set_back": 0.06,
+      "names_countries": true
     }
   ]
 }

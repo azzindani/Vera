@@ -63,12 +63,13 @@ fusion measures itself: the first one reported 50.0% for an engine that delivere
 | `queries_us_code.json` | United States Code | 53 | 12 | 20 | up to four clauses of one title; `std_new` |
 | `queries_se_sfs.json` | Sweden | 50 | 12 | 21 | Swedish; `std_new` |
 | `queries_fr_bofip.json` | France, tax commentary | 53 | 12 | 23 | French; `std_new` |
+| `queries_uk_hmrc.json` | UK, HMRC's manuals | 55 | 12 | 20 | `std_new` |
 | `queries_us_constitution.json` | US Constitution | 50 | 12 | 13 | written question first (`draft/by_label.py`); `std_new` |
 | `queries_eu_treaties.json` | EU treaties and Charter | 50 | 12 | 15 | written question first; `std_new` |
 
 `std_all` is the thirteen without `queries.json` and `queries_us_fr.json`: 1,897 questions, 236 off-topic. The 181
-**human questions** (`sets/human/`, `std_human`) are a person's situation in their own words: `HUMAN.md`. 56 more, of the US Code, Sweden and the French tax
-commentary, are `std_new_human` (2026-12-25). Four off-topic questions about Swedish law ask about Denmark since Sweden is served.
+**human questions** (`sets/human/`, `std_human`) are a person's situation in their own words: `HUMAN.md`. 77 more, of the US Code, Sweden, the French tax
+commentary and HMRC's manuals, are `std_new_human` (2026-12-26). Four off-topic questions about Swedish law ask about Denmark since Sweden is served.
 
 **How a set is made** (`dev_tools/eval/draft/`):
 
@@ -122,14 +123,14 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
-26 domains (`config/domains.std.json`), 10.9M chunks, on the settings served on `std`, 2026-12-26. Recall is of
+27 domains (`config/domains.std.json`), 10.9M chunks, on the settings served on `std`, 2026-12-26. Recall is of
 the labelled article. **The target is 95% @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 | | n | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|---|
-| **thirteen article sets, as an agent asks** (`beside`, 2 vCPU / 8 GB) | 1,897 | 74.5 | 83.4 | 88.3 | 90.6 | **92.3** |
+| **thirteen article sets, as an agent asks** (`guide`, 2 vCPU / 8 GB) | 1,897 | 74.5 | 83.4 | 88.4 | 90.6 | **92.3** |
 | … the question alone (`all1220art3`) | 1,897 | 73.5 | 82.1 | 86.8 | 88.6 | 90.4 |
-| **human questions, as an agent asks** (`beside`, 2 vCPU / 8 GB) | 181 | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
+| **human questions, as an agent asks** (`guide`, 2 vCPU / 8 GB) | 181 | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
 | … the question alone (`h1223fix`) | 181 | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
 
 **Five new collections, and who chooses among them** (2026-12-26): the US Code and Constitution, the EU treaties, Sweden's statutes and
@@ -151,9 +152,28 @@ not served. Off-topic refused 177 of 236 in all three. The new collections thems
 | Sweden | 44.0/62.0/72.0/72.0/74.0 | 8/12 | 70.0/80.0/100/100/100 | 20 |
 | France, tax commentary | 47.2/54.7/62.3/67.9/71.7 | 4/12 | 62.5/68.8/75.0/75.0/75.0 | 16 |
 | EU treaties | 46.0/54.0/56.0/56.0/70.0 | 7/12 | | |
-| US Constitution | 58.0/62.0/66.0/66.0/68.0 | 11/12 | | |
+| US Constitution (`guide`: its nearest chunk may serve, below) | 60.0/64.0/68.0/68.0/70.0 | 11/12 | | |
+| UK, HMRC's manuals (`guide`, below) | 38.2/47.3/49.1/52.7/61.8 | 10/12 | 57.1/71.4/76.2/81.0/81.0 | 21 |
 
 ! Their question sets are days old and sent without a rewording: they say where to work, ✗ how the older sets compare.
+
+**HMRC's manuals beside the Acts** (2026-12-26). The manuals answer a tax question in plainer words than the Act they explain, and lie
+nearer: added like any collection they took the first places from the law. Three runs, against `beside`:
+
+| | thirteen article sets | off-topic refused | HMRC's own article set |
+|---|---|---|---|
+| without them (`beside`) | 74.5/83.4/88.3/90.6/92.3 | 177/236 | |
+| like any collection (`tiny`) | 74.4/83.2/88.2/90.5/92.1 | 176/236 | 47.3/58.2/63.6/69.1/72.7 |
+| **0.06 farther where the law lies within 0.05 of them** (`guide`, `set_back`) | **74.5/83.4/88.4/90.6/92.3** | **177/236** | 38.2/47.3/49.1/52.7/61.8 |
+
+Replayed on 493 questions of the UK, the EU, Canada and France and 76 on UK tax (`studies/merge_sim.py`): set back always, the manuals lost 11
+of 58 tax questions @25 for the same gain, ✗ 7; the law at every second to fifth place at the least gave the Acts too little back.
+! The rule and its 0.06 were chosen on these questions, so `guide` confirms the engine does what the replay said, ✗ that it holds on others.
+! A manual page often answers what the Act is asked, and is no hit: part of the loss is the label's.
+
+**A tiny collection's gate** (`chunk_floor`). Verdicts on 407 questions: the 50 on the EU treaties have a chunk at 0.549 or nearer; of 307
+off-topic ones five reach the treaties' floor of 0.54 and four the Constitution's of 0.50, each either served by another corpus already or
+naming India, Kenya or Brazil, which the foreign-name rule refuses. `uc034`, refused before, is answered first; no older set changed.
 
 **The gate's floor, 0.52 → 0.51** (2026-12-25). At 0.52 it refused 7 of the 181 human questions. The verdict of every gate for them, 252
 off-topic questions and 104 of the article sets (`explain_routing`), replayed at each floor:
@@ -194,7 +214,7 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
   --set GATE_CLUSTERS=1 --set DOMAIN_CHOICE=both
 ```
 
-**Per corpus**, both as an agent asks. Right domain 1,817 of 1,894 and 172 of 179; off-topic refused 177 of 236.
+**Per corpus**, both as an agent asks. Right domain 1,809 of 1,894 and 172 of 179; off-topic refused 177 of 236.
 
 | | article set @5/10/15/20/25 | off-topic refused | human @5/10/15/20/25 | n |
 |---|---|---|---|---|
@@ -202,7 +222,7 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
 | Germany † | 91.7/95.0/95.9/97.5/97.5 | 8/16 | 82.4/94.1/94.1/100/100 | 17 |
 | Norway | 78.9/87.0/92.7/92.7/95.1 | 9/16 | 76.9/92.3/92.3/100/100 | 13 |
 | Austria | 84.6/87.7/90.8/90.8/93.8 | 12/16 | 92.3/100/100/100/100 | 13 |
-| UK | 70.9/84.6/92.3/92.3/92.3 | 14/16 | 61.5/61.5/76.9/76.9/76.9 | 13 |
+| UK | 70.9/84.6/93.2/93.2/93.2 | 14/16 | 61.5/61.5/76.9/76.9/76.9 | 13 |
 | Canada † | 82.5/92.1/94.7/96.5/96.5 | 9/11 | 76.9/92.3/92.3/92.3/92.3 | 13 |
 | Japan † | 73.3/81.5/85.9/88.9/92.6 | 13/16 | 70.6/88.2/100/100/100 | 17 |
 | Hong Kong | 79.4/89.3/90.1/93.1/93.9 | 15/16 | 50.0/58.3/58.3/66.7/66.7 | 12 |
@@ -236,7 +256,7 @@ wait of 15 s, 52 at 2 s.
 
 ### Where the human misses are
 
-The 16 questions missed @25 as an agent asks (`beside`):
+The 16 questions missed @25 as an agent asks (`guide`, the same as `beside`):
 
 - **2 refused at the gate**: `eu_w01`, `eu_w05`. The floor reads the question alone, and a person's words can lie as far as 0.44
   from the nearest cluster. They are served when a rewording is sent as the query; the refusal's `hint` and rule 7 of the guide say so.
@@ -275,11 +295,13 @@ the settings of its day.
 | `DOMAIN_FLOOR=0.51`, ✗ 0.52 | 12-25 | human 86.7 → 89.0, thirteen sets 91.6 → 91.8, off-topic refused 182 → 177 of 236 |
 | a result only the words found keeps its real cosine, ✗ 0 (`pipeline::measured`) | 12-25 | thirteen sets 83.2/88.1/90.1/91.8 → 83.3/88.3/90.5/92.1 @10-25, human 87.8/89.0 → 88.4/89.5 @20/25, none lower, refused 177 of 236 as before. Eight questions gained, France lost two (`fr092` 6th → 46th, `fr001`) |
 | `DOMAIN_CHOICE=both`, and partners searched `beside` each other, with five new collections | 12-26 | thirteen sets 92.1 → 92.3, human 89.5 → 91.2, none lower at any cut-off, refused 177 of 236 as before; the right corpus first for 172 of 179 human questions, ✗ 143. `uk002` and `uk106` lost, `hk_w03` 3rd → 16th |
+| `chunk_floor` for `us_constitution` and `eu_treaties`; `uk_hmrc` with `set_back=0.06` and `names_countries` | 12-26 | nothing lower at any cut-off, human the same, thirteen sets 88.3 → 88.4 @15 (`uk002` back at 11th); the Constitution's set +2 at every cut-off; 21 human questions on UK tax 81.0 @25, none answered before |
 
 ### Measured and not served
 
 | tried | why not |
 |---|---|
+| guidance merged like law, or set back always, or never more than 1 to 4 in a row | "HMRC's manuals beside the Acts", above |
 | such a result taken as near as the next one of its list | human 80.7/86.2 → 80.1/85.6 @10/15: a wrong-language corpus is full of keyword matches, and they came first (`at_w11` 8th → 29th, `de_w02` 6th → 27th) |
 | such a result put after every measured one | on 285 questions (`studies/merge_sim.py`) human 89.0 → 90.6 @25, but articles 89.4 → 85.6 |
 | `REWORDING_WEIGHT` 0.5 / 2.0 | 0.5: human 85.1 → 69.6. 2.0: the six sets with a rewording 90.3 → 78.0 |
@@ -297,6 +319,8 @@ the settings of its day.
 | `DOMAIN_NAMED_BONUS` 0.1 | Austria @20 90.0 → 86.9: "die EU-Richtlinie" lifts EU law above Austria's |
 | `DOMAINS_PER_QUERY=5`, margin 0.10 | 86.6 → 86.0: more domains admit more that outranks the answer |
 | a gate that lexical evidence alone may pass | serves 3 refused real questions and 3 more off-topic ones |
+
+! `hmo09`, inheritance tax in South Africa, is answered from Hong Kong's tax treaty with it: `names_countries` is `uk_hmrc`'s alone so far.
 
 `fr_cnil` is served and no set asks it anything: its cost is one French question, its gain unmeasured.
 

@@ -820,6 +820,26 @@
         "CLUSTERS_PROBED": "12"
       }
     },
+    "std_uk_hmrc": {
+      "bundle": "work/std/bundles/uk_hmrc",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "uk_hmrc"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/articles/queries_uk_hmrc.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
     "std_us_code_human": {
       "bundle": "work/std/bundles/us_code",
       "db": {
@@ -883,6 +903,27 @@
       },
       "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
     },
+    "std_uk_hmrc_human": {
+      "bundle": "work/std/bundles/uk_hmrc",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "uk_hmrc"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_uk_hmrc.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
     "std_new_human": {
       "bundle": "work/std/bundles/ca_laws",
       "db": {
@@ -910,6 +951,9 @@
         },
         {
           "corpus": "std_fr_bofip_human"
+        },
+        {
+          "corpus": "std_uk_hmrc_human"
         }
       ]
     },
@@ -945,6 +989,9 @@
         },
         {
           "corpus": "std_fr_bofip"
+        },
+        {
+          "corpus": "std_uk_hmrc"
         }
       ],
       "_doc": "The article sets of the corpora added on 2026-12-25."

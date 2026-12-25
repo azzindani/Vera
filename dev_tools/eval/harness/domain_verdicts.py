@@ -58,11 +58,14 @@ def verdicts(query: str) -> list[dict]:
                                  {"content-type": "application/json"})
     reply = json.loads(urllib.request.urlopen(req, timeout=600).read())
     text = json.loads(reply["result"]["content"][0]["text"])
+    # ! An engine that serves one domain reports no list: empty rows would read as no noise.
+    if not text.get("domains"):
+        raise SystemExit("explain_routing lists no domains: serve two or more (DOMAINS_FILE)")
     return [{"domain": d["domain"], "serves": d["would_serve"], "holds": d["holds_query"],
              "nearest_chunk": d["nearest_chunk"], "lexical": d["lexical_evidence"],
              "centroid": d["centroid_similarity"], "failed": d["gate_failed"],
              "same_language": d.get("same_language", False)}
-            for d in text.get("domains", [])]
+            for d in text["domains"]]
 
 
 def main() -> None:

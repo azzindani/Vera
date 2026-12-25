@@ -29,15 +29,15 @@ picks a corpus; the engine decides, and returns nothing rather than guess.
 
 ## Current state · 2026-12-26
 
-Database `std`: 26 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
+Database `std`: 27 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
 each. Legislation of Indonesia, France, Spain, Japan, the EU, the UK, Taiwan, Austria, Canada, Germany,
-Norway, Hong Kong, Finland and Sweden; the US Code, Constitution, CFR and Federal Register; the EU treaties; France's official tax commentary; France's official journal, collective
+Norway, Hong Kong, Finland and Sweden; the US Code, Constitution, CFR and Federal Register; the EU treaties; the tax authorities' own guidance in France and the UK; France's official journal, collective
 agreements and CNIL decisions; French and EU case law; the minutes of
-Japan's Diet. **10.9M chunks**, 157 GB.
+Japan's Diet. **10.9M chunks**, 158 GB.
 
 | Recall, one search as an agent asks it | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|
-| 1,897 questions for one article, 13 corpora | 74.5 | 83.4 | 88.3 | 90.6 | **92.3** |
+| 1,897 questions for one article, 13 corpora | 74.5 | 83.4 | 88.4 | 90.6 | **92.3** |
 | 181 situations in a person's own words | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
 
 | | |

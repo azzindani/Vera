@@ -151,6 +151,14 @@ pub struct Config {
     /// because the measurement behind it does not separate cleanly enough to
     /// justify returning nothing — see `domain_confidence` in `assemble`.
     pub domain_floor: f32,
+    /// How near the nearest chunk must lie for the gate to serve a query whose centroid does not
+    /// reach `domain_floor`; `None`, the centroid alone decides.
+    ///
+    /// ! For a corpus of a few hundred chunks in one cluster: its centroid is the average of
+    /// everything it holds and lies near no question. A question on the poll tax lay 0.377 from
+    /// the US Constitution's and 0.621 from the amendment that answers it (`EVAL.md` §3,
+    /// 2026-12-26). In a big corpus the nearest chunk separates worse than the centroid.
+    pub chunk_floor: Option<f32>,
     /// Minimum IDF-mass of the query that the retrieved evidence must account
     /// for. The lexical half of the domain gate.
     pub domain_lexical_floor: f32,
@@ -165,6 +173,11 @@ pub struct Config {
     /// query naming one is not refused for naming a foreign one too: a comparison of the
     /// United Kingdom and Australia is half answerable, and half is the caller's to judge.
     pub gate_served: Vec<String>,
+    /// This corpus's texts name other countries as a matter of course, so a text that names the
+    /// foreign jurisdiction a query asks about does not answer for it. ! HMRC's treaty pages
+    /// name every country with a tax treaty, and "how is inheritance taxed in South Korea" was
+    /// answered from them (2026-12-26).
+    pub names_countries: bool,
     /// The country this corpus's law is, as the domain registry declares it (`DOMAINS_FILE`
     /// `country`): stamped on every result as `source.jurisdiction`. `None`: unstated.
     pub country: Option<String>,
@@ -302,10 +315,12 @@ impl Default for Config {
             // capital of France" (0.789), because English function words do
             // occur in this corpus. Each covers the other's blind spot.
             domain_floor: 0.52,
+            chunk_floor: None,
             domain_lexical_floor: 0.0,
             gate_sample: 5,
             gate_foreign: Vec::new(),
             gate_served: Vec::new(),
+            names_countries: false,
             country: None,
             // ! p50 is 22 chunks per regulation and p95 is 210, so 5 seeds x 40
             // is the common case whole and the tail bounded. Measured cost of
@@ -447,6 +462,15 @@ fn apply_corpus_gate(
         cfg.gate_foreign.len()
     );
     Ok(())
+}
+
+impl Config {
+    /// Whether the vector half of the gate serves a query: its centroid reaches `domain_floor`,
+    /// or its nearest chunk the corpus's `chunk_floor`.
+    fn near(&self, centroid: f32, chunk: Option<f32>) -> bool {
+        centroid >= self.domain_floor
+            || matches!((self.chunk_floor, chunk), (Some(floor), Some(at)) if at >= floor)
+    }
 }
 
 /// The first foreign jurisdiction the query names that no retrieved body names.
@@ -1057,7 +1081,7 @@ impl Pipeline {
         let passes = exempt
             || (foreign.is_none()
                 && lexical >= self.cfg.domain_lexical_floor
-                && top_cluster >= self.cfg.domain_floor);
+                && self.cfg.near(top_cluster, Some(nearest_chunk)));
 
         Ok(RouteExplain {
             // ! `None` when the gate would refuse, matching what
@@ -1081,7 +1105,8 @@ impl Pipeline {
     }
 
     /// Whether this corpus's gate serves `query`, from its centroids alone, which are in memory:
-    /// what a choice by rewording asks of the question itself (`DOMAIN_CHOICE=rewording`).
+    /// what a choice by rewording asks of the question itself (`DOMAIN_CHOICE=rewording`). Where
+    /// the corpus has a `chunk_floor`, its few chunks are read too.
     ///
     /// ! `None` when a centroid does not decide it: the query names a regulation, a citation or a
     /// jurisdiction nobody serves, or the gate has a lexical floor. The question's own gates are
@@ -1099,8 +1124,14 @@ impl Pipeline {
             return Ok(None);
         }
         let q = self.embed_query(query).await?;
-        let top = self.probe(&q).await?.first().map_or(0.0, |(_, s)| *s);
-        Ok(Some(top >= self.cfg.domain_floor))
+        let scores = self.probe(&q).await?;
+        let top = scores.first().map_or(0.0, |(_, s)| *s);
+        if self.cfg.chunk_floor.is_none() || self.cfg.near(top, None) {
+            return Ok(Some(self.cfg.near(top, None)));
+        }
+        let probed: Vec<i32> = scores.iter().map(|(id, _)| *id).collect();
+        let nearest = self.nearest_in(query, &probed).await?;
+        Ok(Some(self.cfg.near(top, nearest)))
     }
 
     /// How near `query`'s nearest chunk lies in `clusters`: the second look of a two-step gate
@@ -2266,8 +2297,9 @@ impl Pipeline {
         query: &str,
         nearest: &[store::Scored],
     ) -> Result<Option<String>, PipelineError> {
-        if foreign_unanswered(query, &[], &self.cfg.gate_foreign, &self.cfg.gate_served).is_none() {
-            return Ok(None);
+        let named = foreign_unanswered(query, &[], &self.cfg.gate_foreign, &self.cfg.gate_served);
+        if named.is_none() || self.cfg.names_countries {
+            return Ok(named);
         }
         let ids: Vec<String> = nearest
             .iter()
@@ -2356,7 +2388,13 @@ impl Pipeline {
             "domain gate: lexical {lexical:.3} (floor {:.2}), centroid {top_cluster:.3} (floor {:.2})",
             self.cfg.domain_lexical_floor, self.cfg.domain_floor
         ));
-        if lexical >= self.cfg.domain_lexical_floor && top_cluster >= self.cfg.domain_floor {
+        let nearest = dense.iter().map(|s| s.score).reduce(f32::max);
+        if let (Some(floor), Some(at)) = (self.cfg.chunk_floor, nearest) {
+            progress.push(format!(
+                "domain gate: nearest chunk {at:.3} (floor {floor:.2})"
+            ));
+        }
+        if lexical >= self.cfg.domain_lexical_floor && self.cfg.near(top_cluster, nearest) {
             return Ok(None);
         }
         let mut empty = SearchResponse::no_matching_domain(query, std::mem::take(progress));
@@ -2749,7 +2787,8 @@ impl Pipeline {
             Trust::Low => Confidence::Low,
             Trust::None => Confidence::None,
         };
-        let weak = top_cluster < self.cfg.domain_floor;
+        // ! Not said of a corpus with a `chunk_floor`: its centroid lies far from every question.
+        let weak = self.cfg.chunk_floor.is_none() && !self.cfg.near(top_cluster, None);
         let mut notes: Vec<String> = Vec::new();
         // ! The caller asked for an arm this corpus measures at 0.0%. Serve it
         // and say so -- silently returning weak results from a mode we know is
@@ -3170,6 +3209,18 @@ mod tests {
             domain_lexical_floor: 0.40,
             ..Config::default()
         }
+    }
+
+    #[test]
+    fn a_near_chunk_serves_only_where_the_corpus_has_a_floor_for_it() {
+        // The poll tax: 0.377 from the Constitution's one centroid, 0.621 from the amendment.
+        let mut cfg = Config::default();
+        assert!(!cfg.near(0.377, Some(0.621)));
+        cfg.chunk_floor = Some(0.55);
+        assert!(cfg.near(0.377, Some(0.621)));
+        assert!(!cfg.near(0.377, Some(0.549)));
+        assert!(!cfg.near(0.377, None));
+        assert!(cfg.near(0.52, None), "the centroid still serves alone");
     }
 
     #[test]

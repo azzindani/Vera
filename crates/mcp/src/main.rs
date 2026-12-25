@@ -912,6 +912,9 @@ async fn open_domains(
             coverage: None,
             languages: Vec::new(),
             baseline: None,
+            chunk_floor: None,
+            set_back: 0.0,
+            names_countries: false,
             when_named: false,
             beside: Vec::new(),
         }],
@@ -1138,6 +1141,8 @@ async fn open_domain(
     let mut cfg = s.pipeline.clone();
     cfg.gate_foreign.clone_from(foreign);
     cfg.gate_served.clone_from(served);
+    cfg.chunk_floor = entry.chunk_floor;
+    cfg.names_countries = entry.names_countries;
     cfg.article_forms = article_forms;
     cfg.country = entry
         .country
@@ -1184,6 +1189,7 @@ async fn open_domain(
         names,
         languages,
         baseline: entry.baseline.unwrap_or(0.0),
+        set_back: entry.set_back,
         when_named: entry.when_named,
         beside: entry.beside.clone(),
         about,
@@ -1377,21 +1383,22 @@ fn ungated(
     chosen: &[&domains::Verdict<'_>],
     query_lower: &str,
     limits: Limits,
-) -> Vec<(String, Arc<Pipeline>, bool, f32)> {
+) -> Vec<(String, Arc<Pipeline>, bool, domains::Lean)> {
     chosen
         .iter()
         .map(|v| searched(v, query_lower, limits))
-        .map(|(name, pipe, _, bonus)| (name, pipe, false, bonus))
+        .map(|(name, pipe, _, lean)| (name, pipe, false, lean))
         .collect()
 }
 
 /// One chosen domain as `search_many` searches it: its name, pipeline, whether its gate
-/// served, and the merge bonus it gets when the query names it (`DOMAIN_NAMED_BONUS`).
+/// served, and what moves its results in the merge: `DOMAIN_NAMED_BONUS` when the query names
+/// it, and its own `set_back`.
 fn searched(
     v: &domains::Verdict<'_>,
     query_lower: &str,
     limits: Limits,
-) -> (String, Arc<Pipeline>, bool, f32) {
+) -> (String, Arc<Pipeline>, bool, domains::Lean) {
     let named = v
         .domain
         .names
@@ -1406,7 +1413,10 @@ fn searched(
         v.domain.name.clone(),
         v.domain.pipe.clone(),
         v.serves,
-        bonus,
+        domains::Lean {
+            bonus,
+            set_back: v.domain.set_back,
+        },
     )
 }
 
@@ -1751,7 +1761,7 @@ fn parse_rewordings(args: &Value) -> Result<Vec<String>, &'static str> {
 /// and the request already holds one concurrency permit for all of them. The winner's
 /// failure fails the request; another domain's failure is reported and left out.
 async fn search_many(
-    pipes: Vec<(String, Arc<Pipeline>, bool, f32)>,
+    pipes: Vec<(String, Arc<Pipeline>, bool, domains::Lean)>,
     args: &Value,
     limits: Limits,
 ) -> Value {
@@ -1761,7 +1771,7 @@ async fn search_many(
     };
     let permits = Arc::new(Semaphore::new(limits.domain_concurrency));
     let mut tasks = tokio::task::JoinSet::new();
-    let bonuses: Vec<f32> = pipes.iter().map(|p| p.3).collect();
+    let leans: Vec<domains::Lean> = pipes.iter().map(|p| p.3).collect();
     for (i, (name, pipe, gated, _)) in pipes.into_iter().enumerate() {
         let (permits, q, rewordings, opts) =
             (permits.clone(), q.clone(), rewordings.clone(), opts.clone());
@@ -1784,7 +1794,7 @@ async fn search_many(
     let mut failed = Vec::new();
     for (i, name, result) in done {
         match result {
-            Ok(r) => replies.push((name, bonuses[i], r)),
+            Ok(r) => replies.push((name, leans[i], r)),
             Err(e) if i == 0 => {
                 return tools::error(
                     "search_knowledge",
@@ -1798,6 +1808,7 @@ async fn search_many(
     if replies.is_empty() {
         return tools::error("search_knowledge", "no domain answered", "retry the query");
     }
+    let replies = domains::settle(replies, limits.selection.margin);
     let mut merged = domains::merge(replies, limits.domain_merge);
     merged.progress.extend(failed);
     serde_json::to_value(merged).map_or_else(

@@ -1,0 +1,50 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on uk_hmrc (sample_corpus.py). Markers are English, case-insensitive (Postgres ~*). One document is one section of a manual; `multi_tier` samples worked examples, the figures a taxpayer checks a case against.",
+  "corpus": "uk_hmrc",
+  "seed": 20261226,
+  "min_chars": 350,
+  "strata": [
+    {
+      "types": "*",
+      "share": 1.0
+    }
+  ],
+  "types": {
+    "conceptual": {
+      "marker": ".",
+      "n": 14
+    },
+    "definitional": {
+      "marker": "\\mis defined (as|in)\\M|\\mmeans (a|an|the|any)\\M|\\mfor the purposes of\\M",
+      "n": 10
+    },
+    "numeric": {
+      "marker": "\\m[0-9]+ (days|months|years)\\M|[0-9] ?%|£[0-9]",
+      "n": 12
+    },
+    "procedural": {
+      "marker": "\\mclaim(s|ed)? (must|should|may|can)\\M|\\mtime limit|\\mreturn\\M|\\mregister\\M",
+      "n": 10
+    },
+    "obligation": {
+      "marker": "\\mmust\\M|\\mis required to\\M|\\mis liable\\M",
+      "n": 10
+    },
+    "exception": {
+      "marker": "\\mexcept(ion|ions)?\\M|\\munless\\M|\\mdoes not apply\\M|\\mis exempt\\M",
+      "n": 12
+    },
+    "sanction": {
+      "marker": "\\mpenalt(y|ies)\\M|\\msurcharge\\M",
+      "n": 8
+    },
+    "multi_tier": {
+      "marker": "\\mexample\\M",
+      "n": 8
+    }
+  },
+  "pairs": {
+    "hard_negative": 0,
+    "underspecified": 0
+  }
+}

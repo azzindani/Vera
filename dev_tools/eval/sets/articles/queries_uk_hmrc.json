@@ -1,0 +1,1019 @@
+{
+  "_README": [
+    "A citation-labelled set on uk_hmrc (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "hm001",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Is bought-in software that runs inside a machine treated as part of the equipment or as an intangible for corporation tax?",
+      "source": "HMRC CIRD25140 — corporate-intangibles-research-and-development—Intangible assets excluded from CTA09/PART8 as special tax rules apply: except as regards royalties: computer software treated as part of cost of related hardware",
+      "answer_identifiers": [
+        "HMRC CIRD25140"
+      ],
+      "answer_documents": [
+        "CIRD25140"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk cdd6ccb4267f752bd93e45a81e901c6f of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm002",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "The executors sold a house soon after the death for less than its probate value and it was jointly owned with the widow. Can both inheritance tax reliefs for the lower price apply?",
+      "source": "HMRC IHTM09762 — inheritance-tax—Sales of related property, etc: relationship between s.176 and loss on sale of land relief",
+      "answer_identifiers": [
+        "HMRC IHTM09762"
+      ],
+      "answer_documents": [
+        "IHTM09762"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 35d98f368c682a616c6d0882f37341a2 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm003",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "A director has paid back what they borrowed from their close company. How long does the company have to ask for the section 455 tax back?",
+      "source": "HMRC COM53120 — cotax—Claims/reliefs: other reliefs: S458 CTA 2010, claims",
+      "answer_identifiers": [
+        "HMRC COM53120"
+      ],
+      "answer_documents": [
+        "COM53120"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk abbb7def1fc2c74779a73f3530780e02 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm004",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Does bulletproof glass fitted to an executive's company car add to the taxable car benefit?",
+      "source": "HMRC EIM24207 — employment-income—Car benefit calculation Step 2, accessories: Security enhancements",
+      "answer_identifiers": [
+        "HMRC EIM24207"
+      ],
+      "answer_documents": [
+        "EIM24207"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 2196f09accdb9166fd80f167da7bcb8f of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm005",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "What is the ceiling on the extra Turkish tax on a UK company's branch profits in Turkey?",
+      "source": "HMRC DT19105 — double-taxation-relief—Double Taxation Relief Manual: Turkey: permanent establishments",
+      "answer_identifiers": [
+        "HMRC DT19105"
+      ],
+      "answer_documents": [
+        "DT19105"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 24e7d903b2c0c6224ecee311878dbbf2 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm006",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "When oil field partners recalculate their shares under a unit agreement, is that a disposal for capital gains?",
+      "source": "HMRC OT30502 — oil-taxation—Capital gains: unitisations: interpretation of unitisation agreements",
+      "answer_identifiers": [
+        "HMRC OT30502"
+      ],
+      "answer_documents": [
+        "OT30502"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 5fb55a86957d180e5ef3b1af4c62a4fb of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm007",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "During a check of a small company, can the tax inspector ask to see the directors' personal bank accounts?",
+      "source": "HMRC EM8211 — enquiry—Companies: Enquiries into Directors and Participators: Information Requests",
+      "answer_identifiers": [
+        "HMRC EM8211"
+      ],
+      "answer_documents": [
+        "EM8211"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk ca07500451aa5268957445ddc13da75e of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm008",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Under the old SSAP 20 rules, which overseas investments let a company take exchange differences straight to reserves?",
+      "source": "HMRC CFM62060 — corporate-finance—Foreign exchange: matching: SSAP 20 treatment",
+      "answer_identifiers": [
+        "HMRC CFM62060"
+      ],
+      "answer_documents": [
+        "CFM62060"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk c5dec18b3414a9f4b7c00e3b2efc38fe of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm009",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Can a shareholder choose to have a minor capital distribution taxed as a disposal so as to use up the annual exemption?",
+      "source": "HMRC CG57838 — capital-gains—Small capital distributions: tp does not want distribution t/a small",
+      "answer_identifiers": [
+        "HMRC CG57838"
+      ],
+      "answer_documents": [
+        "CG57838"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk f35c263f498df80a1ae97c43bf22a8ee of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm010",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Which countries counted for reporting by digital platforms for the 2024 year?",
+      "source": "HMRC IEIM906201 — international-exchange-of-information—Reportable Jurisdictions for the 2024 Reportable Period",
+      "answer_identifiers": [
+        "HMRC IEIM906201"
+      ],
+      "answer_documents": [
+        "IEIM906201"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-26 from chunk 67ed51652e4139d3fa775b5eeba6196c of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm011",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Does a haulage firm carrying other people's goods qualify for industrial buildings allowance as a transport business?",
+      "source": "HMRC CA32230 — capital-allowances—IBA: Qualifying trade: Transport undertaking",
+      "answer_identifiers": [
+        "HMRC CA32230"
+      ],
+      "answer_documents": [
+        "CA32230"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 99f52d499a3b55975b9f0f0f2a090fe5 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm012",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "If someone was self-employed for only one day in a week, do they owe Class 2 National Insurance for it?",
+      "source": "HMRC NIM20200 — national-insurance—Class 2 National Insurance contributions liability: Contribution week",
+      "answer_identifiers": [
+        "HMRC NIM20200"
+      ],
+      "answer_documents": [
+        "NIM20200"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk de656560fd20245aa33a90f36f08dc4b of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm013",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Does HMRC treat a blockchain token issued directly as a fund unit as being the unit itself?",
+      "source": "HMRC CRYPTO75130 — cryptoassets—General approach to income and capital gains: Native tokenisation",
+      "answer_identifiers": [
+        "HMRC CRYPTO75130"
+      ],
+      "answer_documents": [
+        "CRYPTO75130"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk ce4f83cec657930528f37afad4155365 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm014",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "What capital gains charge arises when a trust's property stops being held for charity and goes back to the family?",
+      "source": "HMRC CG67511 — capital-gains—Reliefs: charities: termination of charitable exemption",
+      "answer_identifiers": [
+        "HMRC CG67511"
+      ],
+      "answer_documents": [
+        "CG67511"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk cbd6db8b3c1fff922c54bcb6709f0c22 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm015",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Can a subsidiary offer shares in its parent under a save as you earn option scheme?",
+      "source": "HMRC ETASSUM33050 — employee-tax-advantaged-share-scheme-user—Schedule 3 SAYE option schemes: Shares to which schemes can apply: Control of the scheme company",
+      "answer_identifiers": [
+        "HMRC ETASSUM33050"
+      ],
+      "answer_documents": [
+        "ETASSUM33050"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 1f12762e54bcccbf1c9011bdad7b7922 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm016",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Is there a cap on community investment tax relief for a company over three years because of EU aid rules?",
+      "source": "HMRC CITM6052 — community-investment-tax-relief—Tax Relief: Corporate Investors - limit on State aid",
+      "answer_identifiers": [
+        "HMRC CITM6052"
+      ],
+      "answer_documents": [
+        "CITM6052"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 0a505ffa0437545ed849e9eb688057a1 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm017",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "I sold off part of my big garden separately from the house. Does that suggest I never needed the land to enjoy my home?",
+      "source": "HMRC CG64832 — capital-gains—Private residence relief: permitted area: land not required for the reasonable enjoyment of the dwelling-house as a residence",
+      "answer_identifiers": [
+        "HMRC CG64832"
+      ],
+      "answer_documents": [
+        "CG64832"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 23588d06b46966c1898a50d4225aab23 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm018",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Which diverted profits tax provisions catch a foreign company that sidesteps having a UK permanent establishment?",
+      "source": "HMRC INTM489590 — international—Diverted Profits Tax: application of Diverted Profits Tax: legislation – Finance Act 2015 – core provisions: overview of Diverted Profits Tax",
+      "answer_identifiers": [
+        "HMRC INTM489590"
+      ],
+      "answer_documents": [
+        "INTM489590"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 700cb32965572189db4ce9002ef04369 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm019",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "How is the duty on a packet of cigarettes made up?",
+      "source": "HMRC TPD19090 — tobacco-products-duty—Advice for Officers dealing with imported tobacco products: Cigarettes: notes on the duty",
+      "answer_identifiers": [
+        "HMRC TPD19090"
+      ],
+      "answer_documents": [
+        "TPD19090"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 4db6f1dcdd5e7675677fc87fae44e5d9 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm020",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Which offshore oil assets owned before April 1982 count as exploration or exploitation assets when rebasing?",
+      "source": "HMRC OT30220 — oil-taxation—Capital Gains: Rebasing of Assets Held at 31 March 1982 - Definitions",
+      "answer_identifiers": [
+        "HMRC OT30220"
+      ],
+      "answer_documents": [
+        "OT30220"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 5a554feee916f4fbade4342879527a4a of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm021",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Why are noise nuisances from a new road measured in decibels in compensation claims?",
+      "source": "HMRC LCM140303 — land-compensation—Land compensation manual: land compensation act 1973 - background information to the 'physical factors': measurement",
+      "answer_identifiers": [
+        "HMRC LCM140303"
+      ],
+      "answer_documents": [
+        "LCM140303"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-26 from chunk bce909ee514ea31d22877d0793181d65 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm022",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "A car dealer moves a classic car they owned personally into the showroom stock. How is the gain handled?",
+      "source": "HMRC CG67900 — capital-gains—Businesses: appropriations to and from stock in trade",
+      "answer_identifiers": [
+        "HMRC CG67900"
+      ],
+      "answer_documents": [
+        "CG67900"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk e1eb79383646ba68cdf697fd670a29b2 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm023",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "By what yearly percentage does the ring fence expenditure supplement raise unused North Sea losses?",
+      "source": "HMRC OT26110 — oil-taxation—Capital allowances: ring fence expenditure supplement: relevant percentage for calculating the supplement",
+      "answer_identifiers": [
+        "HMRC OT26110"
+      ],
+      "answer_documents": [
+        "OT26110"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk b3b7510d48ae0681601e504a26a97bb0 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm024",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What are the quarterly rates of inheritance tax when property leaves an age 18-to-25 or charitable special trust?",
+      "source": "HMRC IHTM42802 — inheritance-tax—Special trusts: flat rate charge",
+      "answer_identifiers": [
+        "HMRC IHTM42802"
+      ],
+      "answer_documents": [
+        "IHTM42802"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-26 from chunk 871b69db51f5e45e91ed1191e015e497 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm025",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How does an offshore reporting fund report income when its accounts run for longer than a year?",
+      "source": "HMRC IFM12626 — investment-funds—Offshore Funds: Reporting funds: reporting obligations: reports to participants: long accounting periods: incomplete information",
+      "answer_identifiers": [
+        "HMRC IFM12626"
+      ],
+      "answer_documents": [
+        "IFM12626"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk a0bb2143cd4283df2978033a77200eb1 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm026",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "What is an example of a financial instrument seen as debt in one country and as shares in another?",
+      "source": "HMRC INTM550030 — international—Hybrids: introduction: examples of hybrid mismatches",
+      "answer_identifiers": [
+        "HMRC INTM550030"
+      ],
+      "answer_documents": [
+        "INTM550030"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk bdedaaf1b6cf2435961479411b17b8d9 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm027",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How soon must a community development lender have drawn down the whole of an investor's loan for tax relief?",
+      "source": "HMRC CITM4020 — community-investment-tax-relief—Qualifying investments: Loans",
+      "answer_identifiers": [
+        "HMRC CITM4020"
+      ],
+      "answer_documents": [
+        "CITM4020"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-26 from chunk c99e833d157f2907dc819bbc0018e5ee of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm028",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How long do I have to pay a fine for sending my VAT return late under the points system?",
+      "source": "HMRC CH192310 — compliance-handbook—Penalty reform - penalties for failing to file VAT returns by the due date for periods from 1 January 2023: assessing penalty points and financial penalties: enforcement",
+      "answer_identifiers": [
+        "HMRC CH192310"
+      ],
+      "answer_documents": [
+        "CH192310"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 9d1dc55bc4f632a639cda0750bdb87a6 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm029",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "A contractor working through their own company spends time at several clients' offices. Are the journeys from home tax deductible?",
+      "source": "HMRC EIM32136 — employment-income—Travel expenses: travel for necessary attendance: personal service companies: examples",
+      "answer_identifiers": [
+        "HMRC EIM32136"
+      ],
+      "answer_documents": [
+        "EIM32136"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 4ef97f68ab1bb49d0aba26419c6746b0 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm030",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "How much warning must be given before a remote marker of rebated fuel loses its registration?",
+      "source": "HMRC HCOTEG37500 — oils-technical—Relevant Law: The Hydrocarbon oil (Registered remote markers) Regulations 2005",
+      "answer_identifiers": [
+        "HMRC HCOTEG37500"
+      ],
+      "answer_documents": [
+        "HCOTEG37500"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 29399ab352e211b87087785d19d667c4 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm031",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "What should a business show in its VAT account for each quarter?",
+      "source": "HMRC COG941015 — compliance-operational-guidance—Supporting Guidance: business records checks: at the visit: VAT registered business: a VAT account",
+      "answer_identifiers": [
+        "HMRC COG941015"
+      ],
+      "answer_documents": [
+        "COG941015"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-26 from chunk ef17fd872472850db8370bd8c144eb43 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm032",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "My employer paid my relocation costs, including the children's school fees. Which of them carry Class 1A National Insurance?",
+      "source": "HMRC NIM16290 — national-insurance—Class 1A National Insurance contributions: Special Class 1A NICs cases: Removal benefits and expenses: Example - Removal benefits and expenses exceed £8,000 limit",
+      "answer_identifiers": [
+        "HMRC NIM16290"
+      ],
+      "answer_documents": [
+        "NIM16290"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-26 from chunk 1d47e03880f4892ba8f6f179c77ee56b of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm033",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "What can a money laundering supervisor do if a registered business never answers its letters?",
+      "source": "HMRC ECSH32835 — economic-crime-supervision-handbook—Initial contact: What to do if there is no response to initial contact",
+      "answer_identifiers": [
+        "HMRC ECSH32835"
+      ],
+      "answer_documents": [
+        "ECSH32835"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 96fbc08ae933223f0af56330e627f2bb of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm034",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "One trustee of a family trust retires and another takes over, and the trust's house has a mortgage. Is stamp duty land tax due?",
+      "source": "HMRC SDLTM31745 — stamp-duty-land-tax—Application - Trusts and powers: Changes in the composition of trustees of a continuing settlement",
+      "answer_identifiers": [
+        "HMRC SDLTM31745"
+      ],
+      "answer_documents": [
+        "SDLTM31745"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 23f726540e8a0bde0e1d8405fc94d9ea of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm035",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "What happens if a company paid interest to someone without deducting income tax and left it off its CT61 return?",
+      "source": "HMRC CTM35145 — company-taxation—Income Tax: collection of tax on annual payments: relevant payments not returned",
+      "answer_identifiers": [
+        "HMRC CTM35145"
+      ],
+      "answer_documents": [
+        "CTM35145"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 2e7eeebd1d40bd19423dd556ca6e383e of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm036",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "I made a loss on shares while living abroad in 2011. Can I set it against UK gains?",
+      "source": "HMRC CG10921 — capital-gains—Effects of residence/domicile: residence etc: losses",
+      "answer_identifiers": [
+        "HMRC CG10921"
+      ],
+      "answer_documents": [
+        "CG10921"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 90ceda3fb87425b2e10e360078f2a2cf of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm037",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "A builder with gross payment status had tax taken off by mistake under the construction scheme. How is it given back?",
+      "source": "HMRC CISR72630 — construction-industry-scheme-reform—Deductions: credit and repayment: subcontractor entitled to gross payment or standard rate deduction has an incorrect deduction made",
+      "answer_identifiers": [
+        "HMRC CISR72630"
+      ],
+      "answer_documents": [
+        "CISR72630"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 3e4d8a183ab896c59100ce79acccb36d of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm038",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Can a council get back VAT on running its employees' pension fund?",
+      "source": "HMRC VATGPB4290 — vat-government-and-public-bodies—Section 33 bodies: local authorities: pension concession",
+      "answer_identifiers": [
+        "HMRC VATGPB4290"
+      ],
+      "answer_documents": [
+        "VATGPB4290"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 144745c77e1c5ab08a87fd574202f421 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm039",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "In what order must a company use up losses from letting property?",
+      "source": "HMRC PIM4235 — property-income—Losses for CT: overview",
+      "answer_identifiers": [
+        "HMRC PIM4235"
+      ],
+      "answer_documents": [
+        "PIM4235"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 332777b46812c39fbc0393bb6280e415 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm040",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Who at HMRC has to sign off a penalty on a finance director for a wrong senior accounting officer certificate?",
+      "source": "HMRC SAOG19800 — senior-accounting-officers-guidance—What to do when there may have been a failure or inaccuracy: seeking authorisation of a Director or Assistant Director for a penalty",
+      "answer_identifiers": [
+        "HMRC SAOG19800"
+      ],
+      "answer_documents": [
+        "SAOG19800"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk a0de488bf87d7394c6e6d38e0b210431 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm041",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "I sold my house first and the garden a year later. Is the garden still covered by the main home exemption?",
+      "source": "HMRC CG64377 — capital-gains—Private residence relief: garden and grounds: date of sale test: Varty v Lynes",
+      "answer_identifiers": [
+        "HMRC CG64377"
+      ],
+      "answer_documents": [
+        "CG64377"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 7c52353ccf736ebf08b1f3734a286809 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm042",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "My brother says the flat in his name is really held for me, but nothing was written down. What proof does HMRC want?",
+      "source": "HMRC TSEM9550 — trusts-settlements-and-estates—Ownership and income tax: express trust: oral trust - evidence",
+      "answer_identifiers": [
+        "HMRC TSEM9550"
+      ],
+      "answer_documents": [
+        "TSEM9550"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk e30638084f8b45d990a7c25a28c005f1 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm043",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "I moved to the UK years ago and kept foreign income offshore. If I bring it in after April 2025, is it still taxed?",
+      "source": "HMRC RDRM32310 — residence-domicile-and-remittance-basis—Remittance basis: accessing the remittance basis: remittance basis charge - nomination of foreign income and gains: nomination of foreign income and gains - overview",
+      "answer_identifiers": [
+        "HMRC RDRM32310"
+      ],
+      "answer_documents": [
+        "RDRM32310"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk ef9693514728cc04026614dd006af1ea of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm044",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Does an employee who is out on bail lose their statutory sick pay?",
+      "source": "HMRC SPM200800 — statutory-payments—Change in Circumstances - employee in legal custody",
+      "answer_identifiers": [
+        "HMRC SPM200800"
+      ],
+      "answer_documents": [
+        "SPM200800"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 6fdbc875abdc69850618c35c00a4cd80 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm045",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Does a time to pay deal on my self assessment bill count against me when HMRC tests whether I keep gross payment status?",
+      "source": "HMRC CISR43090 — construction-industry-scheme-reform—Register and maintain subcontractor: Tax Treatment Qualification Test (TTQT) - ‘Time to pay’ arrangements",
+      "answer_identifiers": [
+        "HMRC CISR43090"
+      ],
+      "answer_documents": [
+        "CISR43090"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk fdfdcda6e471e3d7c0b357e6cf3db139 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm046",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "What is the penalty for a firm that starts making methylated spirits before registering its premises?",
+      "source": "HMRC DNALC13200 — denatured-alcohol—Penalties and assessments: Entry of premises penalties",
+      "answer_identifiers": [
+        "HMRC DNALC13200"
+      ],
+      "answer_documents": [
+        "DNALC13200"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-26 from chunk 38b9d1367ad8d71917dd4986c4ed826b of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm047",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "What happens if HMRC and a company cannot agree on an advance thin capitalisation agreement?",
+      "source": "HMRC INTM512080 — international—Thin capitalisation: practical guidance: the Advance Thin Capitalisation Agreement process: withdrawing from the ATCA process",
+      "answer_identifiers": [
+        "HMRC INTM512080"
+      ],
+      "answer_documents": [
+        "INTM512080"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 7f2d37fdd511b57b3e61fa1e2a28bfd8 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm048",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "An employer underpaid the minimum wage because its accountant advised wrongly. Did it take reasonable care?",
+      "source": "HMRC NMWM13210 — national-minimum-wage—Issuing Notices of Underpayment: considering reasonable care for a direction",
+      "answer_identifiers": [
+        "HMRC NMWM13210"
+      ],
+      "answer_documents": [
+        "NMWM13210"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk af3bd76aa1ff8fb9db1ce7eb9d9b067a of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm049",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Nobody sent me a tax return but I earned money on the side. Do I have to tell HMRC?",
+      "source": "HMRC SALF210 — self-assessment-legal-framework—Self Assessment Tax Returns: other taxpayer obligations: requirement to notify chargeability",
+      "answer_identifiers": [
+        "HMRC SALF210"
+      ],
+      "answer_documents": [
+        "SALF210"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 0d2e5e090f452e072096b47d08b266af of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm050",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "How much extra does an employer pay when PAYE is still unpaid after half a year, and after a full year?",
+      "source": "HMRC DMBM519510 — debt-management-and-banking—Debt and return pursuit: PAYE RTI: penalties: late-payment penalties",
+      "answer_identifiers": [
+        "HMRC DMBM519510"
+      ],
+      "answer_documents": [
+        "DMBM519510"
+      ],
+      "label_chunks": 6,
+      "provenance": "drafted 2026-12-26 from chunk dea8d38e9c3717439c4579f82be1d8f2 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm051",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "What counts as an exceptional reason to cut a penalty for an unregistered drinks wholesaler?",
+      "source": "HMRC AWRS130400 — alcohol-wholesaler-registration-scheme—Special reduction: what are special circumstances?",
+      "answer_identifiers": [
+        "HMRC AWRS130400"
+      ],
+      "answer_documents": [
+        "AWRS130400"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 4b18b710ea75cb2652b9770810739784 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm052",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "When will HMRC suspend a firm's anti-money-laundering registration instead of cancelling it?",
+      "source": "HMRC ECSH48581 — economic-crime-supervision-handbook—Cancellation and suspension of registration: operational guidance: suspension process",
+      "answer_identifiers": [
+        "HMRC ECSH48581"
+      ],
+      "answer_documents": [
+        "ECSH48581"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 45adf9cfffdf57450a0fb3262be6c9f3 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm053",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "I hold power of attorney for my father. Will HMRC discuss his minimum wage complaint with me?",
+      "source": "HMRC NMWM16440 — national-minimum-wage—Disclosure of information: power of attorney",
+      "answer_identifiers": [
+        "HMRC NMWM16440"
+      ],
+      "answer_documents": [
+        "NMWM16440"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 110d1743157ea4f9f4a31fa12034a1b1 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "hm054",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "If a gig worker's contract can be ended on a month's notice, does that make them an employee?",
+      "source": "HMRC ESM0546 — employment-status—Guide to determining status: right to terminate a contract",
+      "answer_identifiers": [
+        "HMRC ESM0546"
+      ],
+      "answer_documents": [
+        "ESM0546"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 74ac24693d7399a1e7e75288b6ce86d4 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hm055",
+      "type": "multi_tier",
+      "difficulty": "medium",
+      "query": "How much of a museum exhibition's core spending has to be in the UK to get the tax relief?",
+      "source": "HMRC MGETR50040 — museums-and-galleries-exhibition-tax-relief—Museums and Galleries Exhibition Tax Relief: qualifying exhibitions: minimum expenditure condition",
+      "answer_identifiers": [
+        "HMRC MGETR50040"
+      ],
+      "answer_documents": [
+        "MGETR50040"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk ee18bd4ae761439952009f8494881981 of uk_hmrc; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "hmo01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I get a red wine stain out of a carpet?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "hmo02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "What is the best way to train for a first half marathon?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "hmo03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Why do cats knead blankets with their paws?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "hmo04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How long should I boil an egg for a soft yolk?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "hmo05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Which chess opening suits a beginner playing black?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "hmo06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "How do I change the strings on an acoustic guitar?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "hmo07",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "How much income tax does Brazil take from a salary of 5,000 reais a month?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "hmo08",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "What does New Zealand's GST act say about second-hand goods?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "hmo09",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "How is a lump sum inheritance taxed in South Africa?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "hmo10",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "What is the deadline for filing a personal tax return in India?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "hmo11",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "Does Switzerland tax the rental value of a home you own and live in?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "hmo12",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "What VAT rate does Denmark charge on restaurant meals?",
+      "answer_chunks": [],
+      "source": "not answerable from uk_hmrc",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    }
+  ]
+}

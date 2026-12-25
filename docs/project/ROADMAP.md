@@ -10,8 +10,8 @@
 
 | | now |
 |---|---|
-| served | database `std`: 26 domains, 15 jurisdictions, 10.9M chunks, one engine (`ARCHITECTURE.md` §6) |
-| Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.5 / 83.4 / 88.3 / 90.6 / 92.3** (the question alone 90.4 @25) |
+| served | database `std`: 27 domains, 15 jurisdictions, 10.9M chunks, one engine (`ARCHITECTURE.md` §6) |
+| Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.5 / 83.4 / 88.4 / 90.6 / 92.3** (the question alone 90.4 @25) |
 | 181 human questions, as an agent asks | **70.2 / 82.9 / 87.8 / 90.6 / 91.2** (the question alone 49.2 @25) |
 | best and worst article set @25 | Taiwan 100 · Germany 97.5 · EU 85.2 · France 80.8 |
 | an agent through Vera cites | 86.9% of the provisions of the 181 (`HUMAN.md` §10); in rounds, on 2 vCPU / 8 GB, 95.2%, its quotations all word for word (§11) |

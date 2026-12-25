@@ -1,0 +1,298 @@
+{
+ "_README": [
+  "Human questions on uk_hmrc, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "ukt01",
+   "type": "human",
+   "query": "I let out my old flat in Leeds and pay interest on its mortgage. Can I take all of that interest off the rent before tax?",
+   "answer_identifiers": [
+    "HMRC PIM2054",
+    "HMRC PIM2058"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt02",
+   "type": "human",
+   "query": "We moved out of our house in Cardiff in January and it still hasn't sold. Will the months it stands empty cost us capital gains tax?",
+   "answer_identifiers": [
+    "HMRC CG64985"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ukt03",
+   "type": "human",
+   "query": "My dad died in Dundee and left me the house I grew up in. Is there an extra tax-free amount because it goes to his child?",
+   "answer_identifiers": [
+    "HMRC IHTM46021",
+    "HMRC IHTM46001"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt04",
+   "type": "human",
+   "query": "The restaurant I work at in Birmingham makes me buy its branded shirts myself. I'm on the lowest legal wage. Is that allowed?",
+   "answer_identifiers": [
+    "HMRC NMWM11220"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ukt05",
+   "type": "human",
+   "query": "I drive my own car between patients around Norfolk and get 20p a mile. Can I get something back from the taxman?",
+   "answer_identifiers": [
+    "HMRC EIM31330",
+    "HMRC EIM31355"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt06",
+   "type": "human",
+   "query": "I earned about £900 last year walking dogs in Glasgow next to my normal job. Do I have to pay tax on it?",
+   "answer_identifiers": [
+    "HMRC BIM86000",
+    "HMRC BIM86011"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt07",
+   "type": "human",
+   "query": "I run my design business from the spare room of my house in Sheffield. How much can I put down for heating and electricity?",
+   "answer_identifiers": [
+    "HMRC BIM75010",
+    "HMRC BIM47820"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt08",
+   "type": "human",
+   "query": "Mum gave me £400,000 five years ago and has just passed away in Bristol. Do I pay the full rate on that gift?",
+   "answer_identifiers": [
+    "HMRC IHTM14612",
+    "HMRC IHTM14611"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt09",
+   "type": "human",
+   "query": "We live in Reading and want to buy a cottage in Devon for weekends. Do we pay more stamp duty because we already own a home?",
+   "answer_identifiers": [
+    "HMRC SDLTM09735",
+    "HMRC SDLTM09765"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt10",
+   "type": "human",
+   "query": "My girlfriend and I are buying our first place in London, but years ago she inherited part of a flat abroad. Do we still get the first-time buyer discount?",
+   "answer_identifiers": [
+    "HMRC SDLTM29845",
+    "HMRC SDLTM29831"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt11",
+   "type": "human",
+   "query": "I was in hospital in Newcastle after a stroke and sent my tax return in late. Will they drop the fine?",
+   "answer_identifiers": [
+    "HMRC CH160500",
+    "HMRC CH160300"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt12",
+   "type": "human",
+   "query": "My employer in Leicester gave me a phone and I use it for private calls too. Is that taxed?",
+   "answer_identifiers": [
+    "HMRC EIM21779",
+    "HMRC EIM21778"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt13",
+   "type": "human",
+   "query": "My dog grooming salon in Derby is getting busier. At what point must I sign up for VAT?",
+   "answer_identifiers": [
+    "HMRC VATREG18050"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ukt14",
+   "type": "human",
+   "query": "I swapped some of my Bitcoin for Ether, never touched any pounds. I'm in Swansea. Is there tax to pay?",
+   "answer_identifiers": [
+    "HMRC CRYPTO22100",
+    "HMRC CRYPTO22257"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt15",
+   "type": "human",
+   "query": "Does my café in York have to charge VAT on a toasted sandwich that people take away?",
+   "answer_identifiers": [
+    "HMRC VFOOD4320",
+    "HMRC VFOOD4220"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt16",
+   "type": "human",
+   "query": "We have a nanny living with us in Oxford who eats with us and gets pocket money. Must we pay the minimum wage?",
+   "answer_identifiers": [
+    "HMRC NMWM05180"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ukt17",
+   "type": "human",
+   "query": "I live in Spain now but spent 100 days in Edinburgh last year, where I still have a flat. Am I a UK taxpayer?",
+   "answer_identifiers": [
+    "HMRC RFIG20520",
+    "HMRC RFIG20510",
+    "HMRC RFIG20550"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 3,
+   "overlap": true
+  },
+  {
+   "id": "ukt18",
+   "type": "human",
+   "query": "My boss in Belfast is paying £120 a head for the Christmas party. Will I be taxed on it?",
+   "answer_identifiers": [
+    "HMRC EIM21690",
+    "HMRC EIM21691"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt19",
+   "type": "human",
+   "query": "A student rents our spare room in Brighton for £600 a month. How much of that is free of tax?",
+   "answer_identifiers": [
+    "HMRC PIM4001",
+    "HMRC PIM4010"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt20",
+   "type": "human",
+   "query": "Our 300-person engineering firm in Hull hires designers who work through their own limited companies. Who decides whether tax must be deducted from what we pay them?",
+   "answer_identifiers": [
+    "HMRC ESM10011",
+    "HMRC ESM10006"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 4,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "ukt21",
+   "type": "human",
+   "query": "We're a software start-up in Cambridge and pay developers in Vietnam. Does their work count towards the research tax relief?",
+   "answer_identifiers": [
+    "HMRC CIRD150500",
+    "HMRC CIRD151000"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 4,
+   "label_provisions": 2,
+   "overlap": true
+  }
+ ]
+}
