@@ -1,7 +1,7 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
 **Status, 2026-12-24: 181 questions in 13 corpora, 283 provisions. One search as an agent asks it finds a
-labelled provision for 89.0% @25, the question alone for 49.2% (§6). An agent working through Vera cites 86.9%
+labelled provision for 89.5% @25, the question alone for 49.2% (§6). An agent working through Vera cites 86.9%
 of the provisions (§10), and in rounds, on 2 vCPU / 8 GB as served, 95.2%, every quotation word for word (§11); of
 those 40 answers read against the law, none concluded wrongly and 37 left nothing to add (§12).**
 
@@ -164,7 +164,7 @@ question alone* sends the person's words (`h1223fix`).
 
 | | n | as an agent asks @5/10/15/20/25 | the question alone |
 |---|---|---|---|
-| **Recall** | 181 | **68.0/80.7/86.2/87.8/89.0** | 27.6/38.7/46.4/48.1/49.2 |
+| **Recall** | 181 | **68.0/80.7/86.2/88.4/89.5** | 27.6/38.7/46.4/48.1/49.2 |
 | coverage (share of provisions) | 67 | 49.9/63.1/68.3/70.7/73.7 | 14.2/20.5/30.0/32.8/34.2 |
 | every provision | 67 | 25.4/40.3/46.3/49.3/52.2 | 3.0/6.0/11.9/14.9/14.9 |
 | instruments (`overlap`) | 13 | 53.8/71.8/79.5/79.5/83.3 | 11.5/17.9/25.6/29.5/29.5 |

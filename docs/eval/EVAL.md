@@ -121,9 +121,9 @@ the labelled article. **The target is 95% @25 on the fresh questions, on the new
 
 | | n | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|---|
-| **thirteen article sets, as an agent asks** (`floor51`, 2 vCPU / 8 GB) | 1,897 | 74.2 | 83.2 | 88.1 | 90.1 | **91.8** |
+| **thirteen article sets, as an agent asks** (`real`, 2 vCPU / 8 GB) | 1,897 | 74.2 | 83.3 | 88.3 | 90.5 | **92.1** |
 | … the question alone (`all1220art3`) | 1,897 | 73.5 | 82.1 | 86.8 | 88.6 | 90.4 |
-| **human questions, as an agent asks** (`floor51`, 2 vCPU / 8 GB) | 181 | 68.0 | 80.7 | 86.2 | 87.8 | **89.0** |
+| **human questions, as an agent asks** (`real`, 2 vCPU / 8 GB) | 181 | 68.0 | 80.7 | 86.2 | 88.4 | **89.5** |
 | … the question alone (`h1223fix`) | 181 | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
 
 **The gate's floor, 0.52 → 0.51** (2026-12-25). At 0.52 it refused 7 of the 181 human questions. The verdict of every gate for them, 252
@@ -243,11 +243,14 @@ the settings of its day.
 | `DENSE_SHORTLIST=60` | 12-25 | recall the same at every cut-off on 2,078 questions (`dense60`; none crossed one, six changed rank), refused 182 of 236 as before, for 255 → 145 MB a search |
 | `jp_kokkai`, the Diet's minutes, when named | 12-25 | every one of the 2,078 questions as before at every cut-off, refused 177 of 236 (`kokkai`). ✗ No question set of its own |
 | `DOMAIN_FLOOR=0.51`, ✗ 0.52 | 12-25 | human 86.7 → 89.0, thirteen sets 91.6 → 91.8, off-topic refused 182 → 177 of 236 |
+| a result only the words found keeps its real cosine, ✗ 0 (`pipeline::measured`) | 12-25 | thirteen sets 83.2/88.1/90.1/91.8 → 83.3/88.3/90.5/92.1 @10-25, human 87.8/89.0 → 88.4/89.5 @20/25, none lower, refused 177 of 236 as before. Eight questions gained, France lost two (`fr092` 6th → 46th, `fr001`) |
 
 ### Measured and not served
 
 | tried | why not |
 |---|---|
+| such a result taken as near as the next one of its list | human 80.7/86.2 → 80.1/85.6 @10/15: a wrong-language corpus is full of keyword matches, and they came first (`at_w11` 8th → 29th, `de_w02` 6th → 27th) |
+| such a result put after every measured one | on 285 questions (`studies/merge_sim.py`) human 89.0 → 90.6 @25, but articles 89.4 → 85.6 |
 | `REWORDING_WEIGHT` 0.5 / 2.0 | 0.5: human 85.1 → 69.6. 2.0: the six sets with a rewording 90.3 → 78.0 |
 | `DOMAIN_MERGE=ranks` (turns) | 86.2 against 86.7, and loses more questions |
 | a gate that a rewording may pass | 47 of 126 refused off-topic questions served; no floor separates them from the real ones |

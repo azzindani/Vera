@@ -45,6 +45,8 @@ one.
       "score": 0.871,                                 // fused RRF score
       // ! Two of three arms. The text arm — the best performer at 40.9% — has
       // no field here, so a result it alone found shows all-zero components.
+      // `dense` is the cosine to the question, read also for a result only the words found; 0 is "not
+      // measured", which happens only without later rounds (`DENSE_TAIL_FROM=0`).
       "scores": { "dense": 0.83, "bm25": 0.61 },
       "source": {
         "title": "UU No. 28 Tahun 2007 — Ketentuan Umum Perpajakan",

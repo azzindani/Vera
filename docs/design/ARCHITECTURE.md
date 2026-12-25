@@ -102,7 +102,8 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
   nearest chunk. `DOMAIN_MARGIN=1` searches every serving domain: the **blind** search.
 - **Merge** (`domains::merge`). `dense` keeps each domain's own order and takes the next
   result from the domain whose next result is nearest by dense cosine, the one score that
-  compares across corpora. `grouped` returns each domain's list whole, winner first, for
+  compares across corpora. A result only the words found carries its real cosine too, from the
+  distances the later rounds read: as 0 it held back everything behind it in its list. `grouped` returns each domain's list whole, winner first, for
   comparing jurisdictions. Every result carries its `domain`.
 
 The agent never passes a domain (§7.13). It can name a jurisdiction in its question, and

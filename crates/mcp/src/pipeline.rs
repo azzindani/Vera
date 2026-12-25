@@ -1287,10 +1287,12 @@ impl Pipeline {
         // ! After every ordering rule that reads the engine's own order, before currency,
         // so a chunk a later round adds is labelled and held below its revoker like any
         // other. Only when ranking is on: "factors off" is the fused order, exactly.
-        if ranking_on && self.cfg.dense_tail_from > 0 {
+        let distance = if ranking_on && self.cfg.dense_tail_from > 0 {
             self.later_rounds(&mut ranked, query, &qvec, &mut progress)
-                .await?;
-        }
+                .await?
+        } else {
+            std::collections::HashMap::new()
+        };
 
         // ! Currency is read for everything that ranked, expanded siblings included, and
         // only ORDERS when the query does not name a regulation: someone who typed
@@ -1316,7 +1318,8 @@ impl Pipeline {
         // built, and the line read "returning 200 of 39 candidates" (agent pilot, 2026-12-17).
         progress.push(format!("returning {} of {scored} candidates", ranked.len()));
         let refs = self.references_of(&ranked).await?;
-        let results = self.to_results(&ranked, &dense, &sparse, &currency, &refs);
+        let mut results = self.to_results(&ranked, &dense, &sparse, &currency, &refs);
+        measured(&mut results, &distance);
 
         Ok(self.assemble(Assembly {
             query,
@@ -1879,7 +1882,7 @@ impl Pipeline {
         query: &str,
         qvec: &[f32],
         progress: &mut Vec<String>,
-    ) -> Result<(), PipelineError> {
+    ) -> Result<std::collections::HashMap<String, f32>, PipelineError> {
         let keep = self.cfg.dense_tail_from;
         let vocab = &self.cfg.vocabulary;
         let ids: Vec<String> = ranked.iter().map(|c| c.row.id.clone()).collect();
@@ -1964,7 +1967,7 @@ impl Pipeline {
                 String::new()
             }
         ));
-        Ok(())
+        Ok(distance)
     }
 
     /// A later round's choice inside each regulation: RRF over its dense and text ranks,
@@ -3051,6 +3054,22 @@ fn fuse_results(
     idx.into_iter().map(|i| order[i].clone()).collect()
 }
 
+/// The cosine of every result the dense arm did not return, from the distances the later
+/// rounds read to order the tail (`Pipeline::later_rounds`).
+///
+/// ! 0 said "farthest of all" where it meant "never measured", and the merge of several
+/// corpora believes it (`domains::merge`): since a corpus's own order is kept, one keyword
+/// match held back every result behind it, near or not. Japan's Diet minutes at 0.755 came
+/// after place 20, behind statutes at 0.56 (2026-12-25, `studies/merge_sim.py`).
+/// ! Without later rounds (`DENSE_TAIL_FROM=0`) no distance is read, and 0 stays.
+fn measured(results: &mut [SearchResult], distance: &std::collections::HashMap<String, f32>) {
+    for r in results.iter_mut().filter(|r| r.scores.dense <= 0.0) {
+        if let Some(d) = distance.get(&r.id) {
+            r.scores.dense = 1.0 - d;
+        }
+    }
+}
+
 /// A result's title: `source_title` when it is one, else the law's own citation.
 ///
 /// ! A `source_title` with no word in it is a file name or an edition timestamp
@@ -3287,9 +3306,8 @@ mod tests {
         Pipeline::order_tail(&mut ranked[..2], 2, &distance);
     }
 
-    #[test]
-    fn rewordings_fuse_by_rank_and_agreement_wins() {
-        let r = |id: &str, snippet: &str| SearchResult {
+    fn result(id: &str, snippet: &str) -> SearchResult {
+        SearchResult {
             id: id.into(),
             snippet: snippet.into(),
             score: 0.0,
@@ -3313,7 +3331,30 @@ mod tests {
             currency: None,
             domain: None,
             refers_to: Vec::new(),
-        };
+        }
+    }
+
+    #[test]
+    fn a_result_only_the_words_found_reports_its_real_cosine() {
+        let mut found = vec![
+            result("words", "w"),
+            result("near", "n"),
+            result("none", "x"),
+        ];
+        found[1].scores.dense = 0.7;
+        let distance = [("words".to_owned(), 0.4), ("near".to_owned(), 0.9)]
+            .into_iter()
+            .collect();
+        measured(&mut found, &distance);
+        let got: Vec<f32> = found.iter().map(|r| r.scores.dense).collect();
+        // The dense arm's own score stands; one with no vector stays at 0.
+        assert!((got[0] - 0.6).abs() < 1e-6 && (got[1] - 0.7).abs() < 1e-6);
+        assert!(got[2].abs() < 1e-6);
+    }
+
+    #[test]
+    fn rewordings_fuse_by_rank_and_agreement_wins() {
+        let r = result;
         // `b` is second in both lists and first nowhere; agreement puts it first.
         let original = vec![r("a", "from the original"), r("b", "b"), r("c", "c")];
         let reworded = vec![r("d", "d"), r("b", "b again"), r("e", "e")];
