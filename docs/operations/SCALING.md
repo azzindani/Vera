@@ -20,8 +20,8 @@ One corpus, 1.7M → 20.6M rows, same box, same engine (`HARDWARE.md` §4):
 | `chunk_vectors` on disk | 4.6 GB | 54 GB | linear | ~270 GB |
 | page working set per query | ~1.8 GB | ~3.5 GB | sub-linear | unknown |
 
-Several corpora, one box: `std` serves 20 domains and 9.8M chunks from one Postgres
-(121 GB) through one 120 MB engine (`HARDWARE.md` §2).
+Several corpora, one box: `std` serves 21 domains and 10.6M chunks from one Postgres
+(155 GB) through one 120 MB engine (`HARDWARE.md` §2).
 
 What breaks first, in order:
 

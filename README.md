@@ -5,7 +5,7 @@ and government corpora that returns ranked, **source-cited** results for an AI a
 summarize and a human to verify.
 
 Runs on **2 vCPU / 8 GB** with no GPU on the query path. One engine serves 14 jurisdictions
-and 9.8M chunks today, and one corpus has been served at 20.6M rows. Every number below
+and 10.6M chunks today, and one corpus has been served at 20.6M rows. Every number below
 is measured; see [docs/operations/HARDWARE.md](docs/operations/HARDWARE.md).
 
 ---
@@ -29,10 +29,11 @@ picks a corpus; the engine decides, and returns nothing rather than guess.
 
 ## Current state · 2026-12-24
 
-Database `std`: 20 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
+Database `std`: 21 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
 each. Legislation of Indonesia, France, Spain, Japan, the EU, the UK, Taiwan, Austria, Canada, Germany,
 Norway, Hong Kong and Finland; the US CFR and Federal Register; France's official journal, collective
-agreements and CNIL decisions; French and EU case law. **9.8M chunks**, 121 GB.
+agreements and CNIL decisions; French and EU case law; the minutes of
+Japan's Diet. **10.6M chunks**, 155 GB.
 
 | Recall, one search as an agent asks it | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|

@@ -39,8 +39,8 @@ MERGE        several domains → one reply: `dense` (by cosine), `ranks` or `gro
              top-k results, each with snippet, scores, domain and provenance
 ```
 
-**What it serves today:** database `std`, 20 domains, **9,814,226 chunks**, 4,906 clusters,
-121 GB (§6). One engine, one Postgres, one embedder.
+**What it serves today:** database `std`, 21 domains, **10,601,347 chunks**, 5,300 clusters,
+155 GB (§6). One engine, one Postgres, one embedder.
 
 ---
 
@@ -175,6 +175,7 @@ domain runs `config/algorithms.rules.json`: every metadata weight 0, the structu
 | fr_juri | France · case law, when named | 1,444,545 | 722 | 32 GB |
 | id_reg_markdown | Indonesia | 1,286,238 | 643 | 11 GB |
 | fr_legi | France · codes and laws | 787,485 | 394 | 7.2 GB |
+| jp_kokkai | Japan · the Diet's minutes, when named | 787,121 | 394 | 33 GB |
 | us_fr | US Federal Register | 532,017 | 266 | 12 GB |
 | es_boe | Spain | 525,866 | 263 | 5.8 GB |
 | jp_egov | Japan | 519,066 | 260 | 4.7 GB |
@@ -191,11 +192,10 @@ domain runs `config/algorithms.rules.json`: every metadata weight 0, the structu
 | hk_elegislation | Hong Kong | 93,523 | 47 | 0.9 GB |
 | fi_finlex | Finland | 47,244 | 24 | 0.4 GB |
 | fr_cnil | France · CNIL decisions | 14,675 | 7 | 0.3 GB |
-| **20 domains** | **14 jurisdictions** | **9,814,226** | **4,906** | **121 GB** |
+| **21 domains** | **14 jurisdictions** | **10,601,347** | **5,300** | **155 GB** |
 
 Counted from each schema's `chunks` and `clusters`; sizes are `pg_total_relation_size` of
-each schema's tables, and the total is `pg_database_size('std')` (155 GB) less `jp_kokkai`: the
-minutes of Japan's Diet, 787,121 chunks and 33 GB, are loaded and not served yet.
+each schema's tables, and the total is `pg_database_size('std')`.
 
 ---
 

@@ -874,6 +874,53 @@
       ],
       "baseline": 0.7226,
       "when_named": true
+    },
+    {
+      "name": "jp_kokkai",
+      "country": "Japan",
+      "collection": "minutes of Japan's National Diet",
+      "publisher": "National Diet Library (kokkai.ndl.go.jp)",
+      "kind": "parliamentary debate",
+      "schema": "jp_kokkai",
+      "vocab": "/bundles/std/bundles/jp_kokkai/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.rules.json",
+      "jurisdiction": [
+        "国会会議録",
+        "国会議事録",
+        "国会審議",
+        "国会答弁",
+        "国会論戦",
+        "国会での議論",
+        "国会での答弁",
+        "国会での審議",
+        "Diet debate",
+        "Diet debates",
+        "Diet minutes",
+        "Diet deliberations",
+        "Diet proceedings",
+        "debated in the Diet",
+        "Japanese parliamentary debate",
+        "Japanese parliamentary debates",
+        "国会で",
+        "国会質疑",
+        "国会発言",
+        "国会における",
+        "Japanese parliament",
+        "Japan's parliament",
+        "Japanese Diet",
+        "National Diet",
+        "say in the Diet",
+        "said in the Diet",
+        "discussed in the Diet",
+        "Diet session",
+        "Diet sessions",
+        "Diet committee"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "baseline": 0.7765,
+      "when_named": true
     }
   ]
 }

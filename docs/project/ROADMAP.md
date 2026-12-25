@@ -10,7 +10,7 @@
 
 | | now |
 |---|---|
-| served | database `std`: 20 domains, 14 jurisdictions, 9.8M chunks, one engine (`ARCHITECTURE.md` §6) |
+| served | database `std`: 21 domains, 14 jurisdictions, 10.6M chunks, one engine (`ARCHITECTURE.md` §6) |
 | Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.2 / 83.2 / 88.1 / 90.1 / 91.8** (the question alone 90.4 @25) |
 | 181 human questions, as an agent asks | **68.0 / 80.7 / 86.2 / 87.8 / 89.0** (the question alone 49.2 @25) |
 | best and worst article set @25 | Taiwan 99.3 · Germany 96.7 · EU 84.1 · France 80.0 |

@@ -116,7 +116,7 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
-20 domains (`config/domains.std.json`), 9.8M chunks, on the settings served on `std`, 2026-12-25. Recall is of
+21 domains (`config/domains.std.json`), 10.6M chunks, on the settings served on `std`, 2026-12-25. Recall is of
 the labelled article. **The target is 95% @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 | | n | @5 | @10 | @15 | @20 | @25 |
@@ -241,6 +241,7 @@ the settings of its day.
 | `GATE_CLUSTERS=1`, `GATE_FULL_DOMAINS=6` | 12-24 | recall the same on 2,078 questions, for half the disk reads (1,311 → 635 MB a search). ! Without the domains of the question's language read in full it lost `de_w03`, `fr_w11` and `fr_h01` |
 | `GATE_SHORTLIST=20` | 12-25 | recall the same at every cut-off on 2,078 questions (`bits20`; one crossed one, `uk040` 6th → 2nd), off-topic refused 182 of 236 as before, for 613 → 272 MB a search |
 | `DENSE_SHORTLIST=60` | 12-25 | recall the same at every cut-off on 2,078 questions (`dense60`; none crossed one, six changed rank), refused 182 of 236 as before, for 255 → 145 MB a search |
+| `jp_kokkai`, the Diet's minutes, when named | 12-25 | every one of the 2,078 questions as before at every cut-off, refused 177 of 236 (`kokkai`). ✗ No question set of its own |
 | `DOMAIN_FLOOR=0.51`, ✗ 0.52 | 12-25 | human 86.7 → 89.0, thirteen sets 91.6 → 91.8, off-topic refused 182 → 177 of 236 |
 
 ### Measured and not served
