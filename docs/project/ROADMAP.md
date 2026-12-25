@@ -6,14 +6,14 @@
 
 ---
 
-## Where it stands · 2026-12-24
+## Where it stands · 2026-12-26
 
 | | now |
 |---|---|
-| served | database `std`: 21 domains, 14 jurisdictions, 10.6M chunks, one engine (`ARCHITECTURE.md` §6) |
-| Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.2 / 83.3 / 88.3 / 90.5 / 92.1** (the question alone 90.4 @25) |
-| 181 human questions, as an agent asks | **68.0 / 80.7 / 86.2 / 88.4 / 89.5** (the question alone 49.2 @25) |
-| best and worst article set @25 | Taiwan 100 · Germany 96.7 · EU 85.2 · France 79.2 |
+| served | database `std`: 26 domains, 15 jurisdictions, 10.9M chunks, one engine (`ARCHITECTURE.md` §6) |
+| Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.5 / 83.4 / 88.3 / 90.6 / 92.3** (the question alone 90.4 @25) |
+| 181 human questions, as an agent asks | **70.2 / 82.9 / 87.8 / 90.6 / 91.2** (the question alone 49.2 @25) |
+| best and worst article set @25 | Taiwan 100 · Germany 97.5 · EU 85.2 · France 80.8 |
 | an agent through Vera cites | 86.9% of the provisions of the 181 (`HUMAN.md` §10); in rounds, on 2 vCPU / 8 GB, 95.2%, its quotations all word for word (§11) |
 | its conclusions, 40 answers read against the stored law | none wrong, 37 with nothing to add: a first pass, no lawyer (`HUMAN.md` §12) |
 | off-topic refused | 177 / 236 |
@@ -32,7 +32,7 @@ is not sure. ✗ 100%: some legal questions have no single right answer. How far
 | part | now | to reach 95% |
 |---|---|---|
 | Vera alone, the person's own words, @25 | 49.2 | ✗ the target: an agent rewords |
-| Vera alone, with an agent's rewordings, @25 | 89.5 | item 1 below |
+| Vera alone, with an agent's rewordings, @25 | 91.2 | item 1 below |
 | the agent finds the law, 181 questions | **86.9** of 283 provisions (85.2 before five labels were corrected); 94% of the answers cite one or more, 83% all | 23 of the 37 it misses, mostly supporting articles |
 | the same, 20 cases with a follow-up, 2 vCPU / 8 GB | **95.2** (59 of 62) | too few cases to call it reached |
 | its quotations are the law's words | **100** (513 of 513) | hold it |

@@ -39,8 +39,8 @@ MERGE        several domains → one reply: `dense` (by cosine), `ranks` or `gro
              top-k results, each with snippet, scores, domain and provenance
 ```
 
-**What it serves today:** database `std`, 21 domains, **10,601,347 chunks**, 5,300 clusters,
-155 GB (§6). One engine, one Postgres, one embedder.
+**What it serves today:** database `std`, 26 domains, **10,875,795 chunks**, 5,440 clusters,
+157 GB (§6). One engine, one Postgres, one embedder.
 
 ---
 
@@ -79,13 +79,21 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
   centroid is an average whose height depends on how the corpus was clustered) and
   **lexical evidence** (the share of the question the domain's top documents hold). The floor
   is the domain's own when its `corpus_meta.gate` holds one (`ravel db calibrate`), else
-  `DOMAIN_FLOOR`. ! No `std` domain holds one since the rebuild of 2026-12-12, so all 20 use one, 0.51
+  `DOMAIN_FLOOR`. ! No `std` domain holds one since the rebuild of 2026-12-12, so all use one, 0.51
   (`SCALING.md` §4).
 - **Selection** (`domains::select`). If no domain serves, the reply is empty with
   `detected_domain: null`; nothing is guessed. On `std` (`DOMAIN_RANK=evidence`) the gates decide only
   that, and the domains are ranked by their evidence: nearest chunk, plus lexical evidence × 0.05,
   plus 0.05 for the question's language, minus 0.75 × the domain's `baseline`, how near it lies to
   questions that are not its own (`EVAL.md` §3).
+- **An agent's rewording helps to choose** (`DOMAIN_CHOICE`; `std` serves `both`). A person tells of a day at work; the agent's first
+  rewording is worded as the law is, and lies nearer it. The domains are compared on the question and that rewording as one text, ✗ the
+  rewording alone: it leaves out what the question names (`Canada`, `HHS`). Two things stay the question's own: whether to answer at all,
+  read from the centroids in memory, since a rewording of an off-topic question reads like law, and which places it names. Without a
+  rewording the question chooses (`EVAL.md` §3).
+- **Partners are searched together** (`beside` in `DOMAINS_FILE`). A country's statutes and regulations can be two domains, and whichever
+  lay nearer left the other unsearched: `us_code` and `us_cfr` bring each other, `us_fr` and `eu_treaties` bring the law they belong to,
+  `fr_bofip` the French codes. A partner comes past `DOMAINS_PER_QUERY`.
 - **Case law answers when asked for.** A domain with `when_named` (`fr_juri`, `eu_curia`) is left out
   unless the query names it ("jurisprudence", "Court of Justice"): judgments quote the statutes and
   would outrank them. Its gate is
@@ -168,7 +176,7 @@ domain runs `config/algorithms.rules.json`: every metadata weight 0, the structu
 
 ---
 
-## 6. What `std` holds · 2026-12-25
+## 6. What `std` holds · 2026-12-26
 
 | domain | holds | chunks | clusters | size |
 |---|---|---|---|---|
@@ -189,11 +197,16 @@ domain runs `config/algorithms.rules.json`: every metadata weight 0, the structu
 | tw_law | Taiwan | 170,329 | 85 | 1.3 GB |
 | ca_laws | Canada | 154,094 | 77 | 1.4 GB |
 | de_gii | Germany | 126,041 | 63 | 1.3 GB |
+| se_sfs | Sweden | 125,171 | 63 | 1.0 GB |
 | no_lovdata | Norway | 116,807 | 58 | 1.1 GB |
+| fr_bofip | France · official tax commentary | 95,092 | 48 | 0.9 GB |
 | hk_elegislation | Hong Kong | 93,523 | 47 | 0.9 GB |
+| us_code | United States Code | 53,274 | 27 | 0.7 GB |
 | fi_finlex | Finland | 47,244 | 24 | 0.4 GB |
 | fr_cnil | France · CNIL decisions | 14,675 | 7 | 0.3 GB |
-| **21 domains** | **14 jurisdictions** | **10,601,347** | **5,300** | **155 GB** |
+| eu_treaties | EU · treaties and Charter | 809 | 1 | 11 MB |
+| us_constitution | US Constitution | 102 | 1 | 4 MB |
+| **26 domains** | **15 jurisdictions** | **10,875,795** | **5,440** | **157 GB** |
 
 Counted from each schema's `chunks` and `clusters`; sizes are `pg_total_relation_size` of
 each schema's tables, and the total is `pg_database_size('std')`.

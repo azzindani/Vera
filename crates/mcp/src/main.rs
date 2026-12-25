@@ -141,6 +141,19 @@ fn domain_rank() -> Result<bool, ConfigError> {
     }
 }
 
+/// `DOMAIN_CHOICE`: `question`, `rewording` or `both` (`domains::Choice`); empty is unset.
+fn domain_choice() -> Result<domains::Choice, ConfigError> {
+    let raw = std::env::var("DOMAIN_CHOICE")
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| "question".to_owned());
+    domains::Choice::parse(raw.trim()).ok_or(ConfigError::Invalid {
+        key: "DOMAIN_CHOICE",
+        value: raw.clone(),
+        kind: "`question`, `rewording` or `both`",
+    })
+}
+
 /// A duration set in milliseconds.
 fn millis(key: &'static str, default: u64) -> Result<std::time::Duration, ConfigError> {
     let ms = parsed(key, "duration in milliseconds", default)?;
@@ -326,6 +339,8 @@ struct Settings {
     /// if the query names its jurisdiction (`domains::merge`). 0: naming is ignored by the
     /// merge, as before 2026-12-20.
     domain_named_bonus: f32,
+    /// `DOMAIN_CHOICE`: whose words choose the domains (`domains::chooser`).
+    domain_choice: domains::Choice,
     max_concurrency: usize,
     /// `READ_CONCURRENCY`: calls in flight that do not search (`searches`), beside
     /// `MAX_CONCURRENCY`.
@@ -401,6 +416,7 @@ impl Settings {
             domain_language_bonus: parsed("DOMAIN_LANGUAGE_BONUS", "number", 0.0f32)?,
             domain_baseline_weight: parsed("DOMAIN_BASELINE_WEIGHT", "number", 0.0f32)?,
             domain_named_bonus: parsed("DOMAIN_NAMED_BONUS", "number", 0.0f32)?,
+            domain_choice: domain_choice()?,
 
             max_concurrency: parsed("MAX_CONCURRENCY", "positive integer", 4usize)?,
             read_concurrency: parsed("READ_CONCURRENCY", "positive integer", 4usize)?,
@@ -797,6 +813,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         domain_language_bonus: s.domain_language_bonus,
         domain_baseline_weight: s.domain_baseline_weight,
         domain_named_bonus: s.domain_named_bonus,
+        domain_choice: s.domain_choice,
     };
     let guide: Option<Arc<str>> = match &s.guide_file {
         None => None,
@@ -896,6 +913,7 @@ async fn open_domains(
             languages: Vec::new(),
             baseline: None,
             when_named: false,
+            beside: Vec::new(),
         }],
         Some(path) => {
             let body = std::fs::read_to_string(path)
@@ -1167,6 +1185,7 @@ async fn open_domain(
         languages,
         baseline: entry.baseline.unwrap_or(0.0),
         when_named: entry.when_named,
+        beside: entry.beside.clone(),
         about,
     })
 }
@@ -1245,6 +1264,8 @@ pub(crate) struct Limits {
     pub(crate) domain_baseline_weight: f32,
     /// `DOMAIN_NAMED_BONUS` (`domains::merge`).
     pub(crate) domain_named_bonus: f32,
+    /// `DOMAIN_CHOICE` (`domains::chooser`).
+    pub(crate) domain_choice: domains::Choice,
 }
 
 impl Server {
@@ -1330,13 +1351,14 @@ async fn admit_within(
 /// The gate of each of `domains` on `q`, ranked, under the engine's limits (`domains::gates`).
 async fn verdicts_for<'a>(
     domains: &[&'a domains::Domain],
+    question: &str,
     q: &str,
     limits: Limits,
     languages: &domains::Languages,
 ) -> Vec<domains::Verdict<'a>> {
     domains::gates(
         domains,
-        q,
+        (question, q),
         limits.domain_select_lexical,
         domains::Weights {
             lexical: limits.domain_lexical_weight,
@@ -1348,6 +1370,19 @@ async fn verdicts_for<'a>(
         languages.detect(q),
     )
     .await
+}
+
+/// The chosen domains as `search_many` searches them, none asking its own gate again.
+fn ungated(
+    chosen: &[&domains::Verdict<'_>],
+    query_lower: &str,
+    limits: Limits,
+) -> Vec<(String, Arc<Pipeline>, bool, f32)> {
+    chosen
+        .iter()
+        .map(|v| searched(v, query_lower, limits))
+        .map(|(name, pipe, _, bonus)| (name, pipe, false, bonus))
+        .collect()
 }
 
 /// One chosen domain as `search_many` searches it: its name, pipeline, whether its gate
@@ -1413,13 +1448,18 @@ async fn dispatch(
             let lower = q.to_lowercase();
             // ! Before the gates, selection and the refusal: a domain searched only when named
             // is, for a query that does not name it, not there at all (`Entry::when_named`).
-            let verdicts = verdicts_for(&domains::asked(domains, q), q, limits, languages).await;
+            let asked = domains::asked(domains, q);
+            let (verdicts, reworded) = choose(&asked, q, &args, limits, languages).await;
             let chosen = domains::select(&verdicts, q, limits.selection);
             // ! A query no domain serves is refused by the winner's own gate, as before,
             // unless `DOMAIN_NAMED=only` and a domain it names holds it.
             let legal = domains::legal(&verdicts, q, limits.selection);
             let mut alone = None;
-            let mut out = if let [only] = chosen.as_slice()
+            let mut out = if reworded {
+                // ! The question's own centroids admitted it (`domains::chooser`): no gate is
+                // asked again with words the choice was not made on.
+                search_many(ungated(&chosen, &lower, limits), &args, limits).await
+            } else if let [only] = chosen.as_slice()
                 && (only.serves || !legal)
             {
                 alone = Some(only.domain.name.as_str());
@@ -1433,6 +1473,9 @@ async fn dispatch(
             };
             domains::attribute(&mut out, domains, alone);
             note(&mut out, &verdicts);
+            if reworded {
+                say(&mut out, "domains chosen with the first rewording");
+            }
             out
         }
         "explain_routing" => {
@@ -1444,7 +1487,7 @@ async fn dispatch(
             let every: Vec<_> = domains.iter().collect();
             let mut full = limits;
             full.looks.clusters = 0;
-            let verdicts = verdicts_for(&every, q, full, languages).await;
+            let verdicts = verdicts_for(&every, q, q, full, languages).await;
             let mut out = explain_routing(&verdicts[0].domain.pipe, &args).await;
             note(&mut out, &verdicts);
             if let Some(obj) = out.as_object_mut() {
@@ -1493,9 +1536,36 @@ fn unknown_tool(other: &str) -> Value {
     )
 }
 
+/// Every asked domain's verdict, and whether it was made with the agent's rewording
+/// (`DOMAIN_CHOICE`, `domains::chooser`) or on the question alone.
+///
+/// ! A rewording no domain serves chooses nothing: the question's own gates are asked.
+async fn choose<'a>(
+    asked: &[&'a domains::Domain],
+    q: &str,
+    args: &Value,
+    limits: Limits,
+    languages: &domains::Languages,
+) -> (Vec<domains::Verdict<'a>>, bool) {
+    if let Ok(rewordings) = parse_rewordings(args)
+        && let Some(words) = domains::chooser(limits.domain_choice, asked, q, &rewordings).await
+    {
+        let verdicts = verdicts_for(asked, q, &words, limits, languages).await;
+        if verdicts.iter().any(|v| v.serves && !v.failed) {
+            return (verdicts, true);
+        }
+    }
+    (verdicts_for(asked, q, q, limits, languages).await, false)
+}
+
 /// Put which domain answered, and how the others judged the query, first in `progress`.
 fn note(out: &mut Value, verdicts: &[domains::Verdict<'_>]) {
-    let line = Value::String(domains::describe(verdicts));
+    say(out, &domains::describe(verdicts));
+}
+
+/// Put `line` first in `progress`.
+fn say(out: &mut Value, line: &str) {
+    let line = Value::String(line.to_owned());
     if let Some(progress) = out.get_mut("progress").and_then(Value::as_array_mut) {
         progress.insert(0, line);
     } else if let Some(obj) = out.as_object_mut() {
@@ -2053,6 +2123,7 @@ mod tests {
             domain_language_bonus: 0.0,
             domain_baseline_weight: 0.0,
             domain_named_bonus: 0.0,
+            domain_choice: domains::Choice::Question,
             max_concurrency: 4,
             read_concurrency: 4,
             transport: Transport::Http,

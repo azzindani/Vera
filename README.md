@@ -4,8 +4,8 @@
 and government corpora that returns ranked, **source-cited** results for an AI agent to
 summarize and a human to verify.
 
-Runs on **2 vCPU / 8 GB** with no GPU on the query path. One engine serves 14 jurisdictions
-and 10.6M chunks today, and one corpus has been served at 20.6M rows. Every number below
+Runs on **2 vCPU / 8 GB** with no GPU on the query path. One engine serves 15 jurisdictions
+and 10.9M chunks today, and one corpus has been served at 20.6M rows. Every number below
 is measured; see [docs/operations/HARDWARE.md](docs/operations/HARDWARE.md).
 
 ---
@@ -27,18 +27,18 @@ picks a corpus; the engine decides, and returns nothing rather than guess.
 - Not an assistant. It never calls an LLM, never summarizes, never reranks with a model.
 - Not generative. It surfaces what exists and returns the receipt.
 
-## Current state · 2026-12-24
+## Current state · 2026-12-26
 
-Database `std`: 21 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
+Database `std`: 26 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
 each. Legislation of Indonesia, France, Spain, Japan, the EU, the UK, Taiwan, Austria, Canada, Germany,
-Norway, Hong Kong and Finland; the US CFR and Federal Register; France's official journal, collective
+Norway, Hong Kong, Finland and Sweden; the US Code, Constitution, CFR and Federal Register; the EU treaties; France's official tax commentary; France's official journal, collective
 agreements and CNIL decisions; French and EU case law; the minutes of
-Japan's Diet. **10.6M chunks**, 155 GB.
+Japan's Diet. **10.9M chunks**, 157 GB.
 
 | Recall, one search as an agent asks it | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|
-| 1,897 questions for one article, 13 corpora | 74.2 | 83.3 | 88.3 | 90.5 | **92.1** |
-| 181 situations in a person's own words | 68.0 | 80.7 | 86.2 | 88.4 | **89.5** |
+| 1,897 questions for one article, 13 corpora | 74.5 | 83.4 | 88.3 | 90.6 | **92.3** |
+| 181 situations in a person's own words | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
 
 | | |
 |---|---|

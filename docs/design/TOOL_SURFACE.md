@@ -108,6 +108,8 @@ original by RRF over ranks, each rewording voting `REWORDING_WEIGHT` against the
 original's 1 (default 1.0, equal); then the reply is cut to `top_k`. The engine
 still calls no model: the rewording is the agent's job.
 
+* The first one helps to choose the domains, together with the question (`DOMAIN_CHOICE=both`, as `std` serves it): send the
+  wording that best states the rule first. A place counts only when the question names it.
 * The original decides the gate. A question it refuses stays refused, and the refusal's `hint`
   says to send a rewording as the `query`: a rewording that passed the gate by itself would also
   let off-topic questions in (`EVAL.md` §3).

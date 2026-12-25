@@ -1,7 +1,7 @@
 # HUMAN — questions as people ask them, from a citizen to an enterprise
 
-**Status, 2026-12-24: 181 questions in 13 corpora, 283 provisions. One search as an agent asks it finds a
-labelled provision for 89.5% @25, the question alone for 49.2% (§6). An agent working through Vera cites 86.9%
+**Status, 2026-12-26: 181 questions in 13 corpora, 283 provisions. One search as an agent asks it finds a
+labelled provision for 91.2% @25, the question alone for 49.2% (§6). An agent working through Vera cites 86.9%
 of the provisions (§10), and in rounds, on 2 vCPU / 8 GB as served, 95.2%, every quotation word for word (§11); of
 those 40 answers read against the law, none concluded wrongly and 37 left nothing to add (§12).**
 
@@ -158,21 +158,21 @@ with the embedder's `QUERY_CACHE=0` for a new question's cost (`load_test.py`).
 
 ## 6. Results · Vera alone, one search
 
-Served settings, 20 domains, 2026-12-25 (`eval_corpus.py std_human`, the command in `EVAL.md` §3). *As an agent asks*
-sends the question with the rewordings an agent wrote for it before Vera had answered (`floor51`); *the
+Served settings, 26 domains, 2026-12-26 (`eval_corpus.py std_human`, the command in `EVAL.md` §3). *As an agent asks*
+sends the question with the rewordings an agent wrote for it before Vera had answered (`beside`); *the
 question alone* sends the person's words (`h1223fix`).
 
 | | n | as an agent asks @5/10/15/20/25 | the question alone |
 |---|---|---|---|
-| **Recall** | 181 | **68.0/80.7/86.2/88.4/89.5** | 27.6/38.7/46.4/48.1/49.2 |
-| coverage (share of provisions) | 67 | 49.9/63.1/68.3/70.7/73.7 | 14.2/20.5/30.0/32.8/34.2 |
-| every provision | 67 | 25.4/40.3/46.3/49.3/52.2 | 3.0/6.0/11.9/14.9/14.9 |
+| **Recall** | 181 | **70.2/82.9/87.8/90.6/91.2** | 27.6/38.7/46.4/48.1/49.2 |
+| coverage (share of provisions) | 67 | 52.2/66.1/72.0/74.1/76.3 | 14.2/20.5/30.0/32.8/34.2 |
+| every provision | 67 | 25.4/43.3/50.7/52.2/55.2 | 3.0/6.0/11.9/14.9/14.9 |
 | instruments (`overlap`) | 13 | 53.8/71.8/79.5/79.5/83.3 | 11.5/17.9/25.6/29.5/29.5 |
-| level 1, citizen | 106 | 63.2/77.4/84.9/87.7/88.7 | 26.4/38.7/41.5/42.5/43.4 |
-| level 3, expert | 64 | 73.4/84.4/87.5/87.5/89.1 | 29.7/39.1/54.7/57.8/59.4 |
+| level 1, citizen | 106 | 64.2/79.2/85.8/89.6/90.6 | 26.4/38.7/41.5/42.5/43.4 |
+| level 3, expert | 64 | 78.1/87.5/90.6/92.2/92.2 | 29.7/39.1/54.7/57.8/59.4 |
 | level 4, enterprise | 11 | 81.8/90.9/90.9/90.9/90.9 | 27.3/36.4/45.5/45.5/45.5 |
 
-The right domain answers first for 143 of 179. ! The question alone was measured at the floor of 0.52. Per corpus, the 20 misses and the bench: `EVAL.md` §3.
+The right domain answers first for 172 of 179 (`DOMAIN_CHOICE=both`). ! The question alone was measured at the floor of 0.52. Per corpus, the 16 misses and the bench: `EVAL.md` §3.
 
 **What these sets decided:**
 

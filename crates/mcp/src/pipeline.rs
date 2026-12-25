@@ -1080,6 +1080,29 @@ impl Pipeline {
         })
     }
 
+    /// Whether this corpus's gate serves `query`, from its centroids alone, which are in memory:
+    /// what a choice by rewording asks of the question itself (`DOMAIN_CHOICE=rewording`).
+    ///
+    /// ! `None` when a centroid does not decide it: the query names a regulation, a citation or a
+    /// jurisdiction nobody serves, or the gate has a lexical floor. The question's own gates are
+    /// asked then, as without a rewording.
+    ///
+    /// # Errors
+    /// Embedding or database failure.
+    pub async fn admits(&self, query: &str) -> Result<Option<bool>, PipelineError> {
+        if self.cfg.domain_lexical_floor > 0.0
+            || !identifier::extract(query).is_empty()
+            || foreign_unanswered(query, &[], &self.cfg.gate_foreign, &self.cfg.gate_served)
+                .is_some()
+            || !self.cited(query).await?.is_empty()
+        {
+            return Ok(None);
+        }
+        let q = self.embed_query(query).await?;
+        let top = self.probe(&q).await?.first().map_or(0.0, |(_, s)| *s);
+        Ok(Some(top >= self.cfg.domain_floor))
+    }
+
     /// How near `query`'s nearest chunk lies in `clusters`: the second look of a two-step gate
     /// (`GATE_FULL_DOMAINS`), in the clusters the first one left out. `None` without a chunk.
     ///

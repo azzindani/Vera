@@ -80,6 +80,12 @@ pub(crate) struct Entry {
     /// Absent: false, searched whenever its gate ranks it.
     #[serde(default)]
     pub(crate) when_named: bool,
+    /// The domains this one is searched beside: chosen one of them, this one is searched too,
+    /// past `DOMAINS_PER_QUERY`. For a country whose statutes and regulations are two corpora:
+    /// one answers with the rule and the other with its detail, and whichever lay nearer left
+    /// the other unsearched (`EVAL.md` §3, 2026-12-25).
+    #[serde(default)]
+    pub(crate) beside: Vec<String>,
 }
 
 fn default_dsn_env() -> String {
@@ -111,6 +117,13 @@ pub(crate) fn parse(body: &str) -> Result<Vec<Entry>, String> {
         }
         if !seen.insert(e.name.as_str()) {
             return Err(format!("domain {:?} listed twice", e.name));
+        }
+    }
+    for e in &file.domains {
+        for b in &e.beside {
+            if b == &e.name || !seen.contains(b.as_str()) {
+                return Err(format!("domain {:?} beside {b:?}: no other domain", e.name));
+            }
         }
     }
     Ok(file.domains)
@@ -184,6 +197,8 @@ pub(crate) struct Domain {
     pub(crate) baseline: f32,
     /// Searched only when the query names it (`Entry::when_named`).
     pub(crate) when_named: bool,
+    /// The domains it is searched beside (`Entry::beside`).
+    pub(crate) beside: Vec<String>,
     /// What the collection is and where it comes from, as a reply's `collections` gives it.
     pub(crate) about: About,
 }
@@ -439,6 +454,74 @@ pub(crate) fn asked<'a>(domains: &'a [Domain], query: &str) -> Vec<&'a Domain> {
         .collect()
 }
 
+/// `DOMAIN_CHOICE`: whose words choose the domains, when the agent sent a rewording.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Choice {
+    /// The person's, as before 2026-12-25.
+    Question,
+    /// The agent's first rewording alone.
+    Rewording,
+    /// The question and the first rewording, as one text.
+    Both,
+}
+
+impl Choice {
+    /// `None` for a name that is no choice.
+    pub(crate) fn parse(s: &str) -> Option<Self> {
+        match s {
+            "question" => Some(Self::Question),
+            "rewording" => Some(Self::Rewording),
+            "both" => Some(Self::Both),
+            _ => None,
+        }
+    }
+
+    /// The text the domains are compared on; `None` where the question chooses alone.
+    fn words(self, question: &str, rewordings: &[String]) -> Option<String> {
+        let first = rewordings
+            .iter()
+            .map(|w| w.trim())
+            .find(|w| !w.is_empty())?;
+        match self {
+            Self::Question => None,
+            Self::Rewording => Some(first.to_owned()),
+            Self::Both => Some(format!("{}\n{first}", question.trim())),
+        }
+    }
+}
+
+/// The words the corpora are chosen by, when the question's own centroids admit it to some
+/// corpus and nothing in it needs its own gates (`Pipeline::admits`). `None`: the question.
+///
+/// ! An agent words the rule it expects, and that lies nearer the law than a person's account
+/// of a day at work: on 237 human questions the right corpus came first for 212 by the
+/// rewording and 163 by the question (`EVAL.md` §3). ! But a rewording drops what the question
+/// names (`Canada`, `HHS`), so alone it sent statute questions elsewhere: `both` keeps the two.
+/// ! Whether a query is legal at all is still the question's to say: a rewording of an
+/// off-topic question reads like law.
+pub(crate) async fn chooser(
+    choice: Choice,
+    domains: &[&Domain],
+    question: &str,
+    rewordings: &[String],
+) -> Option<String> {
+    let words = choice.words(question, rewordings)?;
+    let mut said = Vec::with_capacity(domains.len());
+    for d in domains {
+        // A corpus that fails to answer is left to its gate, which reports the failure.
+        if let Ok(verdict) = d.pipe.admits(question).await {
+            said.push(verdict);
+        }
+    }
+    admitted(&said).then_some(words)
+}
+
+/// Whether the question may leave the choice to a rewording, from what each corpus says of it
+/// (`Pipeline::admits`): some corpus admits it, and none needs its own gate asked.
+fn admitted(said: &[Option<bool>]) -> bool {
+    said.iter().all(Option::is_some) && said.contains(&Some(true))
+}
+
 /// Whether a domain may search `query_lower`: always, unless it is searched only when named
 /// (`Entry::when_named`) and the query names none of its names.
 pub(crate) fn may_search(when_named: bool, names_of: &[String], query_lower: &str) -> bool {
@@ -490,7 +573,30 @@ pub(crate) fn select<'a, 'v>(
             nearest_chunk: v.nearest_chunk,
         })
         .collect();
-    pick(&seen, sel).into_iter().map(|i| &verdicts[i]).collect()
+    let mut chosen = pick(&seen, sel);
+    // ! ✗ beside a refusal: the one domain `pick` gives then is there to refuse.
+    if sel.max > 1 && legal(verdicts, query, sel) {
+        let all: Vec<_> = verdicts
+            .iter()
+            .map(|v| (v.domain.name.as_str(), v.domain.beside.as_slice(), v.failed))
+            .collect();
+        chosen.extend(partners(&all, &chosen));
+    }
+    chosen.into_iter().map(|i| &verdicts[i]).collect()
+}
+
+/// The domains searched beside the `chosen` ones, of `(name, beside, failed)` (`Entry::beside`).
+/// ! Partners of the chosen alone, ✗ of each other: two corpora declared beside each other
+/// bring one another, not a chain.
+fn partners(all: &[(&str, &[String], bool)], chosen: &[usize]) -> Vec<usize> {
+    (0..all.len())
+        .filter(|i| !chosen.contains(i) && !all[*i].2)
+        .filter(|&i| {
+            chosen
+                .iter()
+                .any(|&c| all[i].1.iter().any(|b| b == all[c].0))
+        })
+        .collect()
 }
 
 /// What selection reads of one domain's verdict.
@@ -731,9 +837,12 @@ pub(crate) struct Verdict<'a> {
 /// Twenty gates reading twelve clusters each are nine tenths of what a search reads, for one
 /// number a domain, and at most three are searched (`HARDWARE.md` §2). Every gate still says
 /// whether it serves: that rests on the centroid and the words, ✗ on the nearest chunk.
+///
+/// ! `question` is what the person wrote, `query` what the corpora are compared on: the same,
+/// or under `DOMAIN_CHOICE=rewording` the agent's rewording. A place is named in the question.
 pub(crate) async fn gates<'a>(
     domains: &[&'a Domain],
-    query: &str,
+    (question, query): (&str, &str),
     min_lexical: f32,
     weights: Weights,
     concurrency: usize,
@@ -813,7 +922,7 @@ pub(crate) async fn gates<'a>(
             }
         })
         .collect();
-    look_again(&mut out, &unread, query, looks.full, &permits).await;
+    look_again(&mut out, &unread, (question, query), looks.full, &permits).await;
     rank(&mut out);
     out
 }
@@ -823,11 +932,11 @@ pub(crate) async fn gates<'a>(
 async fn look_again(
     verdicts: &mut [Verdict<'_>],
     unread: &[Vec<i32>],
-    query: &str,
+    (question, query): (&str, &str),
     full: usize,
     permits: &Arc<tokio::sync::Semaphore>,
 ) {
-    let lower = query.to_lowercase();
+    let lower = question.to_lowercase();
     let looks: Vec<Look> = verdicts
         .iter()
         .map(|v| Look {
@@ -1720,6 +1829,43 @@ mod tests {
     }
 
     #[test]
+    fn statutes_and_regulations_bring_each_other() {
+        let to =
+            |names: &[&str]| -> Vec<String> { names.iter().map(|n| (*n).to_owned()).collect() };
+        let (code, cfr, register) = (to(&["us_cfr", "us_fr"]), to(&["us_code"]), to(&[]));
+        let all = |failed| {
+            [
+                ("us_code", code.as_slice(), failed),
+                ("us_cfr", cfr.as_slice(), false),
+                ("us_fr", register.as_slice(), false),
+                ("uk", register.as_slice(), false),
+            ]
+        };
+        assert_eq!(partners(&all(false), &[0]), [1]);
+        assert_eq!(partners(&all(false), &[1]), [0]);
+        assert_eq!(
+            partners(&all(false), &[2]),
+            [0],
+            "✗ the regulations by way of the code"
+        );
+        assert!(partners(&all(false), &[3]).is_empty());
+        assert!(partners(&all(false), &[0, 1]).is_empty(), "both are there");
+        assert!(partners(&all(true), &[1]).is_empty(), "✗ one that failed");
+    }
+
+    #[test]
+    fn beside_names_another_domain_of_the_file() {
+        let file = |beside: &str| {
+            parse(&format!(
+                r#"{{"domains": [{{"name": "a", "schema": "a", "vocab": "a", "beside": ["{beside}"]}}, {{"name": "b", "schema": "b", "vocab": "b"}}]}}"#
+            ))
+        };
+        assert_eq!(file("b").unwrap()[0].beside, ["b"]);
+        assert!(file("a").is_err());
+        assert!(file("c").is_err());
+    }
+
+    #[test]
     fn a_domain_searched_when_named_needs_its_name_in_the_query() {
         let n = vec!["cour de cassation".to_owned(), "jurisprudence".to_owned()];
         assert!(
@@ -1755,6 +1901,33 @@ mod tests {
         let out = merge(replies, Merge::Dense);
         assert_eq!(out.results[0].id, "h270");
         assert_eq!(out.results[1].id, "u1");
+    }
+
+    #[test]
+    fn both_keeps_what_the_question_names() {
+        let said = [" ".to_owned(), "Wages includes salaries.".to_owned()];
+        let words = |c: Choice| c.words("Wages in Canada?", &said);
+        assert_eq!(words(Choice::Question), None);
+        assert_eq!(
+            words(Choice::Rewording).unwrap(),
+            "Wages includes salaries."
+        );
+        assert_eq!(
+            words(Choice::Both).unwrap(),
+            "Wages in Canada?\nWages includes salaries."
+        );
+        assert_eq!(Choice::Both.words("q", &[]), None);
+        assert_eq!(Choice::parse("Both"), None);
+    }
+
+    #[test]
+    fn a_rewording_chooses_only_for_a_question_some_corpus_admits() {
+        assert!(admitted(&[Some(false), Some(true)]));
+        // Off-topic everywhere: refused by its own words, whatever the rewording says.
+        assert!(!admitted(&[Some(false), Some(false)]));
+        // It cites a provision or names a jurisdiction nobody serves: its own gates decide.
+        assert!(!admitted(&[Some(true), None]));
+        assert!(!admitted(&[]));
     }
 
     #[test]

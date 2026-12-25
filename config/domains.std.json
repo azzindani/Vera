@@ -128,7 +128,10 @@
       "languages": [
         "en"
       ],
-      "baseline": 0.7387
+      "baseline": 0.7387,
+      "beside": [
+        "us_code"
+      ]
     },
     {
       "name": "jp_egov",
@@ -322,7 +325,10 @@
       "languages": [
         "en"
       ],
-      "baseline": 0.7266
+      "baseline": 0.7266,
+      "beside": [
+        "eu_treaties"
+      ]
     },
     {
       "name": "us_fr",
@@ -467,7 +473,10 @@
       "languages": [
         "fr"
       ],
-      "baseline": 0.702
+      "baseline": 0.702,
+      "beside": [
+        "fr_bofip"
+      ]
     },
     {
       "name": "es_boe",
@@ -921,6 +930,226 @@
       ],
       "baseline": 0.7765,
       "when_named": true
+    },
+    {
+      "name": "us_code",
+      "country": "United States",
+      "collection": "United States Code",
+      "publisher": "Office of the Law Revision Counsel (uscode.house.gov)",
+      "kind": "legislation",
+      "schema": "us_code",
+      "vocab": "/bundles/std/bundles/us_code/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.rules.json",
+      "jurisdiction": [
+        "United States",
+        "U.S.",
+        "USA",
+        "American",
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "Florida",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New York",
+        "North Carolina",
+        "North Dakota",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Rhode Island",
+        "South Carolina",
+        "South Dakota",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virginia",
+        "West Virginia",
+        "Wisconsin",
+        "Wyoming",
+        "Los Angeles",
+        "Chicago",
+        "Houston",
+        "Phoenix",
+        "Philadelphia",
+        "San Francisco",
+        "Seattle",
+        "Boston",
+        "Miami",
+        "Atlanta",
+        "Detroit",
+        "United States Code",
+        "U.S. Code",
+        "U.S.C."
+      ],
+      "languages": [
+        "en"
+      ],
+      "baseline": 0.7387,
+      "beside": [
+        "us_cfr",
+        "us_fr"
+      ]
+    },
+    {
+      "name": "us_constitution",
+      "country": "United States",
+      "collection": "the Constitution and its amendments",
+      "publisher": "National Archives (archives.gov)",
+      "kind": "constitution",
+      "schema": "us_constitution",
+      "vocab": "/bundles/std/bundles/us_constitution/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.rules.json",
+      "jurisdiction": [
+        "U.S. Constitution",
+        "US Constitution",
+        "United States Constitution",
+        "American constitution",
+        "U.S. Const.",
+        "Bill of Rights",
+        "First Amendment",
+        "Second Amendment",
+        "Third Amendment",
+        "Fourth Amendment",
+        "Fifth Amendment",
+        "Sixth Amendment",
+        "Seventh Amendment",
+        "Eighth Amendment",
+        "Ninth Amendment",
+        "Tenth Amendment",
+        "Thirteenth Amendment",
+        "Fourteenth Amendment",
+        "Fifteenth Amendment",
+        "Nineteenth Amendment",
+        "Twenty-Second Amendment",
+        "Twenty-Fifth Amendment"
+      ],
+      "languages": [
+        "en"
+      ],
+      "baseline": 0.4988
+    },
+    {
+      "name": "eu_treaties",
+      "country": "European Union",
+      "collection": "the treaties and the Charter of Fundamental Rights",
+      "publisher": "EUR-Lex (eur-lex.europa.eu)",
+      "kind": "treaty",
+      "schema": "eu_treaties",
+      "vocab": "/bundles/std/bundles/eu_treaties/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.rules.json",
+      "jurisdiction": [
+        "TFEU",
+        "TEU",
+        "Treaty on European Union",
+        "Treaty on the Functioning of the European Union",
+        "EU treaties",
+        "EU Treaty",
+        "Charter of Fundamental Rights",
+        "EU Charter"
+      ],
+      "languages": [
+        "en"
+      ],
+      "baseline": 0.6321
+    },
+    {
+      "name": "se_sfs",
+      "country": "Sweden",
+      "collection": "Swedish statutes and ordinances",
+      "publisher": "Riksdagen (data.riksdagen.se)",
+      "kind": "legislation",
+      "schema": "se_sfs",
+      "vocab": "/bundles/std/bundles/se_sfs/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.rules.json",
+      "jurisdiction": [
+        "Sweden",
+        "Sverige",
+        "Ruotsi",
+        "Sveriges",
+        "Schweden",
+        "Suède",
+        "Suecia",
+        "Swedia",
+        "瑞典",
+        "スウェーデン",
+        "Swedish law",
+        "svensk rätt",
+        "svensk lag",
+        "svensk författningssamling",
+        "SFS",
+        "Stockholm",
+        "Göteborg",
+        "Gothenburg",
+        "Malmö",
+        "Uppsala",
+        "Örebro",
+        "Västerås",
+        "Linköping",
+        "Helsingborg",
+        "Jönköping",
+        "Norrköping",
+        "Umeå",
+        "Gävle",
+        "Borås",
+        "Södertälje",
+        "Eskilstuna",
+        "Halmstad",
+        "Växjö",
+        "Karlstad",
+        "Sundsvall",
+        "Luleå"
+      ],
+      "languages": [
+        "sv"
+      ],
+      "baseline": 0.7029
+    },
+    {
+      "name": "fr_bofip",
+      "country": "France",
+      "collection": "the tax administration's official commentary",
+      "publisher": "BOFiP-Impôts (bofip.impots.gouv.fr)",
+      "kind": "official guidance",
+      "schema": "fr_bofip",
+      "vocab": "/bundles/std/bundles/fr_bofip/corpus.bm25.json",
+      "algorithms": "/cfg/algorithms.rules.json",
+      "jurisdiction": [
+        "BOFiP",
+        "BOFIP",
+        "Bulletin officiel des finances publiques",
+        "doctrine fiscale",
+        "commentaires administratifs"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "baseline": 0.7111
     }
   ]
 }

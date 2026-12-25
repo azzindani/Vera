@@ -13,7 +13,8 @@ each article set by a fixed seed) and `--off-topic` of each article set.
 `speed` times them: blocks of new human questions, the two engines taking turns, so a disk or a processor another
 program slows is slow for both. One engine's whole run after the other's is not a comparison: on 2026-12-24 the disk
 changed between them. It reports latency, refusals and what the database read from the disk. `--skip` passes over
-questions an earlier run used up: the embedder remembers them. `--reads` opens a passage every 2 s beside the searches.
+questions an earlier run used up: the embedder remembers them. `--reads` opens a passage every 2 s beside the searches,
+`--rewordings` sends the agent's rewordings with each question.
 
 ! Each question alone, as written, without rewordings. ! The engine asked second finds the pages cached, so the
 order alternates and `report` gives no time.
@@ -149,7 +150,9 @@ def summary(rows: list[dict]) -> dict:
 
 
 def speed(a: argparse.Namespace) -> None:
-    asked = [q["query"] for p in sorted((SETS / "human").glob("human_*.json")) for q in cases(p.name)]
+    said = json.loads((SETS / "rewrites" / "human_agent_first.json").read_text("utf-8")) if a.rewordings else {}
+    asked = [{"query": q["query"], **({"rewordings": said[q["id"]]} if said.get(q["id"]) else {})}
+             for p in sorted((SETS / "human").glob("human_*.json")) for q in cases(p.name)]
     random.Random(SEED).shuffle(asked)
     asked = asked[a.skip :]
     if len(asked) < a.blocks * a.per_block:
@@ -173,7 +176,7 @@ def speed(a: argparse.Namespace) -> None:
             beside.start()
         with ThreadPoolExecutor(a.clients) as pool:
             part = asked[b * a.per_block : (b + 1) * a.per_block]
-            took = list(pool.map(lambda q, url=url: timed(url, "search_knowledge", {"query": q}), part))
+            took = list(pool.map(lambda q, url=url: timed(url, "search_knowledge", q), part))
         done.set()
         if a.reads:
             beside.join()
@@ -197,6 +200,7 @@ def main() -> None:
     p.add_argument("--per-block", type=int, default=5)
     p.add_argument("--skip", type=int, default=0)
     p.add_argument("--reads", action="store_true")
+    p.add_argument("--rewordings", action="store_true", help="speed: send the agent's rewordings, as the evaluations do")
     p.add_argument("--db", default="vera-db-2cpu")
     a = p.parse_args()
     {"run": run, "report": report, "speed": speed}[a.do](a)

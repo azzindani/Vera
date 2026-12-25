@@ -241,7 +241,7 @@ bounds how many of its domains run at once, each taking a connection.
 
 ## 7. Disk
 
-`std`: 155 GB for the 10.6M chunks it serves, about 15.7 KB a chunk all in (`chunks` with its TOAST, `chunk_vectors`,
+`std`: 157 GB for the 10.9M chunks it serves, about 15.5 KB a chunk all in (`chunks` with its TOAST, `chunk_vectors`,
 `chunk_bits`, the BM25 and GIN indexes, relations). The RUM index of each corpus, 15 GB in all, was dropped on 2026-12-25: only the
 text arm reads it, and that is off (`TEXT_WEIGHT=0`); migration 0003 builds it again. Per domain in `ARCHITECTURE.md` §6. The outliers are French case law, 32 GB
 for 1.4M chunks, and the minutes of Japan's Diet, 33 GB for 0.8M. The model

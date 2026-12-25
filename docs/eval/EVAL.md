@@ -122,15 +122,38 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
-21 domains (`config/domains.std.json`), 10.6M chunks, on the settings served on `std`, 2026-12-25. Recall is of
+26 domains (`config/domains.std.json`), 10.9M chunks, on the settings served on `std`, 2026-12-26. Recall is of
 the labelled article. **The target is 95% @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 | | n | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|---|
-| **thirteen article sets, as an agent asks** (`real`, 2 vCPU / 8 GB) | 1,897 | 74.2 | 83.3 | 88.3 | 90.5 | **92.1** |
+| **thirteen article sets, as an agent asks** (`beside`, 2 vCPU / 8 GB) | 1,897 | 74.5 | 83.4 | 88.3 | 90.6 | **92.3** |
 | … the question alone (`all1220art3`) | 1,897 | 73.5 | 82.1 | 86.8 | 88.6 | 90.4 |
-| **human questions, as an agent asks** (`real`, 2 vCPU / 8 GB) | 181 | 68.0 | 80.7 | 86.2 | 88.4 | **89.5** |
+| **human questions, as an agent asks** (`beside`, 2 vCPU / 8 GB) | 181 | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
 | … the question alone (`h1223fix`) | 181 | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
+
+**Five new collections, and who chooses among them** (2026-12-26): the US Code and Constitution, the EU treaties, Sweden's statutes and
+France's tax commentary. Added on the settings before, the right corpus came first for 1 of the 19 US Code questions a gate serves:
+four collections of one country shared three places, and a person's words lay nearer other law. What was tried, against 21 domains:
+
+| the corpora are chosen by | thirteen article sets | human, 181 |
+|---|---|---|
+| the question, 21 domains (`real`) | 74.2/83.3/88.3/90.5/92.1 | 68.0/80.7/86.2/88.4/89.5 |
+| the first rewording alone (`choice`) | 74.0/83.0/87.7/90.0/91.7 | 70.2/84.0/88.4/91.2/91.7 |
+| **question and first rewording as one text, partners searched beside** (`beside`) | **74.5/83.4/88.3/90.6/92.3** | **70.2/82.9/87.8/90.6/91.2** |
+
+The rewording alone is best for people and lost Canada and the US CFR, whose rewordings leave out what the question names; it was
+not served. Off-topic refused 177 of 236 in all three. The new collections themselves, `beside`:
+
+| | article set (no rewording) @5/10/15/20/25 | off-topic refused | human @5/10/15/20/25 | n |
+|---|---|---|---|---|
+| United States Code | 56.6/62.3/67.9/67.9/75.5 | 11/12 | 70.0/70.0/70.0/70.0/70.0 | 20 |
+| Sweden | 44.0/62.0/72.0/72.0/74.0 | 8/12 | 70.0/80.0/100/100/100 | 20 |
+| France, tax commentary | 47.2/54.7/62.3/67.9/71.7 | 4/12 | 62.5/68.8/75.0/75.0/75.0 | 16 |
+| EU treaties | 46.0/54.0/56.0/56.0/70.0 | 7/12 | | |
+| US Constitution | 58.0/62.0/66.0/66.0/68.0 | 11/12 | | |
+
+! Their question sets are days old and sent without a rewording: they say where to work, ✗ how the older sets compare.
 
 **The gate's floor, 0.52 → 0.51** (2026-12-25). At 0.52 it refused 7 of the 181 human questions. The verdict of every gate for them, 252
 off-topic questions and 104 of the article sets (`explain_routing`), replayed at each floor:
@@ -168,26 +191,26 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
   --set DOMAINS_PER_QUERY=3 --set DOMAIN_MARGIN=0.05 --set DOMAIN_CONCURRENCY=3 --set DOMAIN_LEXICAL_WEIGHT=0.05 \
   --set DOMAIN_RANK=evidence --set DOMAIN_LANGUAGE_BONUS=0.05 --set DOMAIN_BASELINE_WEIGHT=0.75 \
   --set DENSE_TAIL_FROM=10 --set ROUNDS=2 --set ROUND_DOCUMENTS=1 --set CITATIONS_FILE=/cfg/citations.json \
-  --set GATE_CLUSTERS=1
+  --set GATE_CLUSTERS=1 --set DOMAIN_CHOICE=both
 ```
 
-**Per corpus**, both as an agent asks. Right domain 1,806 of 1,893 and 143 of 179; off-topic refused 177 of 236.
+**Per corpus**, both as an agent asks. Right domain 1,817 of 1,894 and 172 of 179; off-topic refused 177 of 236.
 
 | | article set @5/10/15/20/25 | off-topic refused | human @5/10/15/20/25 | n |
 |---|---|---|---|---|
-| Taiwan | 93.7/96.5/97.9/99.3/99.3 | 13/16 | 75.0/87.5/87.5/93.8/93.8 | 16 |
-| Germany † | 91.7/95.0/95.9/96.7/96.7 | 8/16 | 82.4/94.1/94.1/94.1/94.1 | 17 |
+| Taiwan | 93.7/96.5/97.9/100/100 | 13/16 | 75.0/87.5/87.5/93.8/93.8 | 16 |
+| Germany † | 91.7/95.0/95.9/97.5/97.5 | 8/16 | 82.4/94.1/94.1/100/100 | 17 |
 | Norway | 78.9/87.0/92.7/92.7/95.1 | 9/16 | 76.9/92.3/92.3/100/100 | 13 |
 | Austria | 84.6/87.7/90.8/90.8/93.8 | 12/16 | 92.3/100/100/100/100 | 13 |
-| UK | 70.9/85.5/93.2/93.2/93.2 | 14/16 | 53.8/53.8/69.2/69.2/69.2 | 13 |
-| Canada † | 79.8/88.6/92.1/93.0/93.0 | 9/11 | 69.2/84.6/84.6/84.6/84.6 | 13 |
+| UK | 70.9/84.6/92.3/92.3/92.3 | 14/16 | 61.5/61.5/76.9/76.9/76.9 | 13 |
+| Canada † | 82.5/92.1/94.7/96.5/96.5 | 9/11 | 76.9/92.3/92.3/92.3/92.3 | 13 |
 | Japan † | 73.3/81.5/85.9/88.9/92.6 | 13/16 | 70.6/88.2/100/100/100 | 17 |
-| Hong Kong | 78.6/88.5/89.3/91.6/92.4 | 15/16 | 58.3/66.7/66.7/66.7/66.7 | 12 |
-| US CFR † | 80.9/87.8/90.4/91.3/91.3 | 15/16 | 50.0/57.1/78.6/85.7/92.9 | 14 |
+| Hong Kong | 79.4/89.3/90.1/93.1/93.9 | 15/16 | 50.0/58.3/58.3/66.7/66.7 | 12 |
+| US CFR † | 82.6/87.8/90.4/92.2/92.2 | 15/16 | 57.1/71.4/85.7/92.9/92.9 | 14 |
 | Spain | 63.2/74.7/82.8/85.1/90.8 | 14/16 | 50.0/85.7/100/100/100 | 14 |
 | Indonesia (fresh) † | 65.2/76.9/84.6/88.2/90.4 | 33/49 | 75.0/81.2/87.5/87.5/93.8 | 16 |
-| EU | 58.0/73.9/81.8/83.0/84.1 | 16/16 | 54.5/63.6/63.6/63.6/63.6 | 11 |
-| France (`fr_legi`) † | 60.8/69.6/73.6/79.2/80.8 | 6/16 | 66.7/83.3/83.3/83.3/83.3 | 12 |
+| EU | 58.0/73.9/81.8/83.0/85.2 | 16/16 | 63.6/72.7/72.7/72.7/72.7 | 11 |
+| France (`fr_legi`) † | 60.0/69.6/74.4/79.2/80.8 | 6/16 | 75.0/83.3/83.3/83.3/83.3 | 12 |
 
 † sent with a blind rewording. ! Indonesia pays for it at @5 (70.9 without) and gains at @25 (88.5 without).
 
@@ -212,13 +235,13 @@ wait of 15 s, 52 at 2 s.
 
 ### Where the human misses are
 
-The 19 questions missed @25 as an agent asks (`real`):
+The 16 questions missed @25 as an agent asks (`beside`):
 
-- **3 refused at the gate**: `eu_w01`, `eu_w05`, `eu_w09`. The floor reads the question alone, and a person's words can lie as far as 0.44
+- **2 refused at the gate**: `eu_w01`, `eu_w05`. The floor reads the question alone, and a person's words can lie as far as 0.44
   from the nearest cluster. They are served when a rewording is sent as the query; the refusal's `hint` and rule 7 of the guide say so.
-- **8 answered first from another corpus**: `ca_w05`, `ca_w06`, `hk_w02`, `hk_w07`, `uk_w01`, `uk_w09`, `uk_w10`, `us_w02`.
-- **8 answered from their own**, the labelled provision deeper (`tw_w03` 39, `id_w01` 45, `hk_w01` 58) or not in the
-  pool (`eu_w04`, `fr_w01`, `fr_w08`, `hk_w11`, `uk_w13`).
+- **1 answered first from another corpus**: `fr_w01`, from the collective agreements (8 before `DOMAIN_CHOICE=both`).
+- **13 answered from their own**, the labelled provision deeper (`uk_w09` 27, `uk_w10` 29, `hk_w02` 36, `tw_w03` 39, `hk_w01` 43, `id_w01` 45)
+  or not in the pool (`ca_w06`, `eu_w04`, `fr_w08`, `hk_w07`, `hk_w11`, `uk_w13`, `us_w02`): what is left is finding the article, ✗ the country.
 
 ### What each served setting was worth
 
@@ -250,6 +273,7 @@ the settings of its day.
 | `jp_kokkai`, the Diet's minutes, when named | 12-25 | every one of the 2,078 questions as before at every cut-off, refused 177 of 236 (`kokkai`). ✗ No question set of its own |
 | `DOMAIN_FLOOR=0.51`, ✗ 0.52 | 12-25 | human 86.7 → 89.0, thirteen sets 91.6 → 91.8, off-topic refused 182 → 177 of 236 |
 | a result only the words found keeps its real cosine, ✗ 0 (`pipeline::measured`) | 12-25 | thirteen sets 83.2/88.1/90.1/91.8 → 83.3/88.3/90.5/92.1 @10-25, human 87.8/89.0 → 88.4/89.5 @20/25, none lower, refused 177 of 236 as before. Eight questions gained, France lost two (`fr092` 6th → 46th, `fr001`) |
+| `DOMAIN_CHOICE=both`, and partners searched `beside` each other, with five new collections | 12-26 | thirteen sets 92.1 → 92.3, human 89.5 → 91.2, none lower at any cut-off, refused 177 of 236 as before; the right corpus first for 172 of 179 human questions, ✗ 143. `uk002` and `uk106` lost, `hk_w03` 3rd → 16th |
 
 ### Measured and not served
 
@@ -260,7 +284,8 @@ the settings of its day.
 | `REWORDING_WEIGHT` 0.5 / 2.0 | 0.5: human 85.1 → 69.6. 2.0: the six sets with a rewording 90.3 → 78.0 |
 | `DOMAIN_MERGE=ranks` (turns) | 86.2 against 86.7, and loses more questions |
 | a gate that a rewording may pass | 47 of 126 refused off-topic questions served; no floor separates them from the real ones |
-| corpora chosen by the rewordings too | helps 3 of 174 questions for one more gate each |
+| corpora chosen by the first rewording alone, `DOMAIN_CHOICE=rewording` | human 89.5 → 91.7, but thirteen sets 92.1 → 91.7: US CFR 92.2 → 88.7, Canada 95.6 → 93.0 |
+| corpora chosen by the rewordings too, a gate each (12-23) | helped 3 of 174 questions for one more gate each |
 | fewer clusters in every gate, 8, 6 or 4 | another choice of domains for 3, 3 and 5 of 91 questions (`harness/gate_clusters.py`) |
 | a two-step gate without the question's language | `de_w03`, `fr_w11` and `fr_h01` lose their own country's law; reading eight domains in full, ✗ six, still loses one of them |
 | `CLUSTERS_PROBED=24` | 90.4 → 90.8 for 2.1-2.4× the latency; for a deployment with spare I/O |

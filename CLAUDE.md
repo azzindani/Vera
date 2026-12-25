@@ -10,7 +10,7 @@
 ## 1. What Vera is
 
 **Vera** is an MCP retrieval server: a routed, hybrid search engine over a large
-document corpus (today: the law and government records of 14 jurisdictions) that returns **ranked,
+document corpus (today: the law and government records of 15 jurisdictions) that returns **ranked,
 source-cited results** for an AI agent to reason over and a human to independently
 verify.
 
