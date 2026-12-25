@@ -218,11 +218,12 @@ EVAL_DB_PASSWORD=... EVAL_REWRITES=dev_tools/eval/sets/rewrites/human_agent_firs
 found, all 277 first**. Left: a schedule stored without an article (`Cap. 112 Sch. 8`) and `UU 25/2007 Pasal 12`,
 which the Indonesian lookup misses.
 
-**Speed and work** (`harness/load_test.py`, human questions, 60 requests, 2026-12-24), on 2 vCPU / 8 GB about 145 MB
-read a search, p50 / p95 **1.5 / 1.9 s** at 1 client and 3.6 / 5.8 s at 4 on a quiet machine (`ab_engines.py speed`, 2026-12-25), none refused
+**Speed and work** (`harness/load_test.py`, human questions, 60 requests, 2026-12-24, 21 domains), the question alone on 2 vCPU / 8 GB about
+145 MB read a search, p50 / p95 **1.5 / 1.9 s** at 1 client and 3.6 / 5.8 s at 4 on a quiet machine (`ab_engines.py speed`, 2026-12-25), none refused
 (`HARDWARE.md` §2; beside programs on every core, the day before, 8.1 / 13.0 s at 1). On the whole workstation,
 warm: **919 / 1,140 ms** at 1 client, **1,536 / 2,156 ms** at 4, none refused. When the machine is short of memory
-the same engine took 4 s (`HARDWARE.md` §3). Twelve clients asking without pause: 16 of 60 refused at the served
+the same engine took 4 s (`HARDWARE.md` §3). With an agent's rewordings and the 26 domains served since 2026-12-26, beside an embedding
+on every core: 414 MB and 6.2 / 10.7 s at 1 client, 323 MB and 4.8 / 8.9 s before (`HARDWARE.md` §2). Twelve clients asking without pause: 16 of 60 refused at the served
 wait of 15 s, 52 at 2 s.
 
 **The issue sets** (§2; the question alone, 2026-12-13, `base1213`, before the later settings below):

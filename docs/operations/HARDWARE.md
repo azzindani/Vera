@@ -79,6 +79,19 @@ for.
 
 What is left: the BM25 index 11-93 MB, `chunk_bits` 24-53, the full vectors 16-30.
 
+**What an agent's rewording costs, and the five collections of 2026-12-26** (`ab_engines.py speed --rewordings`: 30 and 48 human questions
+an engine, taking turns, with the embedding of another corpus and other programs on every core). A search with rewordings runs once for
+the question and once for each wording, so it reads more than the 145 MB above, of the question alone:
+
+| with the agent's rewordings | 21 domains, before | 26 domains, `DOMAIN_CHOICE=both`, `beside` |
+|---|---|---|
+| read from the disk, 1 / 4 clients | 323 / 259 MB | 414 / 297 MB |
+| 1 client: p50 / p95 | 4.8 / 8.9 s | 6.2 / 10.7 s |
+| 4 clients: p50 / p95 | 9.9 / 15.0 s | 13.6 / 20.4 s |
+
+! The price of 1.7 points @25 on human questions: 15-28% more reads and 29-37% longer at the median. Not yet timed on a quiet machine.
+The part of the five more gates, of the partners and of the choice itself is not measured apart.
+
 **Looking up a common article number** (`migrations/0011_article_titles.sql`, that evening). The lookup scores the title of every
 passage with that number, up to `NAMED_ARTICLE_CAP`. Read from an index that holds the titles, ✗ from each row, the same rows
 in all 15 domains that have it (pages of 8 kB, one number, at most 20,000 passages):
