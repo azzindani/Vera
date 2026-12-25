@@ -94,6 +94,7 @@ the harness (`harness/run.py`) and read `sets/articles/queries.json` unless told
 |---|---|
 | `studies/fit_factors.py` | the `SCORING.md` weights, offline, against the shipped pool |
 | `studies/fit_pool.py` | the weights against the pool the engine builds |
+| `studies/merge_sim.py` | how several collections' lists become one: merge rules replayed over recorded lists |
 | `studies/fit_engine.py` | the `balanced` weights through the live engine |
 | `studies/pipeline_mirror.py` | a read-only Python mirror of the query path, sparse arm switchable |
 
