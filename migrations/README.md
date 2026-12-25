@@ -11,7 +11,7 @@ What lives here is what a corpus needs *after* ingestion, applied by hand:
 | | |
 |---|---|
 | `0002_provenance_immutable.sql` | trigger forbidding UPDATEs to provenance columns |
-| `0003_rum_text_index.sql` | the RUM index the text arm's ordering is served from |
+| `0003_rum_text_index.sql` | the RUM index the text arm's ordering is served from; needed only at `TEXT_WEIGHT` > 0, and dropped from `std` on 2026-12-25 (15 GB) |
 | `0004_bm25_index.sql` | the optional pg_search BM25 index for the sparse arm |
 | `0005_corpus_canary.sql` | the corpus's own canary: a sentence and its vector, from the Ravel bundle |
 | `0006_gate_foreign.sql` | the foreign jurisdictions the domain gate refuses unless retrieved text names them (`ROADMAP.md` Stage 1) |

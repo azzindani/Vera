@@ -21,7 +21,7 @@ One corpus, 1.7M → 20.6M rows, same box, same engine (`HARDWARE.md` §4):
 | page working set per query | ~1.8 GB | ~3.5 GB | sub-linear | unknown |
 
 Several corpora, one box: `std` serves 20 domains and 9.8M chunks from one Postgres
-(132 GB) through one 120 MB engine (`HARDWARE.md` §2).
+(121 GB) through one 120 MB engine (`HARDWARE.md` §2).
 
 What breaks first, in order:
 
@@ -34,7 +34,7 @@ What breaks first, in order:
    the pages.
 2. **BM25's index** leaves the page cache on an 8 GB box somewhere past ~30M rows (6.3 GB
    at 20.6M). Then every lexical query pays disk (§3).
-3. **Disk.** 13.4 KB a chunk all in on `std`: 100M chunks is ~1.3 TB. A
+3. **Disk.** 13.3 KB a chunk all in on `std`: 100M chunks is ~1.3 TB. A
    provisioning question, but it decides whether one box can hold it.
 
 ---

@@ -241,8 +241,9 @@ bounds how many of its domains run at once, each taking a connection.
 
 ## 7. Disk
 
-`std`: 132 GB for 9.8M chunks, about 13.4 KB a chunk all in (`chunks` with its TOAST, `chunk_vectors`, the BM25, RUM
-and GIN indexes, relations). Per domain in `ARCHITECTURE.md` §6. French case law is the outlier: 37 GB for 1.4M chunks. The model
+`std`: 121 GB for the 9.8M chunks it serves, about 13.3 KB a chunk all in (`chunks` with its TOAST, `chunk_vectors`,
+`chunk_bits`, the BM25 and GIN indexes, relations). The RUM index of each corpus, 15 GB in all, was dropped on 2026-12-25: only the
+text arm reads it, and that is off (`TEXT_WEIGHT=0`); migration 0003 builds it again. Per domain in `ARCHITECTURE.md` §6. French case law is the outlier: 32 GB for 1.4M chunks. The model
 weights add 1.2 GB and the engine binary 5 MB.
 
 ! A bulk `UPDATE` bloats every index. After one, `VACUUM (FULL, ANALYZE)` is not optional.

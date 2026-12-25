@@ -60,7 +60,7 @@ short:
 - **Embedding:** one model, both ends, declared by the corpus in `corpus_meta`; a startup
   canary refuses to serve a space it cannot reproduce. (`EMBEDDING.md`)
 - **Store:** PostgreSQL + pgvector. Dense as `halfvec`, sparse as `sparsevec`, text as
-  `tsvector` ordered by RUM. **No global ANN index**: routing does the pruning.
+  `tsvector` (RUM-ordered where that optional index exists). **No global ANN index**: routing does the pruning.
 - **Containers:** stateless Rust engine · Postgres/pgvector+RUM · embedding server.
   Offline tools live in `dev_tools/` and never touch the query path.
 

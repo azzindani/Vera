@@ -27,7 +27,7 @@ ARMS         dense   chunk_vectors, cluster-ordered halfvec, probed clusters onl
              exact   a named regulation, a named article (CITATIONS_FILE), a citation as
                      Vera prints it (CITED_CHUNKS): global, routing bypassed
              region  BM25 inside the region a question names (Indonesia)
-             text    tsvector/RUM, global, OFF (TEXT_WEIGHT=0: not run)
+             text    tsvector, global, OFF (TEXT_WEIGHT=0: not run)
                                   │
 FUSION       RRF over ranks → candidate pool (CANDIDATE_POOL)
 SCORING      relevance floor, then the named algorithm's factors   (SCORING.md)
@@ -40,7 +40,7 @@ MERGE        several domains → one reply: `dense` (by cosine), `ranks` or `gro
 ```
 
 **What it serves today:** database `std`, 20 domains, **9,814,226 chunks**, 4,906 clusters,
-132 GB (§6). One engine, one Postgres, one embedder.
+121 GB (§6). One engine, one Postgres, one embedder.
 
 ---
 
@@ -140,7 +140,7 @@ page cache every arm depends on. Vera trades an index it cannot bound for a scan
 | sparse | BM25 from a `pg_search` index (fallback: `sparsevec` scan) | global | term overlap weighted by IDF |
 | exact | identifier match; an index on the article's normalised name and on the citation (migrations 0008, 0009; 0011 answers it from the index alone) | global, routing bypassed | a named regulation or article, in any language a domain declares; a citation word for word (§7.4) |
 | region | BM25 restricted to the region a question names | global | regional instruments (Indonesia, migration 0007) |
-| text | `tsvector` ordered by RUM | global | exact wording · **off**: `TEXT_WEIGHT=0` and a weight-0 arm is not run |
+| text | `tsvector` ordered by RUM where that index exists (migration 0003), else by `ts_rank` | global | exact wording · **off**: `TEXT_WEIGHT=0` and a weight-0 arm is not run; `std` holds no RUM index since 2026-12-25 |
 
 - **Global arms are the guarantee.** Routing may miss, so sparse and exact scan the whole
   domain (principle 3). They are also what does not scale (`HARDWARE.md` §4).
@@ -167,34 +167,35 @@ domain runs `config/algorithms.rules.json`: every metadata weight 0, the structu
 
 ---
 
-## 6. What `std` holds · 2026-12-24
+## 6. What `std` holds · 2026-12-25
 
 | domain | holds | chunks | clusters | size |
 |---|---|---|---|---|
 | fr_jorf | France · official journal | 2,578,614 | 1,289 | 26 GB |
-| fr_juri | France · case law, when named | 1,444,545 | 722 | 37 GB |
+| fr_juri | France · case law, when named | 1,444,545 | 722 | 32 GB |
 | id_reg_markdown | Indonesia | 1,286,238 | 643 | 11 GB |
-| fr_legi | France · codes and laws | 787,485 | 394 | 7.4 GB |
-| us_fr | US Federal Register | 532,017 | 266 | 14 GB |
-| es_boe | Spain | 525,866 | 263 | 6.1 GB |
-| jp_egov | Japan | 519,066 | 260 | 5.2 GB |
-| eu_lex | European Union | 290,367 | 145 | 3.7 GB |
-| us_cfr | US CFR | 275,628 | 138 | 3.7 GB |
+| fr_legi | France · codes and laws | 787,485 | 394 | 7.2 GB |
+| us_fr | US Federal Register | 532,017 | 266 | 12 GB |
+| es_boe | Spain | 525,866 | 263 | 5.8 GB |
+| jp_egov | Japan | 519,066 | 260 | 4.7 GB |
+| eu_lex | European Union | 290,367 | 145 | 3.5 GB |
+| us_cfr | US CFR | 275,628 | 138 | 3.3 GB |
 | uk_legislation | United Kingdom | 250,244 | 125 | 2.4 GB |
 | fr_kali | France · collective agreements | 216,697 | 108 | 2.2 GB |
-| eu_curia | EU · case law, when named | 210,871 | 105 | 3.3 GB |
-| at_ris | Austria | 173,875 | 87 | 1.9 GB |
-| tw_law | Taiwan | 170,329 | 85 | 1.4 GB |
+| eu_curia | EU · case law, when named | 210,871 | 105 | 3.0 GB |
+| at_ris | Austria | 173,875 | 87 | 1.8 GB |
+| tw_law | Taiwan | 170,329 | 85 | 1.3 GB |
 | ca_laws | Canada | 154,094 | 77 | 1.4 GB |
 | de_gii | Germany | 126,041 | 63 | 1.3 GB |
 | no_lovdata | Norway | 116,807 | 58 | 1.1 GB |
 | hk_elegislation | Hong Kong | 93,523 | 47 | 0.9 GB |
 | fi_finlex | Finland | 47,244 | 24 | 0.4 GB |
 | fr_cnil | France · CNIL decisions | 14,675 | 7 | 0.3 GB |
-| **20 domains** | **14 jurisdictions** | **9,814,226** | **4,906** | **132 GB** |
+| **20 domains** | **14 jurisdictions** | **9,814,226** | **4,906** | **121 GB** |
 
 Counted from each schema's `chunks` and `clusters`; sizes are `pg_total_relation_size` of
-each schema's tables, and the total is `pg_database_size('std')`.
+each schema's tables, and the total is `pg_database_size('std')` (155 GB) less `jp_kokkai`: the
+minutes of Japan's Diet, 787,121 chunks and 33 GB, are loaded and not served yet.
 
 ---
 

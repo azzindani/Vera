@@ -32,7 +32,7 @@ picks a corpus; the engine decides, and returns nothing rather than guess.
 Database `std`: 20 corpora built by [Ravel](https://github.com/azzindani/Ravel), one schema
 each. Legislation of Indonesia, France, Spain, Japan, the EU, the UK, Taiwan, Austria, Canada, Germany,
 Norway, Hong Kong and Finland; the US CFR and Federal Register; France's official journal, collective
-agreements and CNIL decisions; French and EU case law. **9.8M chunks**, 132 GB.
+agreements and CNIL decisions; French and EU case law. **9.8M chunks**, 121 GB.
 
 | Recall, one search as an agent asks it | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|
@@ -105,7 +105,7 @@ Configuration is environment-driven and validated at startup
 - **Engine**: stateless Rust MCP server, stdio and HTTP. Holds only centroids.
 - **Domains**: a corpus each, a Postgres schema each, a gate each. One query is
   searched in one domain, or in several merged by dense cosine or grouped by corpus.
-- **Store**: PostgreSQL with pgvector (`halfvec`), pg_search (BM25) and RUM. No global ANN
+- **Store**: PostgreSQL with pgvector (`halfvec`), pg_search (BM25). No global ANN
   index: routing prunes, and vectors are stored in cluster order so a probe reads
   contiguous pages.
 - **Embedding**: one model, both ends. The corpus declares its space, and a startup canary
