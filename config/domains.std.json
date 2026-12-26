@@ -1309,7 +1309,14 @@
       "baseline": 0.5874,
       "chunk_floor": 0.56,
       "aside": "world",
-      "set_back": 0.06
+      "set_back": 0.06,
+      "own_names": [
+        "Hague Convention",
+        "Hague Conventions",
+        "Hague Conference",
+        "HCCH"
+      ],
+      "lead": 0.1
     },
     {
       "name": "basel",
@@ -1334,7 +1341,16 @@
       "baseline": 0.5911,
       "chunk_floor": 0.58,
       "aside": "world",
-      "set_back": 0.06
+      "set_back": 0.06,
+      "own_names": [
+        "Basel Framework",
+        "Basel Committee",
+        "Basel III",
+        "Basel II",
+        "Basel IV",
+        "BCBS"
+      ],
+      "lead": 0.1
     },
     {
       "name": "us_irm",
@@ -1443,7 +1459,17 @@
       "baseline": 0.595,
       "chunk_floor": 0.56,
       "aside": "world",
-      "set_back": 0.06
+      "set_back": 0.06,
+      "own_names": [
+        "WTO",
+        "World Trade Organization",
+        "World Trade Organisation",
+        "world trade",
+        "GATT",
+        "GATS",
+        "TRIPS"
+      ],
+      "lead": 0.1
     }
   ]
 }

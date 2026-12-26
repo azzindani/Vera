@@ -918,6 +918,8 @@ async fn open_domains(
             when_named: false,
             beside: Vec::new(),
             aside: None,
+            own_names: Vec::new(),
+            lead: 0.0,
         }],
         Some(path) => {
             let body = std::fs::read_to_string(path)
@@ -1166,16 +1168,8 @@ async fn open_domain(
     } else {
         entry.name.clone()
     };
-    let names = entry
-        .jurisdiction
-        .iter()
-        .map(|n| n.trim().to_lowercase())
-        .collect();
-    let languages = entry
-        .languages
-        .iter()
-        .map(|n| n.trim().to_lowercase())
-        .collect();
+    let names = domains::lowered(&entry.jurisdiction);
+    let languages = domains::lowered(&entry.languages);
     let about = domains::About {
         domain: name.clone(),
         name: entry.collection.clone().filter(|c| !c.trim().is_empty()),
@@ -1194,6 +1188,8 @@ async fn open_domain(
         when_named: entry.when_named,
         beside: entry.beside.clone(),
         aside: entry.aside,
+        own_names: domains::lowered(&entry.own_names),
+        lead: entry.lead,
         about,
     })
 }
@@ -1395,30 +1391,17 @@ fn ungated(
 
 /// One chosen domain as `search_many` searches it: its name, pipeline, whether its gate
 /// served, and what moves its results in the merge: `DOMAIN_NAMED_BONUS` when the query names
-/// it, and its own `set_back`.
+/// it, its own `set_back` and `lead` (`Domain::lean`).
 fn searched(
     v: &domains::Verdict<'_>,
     query_lower: &str,
     limits: Limits,
 ) -> (String, Arc<Pipeline>, bool, domains::Lean) {
-    let named = v
-        .domain
-        .names
-        .iter()
-        .any(|n| domains::names(query_lower, n));
-    let bonus = if named {
-        limits.domain_named_bonus
-    } else {
-        0.0
-    };
     (
         v.domain.name.clone(),
         v.domain.pipe.clone(),
         v.serves,
-        domains::Lean {
-            bonus,
-            set_back: v.domain.set_back,
-        },
+        v.domain.lean(query_lower, limits.domain_named_bonus),
     )
 }
 

@@ -111,6 +111,19 @@ pub(crate) struct Entry {
     /// (`EVAL.md` §3, 2026-12-26).
     #[serde(default)]
     pub(crate) aside: Option<Aside>,
+    /// What the collection itself is called ("WTO", "Hague Convention"), ✗ its country. A
+    /// query that says one is searched here whatever this gate says, where the law serves,
+    /// and its `set_back` is waived: the asker chose. ! "A country lost its case at the WTO
+    /// and ignores the ruling" was answered from EU and US law alone (`wto08`, 2026-12-27).
+    /// Absent: none.
+    #[serde(default)]
+    pub(crate) own_names: Vec<String>,
+    /// How much nearer than it lies a merge takes its results where the query says one of
+    /// `own_names`. A treaty's words lie farther from a person's than a statute's: named and
+    /// searched, the WTO's rules still came after 34 of the EU's (`wto07`, 2026-12-27). The
+    /// scores reported are unchanged. Absent: 0.
+    #[serde(default)]
+    pub(crate) lead: f32,
 }
 
 /// Whose questions a collection searched aside answers (`Entry::aside`).
@@ -166,6 +179,9 @@ pub(crate) fn parse(body: &str) -> Result<Vec<Entry>, String> {
                 "domain {:?} set_back {}: not in 0..1",
                 e.name, e.set_back
             ));
+        }
+        if !(0.0..=1.0).contains(&e.lead) {
+            return Err(format!("domain {:?} lead {}: not in 0..1", e.name, e.lead));
         }
         for b in &e.beside {
             if b == &e.name || !seen.contains(b.as_str()) {
@@ -250,8 +266,44 @@ pub(crate) struct Domain {
     pub(crate) beside: Vec<String>,
     /// Searched beside the chosen, ✗ instead of one (`Entry::aside`).
     pub(crate) aside: Option<Aside>,
+    /// What the collection itself is called (`Entry::own_names`).
+    pub(crate) own_names: Vec<String>,
+    /// How much nearer a merge takes it when called by name (`Entry::lead`).
+    pub(crate) lead: f32,
     /// What the collection is and where it comes from, as a reply's `collections` gives it.
     pub(crate) about: About,
+}
+
+impl Domain {
+    /// Whether the query, in lower case, says this collection's own name.
+    pub(crate) fn called(&self, query_lower: &str) -> bool {
+        self.own_names.iter().any(|n| names(query_lower, n))
+    }
+
+    /// What moves its results in a merge: `named_bonus` when the query names it or its
+    /// country, and `lead` when it says the collection's own name, which waives `set_back`.
+    pub(crate) fn lean(&self, query_lower: &str, named_bonus: f32) -> Lean {
+        let named = self.names.iter().any(|n| names(query_lower, n));
+        lean(
+            named.then_some(named_bonus),
+            self.called(query_lower).then_some(self.lead),
+            self.set_back,
+        )
+    }
+}
+
+/// `Domain::lean` on its facts: the bonus and the lead that apply, and the declared set-back.
+fn lean(named: Option<f32>, called: Option<f32>, set_back: f32) -> Lean {
+    Lean {
+        bonus: named.unwrap_or(0.0) + called.unwrap_or(0.0),
+        set_back: if called.is_some() { 0.0 } else { set_back },
+    }
+}
+
+/// Names as `names` compares them: in lower case, as the query is.
+/// ! Kept as declared, "WTO" was never found in a question that says it (2026-12-27).
+pub(crate) fn lowered(declared: &[String]) -> Vec<String> {
+    declared.iter().map(|n| n.trim().to_lowercase()).collect()
 }
 
 /// A collection described for a person: what it is, who publishes it, what kind of
@@ -627,6 +679,7 @@ pub(crate) fn select<'a, 'v>(
             narrow: v.narrow,
             nearest_chunk: v.nearest_chunk,
             aside: v.domain.aside,
+            called: v.domain.called(&lower),
         })
         .collect();
     let mut chosen = pick(&seen, sel);
@@ -669,6 +722,8 @@ struct Seen {
     narrow: bool,
     nearest_chunk: f32,
     aside: Option<Aside>,
+    /// The query says the collection's own name (`Entry::own_names`).
+    called: bool,
 }
 
 /// `pick_among` the domains that are not `aside`, then the nearest of those that are whose
@@ -690,14 +745,11 @@ fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
     if sel.max > 1 {
         let serving = |i: &usize| {
             let v = &seen[*i];
-            !law(v) && v.serves && !v.failed && fits(v)
+            !law(v) && (v.serves || v.called) && !v.failed && fits(v)
         };
         out.extend((0..seen.len()).filter(serving).reduce(|a, b| {
-            if seen[b].standing > seen[a].standing {
-                b
-            } else {
-                a
-            }
+            let rank = |i: usize| (seen[i].called, seen[i].standing);
+            if rank(b) > rank(a) { b } else { a }
         }));
     }
     out
@@ -1387,6 +1439,7 @@ mod tests {
             narrow: false,
             nearest_chunk: standing,
             aside: None,
+            called: false,
         }
     }
 
@@ -1442,6 +1495,38 @@ mod tests {
         assert_eq!(pick(&[visas, seen(true, 0.20, false)], AS_SERVED), [1, 0]);
         // The other country's gate refuses: still its question, ✗ this collection's.
         assert_eq!(pick(&[visas, seen(false, 0.20, true)], AS_SERVED), [1]);
+    }
+
+    #[test]
+    fn a_collection_called_by_name_leads_and_is_not_set_back() {
+        let called = lean(Some(0.0), Some(0.1), 0.06);
+        assert!((called.bonus - 0.1).abs() < 1e-6 && called.set_back.abs() < 1e-6);
+        let not = lean(Some(0.0), None, 0.06);
+        assert!(not.bonus.abs() < 1e-6 && (not.set_back - 0.06).abs() < 1e-6);
+        let bad = r#"{"domains": [{"name": "a", "vocab": "/v", "lead": 1.5}]}"#;
+        assert!(parse(bad).is_err());
+    }
+
+    #[test]
+    fn a_collections_own_name_is_found_however_it_is_written() {
+        let own = lowered(&["WTO".to_owned(), "Hague Convention".to_owned()]);
+        let called = |q: &str| own.iter().any(|n| names(&q.to_lowercase(), n));
+        assert!(called("A country lost its case at the WTO."));
+        assert!(called("Does the hague convention apply?"));
+        assert!(!called("Two of us went to town"));
+    }
+
+    #[test]
+    fn a_collection_the_query_calls_by_name_is_searched_beside_the_law_though_its_gate_refuses() {
+        let law = seen(true, 0.20, false);
+        let wto = Seen {
+            called: true,
+            ..aside(false, 0.10)
+        };
+        assert_eq!(pick(&[law, wto], AS_SERVED), [0, 1]);
+        // Over a nearer one nobody called; and ✗ where no law serves: a refusal stays one.
+        assert_eq!(pick(&[law, aside(true, 0.33), wto], AS_SERVED), [0, 2]);
+        assert_eq!(pick(&[seen(false, 0.20, false), wto], AS_SERVED), [0]);
     }
 
     #[test]
@@ -2032,6 +2117,7 @@ mod tests {
             narrow,
             nearest_chunk: standing,
             aside: None,
+            called: false,
         };
         assert_eq!(
             pick(
