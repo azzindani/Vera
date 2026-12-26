@@ -1010,6 +1010,12 @@
         },
         {
           "corpus": "std_basel_human"
+        },
+        {
+          "corpus": "std_us_irm_human"
+        },
+        {
+          "corpus": "std_wto_human"
         }
       ]
     },
@@ -1130,6 +1136,48 @@
       },
       "domains": "domains.std.json",
       "queries": "sets/human/human_basel.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_us_irm_human": {
+      "bundle": "work/std/bundles/us_irm",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "us_irm"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_us_irm.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_wto_human": {
+      "bundle": "work/std/bundles/wto",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "wto"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_wto.json",
       "algorithms": "algorithms.no_prior.json",
       "engine": {
         "TOP_K": "60",

@@ -1,0 +1,257 @@
+{
+ "_README": [
+  "Human questions on us_irm, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "irm01",
+   "type": "human",
+   "query": "I owe the IRS about 30,000 dollars and could pay it off month by month. Will they agree without going through all my finances?",
+   "answer_identifiers": [
+    "IRM 5.14.5, Simple Payment Plans"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "irm02",
+   "type": "human",
+   "query": "I have always filed on time, but this year I was late and got fined. Will the IRS drop it?",
+   "answer_identifiers": [
+    "IRM 20.1.1, First Time Abate (FTA)",
+    "IRM 20.1.1, RCA and First Time Abate (FTA) Consideration"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "irm03",
+   "type": "human",
+   "query": "My father in Ohio died the week my tax return was due and now they want a late penalty from me. Can I get out of it?",
+   "answer_identifiers": [
+    "IRM 20.1.1, Death, Serious Illness, or Unavoidable Absence"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "irm04",
+   "type": "human",
+   "query": "The IRS is taking money straight out of my pay and I can't cover the rent any more. What can I do?",
+   "answer_identifiers": [
+    "IRM 5.11.2, Economic Hardship",
+    "IRM 5.11.5, Exempt Amount",
+    "IRM 5.11.5, Claiming the Exempt Amount"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": true
+  },
+  {
+   "id": "irm05",
+   "type": "human",
+   "query": "How many years can the IRS keep chasing me for an old tax bill?",
+   "answer_identifiers": [
+    "IRM 5.19.7, Extension and Suspension of the Statutory Period for Collection",
+    "IRM 5.19.10, Collection Statute Expiration Date (CSED) Verification and Correction",
+    "IRM 5.18.1, Collection Statute Expiration Date (CSED)",
+    "IRM 8.21.3, Consent to Extend Collection Period of Limitation"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 4,
+   "overlap": true
+  },
+  {
+   "id": "irm06",
+   "type": "human",
+   "query": "My tax refund check never came in the mail. How do I get the IRS to look for it?",
+   "answer_identifiers": [
+    "IRM 21.4.2, Refund Trace Actions",
+    "IRM 21.4.2, What is a Refund Trace?",
+    "IRM 21.4.2, Refund Trace and Limited Payability Overview",
+    "IRM 21.4.2, Form 3911, Taxpayer Statement Regarding Refund"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 4,
+   "overlap": false
+  },
+  {
+   "id": "irm07",
+   "type": "human",
+   "query": "Can I tape the meeting when the revenue officer comes to talk to me in Denver?",
+   "answer_identifiers": [
+    "IRM 5.1.12, Recording Taxpayer Interviews",
+    "IRM 5.1.12, Taxpayer Request to Record Audio during an Interview",
+    "IRM 5.1.12, Review and Approval of a Request to Record Audio"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "irm08",
+   "type": "human",
+   "query": "I owe a lot of back taxes. Could I lose my American passport over it?",
+   "answer_identifiers": [
+    "IRM 5.8.1, Passport Certification Under the Fixing America’s Surface Transportation (FAST) Act",
+    "IRM 5.16.1, Hardship",
+    "IRM 5.1.18, United States Passport Office"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 3,
+   "overlap": true
+  },
+  {
+   "id": "irm09",
+   "type": "human",
+   "query": "Can the IRS just take the house my kids and I live in, or does a judge have to agree?",
+   "answer_identifiers": [
+    "IRM 5.10.2, Judicial Approval for Principal Residence Seizures"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "irm10",
+   "type": "human",
+   "query": "They turned down my offer to settle my tax debt for less. How long do I have to fight that?",
+   "answer_identifiers": [
+    "IRM 5.8.7, Rejection Appealed",
+    "IRM 5.8.7, Rejection Not Appealed"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "irm11",
+   "type": "human",
+   "query": "Can I get some kind of code so nobody else can file a tax return in my name?",
+   "answer_identifiers": [
+    "IRM 25.23.2, Identity Protection Personal Identification Number (IP PIN)",
+    "IRM 25.23.2, Participating in the IP PIN Program",
+    "IRM 25.23.2, Opting into the IP PIN Program through the Individual Online Account"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "irm12",
+   "type": "human",
+   "query": "I got an IRS letter saying they intend to levy my bank account. How long do I have to ask for a hearing?",
+   "answer_identifiers": [
+    "IRM 5.19.8, Collection Due Process (CDP) Hearing Requests",
+    "IRM 5.11.1, Issuing Notice of Intent to Levy/Notice of a Right to a Hearing in Field Collection",
+    "IRM 5.19.12, Collection Due Process"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 3,
+   "overlap": true
+  },
+  {
+   "id": "irm13",
+   "type": "human",
+   "query": "I lost my job in Detroit and can't pay anything towards my tax debt. Will the IRS leave me alone for a while?",
+   "answer_identifiers": [
+    "IRM 5.16.1, Hardship",
+    "IRM 5.19.17, CNC Unable to Pay – Hardship",
+    "IRM 5.19.18, Currently Not Collectible (CNC) - Hardship"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": true
+  },
+  {
+   "id": "irm14",
+   "type": "human",
+   "query": "I won at a casino in Las Vegas but lost more over the year. Do I still have to pay tax on the wins?",
+   "answer_identifiers": [
+    "IRM 4.19.3, Gambling Losses",
+    "IRM 4.19.15, Gambling Issues (Income and Losses) - General Casual Gamblers"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "irm15",
+   "type": "human",
+   "query": "I'm a pastor in Georgia, the state, and don't want to pay into Social Security. Is there a form for that?",
+   "answer_identifiers": [
+    "IRM 5.1.12, Form 4361 Exemption from Self-Employment Tax",
+    "IRM 5.1.12, Taxpayer Exempt from Taxation for Religious Reasons"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "irmo01",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How do I get red wine out of a wool carpet?",
+   "answer_chunks": [],
+   "source": "not answerable from us_irm",
+   "provenance": "written 2026-12-27",
+   "holdout": false
+  },
+  {
+   "id": "irmo02",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "What should I eat the week before a marathon?",
+   "answer_chunks": [],
+   "source": "not answerable from us_irm",
+   "provenance": "written 2026-12-27",
+   "holdout": false
+  },
+  {
+   "id": "irmo03",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How do I teach my dog to stop barking at the mailman?",
+   "answer_chunks": [],
+   "source": "not answerable from us_irm",
+   "provenance": "written 2026-12-27",
+   "holdout": false
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "_README": [
+  "Human questions on wto, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "wto01",
+   "type": "human",
+   "query": "Vietnam charges a higher sales tax on our imported beer than on the beer brewed there. Is that allowed in world trade?",
+   "answer_identifiers": [
+    "General Agreement on Tariffs and Trade (GATT 1947 ), Article III"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "wto02",
+   "type": "human",
+   "query": "A neighbouring country suddenly banned our beef over a disease and shows no studies. Does it need proof?",
+   "answer_identifiers": [
+    "Agreement on the Application of Sanitary and Phytosanitary Measures, Article 5",
+    "Agreement on the Application of Sanitary and Phytosanitary Measures, Article 2"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "wto03",
+   "type": "human",
+   "query": "How long must a country protect a patent at the very least?",
+   "answer_identifiers": [
+    "TRIPS, Article 33"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "wto04",
+   "type": "human",
+   "query": "Can our government let a local factory make a patented medicine without the owner agreeing?",
+   "answer_identifiers": [
+    "TRIPS, Article 31"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "wto05",
+   "type": "human",
+   "query": "Producers abroad sell sparkling wine as Champagne. Do other countries have to stop that?",
+   "answer_identifiers": [
+    "TRIPS, Article 23",
+    "TRIPS, Article 22",
+    "TRIPS, Article 24"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "wto06",
+   "type": "human",
+   "query": "Steel is flooding in below its home price and hurting our mills. When may we put an extra duty on it, and for how long?",
+   "answer_identifiers": [
+    "Agreement on Implementation of Article VI of the General Agreement on Tariffs and Trade 1994, Article 9",
+    "Agreement on Implementation of Article VI of the General Agreement on Tariffs and Trade 1994, Article 11",
+    "Agreement on Implementation of Article VI of the General Agreement on Tariffs and Trade 1994, Article 3",
+    "Agreement on Implementation of Article VI of the General Agreement on Tariffs and Trade 1994, Article 2"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 4,
+   "overlap": false
+  },
+  {
+   "id": "wto07",
+   "type": "human",
+   "query": "We talked to the other government about its trade barrier and got nowhere. How soon can we ask for judges at the WTO?",
+   "answer_identifiers": [
+    "Understanding on Rules and Procedures Governing the Settlement of Disputes, Article 4",
+    "Understanding on Rules and Procedures Governing the Settlement of Disputes, Article 6"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "wto08",
+   "type": "human",
+   "query": "A country lost its case at the WTO and simply ignores the ruling. What can the winner do?",
+   "answer_identifiers": [
+    "Understanding on Rules and Procedures Governing the Settlement of Disputes, Article 22",
+    "Understanding on Rules and Procedures Governing the Settlement of Disputes, Article 21"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "wto09",
+   "type": "human",
+   "query": "May a government pay companies a bonus for every car they sell abroad?",
+   "answer_identifiers": [
+    "Agreement on Subsidies and Countervailing Measures, Article 3"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "wto10",
+   "type": "human",
+   "query": "Our fresh fish spoils while customs sits on it. Do they have to let it through faster?",
+   "answer_identifiers": [
+    "Agreement on Trade Facilitation, Article 7"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "wto11",
+   "type": "human",
+   "query": "Imports of tyres jumped and our factories are closing, though nobody is cheating. Can we block them for a few years?",
+   "answer_identifiers": [
+    "Agreement on Safeguards, Article 2",
+    "Agreement on Safeguards, Article 7",
+    "Agreement on Safeguards, Article 5"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "wto12",
+   "type": "human",
+   "query": "Customs doesn't believe the price on my invoice because the seller is my parent company. How should they value the goods?",
+   "answer_identifiers": [
+    "Agreement on Implementation of Article VII of the General Agreement on Tariffs and Trade 1994, Article 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-27 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "wtoo01",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How do I keep my tomato plants from wilting?",
+   "answer_chunks": [],
+   "source": "not answerable from wto",
+   "provenance": "written 2026-12-27",
+   "holdout": true
+  },
+  {
+   "id": "wtoo02",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "What is a good opening move in chess?",
+   "answer_chunks": [],
+   "source": "not answerable from wto",
+   "provenance": "written 2026-12-27",
+   "holdout": false
+  }
+ ]
+}

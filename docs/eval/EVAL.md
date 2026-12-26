@@ -125,14 +125,14 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
-27 domains (`config/domains.std.json`), 11.0M chunks, on the settings served on `std`, 2026-12-26. Recall is of
+33 domains (`config/domains.std.json`), 11.1M chunks, on the settings served on `std`, 2026-12-27. Recall is of
 the labelled article. **The target is 95% @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 | | n | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|---|
-| **thirteen article sets, as an agent asks** (`stable`, 2 vCPU / 8 GB) | 1,897 | 74.9 | 83.7 | 88.4 | 90.6 | **92.3** |
+| **thirteen article sets, as an agent asks** (`six3`, two sets and the CFR repeated as `six4`; 2 vCPU / 8 GB) | 1,897 | 74.9 | 83.8 | 88.4 | 90.6 | **92.3** |
 | … the question alone (`all1220art3`) | 1,897 | 73.5 | 82.1 | 86.8 | 88.6 | 90.4 |
-| **human questions, as an agent asks** (`guide`, 2 vCPU / 8 GB) | 181 | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
+| **human questions, as an agent asks** (`six3`, 2 vCPU / 8 GB) | 181 | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
 | … the question alone (`h1223fix`) | 181 | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
 
 **Five new collections, and who chooses among them** (2026-12-26): the US Code and Constitution, the EU treaties, Sweden's statutes and
@@ -159,6 +159,17 @@ not served. Off-topic refused 177 of 236 in all three. The new collections thems
 | Finland, every statute in force (`fi`, below) | 44.7/48.9/66.0/70.2/70.2 | 2/12 | 85.0/95.0/95.0/100/100 | 20 |
 
 ! Their question sets are days old and sent without a rewording: they say where to work, ✗ how the older sets compare.
+
+**Six small collections** (2026-12-27), their own human questions as an agent asks. ! Few, and the settings were chosen with them in view:
+
+| | n | @5/10/15/20/25 | off-topic refused |
+|---|---|---|---|
+| UK, Immigration Rules | 15 | 86.7/93.3/93.3/93.3/93.3 | 2/4 |
+| UK, tax treaties | 10 | 80.0/90.0/90.0/90.0/90.0 | 2/3 |
+| US, Internal Revenue Manual | 15 | 60.0/66.7/80.0/86.7/86.7 | 3/3 |
+| Basel Framework | 7 | 42.9/57.1/85.7/85.7/85.7 | 1/2 |
+| Hague Conventions | 13 | 61.5/76.9/84.6/84.6/84.6 | 2/2 |
+| WTO agreements | 12 | 33.3/66.7/66.7/75.0/75.0 | 2/2 |
 
 **HMRC's manuals beside the Acts** (2026-12-26). The manuals answer a tax question in plainer words than the Act they explain, and lie
 nearer: added like any collection they took the first places from the law. Three runs, against `beside`:
@@ -309,7 +320,8 @@ the settings of its day.
 | `DOMAIN_CHOICE=both`, and partners searched `beside` each other, with five new collections | 12-26 | thirteen sets 92.1 → 92.3, human 89.5 → 91.2, none lower at any cut-off, refused 177 of 236 as before; the right corpus first for 172 of 179 human questions, ✗ 143. `uk002` and `uk106` lost, `hk_w03` 3rd → 16th |
 | `chunk_floor` for `us_constitution` and `eu_treaties`; `uk_hmrc` with `set_back=0.06` and `names_countries` | 12-26 | nothing lower at any cut-off, human the same, thirteen sets 88.3 → 88.4 @15 (`uk002` back at 11th); the Constitution's set +2 at every cut-off; 21 human questions on UK tax 81.0 @25, none answered before |
 | four small collections beside the 27 (`uk_immigration`, `uk_tax_treaties`, `hcch`, `basel`; 12,983 chunks), chosen like any domain | 12-26 | ✗ served: thirteen sets 74.9/83.7/88.4/90.6/92.3 → 74.6/83.5/88.2/90.3/92.0; eight questions of all sets lost their answer, their law outside `DOMAIN_MARGIN` |
-| the same four, `aside` (`config/domains.next.json`) | 12-26 | ! **unfinished**: all eight back; 97 human questions as served; human 181 90.1/90.6 @20/@25 against 90.6/91.2 (one Norwegian question 20th → 27th); newer article sets the same; 5 of the thirteen sets run, 1,072 questions, none changed. `hcch` 92.3 → 84.6 and `basel` 100 → 85.7 @25 on their own questions, set back too far |
+| **six small collections: the four, `wto` (579 chunks) and `us_irm` (41,552)**; five `aside`, `us_irm` brought in by nothing but its own gate and always with the US Code (`beside`) | 12-27 | nothing lower at any cut-off: thirteen sets 83.7 → 83.8 @10, human 181 and 97 newer human questions the same, 358 newer article questions the same; refused 177 of 236 and 54 of 84 as before |
+| … tried on the way | 12-27 | one country's collection searched for another's question (`no_w04` 20th → 27th): `"country"`. `us_irm` like any domain: US Code 70.0 → 60.0; `aside`: its own 93.3 → 66.7 @25; with the US Code and `set_back` 0.1: 70.0 and 86.7. `basel`, `hcch` and `wto` with no `set_back`: 74.7 @5, `hk023` 2nd → 20th |
 | an article the question names stays first after its rewordings (`named_first`); equal scores ordered by id in SQL; names ending in `*` | 12-26 | thirteen sets 74.4/83.4 → 74.9/83.7 @5/@10, the same from @15; eight Indonesian questions that name an article from 6th to 16th to 1st, `s595` 19th → 21st; human the same; refused 177 of 236 as before, new sets 53 → 54 of 84. ! For answers on several provisions (n 43) every one found @25 65.1 → 62.8: the named article takes a place its fellows had. One query gave five sets in five runs before, one in six now |
 | Finland complete, `fi_statutes`, in place of the statutes never amended | 12-26 | human the same, thirteen sets the same but `s842` (a tie, above); 20 human questions on Finland 100 @20 |
 

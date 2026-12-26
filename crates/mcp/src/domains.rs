@@ -103,14 +103,27 @@ pub(crate) struct Entry {
     /// the other unsearched (`EVAL.md` §3, 2026-12-25).
     #[serde(default)]
     pub(crate) beside: Vec<String>,
-    /// Searched beside the domains chosen, ✗ instead of one: `true` for a small collection on
-    /// one subject. It takes no place of `DOMAINS_PER_QUERY` and sets no bar for the others
-    /// (`pick`); the nearest one whose own gate serves is searched too. Absent: false.
+    /// Searched beside the domains chosen, ✗ instead of one: for a small collection on one
+    /// subject, one country's (`"country"`) or any country's (`"world"`), see `Aside`. It takes no place of `DOMAINS_PER_QUERY` and sets no bar for the others
+    /// (`pick`); the nearest one whose own gate serves is searched too. Absent: chosen like any.
     /// ! Four of 1,300 to 4,700 chunks, chosen like any domain, ranked first by their low
     /// `baseline` and left the law outside `DOMAIN_MARGIN`: 8 questions of 2,175 lost it
     /// (`EVAL.md` §3, 2026-12-26).
     #[serde(default)]
-    pub(crate) aside: bool,
+    pub(crate) aside: Option<Aside>,
+}
+
+/// Whose questions a collection searched aside answers (`Entry::aside`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum Aside {
+    /// One country's: ✗ searched where the query names another country served, and not this
+    /// one. ! The UK's visa rules took places from Norway's own law on a welder hired in
+    /// Stavanger (`no_w04`, 20th → 27th, 2026-12-26).
+    Country,
+    /// Any country's: a convention on children taken abroad is asked about by naming two
+    /// other countries.
+    World,
 }
 
 fn default_dsn_env() -> String {
@@ -236,7 +249,7 @@ pub(crate) struct Domain {
     /// The domains it is searched beside (`Entry::beside`).
     pub(crate) beside: Vec<String>,
     /// Searched beside the chosen, ✗ instead of one (`Entry::aside`).
-    pub(crate) aside: bool,
+    pub(crate) aside: Option<Aside>,
     /// What the collection is and where it comes from, as a reply's `collections` gives it.
     pub(crate) about: About,
 }
@@ -655,23 +668,30 @@ struct Seen {
     cites: bool,
     narrow: bool,
     nearest_chunk: f32,
-    aside: bool,
+    aside: Option<Aside>,
 }
 
 /// `pick_among` the domains that are not `aside`, then the nearest of those that are whose
 /// gate serves. Where only collections searched aside serve, they are chosen like any other.
 fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
-    let law: Vec<usize> = (0..seen.len()).filter(|&i| !seen[i].aside).collect();
-    let among: Vec<Seen> = law.iter().map(|&i| seen[i]).collect();
-    if law.len() == seen.len() || !among.iter().any(|v| v.serves && !v.failed) {
-        return pick_among(seen, sel);
+    let law = |v: &Seen| v.aside.is_none();
+    let abroad = seen.iter().any(|v| law(v) && v.named && !v.failed);
+    let fits = |v: &Seen| v.aside != Some(Aside::Country) || v.named || !abroad;
+    let among = |keep: &dyn Fn(&Seen) -> bool| -> Vec<usize> {
+        let at: Vec<usize> = (0..seen.len()).filter(|&i| keep(&seen[i])).collect();
+        let kept: Vec<Seen> = at.iter().map(|&i| seen[i]).collect();
+        let picked = pick_among(&kept, sel);
+        picked.into_iter().map(|i| at[i]).collect()
+    };
+    if !seen.iter().any(|v| law(v) && v.serves && !v.failed) {
+        return among(&fits);
     }
-    let mut out: Vec<usize> = pick_among(&among, sel)
-        .into_iter()
-        .map(|i| law[i])
-        .collect();
+    let mut out = among(&law);
     if sel.max > 1 {
-        let serving = |i: &usize| seen[*i].aside && seen[*i].serves && !seen[*i].failed;
+        let serving = |i: &usize| {
+            let v = &seen[*i];
+            !law(v) && v.serves && !v.failed && fits(v)
+        };
         out.extend((0..seen.len()).filter(serving).reduce(|a, b| {
             if seen[b].standing > seen[a].standing {
                 b
@@ -1366,7 +1386,7 @@ mod tests {
             cites: false,
             narrow: false,
             nearest_chunk: standing,
-            aside: false,
+            aside: None,
         }
     }
 
@@ -1381,7 +1401,7 @@ mod tests {
 
     fn aside(serves: bool, standing: f32) -> Seen {
         Seen {
-            aside: true,
+            aside: Some(Aside::World),
             ..seen(serves, standing, false)
         }
     }
@@ -1398,6 +1418,30 @@ mod tests {
         // Alone in serving, it answers.
         let alone = [aside(true, 0.33), seen(false, 0.20, false)];
         assert_eq!(pick(&alone, AS_SERVED)[0], 0);
+    }
+
+    #[test]
+    fn one_countrys_collection_stays_out_of_a_question_that_names_another() {
+        let visas = Seen {
+            aside: Some(Aside::Country),
+            ..seen(true, 0.33, false)
+        };
+        let norway = seen(true, 0.20, true);
+        assert_eq!(pick(&[visas, norway], AS_SERVED), [1]);
+        // A convention between countries is asked about by naming them.
+        assert_eq!(pick(&[aside(true, 0.33), norway], AS_SERVED), [1, 0]);
+        // Named too, or nobody named: it is searched.
+        let both = [
+            Seen {
+                named: true,
+                ..visas
+            },
+            norway,
+        ];
+        assert_eq!(pick(&both, AS_SERVED), [1, 0]);
+        assert_eq!(pick(&[visas, seen(true, 0.20, false)], AS_SERVED), [1, 0]);
+        // The other country's gate refuses: still its question, ✗ this collection's.
+        assert_eq!(pick(&[visas, seen(false, 0.20, true)], AS_SERVED), [1]);
     }
 
     #[test]
@@ -1987,7 +2031,7 @@ mod tests {
             cites: false,
             narrow,
             nearest_chunk: standing,
-            aside: false,
+            aside: None,
         };
         assert_eq!(
             pick(

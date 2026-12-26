@@ -6,19 +6,19 @@
 
 ---
 
-## Where it stands · 2026-12-26
+## Where it stands · 2026-12-27
 
 | | now |
 |---|---|
-| served | database `std`: 27 domains, 15 jurisdictions, 11.0M chunks, one engine (`ARCHITECTURE.md` §6) |
-| Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.9 / 83.7 / 88.4 / 90.6 / 92.3** (the question alone 90.4 @25) |
+| served | database `std`: 33 domains, 15 jurisdictions and three international bodies, 11.1M chunks, one engine (`ARCHITECTURE.md` §6) |
+| Recall @5 / @10 / @15 / @20 / @25, 13 article sets, as an agent asks | **74.9 / 83.8 / 88.4 / 90.6 / 92.3** (the question alone 90.4 @25) |
 | 181 human questions, as an agent asks | **70.2 / 82.9 / 87.8 / 90.6 / 91.2** (the question alone 49.2 @25) |
 | best and worst article set @25 | Taiwan 100 · Germany 97.5 · EU 85.2 · France 80.8 |
 | an agent through Vera cites | 86.9% of the provisions of the 181 (`HUMAN.md` §10); in rounds, on 2 vCPU / 8 GB, 95.2%, its quotations all word for word (§11) |
 | its conclusions, 40 answers read against the stored law | none wrong, 37 with nothing to add: a first pass, no lawyer (`HUMAN.md` §12) |
 | off-topic refused | 177 / 236 |
 | a search on `std`, 2 vCPU / 8 GB, 1 client | p50 1.5 s on a quiet machine, 145 MB read (`HARDWARE.md` §2); 919 ms on the whole workstation |
-| engine resident | 120 MB |
+| engine resident | 140 MB, 33 domains and 5,530 clusters |
 
 Per set, and what each setting was worth: `EVAL.md` §3.
 

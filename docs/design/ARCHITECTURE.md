@@ -39,7 +39,7 @@ MERGE        several domains → one reply: `dense` (by cosine), `ranks` or `gro
              top-k results, each with snippet, scores, domain and provenance
 ```
 
-**What it serves today:** database `std`, 27 domains, **11,001,501 chunks**, 5,502 clusters,
+**What it serves today:** database `std`, 33 domains, **11,056,615 chunks**, 5,530 clusters,
 159 GB (§6). One engine, one Postgres, one embedder.
 
 ---
@@ -98,7 +98,7 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
 - **Partners are searched together** (`beside` in `DOMAINS_FILE`). A country's statutes and regulations can be two domains, and whichever
   lay nearer left the other unsearched: `us_code` and `us_cfr` bring each other, `us_fr` and `eu_treaties` bring the law they belong to,
   `fr_bofip` the French codes, `uk_hmrc` the UK Acts. A partner comes past `DOMAINS_PER_QUERY`.
-- **A small collection is searched aside** (`aside` in `DOMAINS_FILE`). One of a few thousand chunks on one subject has a low `baseline`, so it ranked first and left the law outside `DOMAIN_MARGIN`. Marked `aside` it takes no place of `DOMAINS_PER_QUERY` and sets no bar: the nearest one whose own gate serves is searched too. ! Built, ✗ served: no domain of `domains.std.json` sets it (`EVAL.md` §3, 2026-12-26).
+- **A small collection is searched aside** (`aside` in `DOMAINS_FILE`). One of a few thousand chunks on one subject has a low `baseline`, so it ranked first and left the law outside `DOMAIN_MARGIN`. Marked `aside` it takes no place of `DOMAINS_PER_QUERY` and sets no bar: the nearest one whose own gate serves is searched too. `"country"` marks one country's collection, left out where the question names another country served and not its own (the UK's visa rules beside Norway's law on a welder hired in Stavanger); `"world"` one that any country's question may need. Five are served so (`EVAL.md` §3, 2026-12-27).
 - **Guidance gives way to the law it explains** (`set_back` in `DOMAINS_FILE`). A tax authority's manual answers in plainer words than the
   Act, lies nearer, and filled the first places. Where the law's best result lies within `DOMAIN_MARGIN` of the manual's, the merge takes
   the manual's results 0.06 farther than they lie; where the manual is clearly nearer it alone holds the answer, and keeps its place.
@@ -215,8 +215,14 @@ domain runs `config/algorithms.rules.json`: every metadata weight 0, the structu
 | us_code | United States Code | 53,274 | 27 | 0.7 GB |
 | fr_cnil | France · CNIL decisions | 14,675 | 7 | 0.3 GB |
 | eu_treaties | EU · treaties and Charter | 809 | 1 | 11 MB |
+| us_irm | United States · the Internal Revenue Manual | 41,552 | 21 | 0.4 GB |
+| basel | international · the Basel Framework for banks | 4,742 | 2 | 43 MB |
+| uk_tax_treaties | United Kingdom · double taxation treaties | 4,506 | 2 | 54 MB |
+| uk_immigration | United Kingdom · the Immigration Rules | 2,414 | 1 | 26 MB |
+| hcch | international · the Hague Conventions | 1,321 | 1 | 15 MB |
+| wto | international · the WTO agreements | 579 | 1 | 10 MB |
 | us_constitution | US Constitution | 102 | 1 | 4 MB |
-| **27 domains** | **15 jurisdictions** | **11,001,501** | **5,502** | **159 GB** |
+| **33 domains** | **15 jurisdictions, three international bodies** | **11,056,615** | **5,530** | **159 GB** |
 
 Counted from each schema's `chunks` and `clusters`; sizes are `pg_total_relation_size` of
 each schema's tables, and the total is `pg_database_size('std')`.
