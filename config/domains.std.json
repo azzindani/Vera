@@ -747,7 +747,24 @@
         "Vantaa",
         "Oulu",
         "Turku",
-        "Jyväskylä"
+        "Jyväskylä",
+        "Suome*",
+        "suomalai*",
+        "Helsingi*",
+        "Espoo*",
+        "Tampere*",
+        "Vantaa*",
+        "Oulu*",
+        "Turussa",
+        "Turusta",
+        "Turkuun",
+        "Kuopio*",
+        "Joensuu*",
+        "Lappeenran*",
+        "Hämeenlinna",
+        "Vaasa*",
+        "Seinäjoe",
+        "Rovaniem*"
       ],
       "languages": [
         "fi"

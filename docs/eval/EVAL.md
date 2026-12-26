@@ -13,6 +13,7 @@ One measurement, one command, from what git holds:
 python -X utf8 dev_tools/eval/eval_corpus.py std_all --label mine           # the thirteen article sets, one engine
 python -X utf8 dev_tools/eval/eval_corpus.py std_human --label mine         # the 181 human questions
 python -X utf8 dev_tools/eval/eval_corpus.py std_ca_laws                    # one set
+python -X utf8 dev_tools/eval/eval_corpus.py std_all --label mine --resume  # after a stop: the sets it has scored are kept
 python -X utf8 dev_tools/eval/eval_corpus.py std_all --label wide \
   --set DOMAINS_PER_QUERY=5 --set DOMAIN_MARGIN=0.10                         # a knob, for this run only
 ```
@@ -129,7 +130,7 @@ the labelled article. **The target is 95% @25 on the fresh questions, on the new
 
 | | n | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|---|
-| **thirteen article sets, as an agent asks** (`guide`, 2 vCPU / 8 GB) | 1,897 | 74.5 | 83.4 | 88.4 | 90.6 | **92.3** |
+| **thirteen article sets, as an agent asks** (`stable`, 2 vCPU / 8 GB) | 1,897 | 74.9 | 83.7 | 88.4 | 90.6 | **92.3** |
 | … the question alone (`all1220art3`) | 1,897 | 73.5 | 82.1 | 86.8 | 88.6 | 90.4 |
 | **human questions, as an agent asks** (`guide`, 2 vCPU / 8 GB) | 181 | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
 | … the question alone (`h1223fix`) | 181 | 27.6 | 38.7 | 46.4 | 48.1 | 49.2 |
@@ -179,7 +180,8 @@ other new collections the same question by question; the thirteen sets 74.4/83.4
 The one question that moved, `s842` (Indonesia, 1st → 6th), is not Finland's doing: asked again, the engine without the new collection
 gives 1st or 6th by turns, because equal BM25 scores come back in any order. ! Of its own 12 off-topic questions it refuses 2: Finnish
 puts its prepositions on the end of a name, so "Intiassa" names no country, and anything asked in Finnish lies near the one corpus in it.
-No floor parts them: at 0.55 three of 67 real questions are lost and 8 of 12 off-topic ones still served (`harness/domain_verdicts.py`).
+A name in the file may now end in `*` (`Intia*`), which refuses one more, `fio09` (`stable`); Brazil, Switzerland and
+Denmark are still answered, since Finnish law names them. No floor parts them: at 0.55 three of 67 real questions are lost and 8 of 12 off-topic ones still served (`harness/domain_verdicts.py`).
 
 **A tiny collection's gate** (`chunk_floor`). Verdicts on 407 questions: the 50 on the EU treaties have a chunk at 0.549 or nearer; of 307
 off-topic ones five reach the treaties' floor of 0.54 and four the Constitution's of 0.50, each either served by another corpus already or
@@ -306,6 +308,7 @@ the settings of its day.
 | a result only the words found keeps its real cosine, ✗ 0 (`pipeline::measured`) | 12-25 | thirteen sets 83.2/88.1/90.1/91.8 → 83.3/88.3/90.5/92.1 @10-25, human 87.8/89.0 → 88.4/89.5 @20/25, none lower, refused 177 of 236 as before. Eight questions gained, France lost two (`fr092` 6th → 46th, `fr001`) |
 | `DOMAIN_CHOICE=both`, and partners searched `beside` each other, with five new collections | 12-26 | thirteen sets 92.1 → 92.3, human 89.5 → 91.2, none lower at any cut-off, refused 177 of 236 as before; the right corpus first for 172 of 179 human questions, ✗ 143. `uk002` and `uk106` lost, `hk_w03` 3rd → 16th |
 | `chunk_floor` for `us_constitution` and `eu_treaties`; `uk_hmrc` with `set_back=0.06` and `names_countries` | 12-26 | nothing lower at any cut-off, human the same, thirteen sets 88.3 → 88.4 @15 (`uk002` back at 11th); the Constitution's set +2 at every cut-off; 21 human questions on UK tax 81.0 @25, none answered before |
+| an article the question names stays first after its rewordings (`named_first`); equal scores ordered by id in SQL; names ending in `*` | 12-26 | thirteen sets 74.4/83.4 → 74.9/83.7 @5/@10, the same from @15; eight Indonesian questions that name an article from 6th to 16th to 1st, `s595` 19th → 21st; human the same; refused 177 of 236 as before, new sets 53 → 54 of 84. ! For answers on several provisions (n 43) every one found @25 65.1 → 62.8: the named article takes a place its fellows had. One query gave five sets in five runs before, one in six now |
 | Finland complete, `fi_statutes`, in place of the statutes never amended | 12-26 | human the same, thirteen sets the same but `s842` (a tie, above); 20 human questions on Finland 100 @20 |
 
 ### Measured and not served

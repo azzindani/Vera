@@ -558,7 +558,11 @@ pub(crate) fn may_search(when_named: bool, names_of: &[String], query_lower: &st
 
 /// Whether `query` names this jurisdiction. A Latin name is a whole word (`Japan` ✗ in
 /// `Japanese`, which is its own name); any other script, a substring (`日本`).
+///
+/// ! `Intia*` is a word that begins so: Finnish puts its prepositions on the end of a name,
+/// and "miten avioero haetaan Intiassa" named no country (2026-12-26).
 pub(crate) fn names(query_lower: &str, name: &str) -> bool {
+    let (name, open) = name.strip_suffix('*').map_or((name, false), |n| (n, true));
     if name.is_empty() {
         return false;
     }
@@ -569,7 +573,7 @@ pub(crate) fn names(query_lower: &str, name: &str) -> bool {
     query_lower.match_indices(name).any(|(at, _)| {
         let before = query_lower[..at].chars().next_back();
         let after = query_lower[at + name.len()..].chars().next();
-        !before.is_some_and(word) && !after.is_some_and(word)
+        !before.is_some_and(word) && (open || !after.is_some_and(word))
     })
 }
 
@@ -1515,6 +1519,15 @@ mod tests {
                 format!(r#"{{"domains": [{{"name": "a", "vocab": "/v", "chunk_floor": {bad}}}]}}"#);
             assert!(parse(&file).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn a_name_with_a_star_is_a_word_that_begins_so() {
+        assert!(names("miten avioero haetaan intiassa?", "intia*"));
+        assert!(names("intia", "intia*"));
+        assert!(!names("kaukointiassa", "intia*"), "✗ inside a word");
+        assert!(!names("miten avioero haetaan intiassa?", "intia"));
+        assert!(!names("anything", "*"));
     }
 
     #[test]

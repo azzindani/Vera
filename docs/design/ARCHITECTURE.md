@@ -164,7 +164,7 @@ page cache every arm depends on. Vera trades an index it cannot bound for a scan
 - **Fusion is Reciprocal Rank Fusion over ranks**, never scores (`crates/engine/src/fusion.rs`).
   A cosine and a BM25 score share no unit. Fusion yields a **candidate pool**, ✗ a final
   order.
-- **Ties are broken on id** (`settle`, reading `OVERFETCH × k`), so the same query returns
+- **Ties are broken on id** (in the SQL of the BM25 and dense arms, and by `settle` over `OVERFETCH × k`), so the same query returns
   the same ranking every time.
 - **No model reranker.** It would put a model on the query path (principle 1).
 - **Rewordings.** A caller may send up to `MAX_REWORDINGS` rewordings of its question. Each

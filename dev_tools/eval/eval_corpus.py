@@ -235,6 +235,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / ".test" / "eval")
     parser.add_argument("--set", action="append", default=[], help="KEY=VALUE for the engine")
     parser.add_argument("--engine", help="score the engine running at this URL, started by someone else")
+    parser.add_argument("--resume", action="store_true", help="keep the sets this label has scored: the SAME engine")
     args = parser.parse_args()
     if args.engine and args.set:
         sys.exit("--set starts an engine with a setting; --engine scores one already started")
@@ -310,6 +311,10 @@ def main() -> None:
         for entry in corpus["sets"]:
             part = registry[entry["corpus"]]
             part_stem = args.out / f"{args.corpus}_{args.label}.{entry['corpus']}"
+            # A set's cases are written when it is done, so a stopped run goes on after them.
+            if args.resume and Path(f"{part_stem}.cases.json").is_file():
+                parts.append((entry["corpus"], part_stem))
+                continue
             code = _score(part_stem, part, entry.get("split", "all"), base, ravel, password)
             failed += 1 if code and not Path(f"{part_stem}.cases.json").is_file() else 0
             parts.append((entry["corpus"], part_stem))

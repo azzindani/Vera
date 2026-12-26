@@ -1467,6 +1467,7 @@ impl Pipeline {
             self.cfg.rewording_weight,
             self.cfg.rewording_best_cosine,
         );
+        let fused = named_first(fused, query, &base);
         let scored = fused.len();
         progress.push(format!(
             "fused {} wordings by RRF (k {}, rewordings weigh {}) · {} given, {} used",
@@ -3070,6 +3071,42 @@ fn locator_of(row: &store::ChunkRow) -> Option<String> {
     }
 }
 
+/// The article the question names, first again after its rewordings voted.
+///
+/// ! `promote_named` puts it there in the question's own search, and a rewording seldom repeats
+/// the number: "Menurut Pasal 116 Perda Ketapang Nomor 11 Tahun 2015 …" had the article 1st
+/// alone and 6th with its rewording, behind five other regencies' copies (2026-12-26).
+/// ! An article, ✗ a regulation named without one: which of its articles answers is what a
+/// rewording is for.
+fn named_first(
+    mut fused: Vec<SearchResult>,
+    query: &str,
+    base: &SearchResponse,
+) -> Vec<SearchResult> {
+    let article = identifier::extract(query)
+        .iter()
+        .any(|i| i.article.is_some());
+    let named = |id: &str| {
+        base.exact_matches
+            .iter()
+            .any(|e| e.id == id && (article || e.matched_on.starts_with(CITED)))
+    };
+    let front: Vec<&str> = base
+        .results
+        .iter()
+        .map(|r| r.id.as_str())
+        .take_while(|id| named(id))
+        .collect();
+    // Stable: the others keep their order.
+    fused.sort_by_key(|r| {
+        front
+            .iter()
+            .position(|id| *id == r.id)
+            .unwrap_or(front.len())
+    });
+    fused
+}
+
 /// Bounded preview · whitespace collapsed, cut on a word break, multibyte-safe.
 /// Reciprocal rank fusion over whole replies: each list votes `1 / (k + rank)` for
 /// every result it holds, the first list (the question itself) at full weight and each
@@ -3453,6 +3490,36 @@ mod tests {
             assert_eq!(f[0].id, "b");
             assert!((f[0].scores.dense - want).abs() < 1e-6);
         }
+    }
+
+    #[test]
+    fn an_article_the_question_names_stays_first_after_its_rewordings() {
+        let r = result;
+        let mut base = SearchResponse::no_matching_domain("q", Vec::new());
+        base.results = vec![r("pasal116", "p"), r("copy1", "c"), r("copy2", "c")];
+        let exact = |on: &str| {
+            vec![ExactMatch {
+                id: "pasal116".into(),
+                matched_on: on.to_owned(),
+            }]
+        };
+        base.exact_matches = exact("PERATURAN DAERAH KABUPATEN 11/2015 Pasal 116");
+        let first = |query: &str, base: &SearchResponse| {
+            let fused = vec![r("copy1", "c"), r("copy2", "c"), r("pasal116", "p")];
+            let ids: Vec<String> = named_first(fused, query, base)
+                .into_iter()
+                .map(|x| x.id)
+                .collect();
+            ids
+        };
+        let named = "Menurut Pasal 116 Perda Ketapang Nomor 11 Tahun 2015, apa itu pembongkaran?";
+        assert_eq!(first(named, &base), ["pasal116", "copy1", "copy2"]);
+        // A regulation without an article: the rewordings order its articles.
+        let whole = "Apa isi Perda Ketapang Nomor 11 Tahun 2015?";
+        assert_eq!(first(whole, &base)[0], "copy1");
+        // A citation of any other country.
+        base.exact_matches = exact(&format!("{CITED}Cap. 571 s. 270"));
+        assert_eq!(first("what does Cap. 571 s. 270 say", &base)[0], "pasal116");
     }
 
     #[test]

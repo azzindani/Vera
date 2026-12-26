@@ -762,13 +762,13 @@ impl SearchOps {
             "SELECT id, 1.0 - (dense <=> $1::text::halfvec) AS sim
              FROM chunk_vectors
              WHERE cluster_id = ANY($2)
-             ORDER BY dense <=> $1::text::halfvec
+             ORDER BY dense <=> $1::text::halfvec, id
              LIMIT $3"
         } else {
             "SELECT id, 1.0 - (dense <=> $1::text::halfvec) AS sim
              FROM chunks
              WHERE indexable AND dense IS NOT NULL AND cluster_id = ANY($2)
-             ORDER BY dense <=> $1::text::halfvec
+             ORDER BY dense <=> $1::text::halfvec, id
              LIMIT $3"
         };
         let c = self.client().await?;
@@ -811,7 +811,7 @@ impl SearchOps {
                 "SELECT v.id, 1.0 - (v.dense <=> $1::text::halfvec) AS sim
                    FROM (SELECT id FROM chunk_bits
                           WHERE cluster_id = ANY($2)
-                          ORDER BY bits <~> binary_quantize($1::text::halfvec)
+                          ORDER BY bits <~> binary_quantize($1::text::halfvec), id
                           LIMIT $3) s
                    JOIN chunk_vectors v USING (id)",
                 &[&dense_literal(query), &cluster_ids, &shortlist],
@@ -881,11 +881,11 @@ impl SearchOps {
                      FROM (SELECT id, paradedb.score(id) AS score
                              FROM chunks
                             WHERE id @@@ paradedb.match('body', $1)
-                            ORDER BY paradedb.score(id) DESC
+                            ORDER BY paradedb.score(id) DESC, id
                             LIMIT $2::int8 * 2) s
                      JOIN chunks c ON c.id = s.id
                      WHERE c.indexable
-                     ORDER BY s.score DESC
+                     ORDER BY s.score DESC, s.id
                      LIMIT $2",
                     &[&query, &(k * OVERFETCH)],
                 )
@@ -1018,11 +1018,11 @@ impl SearchOps {
                                 paradedb.term_set(ARRAY(
                                     SELECT paradedb.term('enacting_body', b)
                                       FROM unnest($3::text[]) b))])
-                        ORDER BY paradedb.score(id) DESC
+                        ORDER BY paradedb.score(id) DESC, id
                         LIMIT $2::int8 * 2) s
                  JOIN chunks c ON c.id = s.id
                  WHERE c.indexable
-                 ORDER BY s.score DESC
+                 ORDER BY s.score DESC, s.id
                  LIMIT $2",
                 &[&query, &(k * OVERFETCH), &bodies],
             )
@@ -1904,6 +1904,12 @@ impl ChunkRow {
 /// ! This shrinks the window rather than closing it: a tie group straddling
 /// `OVERFETCH × k` is still resolved by the database. `docs/eval/EVAL.md` §3
 /// records the residual, measured rather than assumed.
+///
+/// ! So the BM25 and the dense arms name `id` in their own ORDER BY too, where it is cheap:
+/// `pg_search` takes it into the index's top-k (72 → 110 ms), and a cluster is sorted whole
+/// anyway. Regencies copy each other's regulations word for word: 36 passages tied at place
+/// 120, one query gave five sets in five runs, and `s842`'s answer stood 1st or 6th
+/// (2026-12-26). The `RUM` arm alone keeps the residual.
 const OVERFETCH: i64 = 3;
 // ! Below 1 every arm would silently read LESS than it was asked for, and the
 // recall loss would present as a ranking bug. Checked at compile time, because

@@ -37,7 +37,7 @@ Japan's Diet. **11.0M chunks**, 159 GB.
 
 | Recall, one search as an agent asks it | @5 | @10 | @15 | @20 | @25 |
 |---|---|---|---|---|---|
-| 1,897 questions for one article, 13 corpora | 74.5 | 83.4 | 88.4 | 90.6 | **92.3** |
+| 1,897 questions for one article, 13 corpora | 74.9 | 83.7 | 88.4 | 90.6 | **92.3** |
 | 181 situations in a person's own words | 70.2 | 82.9 | 87.8 | 90.6 | **91.2** |
 
 | | |
