@@ -726,13 +726,13 @@
       "baseline": 0.7269
     },
     {
-      "name": "fi_finlex",
+      "name": "fi_statutes",
       "country": "Finland",
-      "collection": "Finnish statutes",
+      "collection": "Finnish statutes in force",
       "publisher": "Finlex (finlex.fi)",
       "kind": "legislation",
-      "schema": "fi_finlex",
-      "vocab": "/bundles/std/bundles/fi_finlex/corpus.bm25.json",
+      "schema": "fi_statutes",
+      "vocab": "/bundles/std/bundles/fi_finlex_1.1/corpus.bm25.json",
       "algorithms": "/cfg/algorithms.rules.json",
       "jurisdiction": [
         "Finland",
@@ -752,7 +752,7 @@
       "languages": [
         "fi"
       ],
-      "baseline": 0.5831
+      "baseline": 0.622
     },
     {
       "name": "fr_kali",

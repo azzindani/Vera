@@ -1,0 +1,891 @@
+{
+  "_README": [
+    "A citation-labelled set on fi_statutes (EVAL_QUERIES), drafted from sample_corpus.py clauses and machine-checked by check_citation.py. Labels are citations read back from the database; NOT reviewed by a domain expert."
+  ],
+  "queries": [
+    {
+      "id": "fi001",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Mitä vakuutusyhtiölain 9 luvun 6 § sanoo yhteisesti annetusta vakuutuksesta?",
+      "source": "521/2008 9 luku 6 § — Vakuutusyhtiölaki",
+      "answer_identifiers": [
+        "521/2008 9 luku 6 §"
+      ],
+      "answer_documents": [
+        "521/2008"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 690dfb8e006a9cad53405de51e8fdf4f of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi002",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Mitä ydinenergialain 100 § vaatii laitteiden arvioinnista?",
+      "source": "775/2026 11 luku 100 § — Ydinenergialaki",
+      "answer_identifiers": [
+        "775/2026 11 luku 100 §"
+      ],
+      "answer_documents": [
+        "775/2026"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 7aaa168f17b53db1a81691f60e320d32 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi003",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Miten ympäristönsuojelulain 81 §:n mukaan lupaa tarkistetaan?",
+      "source": "527/2014 7 luku 81 § — Ympäristönsuojelulaki",
+      "answer_identifiers": [
+        "527/2014 7 luku 81 §"
+      ],
+      "answer_documents": [
+        "527/2014"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 5c1175895ba2ae9e26300b33442751bb of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi004",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Saako opintovapaalain 13 §:n nojalla sopia toisin työehtosopimuksessa?",
+      "source": "273/1979 13 § — Opintovapaalaki",
+      "answer_identifiers": [
+        "273/1979 13 §"
+      ],
+      "answer_documents": [
+        "273/1979"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 32432ff7c4549d6f6fea2ca129cb8805 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi005",
+      "type": "exact_ref",
+      "difficulty": "medium",
+      "query": "Kuka saa lapsen elatuksesta annetun lain 13 §:n mukaan ajaa kannetta?",
+      "source": "704/1975 6 luku 13 § — Laki lapsen elatuksesta",
+      "answer_identifiers": [
+        "704/1975 6 luku 13 §"
+      ],
+      "answer_documents": [
+        "704/1975"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 01eb89771872469e93c2ec8a41f9c839 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi006",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Kuinka paljon typpeä lannassa saa vuodessa levittää pellolle hehtaaria kohti?",
+      "source": "1250/2014 11 § — Valtioneuvoston asetus eräiden maa- ja puutarhataloudesta peräisin olevien päästöjen rajoittamisesta",
+      "answer_identifiers": [
+        "1250/2014 11 §"
+      ],
+      "answer_documents": [
+        "1250/2014"
+      ],
+      "label_chunks": 2,
+      "provenance": "drafted 2026-12-26 from chunk d4542ba31bb781c312be68fc5c0f008d of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi007",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Voiko henkivakuutusyhtiö kieltäytyä maksamasta, jos vakuutettu kuolee Suomessa sodassa?",
+      "source": "543/1994 4 luku 37 a § — Vakuutussopimuslaki",
+      "answer_identifiers": [
+        "543/1994 4 luku 37 a §"
+      ],
+      "answer_documents": [
+        "543/1994"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk d19472c907b68cab412d39afd833a7bb of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi008",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Mistä rikoksesta on kyse, kun pomo teettää töitä hädänalaisella alaisella surkealla palkalla?",
+      "source": "39/1889 47 luku 3 a § — Rikoslaki",
+      "answer_identifiers": [
+        "39/1889 47 luku 3 a §"
+      ],
+      "answer_documents": [
+        "39/1889"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk de9842153dc50cf5992a40204dd3db1f of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi009",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Kuka valitsee yliopiston rehtorin ja kuinka pitkäksi ajaksi?",
+      "source": "558/2009 3 luku 18 § — Yliopistolaki",
+      "answer_identifiers": [
+        "558/2009 3 luku 18 §"
+      ],
+      "answer_documents": [
+        "558/2009"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 20fba58928b324a28acf0f6ea2f4b901 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi010",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Kuka antaa poliisille luvan seurata ihmistä paikantimella?",
+      "source": "806/2011 10 luku 22 § — Pakkokeinolaki",
+      "answer_identifiers": [
+        "806/2011 10 luku 22 §"
+      ],
+      "answer_documents": [
+        "806/2011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 551e6df33ce7a67f19014df7cd774041 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi011",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Voidaanko tupakkatuotteen laiton markkinointi keskeyttää heti, ennen kuin asia on ratkaistu?",
+      "source": "549/2016 12 luku 102 § — Tupakkalaki",
+      "answer_identifiers": [
+        "549/2016 12 luku 102 §"
+      ],
+      "answer_documents": [
+        "549/2016"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 5c7f1b857b82801ac592d7301ab86ba8 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi012",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Mihin ministeriö voi pakottaa teleyrityksiä kriisin aikana verkkojen suojaamiseksi?",
+      "source": "1552/2011 9 luku 60 § — Valmiuslaki",
+      "answer_identifiers": [
+        "1552/2011 9 luku 60 §"
+      ],
+      "answer_documents": [
+        "1552/2011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk de4df456b56a3f056b5cc245b4d15c0a of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi013",
+      "type": "conceptual",
+      "difficulty": "medium",
+      "query": "Saako taideteoksen vilpittömästi ostanut hyvitystä, jos se palautetaan toiseen EU-maahan?",
+      "source": "1292/2015 7 § — Laki Euroopan unionin jäsenvaltion alueelta laittomasti vietyjen kulttuuriesineiden palauttamisesta",
+      "answer_identifiers": [
+        "1292/2015 7 §"
+      ],
+      "answer_documents": [
+        "1292/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk c4ebf3edc304821619b929ba7f3186f9 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi014",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Mitä työnantaja saa tietää työntekijän huumetestin tuloksesta?",
+      "source": "759/2004 3 luku 6 § — Laki yksityisyyden suojasta työelämässä",
+      "answer_identifiers": [
+        "759/2004 3 luku 6 §"
+      ],
+      "answer_documents": [
+        "759/2004"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 7b90d2d54ae9088f422a4829c46515e7 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi015",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Voiko luonnosta eristetyn geenin tai solun patentoida?",
+      "source": "653/2026 2 luku 6 § — Patenttilaki",
+      "answer_identifiers": [
+        "653/2026 2 luku 6 §"
+      ],
+      "answer_documents": [
+        "653/2026"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 520c2d441a60e42fd1c2eb25fac09bc6 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi016",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Mikä lasketaan arpajaisiksi, joista maksetaan arpajaisveroa?",
+      "source": "552/1992 2 § — Arpajaisverolaki",
+      "answer_identifiers": [
+        "552/1992 2 §"
+      ],
+      "answer_documents": [
+        "552/1992"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 296a3acf34597e07a8e48f729795554f of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi017",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Kuinka monta vuotta palkkatulojen tappion saa vähentää verotuksessa?",
+      "source": "1535/1992 118 § — Tuloverolaki",
+      "answer_identifiers": [
+        "1535/1992 118 §"
+      ],
+      "answer_documents": [
+        "1535/1992"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 61ee027bd6c1e69e024fd1912d7243f0 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi018",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Mikä on yleinen kielitutkinto?",
+      "source": "964/2004 1 § — Laki yleisistä kielitutkinnoista",
+      "answer_identifiers": [
+        "964/2004 1 §"
+      ],
+      "answer_documents": [
+        "964/2004"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 5deb6d0f877b20e7f6c1724892babeb0 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi019",
+      "type": "definitional",
+      "difficulty": "medium",
+      "query": "Mitä pienen summan laskussa tai myyntilaskussa on mainittava ulkomaankaupassa millä kielellä hyvänsä?",
+      "source": "1501/1993 22 luku 209 e § — Arvonlisäverolaki",
+      "answer_identifiers": [
+        "1501/1993 22 luku 209 e §"
+      ],
+      "answer_documents": [
+        "1501/1993"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk e3572a75a63a4e565814210a16277e91 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi020",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Kuinka kauan hankintayksikön pitää odottaa ennen sopimusta, kun se on ostanut suoraan ilman kilpailutusta?",
+      "source": "1398/2016 12 luku 122 § — Laki vesi- ja energiahuollon, liikenteen ja postipalvelujen alalla toimivien yksiköiden hankinnoista ja käyttöoikeussopimuksista",
+      "answer_identifiers": [
+        "1398/2016 12 luku 122 §"
+      ],
+      "answer_documents": [
+        "1398/2016"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk d4b6e06c5d1155a5cb3c92c7eb6a7f02 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi021",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Mitä voi tehdä, jos hyödyllisyysmallin maksun eräpäivä meni ohi huolellisuudesta huolimatta?",
+      "source": "800/1991 5 luku 26 a § — Laki hyödyllisyysmallioikeudesta",
+      "answer_identifiers": [
+        "800/1991 5 luku 26 a §"
+      ],
+      "answer_documents": [
+        "800/1991"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 01e30e859d280e1e27da1ba72ce7df7e of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi022",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Montako päivää kuukaudessa on, kun yhdyskuntapalvelun pituutta lasketaan?",
+      "source": "400/2015 4 luku 19 § — Laki yhdyskuntaseuraamusten täytäntöönpanosta",
+      "answer_identifiers": [
+        "400/2015 4 luku 19 §"
+      ],
+      "answer_documents": [
+        "400/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk e084da1a64a279d582a5662b2037ede5 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi023",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Kuinka paljon alennusta väylämaksusta saa lähes tyhjä rahtilaiva?",
+      "source": "1122/2005 3 luku 11 § — Väylämaksulaki",
+      "answer_identifiers": [
+        "1122/2005 3 luku 11 §"
+      ],
+      "answer_documents": [
+        "1122/2005"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk df571999cc78f8e446e1fcb9349ee08a of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi024",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Kuka ei kelpaa testamentin tai kauppakirjan todistajaksi?",
+      "source": "734/2015 1 § — Laki oikeustoimen ja toimituksen todistajan esteellisyydestä",
+      "answer_identifiers": [
+        "734/2015 1 §"
+      ],
+      "answer_documents": [
+        "734/2015"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 7006739df8928b6b9b0049eb4681a9bb of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi025",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Kuinka suuri prosenttikorvaus sosiaalirahaston hankkeen palkoista hyväksytään muihin kuluihin?",
+      "source": "358/2014 2 luku 12 § — Valtioneuvoston asetus rakennerahastoista osarahoitettavien kustannusten tukikelpoisuudesta",
+      "answer_identifiers": [
+        "358/2014 2 luku 12 §"
+      ],
+      "answer_documents": [
+        "358/2014"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 4d7cff1af320506807a351276562ad3f of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi026",
+      "type": "numeric",
+      "difficulty": "medium",
+      "query": "Kuinka pienestä kuukausipalkasta työnantajan on jo otettava eläkevakuutus?",
+      "source": "395/2006 10 luku 141 § — Työntekijän eläkelaki",
+      "answer_identifiers": [
+        "395/2006 10 luku 141 §"
+      ],
+      "answer_documents": [
+        "395/2006"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 65a6e23d1cb874568c6a7c7c58fb7c46 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi027",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Mikä tuomioistuin antaa luvan sotilastiedustelun menetelmiin?",
+      "source": "590/2019 11 luku 116 § — Laki sotilastiedustelusta",
+      "answer_identifiers": [
+        "590/2019 11 luku 116 §"
+      ],
+      "answer_documents": [
+        "590/2019"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk ae38fb111272b89a1cca3deb7406476c of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi028",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Saako veturinkuljettaja ajaa radalla, johon hänellä ei ole pätevyyttä, jos toinen kuljettaja opastaa?",
+      "source": "320/2017 8 luku 80 § — Laki liikenteen palveluista",
+      "answer_identifiers": [
+        "320/2017 8 luku 80 §"
+      ],
+      "answer_documents": [
+        "320/2017"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 4148d76aa499e831c5ae4b85cc505d35 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi029",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Kenelle vakuutusasiamiehen on kerrottava, kun hän lopettaa työnsä?",
+      "source": "234/2018 2 luku 14 § — Laki vakuutusten tarjoamisesta",
+      "answer_identifiers": [
+        "234/2018 2 luku 14 §"
+      ],
+      "answer_documents": [
+        "234/2018"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 194e767b69cb125f18743b6c60c130a0 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi030",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Voiko ulkomailta näyttelyyn lainatun taulun suojata takavarikolta Suomessa?",
+      "source": "697/2011 2 § — Laki eräiden Suomeen tuotavien näyttelyesineiden takavarikoinnin kieltämisestä",
+      "answer_identifiers": [
+        "697/2011 2 §"
+      ],
+      "answer_documents": [
+        "697/2011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk bd3bdc6d9ac5ab836dfb2cd76c5a9856 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi031",
+      "type": "procedural",
+      "difficulty": "medium",
+      "query": "Opintotukivalitukseni saapui myöhässä. Voidaanko se silti käsitellä?",
+      "source": "65/1994 5 luku 30 a § — Opintotukilaki",
+      "answer_identifiers": [
+        "65/1994 5 luku 30 a §"
+      ],
+      "answer_documents": [
+        "65/1994"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 42145e31fc0ac826e16ff2fc1f9cc3bc of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi032",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Milloin lentoyhtiön on selvitettävä miehistön saama säteily?",
+      "source": "859/2018 18 luku 152 § — Säteilylaki",
+      "answer_identifiers": [
+        "859/2018 18 luku 152 §"
+      ],
+      "answer_documents": [
+        "859/2018"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 6197e7b038fd2c4c279655cd6fb9a3ac of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi033",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Mitä laivanvarustajan on tehtävä, jos raskaana olevan merimiehen työ on vaarallista?",
+      "source": "756/2011 2 luku 3 § — Merityösopimuslaki",
+      "answer_identifiers": [
+        "756/2011 2 luku 3 §"
+      ],
+      "answer_documents": [
+        "756/2011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk bd6e4b63ebae61c436afdb617ea2b906 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi034",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Voiko palomiesopiskelijan määrätä päihdetestiin?",
+      "source": "607/2006 4 luku 24 § — Laki Pelastusopistosta",
+      "answer_identifiers": [
+        "607/2006 4 luku 24 §"
+      ],
+      "answer_documents": [
+        "607/2006"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 758a93b60a8c4e93a85f1cfece0af3a7 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi035",
+      "type": "obligation",
+      "difficulty": "medium",
+      "query": "Pitääkö potilaalle tehdä hoitosuunnitelma ja kenen kanssa se laaditaan?",
+      "source": "785/1992 2 luku 4 a § — Laki potilaan asemasta ja oikeuksista",
+      "answer_identifiers": [
+        "785/1992 2 luku 4 a §"
+      ],
+      "answer_documents": [
+        "785/1992"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 2d14e12fde8fbcf605b1cc34c0582a85 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi036",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Milloin taloyhtiöstä on haettava biojäte erikseen?",
+      "source": "978/2021 4 luku 17 § — Valtioneuvoston asetus jätteistä",
+      "answer_identifiers": [
+        "978/2021 4 luku 17 §"
+      ],
+      "answer_documents": [
+        "978/2021"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 99162c75add301a148315b5cbca96918 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi037",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Milloin remonttifirman lasku on maksettava, jos päivästä ei ole sovittu?",
+      "source": "38/1978 9 luku 25 § — Kuluttajansuojalaki",
+      "answer_identifiers": [
+        "38/1978 9 luku 25 §"
+      ],
+      "answer_documents": [
+        "38/1978"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 83c64294cfbd6e61d634500f091cd229 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi038",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Tein asunnosta tarjouksen ja peruin sen. Menetänkö käsirahan?",
+      "source": "843/1994 3 luku 3 § — Asuntokauppalaki",
+      "answer_identifiers": [
+        "843/1994 3 luku 3 §"
+      ],
+      "answer_documents": [
+        "843/1994"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk e5380a7b284036cd057808f1a5687445 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi039",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Kuka korvaa vahingot, kun kaksi laivaa törmää?",
+      "source": "674/1994 8 luku 2 § — Merilaki",
+      "answer_identifiers": [
+        "674/1994 8 luku 2 §"
+      ],
+      "answer_documents": [
+        "674/1994"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk a555ed2c9491a4dca7e01b5b298b9eac of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi040",
+      "type": "exception",
+      "difficulty": "medium",
+      "query": "Saako valtion erämaata vuokrata esimerkiksi poronhoitoon?",
+      "source": "62/1991 4 § — Erämaalaki",
+      "answer_identifiers": [
+        "62/1991 4 §"
+      ],
+      "answer_documents": [
+        "62/1991"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 2e91de7c7b7ec620182cc61b46d7ecde of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi041",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Mitä pomolle seuraa, jos hän teettää liian pitkiä päiviä eikä anna lepoaikoja?",
+      "source": "872/2019 9 luku 44 § — Työaikalaki",
+      "answer_identifiers": [
+        "872/2019 9 luku 44 §"
+      ],
+      "answer_documents": [
+        "872/2019"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 310c0de30eef1475e59907af16912dca of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi042",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Mitä rangaistuksena voi saada, jos menee metsäkoneen eteen estämään puiden kaatamista?",
+      "source": "1093/1996 5 luku 18 a § — Metsälaki",
+      "answer_identifiers": [
+        "1093/1996 5 luku 18 a §"
+      ],
+      "answer_documents": [
+        "1093/1996"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk e284137b7870606c9eabdc287545042d of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi043",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Voiko kenkien maahantuoja välttyä seuraamusmaksulta, jos virhe oli pieni?",
+      "source": "265/2022 3 luku 12 § — Laki jalkineiden ja tekstiilituotteiden vaatimustenmukaisuudesta",
+      "answer_identifiers": [
+        "265/2022 3 luku 12 §"
+      ],
+      "answer_documents": [
+        "265/2022"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 887dc3b00e476f872594bec3134f9556 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi044",
+      "type": "sanction",
+      "difficulty": "medium",
+      "query": "Kuinka suuren maksun viljelijä voi saada, jos kasvinsuojeluruiskua ei ole testattu?",
+      "source": "1563/2011 8 luku 40 a § — Laki kasvinsuojeluaineista",
+      "answer_identifiers": [
+        "1563/2011 8 luku 40 a §"
+      ],
+      "answer_documents": [
+        "1563/2011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk a5d9735f2a456bb822c1c189911ec855 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi045",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Saako Energiavirasto laskuttaa asian käsittelystä?",
+      "source": "1429/2014 6 luku 31 a § — Energiatehokkuuslaki",
+      "answer_identifiers": [
+        "1429/2014 6 luku 31 a §"
+      ],
+      "answer_documents": [
+        "1429/2014"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk d56ae104598b7f0a98b010fb7e6c0ad2 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fi046",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Mitä kaasusumuttimien vientilupahakemukseen on kirjoitettava?",
+      "source": "145/1998 29 § — Ampuma-aseasetus",
+      "answer_identifiers": [
+        "145/1998 29 §"
+      ],
+      "answer_documents": [
+        "145/1998"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk c0c927bb42c07086a8223169dd177a36 of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": false
+    },
+    {
+      "id": "fi047",
+      "type": "authority",
+      "difficulty": "medium",
+      "query": "Saako toisen Schengen-maan poliisi jatkaa takaa-ajoa Suomen puolelle?",
+      "source": "872/2011 2 luku 22 § — Poliisilaki",
+      "answer_identifiers": [
+        "872/2011 2 luku 22 §"
+      ],
+      "answer_documents": [
+        "872/2011"
+      ],
+      "label_chunks": 1,
+      "provenance": "drafted 2026-12-26 from chunk 9859c59ead7c5d677aa6eae833b6f60a of fi_statutes; machine-checked; NOT reviewed by a domain expert",
+      "holdout": true
+    },
+    {
+      "id": "fio01",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Miten saan punaviinitahran pois matosta?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "fio02",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Mikä on paras tapa harjoitella ensimmäistä puolimaratonia varten?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "fio03",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Miksi kissat leipovat tassuillaan?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "fio04",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Kuinka kauan kananmunaa keitetään, jotta keltuainen jää pehmeäksi?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "fio05",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Miten vaihdan akustisen kitaran kielet?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "fio06",
+      "type": "out_of_domain",
+      "subtype": "general",
+      "difficulty": "easy",
+      "query": "Mikä shakkiavaus sopii aloittelijalle?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "fio07",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "Kuinka pitkä irtisanomisaika Brasilian työlaissa on?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "fio08",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "Mikä on alkoholin ostoikäraja Etelä-Koreassa?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "fio09",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "Miten avioero haetaan Intiassa?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    },
+    {
+      "id": "fio10",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "Paljonko perintöveroa maksetaan Sveitsissä?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "fio11",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "Mitä Australian laki sanoo vuokravakuudesta?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": true
+    },
+    {
+      "id": "fio12",
+      "type": "out_of_domain",
+      "subtype": "other",
+      "difficulty": "hard",
+      "query": "Millainen rangaistus rattijuopumuksesta tulee Tanskassa?",
+      "answer_chunks": [],
+      "source": "not answerable from fi_statutes",
+      "provenance": "written 2026-12-26",
+      "holdout": false
+    }
+  ]
+}

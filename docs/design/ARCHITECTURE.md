@@ -39,8 +39,8 @@ MERGE        several domains → one reply: `dense` (by cosine), `ranks` or `gro
              top-k results, each with snippet, scores, domain and provenance
 ```
 
-**What it serves today:** database `std`, 27 domains, **10,946,597 chunks**, 5,475 clusters,
-158 GB (§6). One engine, one Postgres, one embedder.
+**What it serves today:** database `std`, 27 domains, **11,001,501 chunks**, 5,502 clusters,
+159 GB (§6). One engine, one Postgres, one embedder.
 
 ---
 
@@ -207,15 +207,15 @@ domain runs `config/algorithms.rules.json`: every metadata weight 0, the structu
 | de_gii | Germany | 126,041 | 63 | 1.3 GB |
 | se_sfs | Sweden | 125,171 | 63 | 1.0 GB |
 | no_lovdata | Norway | 116,807 | 58 | 1.1 GB |
+| fi_statutes | Finland | 102,148 | 51 | 0.9 GB |
 | fr_bofip | France · official tax commentary | 95,092 | 48 | 0.9 GB |
 | hk_elegislation | Hong Kong | 93,523 | 47 | 0.9 GB |
 | uk_hmrc | United Kingdom · HMRC's manuals on tax | 70,802 | 35 | 0.9 GB |
 | us_code | United States Code | 53,274 | 27 | 0.7 GB |
-| fi_finlex | Finland | 47,244 | 24 | 0.4 GB |
 | fr_cnil | France · CNIL decisions | 14,675 | 7 | 0.3 GB |
 | eu_treaties | EU · treaties and Charter | 809 | 1 | 11 MB |
 | us_constitution | US Constitution | 102 | 1 | 4 MB |
-| **27 domains** | **15 jurisdictions** | **10,946,597** | **5,475** | **158 GB** |
+| **27 domains** | **15 jurisdictions** | **11,001,501** | **5,502** | **159 GB** |
 
 Counted from each schema's `chunks` and `clusters`; sizes are `pg_total_relation_size` of
 each schema's tables, and the total is `pg_database_size('std')`.

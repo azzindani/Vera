@@ -840,6 +840,26 @@
         "CLUSTERS_PROBED": "12"
       }
     },
+    "std_fi_statutes": {
+      "bundle": "work/std/bundles/fi_finlex_1.1",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "fi_statutes"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/articles/queries_fi_statutes.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      }
+    },
     "std_us_code_human": {
       "bundle": "work/std/bundles/us_code",
       "db": {
@@ -924,6 +944,27 @@
       },
       "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
     },
+    "std_fi_statutes_human": {
+      "bundle": "work/std/bundles/fi_finlex_1.1",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "fi_statutes"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_fi_statutes.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
     "std_new_human": {
       "bundle": "work/std/bundles/ca_laws",
       "db": {
@@ -954,6 +995,9 @@
         },
         {
           "corpus": "std_uk_hmrc_human"
+        },
+        {
+          "corpus": "std_fi_statutes_human"
         }
       ]
     },
@@ -992,6 +1036,9 @@
         },
         {
           "corpus": "std_uk_hmrc"
+        },
+        {
+          "corpus": "std_fi_statutes"
         }
       ],
       "_doc": "The article sets of the corpora added on 2026-12-25."

@@ -64,12 +64,13 @@ fusion measures itself: the first one reported 50.0% for an engine that delivere
 | `queries_se_sfs.json` | Sweden | 50 | 12 | 21 | Swedish; `std_new` |
 | `queries_fr_bofip.json` | France, tax commentary | 53 | 12 | 23 | French; `std_new` |
 | `queries_uk_hmrc.json` | UK, HMRC's manuals | 55 | 12 | 20 | `std_new` |
+| `queries_fi_statutes.json` | Finland | 47 | 12 | | Finnish; `std_new` |
 | `queries_us_constitution.json` | US Constitution | 50 | 12 | 13 | written question first (`draft/by_label.py`); `std_new` |
 | `queries_eu_treaties.json` | EU treaties and Charter | 50 | 12 | 15 | written question first; `std_new` |
 
 `std_all` is the thirteen without `queries.json` and `queries_us_fr.json`: 1,897 questions, 236 off-topic. The 181
-**human questions** (`sets/human/`, `std_human`) are a person's situation in their own words: `HUMAN.md`. 77 more, of the US Code, Sweden, the French tax
-commentary and HMRC's manuals, are `std_new_human` (2026-12-26). Four off-topic questions about Swedish law ask about Denmark since Sweden is served.
+**human questions** (`sets/human/`, `std_human`) are a person's situation in their own words: `HUMAN.md`. 97 more, of the US Code, Sweden, the French tax
+commentary, HMRC's manuals and Finland, are `std_new_human` (2026-12-26). Four off-topic questions about Swedish law ask about Denmark since Sweden is served.
 
 **How a set is made** (`dev_tools/eval/draft/`):
 
@@ -123,7 +124,7 @@ reviewed); `EVAL_REVIEWED=1` scores only labels a reviewer confirmed.
 
 ## 3. Current results · `std`
 
-27 domains (`config/domains.std.json`), 10.9M chunks, on the settings served on `std`, 2026-12-26. Recall is of
+27 domains (`config/domains.std.json`), 11.0M chunks, on the settings served on `std`, 2026-12-26. Recall is of
 the labelled article. **The target is 95% @25 on the fresh questions, on the newest corpus** (`ROADMAP.md`).
 
 | | n | @5 | @10 | @15 | @20 | @25 |
@@ -154,6 +155,7 @@ not served. Off-topic refused 177 of 236 in all three. The new collections thems
 | EU treaties | 46.0/54.0/56.0/56.0/70.0 | 7/12 | | |
 | US Constitution (`guide`: its nearest chunk may serve, below) | 60.0/64.0/68.0/68.0/70.0 | 11/12 | | |
 | UK, HMRC's manuals (`guide`, below) | 38.2/47.3/49.1/52.7/61.8 | 10/12 | 57.1/71.4/76.2/81.0/81.0 | 21 |
+| Finland, every statute in force (`fi`, below) | 44.7/48.9/66.0/70.2/70.2 | 2/12 | 85.0/95.0/95.0/100/100 | 20 |
 
 ! Their question sets are days old and sent without a rewording: they say where to work, ✗ how the older sets compare.
 
@@ -170,6 +172,14 @@ Replayed on 493 questions of the UK, the EU, Canada and France and 76 on UK tax 
 of 58 tax questions @25 for the same gain, ✗ 7; the law at every second to fifth place at the least gave the Acts too little back.
 ! The rule and its 0.06 were chosen on these questions, so `guide` confirms the engine does what the replay said, ✗ that it holds on others.
 ! A manual page often answers what the Act is asked, and is no hit: part of the loss is the label's.
+
+**Finland's statutes, all of them** (`fi`, 2026-12-26). The 47,244 chunks served before held only the statutes never amended; the
+102,148 that replace them (`fi_statutes`) are every consolidated statute in force. Against `guide`: human 181 and the six sets of the
+other new collections the same question by question; the thirteen sets 74.4/83.4/88.4/90.6/92.3, ✗ 74.5 @5, refused 177 of 236 as before.
+The one question that moved, `s842` (Indonesia, 1st → 6th), is not Finland's doing: asked again, the engine without the new collection
+gives 1st or 6th by turns, because equal BM25 scores come back in any order. ! Of its own 12 off-topic questions it refuses 2: Finnish
+puts its prepositions on the end of a name, so "Intiassa" names no country, and anything asked in Finnish lies near the one corpus in it.
+No floor parts them: at 0.55 three of 67 real questions are lost and 8 of 12 off-topic ones still served (`harness/domain_verdicts.py`).
 
 **A tiny collection's gate** (`chunk_floor`). Verdicts on 407 questions: the 50 on the EU treaties have a chunk at 0.549 or nearer; of 307
 off-topic ones five reach the treaties' floor of 0.54 and four the Constitution's of 0.50, each either served by another corpus already or
@@ -296,6 +306,7 @@ the settings of its day.
 | a result only the words found keeps its real cosine, ✗ 0 (`pipeline::measured`) | 12-25 | thirteen sets 83.2/88.1/90.1/91.8 → 83.3/88.3/90.5/92.1 @10-25, human 87.8/89.0 → 88.4/89.5 @20/25, none lower, refused 177 of 236 as before. Eight questions gained, France lost two (`fr092` 6th → 46th, `fr001`) |
 | `DOMAIN_CHOICE=both`, and partners searched `beside` each other, with five new collections | 12-26 | thirteen sets 92.1 → 92.3, human 89.5 → 91.2, none lower at any cut-off, refused 177 of 236 as before; the right corpus first for 172 of 179 human questions, ✗ 143. `uk002` and `uk106` lost, `hk_w03` 3rd → 16th |
 | `chunk_floor` for `us_constitution` and `eu_treaties`; `uk_hmrc` with `set_back=0.06` and `names_countries` | 12-26 | nothing lower at any cut-off, human the same, thirteen sets 88.3 → 88.4 @15 (`uk002` back at 11th); the Constitution's set +2 at every cut-off; 21 human questions on UK tax 81.0 @25, none answered before |
+| Finland complete, `fi_statutes`, in place of the statutes never amended | 12-26 | human the same, thirteen sets the same but `s842` (a tie, above); 20 human questions on Finland 100 @20 |
 
 ### Measured and not served
 

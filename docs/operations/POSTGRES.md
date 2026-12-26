@@ -58,7 +58,7 @@ scored rows. That is all that was run locally; the engine's own tests on 19 are 
   rankings on its own. Before `std` serves from 19, the eval and the bench run on it
   with the std settings and must reproduce the PG 16 numbers (`EVAL.md`); a difference
   is attributed before it is accepted.
-- **Disk decides the route.** `std` is 158 GB (2026-12-26). A second copy beside the first (dump and restore, or
+- **Disk decides the route.** `std` is 159 GB (2026-12-26). A second copy beside the first (dump and restore, or
   `pg_upgrade` in copy mode) needs that much free again. The routes that do not: `pg_upgrade --link` in
   place (needs both majors' binaries *and* the extensions in both, in one image, and
   RUM 1.3 → 1.4 is an `ALTER EXTENSION` across a major nobody has tested), or reloading

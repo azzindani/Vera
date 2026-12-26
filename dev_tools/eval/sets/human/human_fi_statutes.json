@@ -1,0 +1,272 @@
+{
+ "_README": [
+  "Human questions on fi_statutes, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "fih01",
+   "type": "human",
+   "query": "Vuokranantaja haluaa minut pois asunnosta Tampereella. Olen asunut siinä kolme vuotta. Montako kuukautta minulla on aikaa muuttaa?",
+   "answer_identifiers": [
+    "481/1995 7 luku 52 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih02",
+   "type": "human",
+   "query": "Vuokraemäntä Turussa nosti vuokraa omin päin, vaikka sopimuksessa ei ole siitä mitään. Saako niin tehdä?",
+   "answer_identifiers": [
+    "481/1995 3 luku 27 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih03",
+   "type": "human",
+   "query": "Kylpyhuoneesta löytyi hometta ja lapsi oireilee, asumme vuokralla Oulussa. Voimmeko lähteä heti?",
+   "answer_identifiers": [
+    "481/1995 8 luku 63 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih04",
+   "type": "human",
+   "query": "Sain potkut Espoossa kuuden vuoden jälkeen. Kuinka pitkään palkka vielä juoksee?",
+   "answer_identifiers": [
+    "55/2001 6 luku 3 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih05",
+   "type": "human",
+   "query": "Olin flunssassa viikon uudessa työssäni Lahdessa. Saanko siltä ajalta palkkaa?",
+   "answer_identifiers": [
+    "55/2001 2 luku 11 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih06",
+   "type": "human",
+   "query": "Pomo Vantaalla sanoo, että koeaika kestää vuoden. Voiko se olla niin pitkä?",
+   "answer_identifiers": [
+    "55/2001 1 luku 4 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih07",
+   "type": "human",
+   "query": "Teen Jyväskylässä vuorotyötä ja jäin kolmeksi tunniksi yli. Paljonko siitä kuuluu maksaa lisää?",
+   "answer_identifiers": [
+    "872/2019 5 luku 20 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih08",
+   "type": "human",
+   "query": "Aloitin työt Kuopiossa syksyllä. Montako lomapäivää minulle kertyy kuukaudessa?",
+   "answer_identifiers": [
+    "162/2005 2 luku 5 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih09",
+   "type": "human",
+   "query": "Isä jätti testamentilla kaiken uudelle vaimolleen Porissa. Jäänkö minä ilman?",
+   "answer_identifiers": [
+    "40/1965 7 luku 1 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih10",
+   "type": "human",
+   "query": "Mummo haluaa kirjoittaa testamentin kotonaan Rovaniemellä. Kelpaako se ilman todistajia?",
+   "answer_identifiers": [
+    "40/1965 10 luku 1 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih11",
+   "type": "human",
+   "query": "Haluamme erota Helsingissä, muutimme erilleen jo kolme vuotta sitten. Pitääkö silti odottaa puoli vuotta?",
+   "answer_identifiers": [
+    "234/1929 6 luku 25 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih12",
+   "type": "human",
+   "query": "Äiti lahjoitti minulle 30 000 euroa asunnon ostoon Seinäjoella. Menikö siitä veroa?",
+   "answer_identifiers": [
+    "378/1940 3 luku 19 a §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih13",
+   "type": "human",
+   "query": "Uusi pesukone hajosi kuukaudessa Joensuussa ja kauppa tarjoaa vain huoltoa. Voinko vaatia uuden?",
+   "answer_identifiers": [
+    "38/1978 5 luku 18 §",
+    "38/1978 5 luku 16 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "fih14",
+   "type": "human",
+   "query": "Tilasin kengät netistä Vaasaan ja kadun ostosta. Miten kauan voin perua?",
+   "answer_identifiers": [
+    "38/1978 6 luku 14 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih15",
+   "type": "human",
+   "query": "Jäin kiinni ratissa kahden oluen jälkeen Lappeenrannassa. Milloin se on rikos?",
+   "answer_identifiers": [
+    "39/1889 23 luku 3 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih16",
+   "type": "human",
+   "query": "Naapurin koira juoksee irrallaan pihoilla Hämeenlinnassa. Saako niin olla?",
+   "answer_identifiers": [
+    "612/2003 4 luku 14 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih17",
+   "type": "human",
+   "query": "Naapurin puun juuret kasvavat pihalleni Kotkassa. Saanko katkaista ne?",
+   "answer_identifiers": [
+    "26/1920 8 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "fih18",
+   "type": "human",
+   "query": "Kerrostalon ikkuna vetää Helsingin Kalliossa ja omistan osakkeen. Kuka maksaa korjauksen?",
+   "answer_identifiers": [
+    "1599/2009 4 luku 2 §",
+    "1599/2009 4 luku 3 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "fih19",
+   "type": "human",
+   "query": "Aion purkaa väliseinän omassa osakkeessani Espoossa. Kenelle siitä on kerrottava?",
+   "answer_identifiers": [
+    "1599/2009 5 luku 2 §",
+    "1599/2009 5 luku 1 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "fih20",
+   "type": "human",
+   "query": "Meillä on 60 työntekijää Tampereella ja joudumme vähentämään väkeä. Koskeeko neuvotteluvelvollisuus meitä ja kuinka kauan neuvottelut kestävät?",
+   "answer_identifiers": [
+    "1333/2021 1 luku 2 §",
+    "1333/2021 3 luku 23 §",
+    "55/2001 7 luku 3 §"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 4,
+   "label_provisions": 3,
+   "overlap": true
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "_README": "Sampling config for a citation-labelled eval set on fi_statutes (sample_corpus.py). Markers are Finnish, case-insensitive (Postgres ~*). One document is one statute; acts before decrees and the rest.",
+  "corpus": "fi_statutes",
+  "seed": 20261226,
+  "min_chars": 200,
+  "strata": [
+    {
+      "types": [
+        "act"
+      ],
+      "share": 0.75
+    },
+    {
+      "types": [
+        "decree",
+        "decision",
+        "official-regulation"
+      ],
+      "share": 0.25
+    }
+  ],
+  "types": {
+    "exact_ref": {
+      "marker": ".",
+      "n": 8
+    },
+    "conceptual": {
+      "marker": ".",
+      "n": 12
+    },
+    "definitional": {
+      "marker": "\\mtarkoitetaan\\M",
+      "n": 10
+    },
+    "numeric": {
+      "marker": "\\m[0-9]+ (päivän|päivää|kuukauden|kuukautta|vuoden|vuotta|prosenttia|euroa)\\M|\\m(kahden|kolmen|neljän|kuuden) (viikon|kuukauden|vuoden)\\M",
+      "n": 12
+    },
+    "procedural": {
+      "marker": "\\m(hakemus|ilmoitus|valitus|vaatimus) on\\M|\\mhaettava\\M|\\milmoitettava\\M",
+      "n": 10
+    },
+    "obligation": {
+      "marker": "\\mon velvollinen\\M|\\mon huolehdittava\\M|\\mtulee\\M",
+      "n": 10
+    },
+    "exception": {
+      "marker": "\\mei kuitenkaan\\M|\\mei sovelleta\\M|\\mjollei\\M",
+      "n": 10
+    },
+    "sanction": {
+      "marker": "\\mon tuomittava\\M|\\msakkoon\\M|\\mseuraamusmaksu",
+      "n": 10
+    },
+    "authority": {
+      "marker": "\\m(ministeriö|virasto|viranomainen|lupaviranomainen) voi\\M|\\mon oikeus\\M",
+      "n": 8
+    }
+  },
+  "pairs": {
+    "hard_negative": 0,
+    "underspecified": 0
+  }
+}
