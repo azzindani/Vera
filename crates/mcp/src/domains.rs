@@ -103,6 +103,14 @@ pub(crate) struct Entry {
     /// the other unsearched (`EVAL.md` §3, 2026-12-25).
     #[serde(default)]
     pub(crate) beside: Vec<String>,
+    /// Searched beside the domains chosen, ✗ instead of one: `true` for a small collection on
+    /// one subject. It takes no place of `DOMAINS_PER_QUERY` and sets no bar for the others
+    /// (`pick`); the nearest one whose own gate serves is searched too. Absent: false.
+    /// ! Four of 1,300 to 4,700 chunks, chosen like any domain, ranked first by their low
+    /// `baseline` and left the law outside `DOMAIN_MARGIN`: 8 questions of 2,175 lost it
+    /// (`EVAL.md` §3, 2026-12-26).
+    #[serde(default)]
+    pub(crate) aside: bool,
 }
 
 fn default_dsn_env() -> String {
@@ -227,6 +235,8 @@ pub(crate) struct Domain {
     pub(crate) when_named: bool,
     /// The domains it is searched beside (`Entry::beside`).
     pub(crate) beside: Vec<String>,
+    /// Searched beside the chosen, ✗ instead of one (`Entry::aside`).
+    pub(crate) aside: bool,
     /// What the collection is and where it comes from, as a reply's `collections` gives it.
     pub(crate) about: About,
 }
@@ -603,6 +613,7 @@ pub(crate) fn select<'a, 'v>(
             cites: v.cites,
             narrow: v.narrow,
             nearest_chunk: v.nearest_chunk,
+            aside: v.domain.aside,
         })
         .collect();
     let mut chosen = pick(&seen, sel);
@@ -644,13 +655,39 @@ struct Seen {
     cites: bool,
     narrow: bool,
     nearest_chunk: f32,
+    aside: bool,
+}
+
+/// `pick_among` the domains that are not `aside`, then the nearest of those that are whose
+/// gate serves. Where only collections searched aside serve, they are chosen like any other.
+fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
+    let law: Vec<usize> = (0..seen.len()).filter(|&i| !seen[i].aside).collect();
+    let among: Vec<Seen> = law.iter().map(|&i| seen[i]).collect();
+    if law.len() == seen.len() || !among.iter().any(|v| v.serves && !v.failed) {
+        return pick_among(seen, sel);
+    }
+    let mut out: Vec<usize> = pick_among(&among, sel)
+        .into_iter()
+        .map(|i| law[i])
+        .collect();
+    if sel.max > 1 {
+        let serving = |i: &usize| seen[*i].aside && seen[*i].serves && !seen[*i].failed;
+        out.extend((0..seen.len()).filter(serving).reduce(|a, b| {
+            if seen[b].standing > seen[a].standing {
+                b
+            } else {
+                a
+            }
+        }));
+    }
+    out
 }
 
 /// `select` over verdicts as `gates` ranked them: the indices searched, in order.
 ///
 /// ! A corpus the query cites word for word comes first, whatever its cosines: "Quote
 /// `Cap. 571 s. 270`" names one provision of one corpus, and a citation lies near nothing.
-fn pick(seen: &[Seen], sel: Selection) -> Vec<usize> {
+fn pick_among(seen: &[Seen], sel: Selection) -> Vec<usize> {
     let mut out: Vec<usize> = (0..seen.len())
         .filter(|&i| seen[i].cites && !seen[i].failed)
         .collect();
@@ -1329,7 +1366,38 @@ mod tests {
             cites: false,
             narrow: false,
             nearest_chunk: standing,
+            aside: false,
         }
+    }
+
+    /// `DOMAINS_PER_QUERY=3`, `DOMAIN_MARGIN=0.05`, `DOMAIN_RANK=evidence`, as served.
+    const AS_SERVED: Selection = Selection {
+        max: 3,
+        margin: 0.05,
+        by_evidence: true,
+        named: Named::Off,
+        named_floor: 0.0,
+    };
+
+    fn aside(serves: bool, standing: f32) -> Seen {
+        Seen {
+            aside: true,
+            ..seen(serves, standing, false)
+        }
+    }
+
+    #[test]
+    fn a_collection_searched_aside_takes_no_place_and_sets_no_bar() {
+        // It stands far above the law, and the law is chosen as if it were not there.
+        let law = [seen(true, 0.21, false), seen(true, 0.19, false)];
+        let with = [aside(true, 0.33), law[0], law[1], aside(true, 0.30)];
+        assert_eq!(pick(&law, AS_SERVED), [0, 1]);
+        assert_eq!(pick(&with, AS_SERVED), [1, 2, 0]);
+        // One whose gate refuses is not searched.
+        assert_eq!(pick(&[aside(false, 0.33), law[0]], AS_SERVED), [1]);
+        // Alone in serving, it answers.
+        let alone = [aside(true, 0.33), seen(false, 0.20, false)];
+        assert_eq!(pick(&alone, AS_SERVED)[0], 0);
     }
 
     #[test]
@@ -1919,6 +1987,7 @@ mod tests {
             cites: false,
             narrow,
             nearest_chunk: standing,
+            aside: false,
         };
         assert_eq!(
             pick(

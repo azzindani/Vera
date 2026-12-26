@@ -917,6 +917,7 @@ async fn open_domains(
             names_countries: false,
             when_named: false,
             beside: Vec::new(),
+            aside: false,
         }],
         Some(path) => {
             let body = std::fs::read_to_string(path)
@@ -1192,6 +1193,7 @@ async fn open_domain(
         set_back: entry.set_back,
         when_named: entry.when_named,
         beside: entry.beside.clone(),
+        aside: entry.aside,
         about,
     })
 }

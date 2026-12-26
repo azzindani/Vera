@@ -998,6 +998,18 @@
         },
         {
           "corpus": "std_fi_statutes_human"
+        },
+        {
+          "corpus": "std_uk_immigration_human"
+        },
+        {
+          "corpus": "std_uk_tax_treaties_human"
+        },
+        {
+          "corpus": "std_hcch_human"
+        },
+        {
+          "corpus": "std_basel_human"
         }
       ]
     },
@@ -1042,6 +1054,90 @@
         }
       ],
       "_doc": "The article sets of the corpora added on 2026-12-25."
+    },
+    "std_uk_immigration_human": {
+      "bundle": "work/std/bundles/uk_immigration",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "uk_immigration"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_uk_immigration.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_uk_tax_treaties_human": {
+      "bundle": "work/std/bundles/uk_tax_treaties",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "uk_tax_treaties"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_uk_tax_treaties.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_hcch_human": {
+      "bundle": "work/std/bundles/hcch",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "hcch"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_hcch.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
+    },
+    "std_basel_human": {
+      "bundle": "work/std/bundles/basel",
+      "db": {
+        "container": "vera-db",
+        "volume": "vera-v6",
+        "port": 25432,
+        "user": "vera",
+        "name": "std",
+        "schema": "basel"
+      },
+      "domains": "domains.std.json",
+      "queries": "sets/human/human_basel.json",
+      "algorithms": "algorithms.no_prior.json",
+      "engine": {
+        "TOP_K": "60",
+        "CANDIDATE_POOL": "200",
+        "MAX_CONCURRENCY": "6",
+        "CLUSTERS_PROBED": "12"
+      },
+      "_doc": "Human questions (HUMAN.md): situations written first, labelled with every provision an expert answer rests on, read in the corpus."
     }
   }
 }

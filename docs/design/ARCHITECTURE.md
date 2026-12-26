@@ -98,6 +98,7 @@ the environment variable holding its DSN. Names only: a DSN carries a password (
 - **Partners are searched together** (`beside` in `DOMAINS_FILE`). A country's statutes and regulations can be two domains, and whichever
   lay nearer left the other unsearched: `us_code` and `us_cfr` bring each other, `us_fr` and `eu_treaties` bring the law they belong to,
   `fr_bofip` the French codes, `uk_hmrc` the UK Acts. A partner comes past `DOMAINS_PER_QUERY`.
+- **A small collection is searched aside** (`aside` in `DOMAINS_FILE`). One of a few thousand chunks on one subject has a low `baseline`, so it ranked first and left the law outside `DOMAIN_MARGIN`. Marked `aside` it takes no place of `DOMAINS_PER_QUERY` and sets no bar: the nearest one whose own gate serves is searched too. ! Built, ✗ served: no domain of `domains.std.json` sets it (`EVAL.md` §3, 2026-12-26).
 - **Guidance gives way to the law it explains** (`set_back` in `DOMAINS_FILE`). A tax authority's manual answers in plainer words than the
   Act, lies nearer, and filled the first places. Where the law's best result lies within `DOMAIN_MARGIN` of the manual's, the merge takes
   the manual's results 0.06 farther than they lie; where the manual is clearly nearer it alone holds the answer, and keeps its place.

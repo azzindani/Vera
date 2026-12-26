@@ -1,0 +1,207 @@
+{
+ "_README": [
+  "Human questions on hcch, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "hgs01",
+   "type": "human",
+   "query": "My ex took our son from Lyon to Toronto without asking me. Can I get him back, and how quickly must I act?",
+   "answer_identifiers": [
+    "Convention of 25 October 1980 on the Civil Aspects of International Child Abduction, Article 3",
+    "Convention of 25 October 1980 on the Civil Aspects of International Child Abduction, Article 12",
+    "Convention of 25 October 1980 on the Civil Aspects of International Child Abduction, Article 8"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "hgs02",
+   "type": "human",
+   "query": "A court is about to send my daughter back to her father in Madrid. Can I stop it because she would be in danger there?",
+   "answer_identifiers": [
+    "Convention of 25 October 1980 on the Civil Aspects of International Child Abduction, Article 13"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "hgs03",
+   "type": "human",
+   "query": "My daughter lives with her father in Oslo and he will not let me see her. How can I ask for visits from abroad?",
+   "answer_identifiers": [
+    "Convention of 25 October 1980 on the Civil Aspects of International Child Abduction, Article 21"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "hgs04",
+   "type": "human",
+   "query": "We want to adopt a baby from Bogotá. When may the birth mother give her consent?",
+   "answer_identifiers": [
+    "Convention of 29 May 1993 on Protection of Children and Co-operation in Respect of Intercountry Adoption, Article 4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "hgs05",
+   "type": "human",
+   "query": "I need to use my birth certificate from Vienna in Tokyo. What stamp does it need?",
+   "answer_identifiers": [
+    "Convention of 5 October 1961 Abolishing the Requirement of Legalisation for Foreign Public Documents, Article 3",
+    "Convention of 5 October 1961 Abolishing the Requirement of Legalisation for Foreign Public Documents, Article 4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "hgs06",
+   "type": "human",
+   "query": "I was divorced in Zurich. Must the divorce be accepted in Helsinki?",
+   "answer_identifiers": [
+    "Convention of 1 June 1970 on the Recognition of Divorces and Legal Separations, Article 2",
+    "Convention of 1 June 1970 on the Recognition of Divorces and Legal Separations, Article 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "hgs07",
+   "type": "human",
+   "query": "How do I have a lawsuit from Hamburg officially delivered to someone in Seoul?",
+   "answer_identifiers": [
+    "Convention of 15 November 1965 on the Service Abroad of Judicial and Extrajudicial Documents in Civil or Commercial Matters, Article 3",
+    "Convention of 15 November 1965 on the Service Abroad of Judicial and Extrajudicial Documents in Civil or Commercial Matters, Article 5",
+    "Convention of 15 November 1965 on the Service Abroad of Judicial and Extrajudicial Documents in Civil or Commercial Matters, Article 2"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "hgs08",
+   "type": "human",
+   "query": "My father wrote his will on holiday in Lisbon. Is it valid in form back home in Vienna?",
+   "answer_identifiers": [
+    "Convention of 5 October 1961 on the Conflicts of Laws Relating to the Form of Testamentary Dispositions, Article 1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "hgs09",
+   "type": "human",
+   "query": "My ex moved to Warsaw and stopped paying for our children. Do I have to pay for a lawyer there to claim the money?",
+   "answer_identifiers": [
+    "Convention of 23 November 2007 on the International Recovery of Child Support and Other Forms of Family Maintenance, Article 15",
+    "Convention of 23 November 2007 on the International Recovery of Child Support and Other Forms of Family Maintenance, Article 14"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "hgs10",
+   "type": "human",
+   "query": "We crashed our hire car on holiday near Bruges. Which country's law decides about the damages?",
+   "answer_identifiers": [
+    "Convention of 4 May 1971 on the Law Applicable to Traffic Accidents, Article 3",
+    "Convention of 4 May 1971 on the Law Applicable to Traffic Accidents, Article 4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "hgs11",
+   "type": "human",
+   "query": "We married without a contract and moved to Paris straight after the wedding. Which country's rules apply to what we own?",
+   "answer_identifiers": [
+    "Convention of 14 March 1978 on the Law Applicable to Matrimonial Property Regimes, Article 4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "hgs12",
+   "type": "human",
+   "query": "My mother has dementia and has moved from Geneva to Berlin. Which court can appoint a guardian for her?",
+   "answer_identifiers": [
+    "Convention of 13 January 2000 on the International Protection of Adults, Article 5"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "hgs13",
+   "type": "human",
+   "query": "Our contract says only the courts of Singapore may hear disputes. Can I sue my supplier in Milan instead?",
+   "answer_identifiers": [
+    "Convention of 30 June 2005 on Choice of Court Agreements, Article 5",
+    "Convention of 30 June 2005 on Choice of Court Agreements, Article 6"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "hgso01",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "What is the legal age of marriage in Brazil?",
+   "answer_chunks": [],
+   "source": "not answerable from hcch",
+   "provenance": "written 2026-12-26",
+   "holdout": true
+  },
+  {
+   "id": "hgso02",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How do I stop my toddler from waking up at night?",
+   "answer_chunks": [],
+   "source": "not answerable from hcch",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  }
+ ]
+}

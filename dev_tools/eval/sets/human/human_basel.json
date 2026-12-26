@@ -1,0 +1,123 @@
+{
+ "_README": [
+  "Human questions on basel, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "bas01",
+   "type": "human",
+   "query": "How much of its risk-weighted assets must our bank in Frankfurt hold as core capital at the very least?",
+   "answer_identifiers": [
+    "RBC20.1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "bas02",
+   "type": "human",
+   "query": "Our bank in Milan lends a lot against few assets of its own. Is there a floor on capital that ignores risk?",
+   "answer_identifiers": [
+    "LEV20.7"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "bas03",
+   "type": "human",
+   "query": "May our bank in Osaka lend a third of its core capital to one single customer?",
+   "answer_identifiers": [
+    "LEX20.1"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "bas04",
+   "type": "human",
+   "query": "When must a bank in Zurich treat a loan as defaulted because the borrower pays late?",
+   "answer_identifiers": [
+    "CRE20.104",
+    "CRE36.68"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "bas05",
+   "type": "human",
+   "query": "Can a bank in Toronto simply rely on the rating agency's grade when it lends to a company?",
+   "answer_identifiers": [
+    "CRE20.42",
+    "CRE20.4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "bas06",
+   "type": "human",
+   "query": "A bank in Vienna finances a flat with a mortgage of 60% of its value. What risk weight applies?",
+   "answer_identifiers": [
+    "CRE20.82"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "bas07",
+   "type": "human",
+   "query": "How much may a bank in Hong Kong put into cryptocurrencies such as Bitcoin?",
+   "answer_identifiers": [
+    "SCO60.117",
+    "SCO60.116"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "baso01",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Which savings account pays the best interest rate right now?",
+   "answer_chunks": [],
+   "source": "not answerable from basel",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  },
+  {
+   "id": "baso02",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How do I bake a sourdough loaf?",
+   "answer_chunks": [],
+   "source": "not answerable from basel",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  }
+ ]
+}

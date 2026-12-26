@@ -1,0 +1,179 @@
+{
+ "_README": [
+  "Human questions on uk_tax_treaties, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "tts01",
+   "type": "human",
+   "query": "I retired from Leeds to Málaga and get a pension from my old company. Which of the two countries may tax it?",
+   "answer_identifiers": [
+    "Synthesised text of the Multilateral Instrument and the 2013 UK-Spain Double Taxation Convention — in force, Article 17"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "tts02",
+   "type": "human",
+   "query": "I live in Bristol and rent out a flat I own in Nice. Where do I pay tax on the rent?",
+   "answer_identifiers": [
+    "Synthesised text of the Multilateral Instrument and the 2008 UK-France Double Taxation Convention — in force, Article 6",
+    "2008 UK and France Double Taxation Convention — in force, Article 6"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "tts03",
+   "type": "human",
+   "query": "I spend half the year in my house in Dublin and half in my flat in Belfast. Which country counts as my home for tax?",
+   "answer_identifiers": [
+    "Synthesised text of the Multilateral Instrument and the 1976 UK-Ireland Double Taxation Convention — in force, Article 4",
+    "1976 UK-Ireland Double Taxation Convention as amended by the 1998 Protocol — in force, Article 4"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "tts04",
+   "type": "human",
+   "query": "My London employer sends me to Munich for four months. Do I owe income tax there on my salary?",
+   "answer_identifiers": [
+    "2010 UK-Germany Double Taxation Convention as amended by the 2021 Protocol — in force, Article 14",
+    "2010 UK-Germany Double Taxation Convention as amended by the 2014 Protocol — in force, Article 14",
+    "2010 UK-Germany Double Taxation Convention — in force, 14. Article 14 — income from employment"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": true
+  },
+  {
+   "id": "tts05",
+   "type": "human",
+   "query": "I live in Cardiff and hold shares in a company in Amsterdam. How much tax may be kept back from my dividends there?",
+   "answer_identifiers": [
+    "Synthesised text of the Multilateral Instrument and the 2008 UK-Netherlands Double Taxation Convention — in force, Article 10",
+    "2008 UK-Netherlands Double Taxation Convention and Protocol — in force, Article 10",
+    "2008 Netherlands Double Taxation Convention as Amended by the 2013 Protocol — in force, Article 10"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": true
+  },
+  {
+   "id": "tts06",
+   "type": "human",
+   "query": "I come from Bergen and study in Newcastle; my parents send me money every month. Is that taxed?",
+   "answer_identifiers": [
+    "Synthesised text of the Multilateral Instrument and the 2013 UK-Norway Double Taxation Convention — in force, Article 19"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "tts07",
+   "type": "human",
+   "query": "I worked in an office in Reading all my life and now live in Larnaca. Who taxes my company pension?",
+   "answer_identifiers": [
+    "2018 UK-Cyprus Double Taxation Convention — in force, Article 17",
+    "2018 UK-Cyprus Double Taxation Convention as amended by the 2018 Protocol — in force, Article 17"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "tts08",
+   "type": "human",
+   "query": "My band from Glasgow plays a concert in Kraków. Can the fee be taxed there?",
+   "answer_identifiers": [
+    "Synthesised text of the Multilateral Instrument and the 2006 UK-Poland Double Taxation Convention — in force, Article 16",
+    "2006 Poland-UK Double Taxation Convention — in force, Article 16"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "tts09",
+   "type": "human",
+   "query": "I live in Exeter and have a savings account in Perth, Western Australia. How much tax may be taken from the interest there?",
+   "answer_identifiers": [
+    "2003 Australia-UK Double Taxation Convention - in force, Article 11",
+    "Synthesised text of the Multilateral Instrument and the 2003 Australia-UK Double Taxation Convention - in force, Article 11"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": true
+  },
+  {
+   "id": "tts10",
+   "type": "human",
+   "query": "My firm in Swindon pays an engineer's office in Bangalore for technical advice. May tax be withheld on such fees?",
+   "answer_identifiers": [
+    "2020 UK-India Synthesised text of the Multilateral Instrument and the 1993 Double Taxation Convention — in force, Article 13"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 3,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ttso01",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How much income tax does Brazil take from a salary of 5,000 reais a month?",
+   "answer_chunks": [],
+   "source": "not answerable from uk_tax_treaties",
+   "provenance": "written 2026-12-26",
+   "holdout": true
+  },
+  {
+   "id": "ttso02",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "What is the deadline for filing a personal tax return in India?",
+   "answer_chunks": [],
+   "source": "not answerable from uk_tax_treaties",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  },
+  {
+   "id": "ttso03",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How is a lump sum inheritance taxed in South Africa?",
+   "answer_chunks": [],
+   "source": "not answerable from uk_tax_treaties",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  }
+ ]
+}

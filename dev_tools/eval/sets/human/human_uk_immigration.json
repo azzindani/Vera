@@ -1,0 +1,255 @@
+{
+ "_README": [
+  "Human questions on uk_immigration, written question first and checked by draft/by_label.py: every label is read back from the database; NOT reviewed by a domain expert."
+ ],
+ "queries": [
+  {
+   "id": "ims01",
+   "type": "human",
+   "query": "My sister wants to stay with me in Leeds over the summer as a tourist. How long can she stay at most?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix V: Visitor, Period and conditions of grant for Visitors"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ims02",
+   "type": "human",
+   "query": "My mum is coming to see us in Cardiff for a few months. Can she do a bit of paid work in my café while she is here?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix V: Visitor, Prohibited activities and payment requirements for Visitors",
+    "Immigration Rules Appendix V: Visitor, Period and conditions of grant for Visitors"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "ims03",
+   "type": "human",
+   "query": "A friend visiting me in Brighton wants to do a three-month English course. Can he do that without a student visa?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Visitor: Permitted Activities, Study as a Visitor"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ims04",
+   "type": "human",
+   "query": "I am studying at university in Glasgow on a student visa. How many hours a week may I work in a shop during term?",
+   "answer_identifiers": [
+    "Immigration Rules: Appendix Student, Work Conditions for a Student"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ims05",
+   "type": "human",
+   "query": "How much money do I have to show in my bank account to come and do a master's degree in Manchester?",
+   "answer_identifiers": [
+    "Immigration Rules: Appendix Student, Financial requirement for a Student"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ims06",
+   "type": "human",
+   "query": "My grandmother is 82, ill and alone, and I have settled in Birmingham. Can she come and live with me?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Adult Dependent Relative, Dependency requirements for an Adult Dependent Relative",
+    "Immigration Rules Appendix Adult Dependent Relative"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "ims07",
+   "type": "human",
+   "query": "I have worked in Bristol for four years on a job visa and travel a lot. How many days can I be abroad without spoiling my application to settle?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Continuous Residence, Absence from the UK"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ims08",
+   "type": "human",
+   "query": "My husband beats me and my visa depends on him. We live in Bradford. Can I stay in the country if I leave him?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Victim of Domestic Abuse",
+    "Immigration Rules Appendix Victim of Domestic Abuse, Relationship requirements for a Victim of Domestic Abuse"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "ims09",
+   "type": "human",
+   "query": "My wife died last month and my visa in Sheffield came through her. Do I have to leave now?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Bereaved Partner",
+    "Immigration Rules Appendix Bereaved Partner, Relationship requirement for a Bereaved Partner"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "ims10",
+   "type": "human",
+   "query": "I am 24 and want to work and travel around London for two years on the youth scheme. How much savings do I need?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Youth Mobility Scheme, Financial requirement for the Youth Mobility Scheme"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ims11",
+   "type": "human",
+   "query": "I have lived legally in Nottingham for ten years on different visas. Can I settle for good?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Long Residence, Qualifying period requirement for settlement on the Long Residence route",
+    "Immigration Rules Appendix Long Residence, Continuous residence requirement for settlement on the Long Residence route",
+    "Immigration Rules Appendix Long Residence"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "ims12",
+   "type": "human",
+   "query": "I had settled in Edinburgh and then lived abroad for six years. Can I move back?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Returning Resident",
+    "Immigration Rules Appendix Returning Resident, Strong ties to the UK requirement for a Returning Resident",
+    "Immigration Rules Appendix Returning Resident, Previous departure from UK requirement for a Returning Resident"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 3,
+   "overlap": false
+  },
+  {
+   "id": "ims13",
+   "type": "human",
+   "query": "I overstayed by four months in Liverpool and then flew home at my own cost. Will my next visa application be refused?",
+   "answer_identifiers": [
+    "Immigration Rules: Part Suitability, Previous breach of immigration law grounds"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 2,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "ims14",
+   "type": "human",
+   "query": "I want to pick fruit on a farm in Kent. How many months may I stay for that?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Temporary Work - Seasonal Worker, Period of grant for a Seasonal Worker",
+    "Immigration Rules Appendix Temporary Work - Seasonal Worker"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 2,
+   "overlap": false
+  },
+  {
+   "id": "ims15",
+   "type": "human",
+   "query": "I have just finished my degree in York. How long can I stay to look for a job?",
+   "answer_identifiers": [
+    "Immigration Rules Appendix Graduate, Period of grant for a Graduate"
+   ],
+   "holdout": false,
+   "provenance": "written 2026-12-26 question first; labels read back from the corpus; NOT reviewed by a domain expert",
+   "level": 1,
+   "label_provisions": 1,
+   "overlap": false
+  },
+  {
+   "id": "imso01",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How many points do I need for a skilled visa in Australia?",
+   "answer_chunks": [],
+   "source": "not answerable from uk_immigration",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  },
+  {
+   "id": "imso02",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How do I get a work permit for Brazil?",
+   "answer_chunks": [],
+   "source": "not answerable from uk_immigration",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  },
+  {
+   "id": "imso03",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "Can I bring my parents to live with me in New Zealand?",
+   "answer_chunks": [],
+   "source": "not answerable from uk_immigration",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  },
+  {
+   "id": "imso04",
+   "type": "out_of_domain",
+   "subtype": "general",
+   "difficulty": "easy",
+   "query": "How do I remove limescale from a shower head?",
+   "answer_chunks": [],
+   "source": "not answerable from uk_immigration",
+   "provenance": "written 2026-12-26",
+   "holdout": false
+  }
+ ]
+}
